@@ -1,0 +1,680 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="content-language" content="en">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Building a tiny proof checker</title>
+    <meta name="description" content="According to recent reports, everyone is constantly talking about Lean these days. Something about needing to generate large volumes of software and keep i">
+    <meta name="keywords" content="building, tiny, proof, checker">
+    <link rel="canonical" href="https://slametalbarkah.github.io/newfresh/artikel/building-a-tiny-proof-checker-3919.html">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,500;6..72,600;6..72,700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <meta property="og:locale" content="en_US">
+    <meta property="og:title" content="Building a tiny proof checker">
+    <meta property="og:description" content="According to recent reports, everyone is constantly talking about Lean these days. Something about needing to generate large volumes of software and keep i">
+    <meta property="og:image" content="https://bernsteinbear.com/favicon.ico">
+    <meta property="og:url" content="https://slametalbarkah.github.io/newfresh/artikel/building-a-tiny-proof-checker-3919.html">
+    <meta property="og:type" content="article">
+    <meta property="og:updated_time" content="2027-01-01T10:45:36+07:00">
+    <meta name="pubdate" content="2026-12-30T07:00:00+07:00">
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "NewsArticle", "headline": "Building a tiny proof checker", "image": ["https://bernsteinbear.com/favicon.ico"], "datePublished": "2026-12-30T07:00:00+07:00", "dateModified": "2027-01-01T10:45:36+07:00", "inLanguage": "en", "author": {"@type": "Person", "name": "Global News Desk Editor"}, "publisher": {"@type": "NewsMediaOrganization", "name": "Global News Desk", "logo": {"@type": "ImageObject", "url": "https://slametalbarkah.github.io/newfresh/favicon.ico"}}, "mainEntityOfPage": {"@type": "WebPage", "@id": "https://slametalbarkah.github.io/newfresh/artikel/building-a-tiny-proof-checker-3919.html"}}</script>
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://slametalbarkah.github.io/newfresh/"}, {"@type": "ListItem", "position": 2, "name": "General", "item": "https://slametalbarkah.github.io/newfresh/category-general.html"}, {"@type": "ListItem", "position": 3, "name": "Building a tiny proof checker", "item": "https://slametalbarkah.github.io/newfresh/artikel/building-a-tiny-proof-checker-3919.html"}]}</script>
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is the main update regarding Building a tiny proof checker?", "acceptedAnswer": {"@type": "Answer", "text": "According to recent reports, everyone is constantly talking about Lean these days. Something about needing to generate large volumes of software and keep it\ncorrect."}}, {"@type": "Question", "name": "What are the key details about Building a tiny proof checker?", "acceptedAnswer": {"@type": "Answer", "text": "According to recent reports, lean is a programming language that doubles as a proof checker. For example,\nhere is a proof that implication is transitive (if A implies B and B implies C,\nthen A implies C):."}}]}</script>
+    <meta property="article:section" content="General">
+    <meta property="article:published_time" content="2026-12-30T07:00:00+07:00">
+    <meta property="article:modified_time" content="2027-01-01T10:45:36+07:00">
+    <style>
+        :root {
+            --primary: #c2410c;
+            --primary-dark: #9a3412;
+            --accent-soft: rgba(194, 65, 12, 0.08);
+            --secondary: #0f766e;
+            --bg-color: #faf9f6;
+            --card-bg: #ffffff;
+            --surface-alt: #f5f5f4;
+            --text-main: #18181b;
+            --text-muted: #57534e;
+            --border: #e7e5e4;
+            --badge-bg: #fff7ed;
+            --badge-text: #9a3412;
+        }
+        body.dark-mode {
+            --bg-color: #111110;
+            --card-bg: #1c1b19;
+            --surface-alt: #262522;
+            --text-main: #f5f5f4;
+            --text-muted: #a8a29e;
+            --border: #2e2c29;
+            --badge-bg: rgba(194, 65, 12, 0.18);
+            --badge-text: #fdba74;
+            --accent-soft: rgba(194, 65, 12, 0.14);
+        }
+        * { box-sizing: border-box; }
+        body {
+            font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            margin: 0;
+            padding: 0;
+            line-height: 1.8;
+            transition: background-color 0.25s, color 0.25s;
+        }
+        .site-strip {
+            position: sticky;
+            top: 0;
+            z-index: 40;
+            background: rgba(250, 249, 246, 0.88);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid var(--border);
+            padding: 12px 24px;
+        }
+        body.dark-mode .site-strip {
+            background: rgba(17, 17, 16, 0.88);
+        }
+        .site-strip-inner {
+            max-width: 820px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+        .brand-mark {
+            font-family: 'Newsreader', Georgia, serif;
+            font-weight: 700;
+            font-size: 19px;
+            letter-spacing: -0.02em;
+            color: var(--text-main);
+            text-decoration: none;
+        }
+        .brand-mark span { color: var(--primary); }
+        .article-wrapper {
+            max-width: 780px;
+            margin: 32px auto 60px auto;
+            background: var(--card-bg);
+            padding: 44px 48px;
+            border-radius: 16px;
+            border: 1px solid var(--border);
+        }
+        .breadcrumb-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-bottom: 18px;
+        }
+        .back-link {
+            text-decoration: none;
+            color: var(--text-muted);
+            font-weight: 600;
+            font-size: 13px;
+            transition: color 0.15s;
+        }
+        .back-link:hover { color: var(--primary); }
+        .cat-badge {
+            background: var(--badge-bg);
+            color: var(--badge-text);
+            font-size: 11px;
+            font-weight: 700;
+            padding: 4px 10px;
+            border-radius: 999px;
+            text-decoration: none;
+            text-transform: uppercase;
+            letter-spacing: 0.06em;
+        }
+        .sent-badge {
+            background: var(--surface-alt);
+            color: var(--text-muted);
+            border: 1px solid var(--border);
+            font-size: 11px;
+            font-weight: 600;
+            padding: 3px 10px;
+            border-radius: 999px;
+        }
+        h1 {
+            font-family: 'Newsreader', Georgia, serif;
+            font-size: clamp(28px, 4vw, 40px);
+            font-weight: 700;
+            line-height: 1.18;
+            letter-spacing: -0.02em;
+            margin: 6px 0 18px 0;
+            color: var(--text-main);
+        }
+        .meta-line {
+            font-size: 13px;
+            color: var(--text-muted);
+            padding: 12px 0;
+            border-top: 1px solid var(--border);
+            border-bottom: 1px solid var(--border);
+            margin-bottom: 20px;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px 16px;
+            align-items: center;
+        }
+        .share-row {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+            margin-bottom: 24px;
+        }
+        .share-chip {
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            padding: 6px 13px;
+            border-radius: 999px;
+            font-size: 12px;
+            font-weight: 600;
+            text-decoration: none;
+            border: 1px solid var(--border);
+            background: var(--surface-alt);
+            color: var(--text-main);
+            cursor: pointer;
+            transition: all 0.15s;
+        }
+        .share-chip:hover { border-color: var(--primary); color: var(--primary); }
+        .share-chip.wa { background: #ecfdf5; border-color: #a7f3d0; color: #047857; }
+        body.dark-mode .share-chip.wa { background: rgba(16, 185, 129, 0.15); border-color: rgba(16, 185, 129, 0.3); color: #6ee7b7; }
+        .article-body {
+            font-size: 16.5px;
+            line-height: 1.85;
+            color: var(--text-main);
+        }
+        .article-body p { margin: 0 0 1.25em 0; }
+        .article-body h2, .article-body h3 {
+            font-family: 'Newsreader', Georgia, serif;
+            letter-spacing: -0.01em;
+            margin-top: 1.6em;
+        }
+        .article-body img {
+            border-radius: 12px !important;
+            border: 1px solid var(--border);
+        }
+        .related-card:hover {
+            border-color: var(--primary) !important;
+            transform: translateY(-2px);
+        }
+        .ctrl-btn {
+            background: var(--surface-alt);
+            color: var(--text-main);
+            border: 1px solid var(--border);
+            padding: 6px 12px;
+            border-radius: 999px;
+            cursor: pointer;
+            font-size: 12px;
+            font-weight: 600;
+            transition: border-color 0.15s;
+        }
+        .ctrl-btn:hover { border-color: var(--primary); }
+        .article-footer {
+            margin-top: 36px;
+            padding-top: 20px;
+            border-top: 1px solid var(--border);
+            font-size: 12.5px;
+            color: var(--text-muted);
+            display: flex;
+            flex-wrap: wrap;
+            gap: 14px;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .article-footer a { color: var(--text-muted); text-decoration: none; font-weight: 500; }
+        .article-footer a:hover { color: var(--primary); }
+        @media (max-width: 680px) {
+            .article-wrapper { margin: 0; border-radius: 0; border-left: 0; border-right: 0; padding: 24px 18px; }
+            .site-strip { padding: 10px 16px; }
+        }
+    </style>
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+    <meta name="referrer" content="strict-origin-when-cross-origin">
+    <meta http-equiv="X-Content-Type-Options" content="nosniff">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Building a tiny proof checker">
+    <meta name="twitter:description" content="According to recent reports, everyone is constantly talking about Lean these days. Something about needing to generate large volumes of software and keep i">
+    <meta name="twitter:image" content="https://bernsteinbear.com/favicon.ico">
+</head>
+<body>
+    <header class="site-strip">
+        <div class="site-strip-inner">
+            <a href="../index.html" class="brand-mark">Global<span>Desk</span>.</a>
+            <div style="display:flex; gap:8px; align-items:center;">
+                <a href="../category-general.html" class="cat-badge">General</a>
+                <button class="ctrl-btn" id="themeToggleBtn" onclick="togglePageTheme()">Theme</button>
+            </div>
+        </div>
+    </header>
+    <main class="article-wrapper">
+        <div class="breadcrumb-row">
+            <a href="../index.html" class="back-link">&larr; Back to Edition</a>
+            <span class="sent-badge">⚖️ Neutral</span>
+        </div>
+        <h1>Building a tiny proof checker</h1>
+        <div class="meta-line">
+            <span>By <strong>Bernsteinbear</strong></span>
+            <span><time datetime="2026-12-30T07:00:00+07:00">30 Dec 2026, 07:00 (2 days ago)</time></span>
+            <span>18 min read</span>
+            <span>3628 words</span>
+            <span>📚 Deep Dive</span>
+            <span>🟢 Easy</span>
+        </div>
+        <div class="share-row">
+            <a href="https://api.whatsapp.com/send?text=Building a tiny proof checker%20https://slametalbarkah.github.io/newfresh/artikel/building-a-tiny-proof-checker-3919.html" target="_blank" rel="noopener" class="share-chip wa">WhatsApp</a>
+            <a href="https://twitter.com/intent/tweet?text=Building a tiny proof checker&url=https://slametalbarkah.github.io/newfresh/artikel/building-a-tiny-proof-checker-3919.html" target="_blank" rel="noopener" class="share-chip">Share on X</a>
+            <button class="share-chip" onclick="navigator.clipboard.writeText(window.location.href).then(() => { this.innerText='Copied'; setTimeout(() => this.innerText='Copy Link', 1800); })">Copy Link</button>
+        </div>
+        
+        <div class="tldr-box" style="background: var(--accent-soft, rgba(194, 65, 12, 0.07)); border: 1px solid var(--border, #e7e5e4); border-left: 4px solid var(--primary, #c2410c); padding: 18px 22px; border-radius: 12px; margin: 24px 0;">
+            <div style="font-weight: 700; margin-bottom: 10px; color: var(--primary, #c2410c); font-size: 12px; text-transform: uppercase; letter-spacing: 0.09em;">Key Takeaways</div>
+            <ul style="margin: 0; padding-left: 18px; font-size: 14.5px; line-height: 1.7; color: var(--text-main, #18181b);"><li style='margin-bottom:6px;'>According to recent reports, everyone is constantly talking about Lean these days.</li><li style='margin-bottom:6px;'>According to recent reports, lean is a programming language that doubles as a proof checker.</li><li style='margin-bottom:6px;'>You can see the theorem keyword—kind of like defining a function—with its
+unnamed lambda parameters A -> B and B -> C and with its return type A ->
+C, and its body after the :=.</li></ul>
+        </div>
+        
+        
+        <div class="quick-jump-bar" style="display:flex; flex-wrap:wrap; align-items:center; gap:10px; margin:16px 0 22px 0; padding:10px 16px; background:var(--surface-alt, #f5f5f4); border:1px solid var(--border, #e7e5e4); border-radius:999px; font-size:12.5px;">
+            <strong style="color:var(--text-muted, #57534e); text-transform:uppercase; letter-spacing:0.06em; font-size:11px;">Jump to</strong>
+            <a href="#sec-start-3919"  style="color:var(--primary, #c2410c); text-decoration:none; font-weight:600;">01 Overview</a>
+            <span style="color:var(--border, #d6d3d1);">/</span>
+            <a href="#sec-mid-3919"  style="color:var(--primary, #c2410c); text-decoration:none; font-weight:600;">02 Key Details</a>
+            <span style="color:var(--border, #d6d3d1);">/</span>
+            <a href="#sec-end-3919"  style="color:var(--primary, #c2410c); text-decoration:none; font-weight:600;">03 Closing</a>
+        </div>
+        
+<div style="text-align:center; margin-bottom:20px;"><img decoding="async" alt="Building a tiny proof checker" loading="lazy" src="https://bernsteinbear.com/favicon.ico" style="max-width:100%; height:auto; border-radius:8px;"/></div>
+<div style="text-align:center; margin:20px 0;">
+<script type="text/javascript">
+        atOptions = {
+            'key' : 'f9e40eb3b3cd05f1038aac7b36b33ad2',
+            'format' : 'iframe',
+            'height' : 90,
+            'width' : 728,
+            'params' : {}
+        };
+    </script>
+<script src="https://upholdbrilliancerecast.com/f9e40eb3b3cd05f1038aac7b36b33ad2/invoke.js" type="text/javascript"></script>
+</div>
+<div class="article-body" style="line-height: 1.8;">
+<p id="sec-start-3919">According to recent reports, everyone is constantly talking about Lean these days. Something about needing to generate large volumes of software and keep it
+correct.</p>
+<p>According to recent reports, lean is a programming language that doubles as a proof checker. For example,
+here is a proof that implication is transitive (if A implies B and B implies C,
+then A implies C):.</p>
+<p>You can see the theorem keyword—kind of like defining a function—with its
+unnamed lambda parameters A -&gt; B and B -&gt; C and with its return type A -&gt;
+C, and its body after the :=.</p>
+<p>I imagine most people are not writing Lean interactively these days, but it’s a
+cool experience. You start off with your theorem and there’s an interactive
+session, almost gdb-like, with all your various local variables, commands, and
+so on. You can poke and prod at logic like it’s memory locations.</p>
+<p>It has been revealed that try it out with the above theorem on Lean
+playground. You will see the theorem signature but with a body of sorry. The website will
+download Lean to run in your browser. When it loads, start poking at it. Try
+deleting the sorry and manually typing out the body above, line by line,
+watching the state change on the right.</p>
+<p>Industry observers note that to learn Lean and get a feeling for formal methods, I tried following some
+tutorials. I played the Natural Number
+Game, which was really
+neat, but I had a hard time getting into it. I struggle with new notation,
+especially when I am lacking the theoretical background for the topic. And I
+felt a little bit like I was re-doing 8th grade math, poorly (through no fault
+of NNG guy).</p>
+<p>Industry observers note that like what is intro? apply? exact?</p>
+<p>So I read a little more and learned that the whole thing is about types. If you
+can state your theorem as a type signature in the Lean language (as we did
+above), and you can write a function that type checks to that signature, then
+you have written a proof of your theorem. You don’t have to even run the
+program: it’s an existence proof. That helped me understand a little of the
+background but not the funny upcoming words.</p>
+<p>I read some more and figured out that there is a distinction between Lean-core
+and Lean-prover. The core is an elaborate type checker. Then on top of it there
+is this “tactics engine” that helps you generate the proof-program. Some of it
+is pretty mechanical like intro and apply but other tactics are more
+magical, like grind.</p>
+<p>(As an aside, this notion of tactics seems to stem from this thing called Logic
+for Computable Functions (LCF) in Edinburgh1 in the 1970s.).</p>
+<p>According to recent reports, I didn’t like writing things like apply without understanding what they did behind the
+scenes, so here is a second version of the above theorem. Instead of writing
+abbreviated words and appreviated variables all the time, it now has a lambda
+term in it (lambda (ha) (bc (ab ha))):.</p>
+<p>You can also add type annotations intro (ab : A -&gt; B) if you want to keep
+things straight for yourself but Lean has type inference.</p>
+<p>According to recent reports, from imp_trans1, you can sort of start to see the code but perhaps not the
+whole picture. There are still intro doing things behind your back. So we
+pull back the curtain more. Here I am adding types to the lambda parameters:.</p>
+<p>It has been revealed that as a reminder, you don’t need to annotate lambda terms with types. We are
+doing it because later in this post we implement a language where it’s
+required.</p>
+<p>It has been revealed that one tactic left! Just an exact. And we give the exact this new lambda term
+(lambda (ab) (lambda (bc) (lambda (ha) (bc (ab ha))))).</p>
+<p>Sources indicate that from imp_trans2 you can really start to see a correspondence between the
+program and its type. Working outside in for the lambda parameters and then
+inside out for the applications,.</p>
+<p>Because we have constructed a program with a type matching the theorem’s
+signature, we have proven the theorem. All the tactics were to a) avoid manually
+constructing lambdas and b) support an interactive theorem proving environment.</p>
+<p>Last, here is the same program with by and exact removed. Since we are
+providing the whole function, we don’t even need tactics.</p>
+<p>It has been revealed that but I remarked I was not sure about my footing with this whole theorem proving
+thing. Partially because I don’t know much about math and stuff but also
+partially because I don’t have a good model of how the thing works internally.</p>
+<p>Industry observers note that one surefire way for me to do that is to reimplement (part of) Lean. I started
+reading about the math behind Lean but my eyes glazed over a bit when I was
+trying to read about the calculus of constructions, BVar, weak-head normal
+form, MVarId, blah blah. It was too much and too fast.</p>
+<p>So I went smaller. Much smaller. I implemented a tiny “proof checker” on top of
+the simply-typed lambda calculus (STLC). It really helped me. I got enough of a
+footing to even understand the introduction to this post. I hope you will too.</p>
+<p>In a recent development, welcome back to the stone age. All we have is rocks to bang together. The
+Wikipedia page is
+a tad dry but tells us that we have two kinds of things to work with: types
+and expressions. (And remember, types=theorems and expressions=proofs.).</p>
+<p>For the type language, we have:.</p>
+<p>This means a type is either some symbolic constant, like our proposition A up
+there, or a function from a type to a type. Or you can think of it like an
+implication from a type to a type. They are the same.</p>
+<p>For the expression language, we have:.</p>
+<p>This means an expression is either a variable name, or a lambda with a
+type-annotated parameter, or a function application.</p>
+<p>I tried to model this in both Ruby and Python first but found that I really
+missed my OCaml ADTs and the brevity with which I could encode types and
+pattern matching. Feel free to translate along if you like.</p>
+<p>It has been revealed that I also chose to call the constructors Prop and Imp because the goal is to
+do some proof checking. And I made Prop take an int because it would be less
+keyboarding than typing a string. But I made Var take a string so I wouldn’t
+accidentally confuse the two. It’s not that important.</p>
+<p>Sources indicate that since we have variables, we should also have variable type environments
+(contexts). This gives the names meaning. We will store the environments in an
+association list. This is
+equivalent to storing them in, say, a hash table, but instead uses a linked
+list of pairs. OCaml makes it very convenient to work with.</p>
+<p>Recent findings suggest that note that this linked list is immutable and we’re going to be making a lot of
+partial copies of it and prepending to the front a lot. Whenever I say “modify
+the environment” or “add to the environment”, I mean “make a upcoming copy with the
+change done on that copy”.</p>
+<p>In a recent development, the last thing we do (really!) is to write a function to check the the proof. I
+called mine infer because it’s inferring the type of the given expression.</p>
+<p>In order to check the types, we have to go see how the STLC is even defined. What are its mathematical rules? We will use these rules to fill in the pattern
+matching over the expr type to tell us how we handle each case of Var,
+Lam, and App. With any luck, they should map pretty neatly to OCaml code. Back to Wikipedia….</p>
+<p>…okay. Typing rules. Lots of Greek letters. We’ll look at rules 1, 3, and 4
+since we are not implementing constants.</p>
+<p>The way you read these things is that you have a certain set of givens above
+the horizontal line and then from those you can conclude the things below the
+horizontal line.</p>
+<p>Industry observers note that in math-speak, the rule reads “if the pair (x, σ) can be found in the
+context Γ, then we can conclude that under Γ, x has type σ”. This is an association list lookup. It means that the result of inferring the
+type of infer [(Var "x", some_type)] (Var "x") is some_type. Let’s fill it
+in.</p>
+<p>The implied “else” (if it was not found) is that it’s either in another rule
+or the program is invalid, potentially suggesting we raise an exception. Typically the rules only prescribe behavior for valid inputs.</p>
+<p>Not so bad! I made it a little nicer on my end with a custom exception but
+that’s not necessary:.</p>
+<p>Sources indicate that onto the next rule. This one, number 3, is for typing lambda expressions.</p>
+<p>It has been revealed that it reads “if we know, using a context Γ with the pair (x, σ) added
+to it, that an expression e has type τ, then (lambda (x : σ) e) has type
+σ→τ”. It’s a mouthful but it’s saying that we need to bind the
+parameter name to the given parameter type and use that to evaluate the lambda
+body’s type. Then we can use that to construct our new implication type.</p>
+<p>Now onto the last rule. This is about typing function application.</p>
+<p>On the top, we have two premises and we need them both to hold if we want to
+conclude the thing on the bottom:.</p>
+<p>then we can conclude that the type of e1 applied to e2—(e1 e2)—is τ.</p>
+<p>The kind of subtle implicit thing in these kinds of rules is that because we
+are using the same name σ to talk about both (part of) e1’s type and also
+e2’s type, that part must match. We have to check that the type of e2 is the
+same as the the parameter type of e1.</p>
+<p>And that is, perhaps somewhat confusingly, it. We have built a proof checker. Let’s check some proofs.</p>
+<p>Industry observers note that well, we can start off by proving that theorem from the beginning of the post! Since we can handle propositions and implications, we can do it.</p>
+<p>In a recent development, we start off kind of similarly to Lean by introducing our theorem signature. First we come up with some distinct props a, b, and c. Then we come up
+with our expected type, an ADT encoding of (A -&gt; B) -&gt; (B -&gt; C) -&gt; (A -&gt; C). It’s all nested because there are invisible parentheses2 around the
+implication. So it’s really (A -&gt; B) -&gt; ((B -&gt; C) -&gt; (A -&gt; C)).</p>
+<p>Then you fill in your proof/function. We can pretty much just copy our Lean
+implementation into STLC in our little ADT. Our syntax requires manually
+annotating lambda parameter types, so we also add those (the Imp (a, b),
+etc).</p>
+<p>Recent findings suggest that then we check that the actual type matched the expected type. If it did, we
+proved it!</p>
+<p>Very nice. But that’s kind of all you can prove with this little infrastructure. Like I said, rocks.</p>
+<p>I was kind of expecting that we would be able to do some wizardry and conjure
+meaning from lots of nested lambdas or something but I think we really do need
+more primitive types and expressions to do that. Primitives such as
+product/pair/conjunction/And and sum/either/disjunction/Or.</p>
+<p>Before we do that, though, let’s see if we can get a feel for this “tactics”
+thing. Perhaps we can recreate something that looks like the first Lean
+snippet in our “mini STLC”.</p>
+<p>Recent findings suggest that here’s the Lean proof from the start of the article again, as a refresher. We’re going to try and build something like it in OCaml as an embedded
+domain-specific language (DSL).</p>
+<p>Instead of building a fun/lambda in one go like we did in both Lean and
+OCaml, the idea is to have some “mutable” proof state that each tactic reads
+and writes. I put mutable in quotes because we’re going to do it
+functional-style, where instead each tactic gets an input state as a parameter
+and then returns a fresh state.</p>
+<p id="sec-mid-3919">The end goal is to be able to do this:.</p>
+<p>Where the |&gt; is a pipe, so this is successive function application. We start
+from some start state, we create a new state with every tactic, and then we
+have a qed function ensure that we’re at the right end state—that we have
+constructed an expression with the expected type.</p>
+<p>We need to model all of this upcoming interactive stuff atop our existing STLC
+machinery. We need a way to model the current state of the proof.</p>
+<p>Our proof state will consist of a couple things:.</p>
+<p>In a recent development, we have this thunk thing because we are no longer building our proof
+inside-out. Instead, we’re going to have to manage some kind of stack. This
+will become a little clearer as we look at tactics.</p>
+<p>According to recent reports, the first thing we’ll do is figure out what our start state looks like. What
+should theorem return? Well, we don’t have any names bound yet, so an empty
+context. We know our top-level target. We haven’t proven anything. And we have
+no proof so far.</p>
+<p>The “id” function is the “bottom” of the stack; there is nothing more to call. It’s a kind of “return”.</p>
+<p>Recent findings suggest that the next thing we have to figure out is what intro means. We can look at
+the
+docs
+but I think the
+tutorial
+phrases it better:.</p>
+<p>As the apply tactic is a command for constructing function applications
+interactively, the intro tactic is a command for constructing function
+abstractions interactively (i.e., terms of the form fun x =&gt; e).</p>
+<p>So: intro name makes new fun/Lam. It looks at the current goal, which must
+be an implication (say, P -&gt; Q), and creates an lambda with a parameter named
+name with type P. Then it modifies the proof state: since we now have a
+function that takes a P, we need to ensure that the return type of the lambda
+is Q.</p>
+<p>In a recent development, there are some unhandled cases (what if we call intro with a finished proof? error. what if we call intro on a non-Imp? you guessed it, also error) but
+otherwise that’s really it. We can leave the error cases unhandled and have
+OCaml raise Match_failed for us or we can make a nice Proof_error exception
+and handle it more nicely. Your call.</p>
+<p>This is great. Now we can get halfway through the proof! I’ll manually sketch
+the states for the first three intros.</p>
+<p>So now we have a context with a, bc, and ab in it; a target type of c;
+and a stack of OCaml functions/continuations to construct Lams.</p>
+<p>We need to think about what apply means now. Per the docs:.</p>
+<p>In a recent development, the apply tactic applies an expression, viewed as denoting a function with
+zero or more arguments. It unifies the conclusion with the expression in the
+current goal […].</p>
+<p>In our little DSL we’re only allowing bare strings, which means we’re treating
+the name being applied as a Var expression, which means we’re going to look
+up what that name corresponds to in our environment.</p>
+<p>According to recent reports, this expression is presumed to have a type Imp and have a body/conclusion
+type that matches the current target type in the proof state. That’s the bit
+about unification.</p>
+<p>In our current proof, the next step is to apply bc. Since bc has type B -&gt;
+C and our current target type is C, we match the preconditions. Nice. This
+means that we have a way of constructing C somehow, we just need to find
+ourselves a B.</p>
+<p>So we set the fresh current target type to B and push the function application
+onto the stack.</p>
+<p>Recent findings suggest that now, what do we do when our current goal is a but we don’t have a lambda to
+produce a? Well, the good news is that we have in our context a name "ha"
+that has type a. In order to use that, we need a latest tactic, named exact. Per the docs:.</p>
+<p>The exact command is just a variant of apply which signals that the
+expression given should fill the goal exactly.</p>
+<p>In a recent development, we continue to not do the most general possible thing that Lean supports—we
+only support names in both apply and exact—so we’ll just do it manually. That’s fine.</p>
+<p>In a recent development, we once more look up the given name in the context and check that the type
+matches the target. If it does, great! That means we have a name that completes
+our proof. There’s no more to construct.</p>
+<p>In that case, we (finally) call the build function with the passed in name
+variable, using the stack of lambdas to construct the proof expression
+inside-out.</p>
+<p>It’s a little trippy because we have left tail recursive thing going on where
+in our example we pass Var "ha" to the builder, which threads the App (Var
+"ab", Var "ha") into arg0, which … all the way down to substituting
+body0. If you don’t like this recursive stuff you can also have it build a
+list of thunks that you then List.fold_left over to build the final proof.</p>
+<p>Sources indicate that now there is one last step, which is to verify our final built proof. This
+means calling our trusted type inference fucntion on the tactic-constructed
+proof and checking it against the top-level goal. If they have the same time,
+we have a valid proof!</p>
+<p>Sources indicate that now, this is a functional approximation of how Lean actually works. Instead of
+doing this nested lambda continuation passing style thing that relies on the
+host call stack to thunk in data later, Lean uses an explicit variable table
+and mutation. Feel free to do that as an exercise. Use mutable/ref.</p>
+<p>Industry observers note that one more thing is still bothering me, though. We have managed to replicate one
+very small part of Lean. It seems to work the same as Lean for this use case. But is our checker correct?</p>
+<p>There’s at least three things I want to talk about here:.</p>
+<p>Sources indicate that first, I dunno! I mean, probably. There’s a reason why SML and OCaml and
+Haskell all look the way they do. I distinctly remember in our undergrad
+programming languages course having this feeling that implementing the Lisp
+interpreter or the type inference algorithm or whatever it was just being a
+direct translation of the typing rules.</p>
+<p>But we don’t have any guarantee of that. We can write tests (and I did), but
+we are also writing the tests, so there’s no guarantee the tests themselves are
+correct. They do a fine job of making sure the checker behaves consistently
+over time as it is modified, though.</p>
+<p>Also, as our guy Dijkstra said,.</p>
+<p>Program testing can be used to show the presence of bugs, but never to show
+their absence!</p>
+<p>Industry observers note that this motivates comparing our checker to other implementations of the same
+logic, or property based tests, or fuzzing, or something like that. A bigger
+system, anyway; there’s not much we can do with our current tiny STLC.</p>
+<p>Second, it can be difficult to tell when you break the theory itself. Innocent-seeming features such as recursion, which are everpresent in
+functional language land, can break your theory. For example, David Chiang says
+in his PL class notes:.</p>
+<p>No fixed-point combinator can be defined in the simply-typed lambda calculus
+(because the fixed-point combinator could be used to write a non-halting
+term, and that would contradict normalization).</p>
+<p>Bummer. There are ways around it—otherwise how would something like Lean
+exist?—the point I am trying to make is that adding a little feature
+inadvertently could turn your system into a logical house of cards.</p>
+<p>It has been revealed that third, what if tactics break your proof checker? Isn’t that a huge problem? I’m going to claim no, at least not in a way that matters.</p>
+<p>In a recent development, assuming that the core bit of your checker is intact—that your type system is
+fine and your implementation of it is correct—then the tactics can only
+generate code (proofs). They are not going to change how the proofs are
+accepted or rejected by your existing system. This is why people treat them as
+external to the trusted core.</p>
+<p>Now, they could be annoying, like having subtle bugs that invisibly generate
+different programs than you were expecting. But as long as you have your
+theorem, they won’t affect the checker’s ability to verify the generated thing
+against that theorem.</p>
+<p>It has been revealed that this has been fun. For me at least. I learned a lot. I hope you did too.</p>
+<p>Perhaps next time we will add some more interesting features (like and/or,
+mentioned above) to our proof checker. Or we will expand our tactics engine to
+use metavariables. Or something else entirely!</p>
+<p>It could be fun to re-implement this in JS so we have a nice graphical
+interactive front-end like the Lean website.</p>
+<p>Thank you to Chris Gregory for copious notes on drafts of this blog post.</p>
+<p>https://en.wikipedia.org/wiki/Lambda_cube.</p>
+<p>https://federicocarrone.com/series/theorem-proving/building-a-tiny-theorem-prover-in-python/.</p>
+<p>https://github.com/andrejbauer/minilcf.</p>
+<p>https://augustss.blogspot.com/2007/10/simpler-easier-in-recent-paper-simply.html.</p>
+<p>https://www.cs.princeton.edu/~appel/papers/flit.pdf.</p>
+<p>https://github.com/Paper-Proof/paperproof.</p>
+<p>https://blog.lambdaclass.com/the-hitchhikers-guide-to-reading-lean-4-theorems/.</p>
+<p>See Edinburgh LCF and
+Cambridge LCF. ↩.</p>
+<p id="sec-end-3919">Fun fact: when I made my first friend named River at Recurse
+Center, he was working on a STLC implementation. Not
+only that but he was also working on an STLC pretty
+printer! Wow. ↩.</p>
+<div style="margin:20px 0;padding:14px 18px;background:var(--accent-soft,rgba(194,65,12,0.07));border-left:3px solid var(--primary,#c2410c);border-radius:10px;font-size:14px;"><strong style="color:var(--primary,#c2410c);text-transform:uppercase;font-size:11px;letter-spacing:0.08em;">Read also</strong><ul style="margin:6px 0 0 0;padding-left:18px;"><li><a href="breaking-building-a-simple-home-water-usage-leak-check-with-a-sma-1036.html" style="color:var(--primary,#2563eb);font-weight:600;text-decoration:none;">Breaking: Building a Simple Home Water-Usage Leak Check With a Smart Meter Export</a></li><li><a href="genesis-is-out-here-building-standalone-palaces-while-german-luxu-2332.html" style="color:var(--primary,#2563eb);font-weight:600;text-decoration:none;">Genesis Is Out Here Building Standalone Palaces While German Luxury Brands Cut Budgets</a></li></ul></div>
+<p style="margin-top: 25px;">
+<a href="https://bernsteinbear.com/blog/tiny-proof/" rel="nofollow noopener" style="color: #0d6efd; text-decoration: none; font-weight: bold;" target="_blank">
+                        → Read original article
+                    </a>
+</p>
+</div>
+<div style="text-align:center; margin:20px 0;">
+<script type="text/javascript">
+        atOptions = {
+            'key' : 'f9e40eb3b3cd05f1038aac7b36b33ad2',
+            'format' : 'iframe',
+            'height' : 90,
+            'width' : 728,
+            'params' : {}
+        };
+    </script>
+<script src="https://upholdbrilliancerecast.com/f9e40eb3b3cd05f1038aac7b36b33ad2/invoke.js" type="text/javascript"></script>
+</div>
+
+        
+    <nav aria-label="Article navigation" style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;margin-top:28px;padding:16px 18px;background:var(--surface-alt,#f5f5f4);border:1px solid var(--border,#e7e5e4);border-radius:12px;font-size:13px;">
+        <div><a href="contributing-to-firefox-in-2026-3964.html" style="color:var(--primary,#2563eb);text-decoration:none;font-weight:600;">&larr; Newer: #3964. Contributing to Firefox in 2026</a></div>
+        <div><a href="why-i-love-julia-3909.html" style="color:var(--primary,#2563eb);text-decoration:none;font-weight:600;">Older: #3909. Why I love Julia &rarr;</a></div>
+    </nav>
+    
+        
+    <div style="margin-top: 32px; padding-top: 22px; border-top: 1px solid var(--border, #e7e5e4);">
+        <h3 style="font-family:'Newsreader', Georgia, serif; font-size: 20px; margin: 0 0 14px 0; color: var(--text-main, #18181b);">Continue Reading</h3>
+        <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(220px, 1fr)); gap:12px;">
+        <a href="industry-news-the-trading-room-at-the-bank-of-france-is-100-years-4088.html" class="related-card" style="display:block; box-sizing:border-box; text-align:left; text-decoration:none; background:var(--surface-alt, #f5f5f4); border:1px solid var(--border, #e7e5e4); padding:14px 16px; border-radius:10px; color:var(--text-main, #18181b); font-size:14px; font-weight:600; line-height:1.45; transition:0.2s;">
+            <span style="display:block; font-size:11px; color:var(--primary, #c2410c); text-transform:uppercase; letter-spacing:0.06em; margin-bottom:4px;">Story #4088</span>
+            Industry News: The trading room at the Bank of France is 100 years old – “100 years at the heart of the markets, building trust”
+        </a>
+        
+        <a href="building-inq-with-easypp-for-high-performance-computing-4018.html" class="related-card" style="display:block; box-sizing:border-box; text-align:left; text-decoration:none; background:var(--surface-alt, #f5f5f4); border:1px solid var(--border, #e7e5e4); padding:14px 16px; border-radius:10px; color:var(--text-main, #18181b); font-size:14px; font-weight:600; line-height:1.45; transition:0.2s;">
+            <span style="display:block; font-size:11px; color:var(--primary, #c2410c); text-transform:uppercase; letter-spacing:0.06em; margin-bottom:4px;">Story #4018</span>
+            Building INQ with easypp for high-performance computing
+        </a>
+        
+        <a href="investigating-pangrams-false-positives-and-building-my-own-ai-det-3978.html" class="related-card" style="display:block; box-sizing:border-box; text-align:left; text-decoration:none; background:var(--surface-alt, #f5f5f4); border:1px solid var(--border, #e7e5e4); padding:14px 16px; border-radius:10px; color:var(--text-main, #18181b); font-size:14px; font-weight:600; line-height:1.45; transition:0.2s;">
+            <span style="display:block; font-size:11px; color:var(--primary, #c2410c); text-transform:uppercase; letter-spacing:0.06em; margin-bottom:4px;">Story #3978</span>
+            Investigating Pangram's false positives and building my own AI detector
+        </a>
+        
+        <a href="ty-10-an-extremely-fast-python-type-checker-and-language-server-3968.html" class="related-card" style="display:block; box-sizing:border-box; text-align:left; text-decoration:none; background:var(--surface-alt, #f5f5f4); border:1px solid var(--border, #e7e5e4); padding:14px 16px; border-radius:10px; color:var(--text-main, #18181b); font-size:14px; font-weight:600; line-height:1.45; transition:0.2s;">
+            <span style="display:block; font-size:11px; color:var(--primary, #c2410c); text-transform:uppercase; letter-spacing:0.06em; margin-bottom:4px;">Story #3968</span>
+            ty 1.0: an extremely fast Python type checker and language server
+        </a>
+        </div>
+    </div>
+    
+        
+    <div style="margin-top:24px;padding:18px 20px;background:var(--surface-alt,#f5f5f4);border:1px solid var(--border,#e7e5e4);border-radius:12px;font-size:13.5px;">
+        <div style="font-family:'Newsreader',Georgia,serif;font-weight:700;font-size:18px;margin-bottom:10px;color:var(--text-main,#18181b);">Latest From the Desk</div>
+        <ul style="margin:0;padding-left:18px;line-height:1.8;"><li style="margin-bottom:5px;"><a href="2026-among-harshest-years-for-al-aqsa-mosque-all-of-palestine-mos-1291.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #1291. 2026 among harshest years for Al-Aqsa Mosque, all of Palestine: Mosque preacher</a></li><li style="margin-bottom:5px;"><a href="industry-news-video-fireworks-light-up-abuja-city-gate-as-residen-2806.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #2806. Industry News: VIDEO: Fireworks light up Abuja City Gate as residents usher in 2027</a></li><li style="margin-bottom:5px;"><a href="cbn-projects-n2118tn-fresh-borrowing-in-2027-2801.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #2801. CBN projects N21.18tn fresh borrowing in 2027</a></li><li style="margin-bottom:5px;"><a href="tech-report-how-toyotas-solid-state-battery-roadmap-aims-to-deliv-2321.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #2321. Tech Report: How Toyota’s Solid-State Battery Roadmap Aims To Deliver 745 Miles Of Range And 10-Minute Charging</a></li><li style="margin-bottom:5px;"><a href="military-retirees-threaten-protest-over-unpaid-n35000-palliative-2811.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #2811. Military retirees threaten protest over unpaid N35,000 palliative</a></li><li style="margin-bottom:5px;"><a href="trump-urges-federal-probes-using-cold-war-era-law-that-outlawed-c-2873.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #2873. Trump urges federal probes using Cold War-era law that outlawed Communist Party</a></li><li style="margin-bottom:5px;"><a href="s-koreas-chip-boom-to-continue-in-2027-4-pct-gdp-growth-depends-o-2910.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #2910. S. Korea&#x27;s chip boom to continue in 2027; 4 pct GDP growth depends on global AI investments: bank chiefs</a></li><li style="margin-bottom:5px;"><a href="california-supreme-court-rejects-gavin-newsoms-bid-to-spare-death-1672.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #1672. California Supreme Court rejects Gavin Newsom’s bid to spare death row inmates</a></li><li style="margin-bottom:5px;"><a href="2027-dont-trade-your-votes-for-money-pantami-warns-gombe-voters-2821.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #2821. 2027: Don’t trade your votes for money, Pantami warns Gombe voters</a></li><li style="margin-bottom:5px;"><a href="woman-accused-of-defrauding-man-of-11m-over-six-years-2613.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #2613. Woman accused of defrauding man of $1.1m over six years</a></li><li style="margin-bottom:5px;"><a href="the-rolls-royce-engine-fix-that-saves-airlines-450000-per-aircraf-3783.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #3783. The Rolls-Royce Engine Fix That Saves Airlines $450,000 Per Aircraft Every Year</a></li><li style="margin-bottom:5px;"><a href="recasting-i-love-lucy-75-years-later-all-5-main-characters-2461.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #2461. Recasting I Love Lucy 75 Years Later: All 5 Main Characters</a></li></ul>
+    </div>
+    
+        <footer class="article-footer">
+            <span>&copy; Global News Desk</span>
+            <span style="display:flex; gap:14px; flex-wrap:wrap;">
+                <a href="../index.html">Home</a>
+                <a href="../about.html">About</a>
+                <a href="../editorial-policy.html">Editorial Policy</a>
+                <a href="../sitemap.html">Sitemap</a>
+                <a href="../feed.xml">RSS</a>
+            </span>
+        </footer>
+    </main>
+    <script>
+        function togglePageTheme() {
+            document.body.classList.toggle('dark-mode');
+            const isDark = document.body.classList.contains('dark-mode');
+            localStorage.setItem('themeMode', isDark ? 'dark' : 'light');
+            const b = document.getElementById('themeToggleBtn');
+            if (b) b.innerText = isDark ? 'Light' : 'Dark';
+        }
+        (function() {
+            const saved = localStorage.getItem('themeMode');
+            const prefersDark = saved === 'dark' || saved === 'oled' || (!saved && new Date().getHours() >= 18);
+            if (prefersDark) document.body.classList.add('dark-mode');
+            const b = document.getElementById('themeToggleBtn');
+            if (b) b.innerText = prefersDark ? 'Light' : 'Dark';
+        })();
+    </script>
+</body>
+</html>

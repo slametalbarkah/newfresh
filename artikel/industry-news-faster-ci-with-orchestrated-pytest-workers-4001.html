@@ -1,0 +1,529 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="content-language" content="en">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Industry News: Faster CI with Orchestrated Pytest Workers</title>
+    <meta name="description" content="Here at Close, our primary backend service has automated tests. Quite a lot of them, nearly 58,000. While some things are easy to test in pure Python, the ">
+    <meta name="keywords" content="industry, faster, orchestrated, pytest, workers">
+    <link rel="canonical" href="https://slametalbarkah.github.io/newfresh/artikel/industry-news-faster-ci-with-orchestrated-pytest-workers-4001.html">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,500;6..72,600;6..72,700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <meta property="og:locale" content="en_US">
+    <meta property="og:title" content="Industry News: Faster CI with Orchestrated Pytest Workers">
+    <meta property="og:description" content="Here at Close, our primary backend service has automated tests. Quite a lot of them, nearly 58,000. While some things are easy to test in pure Python, the ">
+    <meta property="og:image" content="https://via.placeholder.com/640x360/c2410c/faf9f6?text=Global+News+Desk">
+    <meta property="og:url" content="https://slametalbarkah.github.io/newfresh/artikel/industry-news-faster-ci-with-orchestrated-pytest-workers-4001.html">
+    <meta property="og:type" content="article">
+    <meta property="og:updated_time" content="2027-01-01T10:45:45+07:00">
+    <meta name="pubdate" content="2026-11-19T01:13:35+07:00">
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "NewsArticle", "headline": "Industry News: Faster CI with Orchestrated Pytest Workers", "image": ["https://via.placeholder.com/640x360/c2410c/faf9f6?text=Global+News+Desk"], "datePublished": "2026-11-19T01:13:35+07:00", "dateModified": "2027-01-01T10:45:45+07:00", "inLanguage": "en", "author": {"@type": "Person", "name": "Global News Desk Editor"}, "publisher": {"@type": "NewsMediaOrganization", "name": "Global News Desk", "logo": {"@type": "ImageObject", "url": "https://slametalbarkah.github.io/newfresh/favicon.ico"}}, "mainEntityOfPage": {"@type": "WebPage", "@id": "https://slametalbarkah.github.io/newfresh/artikel/industry-news-faster-ci-with-orchestrated-pytest-workers-4001.html"}}</script>
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://slametalbarkah.github.io/newfresh/"}, {"@type": "ListItem", "position": 2, "name": "General", "item": "https://slametalbarkah.github.io/newfresh/category-general.html"}, {"@type": "ListItem", "position": 3, "name": "Industry News: Faster CI with Orchestrated Pytest Workers", "item": "https://slametalbarkah.github.io/newfresh/artikel/industry-news-faster-ci-with-orchestrated-pytest-workers-4001.html"}]}</script>
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is the main update regarding Industry News: Faster CI with Orchestrated Pytest Workers?", "acceptedAnswer": {"@type": "Answer", "text": "Here at Close, our primary backend service has automated tests. Quite a lot of\nthem, nearly 58,000. While some things are easy\nto test in pure Python, the tests that actually give us the most confidence generally\nare API or service-level integration tests that avoid mocking and typically do\nactually"}}, {"@type": "Question", "name": "What are the key details about Industry News: Faster CI with Orchestrated Pytest Workers?", "acceptedAnswer": {"@type": "Answer", "text": "Yes, 58,000 integration tests, most of which do IO across multiple datastores,\nin under 3 minutes."}}]}</script>
+    <meta property="article:section" content="General">
+    <meta property="article:published_time" content="2026-11-19T01:13:35+07:00">
+    <meta property="article:modified_time" content="2027-01-01T10:45:45+07:00">
+    <style>
+        :root {
+            --primary: #c2410c;
+            --primary-dark: #9a3412;
+            --accent-soft: rgba(194, 65, 12, 0.08);
+            --secondary: #0f766e;
+            --bg-color: #faf9f6;
+            --card-bg: #ffffff;
+            --surface-alt: #f5f5f4;
+            --text-main: #18181b;
+            --text-muted: #57534e;
+            --border: #e7e5e4;
+            --badge-bg: #fff7ed;
+            --badge-text: #9a3412;
+        }
+        body.dark-mode {
+            --bg-color: #111110;
+            --card-bg: #1c1b19;
+            --surface-alt: #262522;
+            --text-main: #f5f5f4;
+            --text-muted: #a8a29e;
+            --border: #2e2c29;
+            --badge-bg: rgba(194, 65, 12, 0.18);
+            --badge-text: #fdba74;
+            --accent-soft: rgba(194, 65, 12, 0.14);
+        }
+        * { box-sizing: border-box; }
+        body {
+            font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            margin: 0;
+            padding: 0;
+            line-height: 1.8;
+            transition: background-color 0.25s, color 0.25s;
+        }
+        .site-strip {
+            position: sticky;
+            top: 0;
+            z-index: 40;
+            background: rgba(250, 249, 246, 0.88);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid var(--border);
+            padding: 12px 24px;
+        }
+        body.dark-mode .site-strip {
+            background: rgba(17, 17, 16, 0.88);
+        }
+        .site-strip-inner {
+            max-width: 820px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+        .brand-mark {
+            font-family: 'Newsreader', Georgia, serif;
+            font-weight: 700;
+            font-size: 19px;
+            letter-spacing: -0.02em;
+            color: var(--text-main);
+            text-decoration: none;
+        }
+        .brand-mark span { color: var(--primary); }
+        .article-wrapper {
+            max-width: 780px;
+            margin: 32px auto 60px auto;
+            background: var(--card-bg);
+            padding: 44px 48px;
+            border-radius: 16px;
+            border: 1px solid var(--border);
+        }
+        .breadcrumb-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-bottom: 18px;
+        }
+        .back-link {
+            text-decoration: none;
+            color: var(--text-muted);
+            font-weight: 600;
+            font-size: 13px;
+            transition: color 0.15s;
+        }
+        .back-link:hover { color: var(--primary); }
+        .cat-badge {
+            background: var(--badge-bg);
+            color: var(--badge-text);
+            font-size: 11px;
+            font-weight: 700;
+            padding: 4px 10px;
+            border-radius: 999px;
+            text-decoration: none;
+            text-transform: uppercase;
+            letter-spacing: 0.06em;
+        }
+        .sent-badge {
+            background: var(--surface-alt);
+            color: var(--text-muted);
+            border: 1px solid var(--border);
+            font-size: 11px;
+            font-weight: 600;
+            padding: 3px 10px;
+            border-radius: 999px;
+        }
+        h1 {
+            font-family: 'Newsreader', Georgia, serif;
+            font-size: clamp(28px, 4vw, 40px);
+            font-weight: 700;
+            line-height: 1.18;
+            letter-spacing: -0.02em;
+            margin: 6px 0 18px 0;
+            color: var(--text-main);
+        }
+        .meta-line {
+            font-size: 13px;
+            color: var(--text-muted);
+            padding: 12px 0;
+            border-top: 1px solid var(--border);
+            border-bottom: 1px solid var(--border);
+            margin-bottom: 20px;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px 16px;
+            align-items: center;
+        }
+        .share-row {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+            margin-bottom: 24px;
+        }
+        .share-chip {
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            padding: 6px 13px;
+            border-radius: 999px;
+            font-size: 12px;
+            font-weight: 600;
+            text-decoration: none;
+            border: 1px solid var(--border);
+            background: var(--surface-alt);
+            color: var(--text-main);
+            cursor: pointer;
+            transition: all 0.15s;
+        }
+        .share-chip:hover { border-color: var(--primary); color: var(--primary); }
+        .share-chip.wa { background: #ecfdf5; border-color: #a7f3d0; color: #047857; }
+        body.dark-mode .share-chip.wa { background: rgba(16, 185, 129, 0.15); border-color: rgba(16, 185, 129, 0.3); color: #6ee7b7; }
+        .article-body {
+            font-size: 16.5px;
+            line-height: 1.85;
+            color: var(--text-main);
+        }
+        .article-body p { margin: 0 0 1.25em 0; }
+        .article-body h2, .article-body h3 {
+            font-family: 'Newsreader', Georgia, serif;
+            letter-spacing: -0.01em;
+            margin-top: 1.6em;
+        }
+        .article-body img {
+            border-radius: 12px !important;
+            border: 1px solid var(--border);
+        }
+        .related-card:hover {
+            border-color: var(--primary) !important;
+            transform: translateY(-2px);
+        }
+        .ctrl-btn {
+            background: var(--surface-alt);
+            color: var(--text-main);
+            border: 1px solid var(--border);
+            padding: 6px 12px;
+            border-radius: 999px;
+            cursor: pointer;
+            font-size: 12px;
+            font-weight: 600;
+            transition: border-color 0.15s;
+        }
+        .ctrl-btn:hover { border-color: var(--primary); }
+        .article-footer {
+            margin-top: 36px;
+            padding-top: 20px;
+            border-top: 1px solid var(--border);
+            font-size: 12.5px;
+            color: var(--text-muted);
+            display: flex;
+            flex-wrap: wrap;
+            gap: 14px;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .article-footer a { color: var(--text-muted); text-decoration: none; font-weight: 500; }
+        .article-footer a:hover { color: var(--primary); }
+        @media (max-width: 680px) {
+            .article-wrapper { margin: 0; border-radius: 0; border-left: 0; border-right: 0; padding: 24px 18px; }
+            .site-strip { padding: 10px 16px; }
+        }
+    </style>
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+    <meta name="referrer" content="strict-origin-when-cross-origin">
+    <meta http-equiv="X-Content-Type-Options" content="nosniff">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Industry News: Faster CI with Orchestrated Pytest Workers">
+    <meta name="twitter:description" content="Here at Close, our primary backend service has automated tests. Quite a lot of them, nearly 58,000. While some things are easy to test in pure Python, the ">
+    <meta name="twitter:image" content="https://via.placeholder.com/640x360/c2410c/faf9f6?text=Global+News+Desk">
+</head>
+<body>
+    <header class="site-strip">
+        <div class="site-strip-inner">
+            <a href="../index.html" class="brand-mark">Global<span>Desk</span>.</a>
+            <div style="display:flex; gap:8px; align-items:center;">
+                <a href="../category-general.html" class="cat-badge">General</a>
+                <button class="ctrl-btn" id="themeToggleBtn" onclick="togglePageTheme()">Theme</button>
+            </div>
+        </div>
+    </header>
+    <main class="article-wrapper">
+        <div class="breadcrumb-row">
+            <a href="../index.html" class="back-link">&larr; Back to Edition</a>
+            <span class="sent-badge">⚖️ Neutral</span>
+        </div>
+        <h1>Industry News: Faster CI with Orchestrated Pytest Workers</h1>
+        <div class="meta-line">
+            <span>By <strong>Close</strong></span>
+            <span><time datetime="2026-11-19T01:13:35+07:00">19 Nov 2026, 01:13 (43 days ago)</time></span>
+            <span>9 min read</span>
+            <span>1718 words</span>
+            <span>📚 Deep Dive</span>
+            <span>🟡 Moderate</span>
+        </div>
+        <div class="share-row">
+            <a href="https://api.whatsapp.com/send?text=Industry News: Faster CI with Orchestrated Pytest Workers%20https://slametalbarkah.github.io/newfresh/artikel/industry-news-faster-ci-with-orchestrated-pytest-workers-4001.html" target="_blank" rel="noopener" class="share-chip wa">WhatsApp</a>
+            <a href="https://twitter.com/intent/tweet?text=Industry News: Faster CI with Orchestrated Pytest Workers&url=https://slametalbarkah.github.io/newfresh/artikel/industry-news-faster-ci-with-orchestrated-pytest-workers-4001.html" target="_blank" rel="noopener" class="share-chip">Share on X</a>
+            <button class="share-chip" onclick="navigator.clipboard.writeText(window.location.href).then(() => { this.innerText='Copied'; setTimeout(() => this.innerText='Copy Link', 1800); })">Copy Link</button>
+        </div>
+        
+        <div class="tldr-box" style="background: var(--accent-soft, rgba(194, 65, 12, 0.07)); border: 1px solid var(--border, #e7e5e4); border-left: 4px solid var(--primary, #c2410c); padding: 18px 22px; border-radius: 12px; margin: 24px 0;">
+            <div style="font-weight: 700; margin-bottom: 10px; color: var(--primary, #c2410c); font-size: 12px; text-transform: uppercase; letter-spacing: 0.09em;">Key Takeaways</div>
+            <ul style="margin: 0; padding-left: 18px; font-size: 14.5px; line-height: 1.7; color: var(--text-main, #18181b);"><li style='margin-bottom:6px;'>Here at Close, our primary backend service has automated tests.</li><li style='margin-bottom:6px;'>How long do all 58,000 integration tests take to run in CI?</li><li style='margin-bottom:6px;'>Yes, 58,000 integration tests, most of which do IO across multiple datastores,
+in under 3 minutes.</li></ul>
+        </div>
+        
+        
+        <div class="quick-jump-bar" style="display:flex; flex-wrap:wrap; align-items:center; gap:10px; margin:16px 0 22px 0; padding:10px 16px; background:var(--surface-alt, #f5f5f4); border:1px solid var(--border, #e7e5e4); border-radius:999px; font-size:12.5px;">
+            <strong style="color:var(--text-muted, #57534e); text-transform:uppercase; letter-spacing:0.06em; font-size:11px;">Jump to</strong>
+            <a href="#sec-start-4001"  style="color:var(--primary, #c2410c); text-decoration:none; font-weight:600;">01 Overview</a>
+            <span style="color:var(--border, #d6d3d1);">/</span>
+            <a href="#sec-mid-4001"  style="color:var(--primary, #c2410c); text-decoration:none; font-weight:600;">02 Key Details</a>
+            <span style="color:var(--border, #d6d3d1);">/</span>
+            <a href="#sec-end-4001"  style="color:var(--primary, #c2410c); text-decoration:none; font-weight:600;">03 Closing</a>
+        </div>
+        
+<div style="text-align:center; margin-bottom:20px;"><img decoding="async" alt="Industry News: Faster CI with Orchestrated Pytest Workers" loading="lazy" src="https://via.placeholder.com/640x360/c2410c/faf9f6?text=Global+News+Desk" style="max-width:100%; height:auto; border-radius:8px;"/></div>
+<div style="text-align:center; margin:20px 0;">
+<script type="text/javascript">
+        atOptions = {
+            'key' : 'f9e40eb3b3cd05f1038aac7b36b33ad2',
+            'format' : 'iframe',
+            'height' : 90,
+            'width' : 728,
+            'params' : {}
+        };
+    </script>
+<script src="https://upholdbrilliancerecast.com/f9e40eb3b3cd05f1038aac7b36b33ad2/invoke.js" type="text/javascript"></script>
+</div>
+<div class="article-body" style="line-height: 1.8;">
+<p id="sec-start-4001">Here at Close, our primary backend service has automated tests. Quite a lot of
+them, nearly 58,000. While some things are easy
+to test in pure Python, the tests that actually give us the most confidence generally
+are API or service-level integration tests that avoid mocking and typically do
+actually hit datastores.</p>
+<p>How long do all 58,000 integration tests take to run in CI?</p>
+<p>Yes, 58,000 integration tests, most of which do IO across multiple datastores,
+in under 3 minutes.</p>
+<p>How? Let's go on a journey together...</p>
+<p>Close launched in 2013, but our test suite is actually even older! Tests in CI
+were introduced in 2012, with a Jenkins build script and the
+nose testing library. We've since
+migrated to CircleCI then GitHub Actions, swapping to pytest along the way. But
+a lot of the same concepts are still relevant today. The general shape of a
+test run is:.</p>
+<p>For simple applications with only a handful of tests, this setup works great! But
+as the application starts growing, slowly the "run tests" step inflates to the
+point where you start waiting tens of minutes for a green checkmark to appear. While working on features you're subject to intrusive voices of gremlins
+whispering "but what if it was faster? Surely it could go faster".</p>
+<p>Sources indicate that the natural next step is... parallelism! There's a few common ways to do this,
+but the most straightforward options are either multiprocessing parallelism
+(something like pytest-xdist)
+that fans out work across multiple CPUs, or deterministically splitting work
+across multiple machines (something like pytest-split).</p>
+<p>Multi-CPU parallelism doesn't really help us, because most of our tests
+rely on external databases. Running multiple tests at the same time on the same
+database can lead to logical conflicts where tests end up reading each other's
+data. While it's possible to configure things like dynamic database creation,
+practically it's both hard to do correctly across many datastores and is even
+harder to do performantly.</p>
+<p>Industry observers note that deterministic work splitting was a much more attractive option for us, since many
+CI providers started offering matrix'd builds where you could easily specify
+different parameters for each of them (i.e. run the pytest with parallelism
+of 4, where each runner knows which number it is). This strategy just added a
+little bit of CI configuration, but ultimately only required installing a plugin
+and adding a few flags to the CI command. Today it would look something like:.</p>
+<p>Sources indicate that some version of this logic has been relatively easy to set up for a long time,
+and we introduced it to Close in late 2014. With this version of test splitting,
+our full test run now looks like:.</p>
+<p>Early versions of test splitting logic relied on file names to split tests up,
+leading to unbalanced workloads. Eventually we were able to tweak the splitting
+logic a bit, so that we tracked main-branch test timings and bin packed them
+instead of splitting pseudo-randomly.</p>
+<p>Recent findings suggest that and this rough setup actually lasted us about 12 years! Over this time we
+didn't ignore CI speed, but we were mostly able to improve it through
+relatively minor / incremental changes:.</p>
+<p>But ultimately we hit a wall. The gremlins continued whispering, but there
+was no low-hanging fruit left. For a long time we were able to stabilize
+our test suite under around 10 minutes, but eventually even at 17x
+parallelization our CI times grew longer. The fixed-cost steps became very hard
+to optimize and scale out of.</p>
+<p>What do you mean, "fixed cost"?</p>
+<p>Well, the part of the test run that pytest-split parallelizes is actually
+running the test cases. When the application gets big enough, just running
+things like test collection could take up to a minute to resolve. It's not
+technically "fixed" cost, but these operations scale with the size of the entire
+app/test suite rather than just the selected test subset. So even as
+we scale up the number of runners, a lot of our runtime still goes
+to an ever-growing setup cost:.</p>
+<p>It has been revealed that despite our best efforts, the best performance we could get out of this
+setup was around 12 minutes of wall clock runtime. About half of that was eaten
+up by either fixed-cost steps, or by imperfect test balancing that resulted in
+some runners taking multiple minutes longer than others. We're already
+self-hosting our GitHub Actions runners to squeeze better performance out of
+them, but at some point you have diminishing returns turning the N knob
+higher. And that's just for tests! There's also unparallelizable build and
+deploy steps that continued to add up end to end runtime.</p>
+<p>So where do we go from here? Well... while looking at something related to our
+end to end Playwright tests, I stumbled across currents.dev.</p>
+<p>Industry observers note that what currents.dev does for Playwright is that they maintain a centralized
+queue of work and tweak the test runner logic to consume from that queue instead
+of from a deterministic -split of work. They present two major unlocks:.</p>
+<p>Smart Orchestration: Work is split dynamically so workloads are always split evenly.</p>
+<p id="sec-mid-4001">Spot instance support: If a worker's node gets yoinked by AWS, its work gets redistributed.</p>
+<p>Those features are really neat, but there's also a more subtle opportunity this architecture unlocks:.</p>
+<p>We can much more effectively parallelize our fixed-cost setup steps.</p>
+<p>It has been revealed that what if we applied these concepts to pytest? Let's visualize how a shared
+orchestrator changes our testing setup:.</p>
+<p>A few things worth calling out:.</p>
+<p>So now we're running one extra job (to orchestrate), but virtually all of our
+test workers' steps scale in runtime with the number of tests they're asked to
+run. What's next?</p>
+<p>According to recent reports, actually implementing spot instance support in GitHub Actions was hairy enough
+to deserve its own post, so we'll have to leave it on a cliffhanger for now. But
+with the amount of savings they offer, we were able to turn 17 on-demand runners
+into 2 on-demand runners + 54 spot instances for about the same dollar cost. That's
+one orchestrator and on-demand worker (for yoink insurance), plus 54 spot
+instance workers. We did end up keeping main on-demand though to keep it
+predictable.</p>
+<p>It has been revealed that with that type of parallelism and our improved scaling mechanism, our CI speed is
+good enough ... for now.</p>
+<p>If you're trying to reproduce this type of setup, here's a bit more detail to
+help.</p>
+<p>Recent findings suggest that even with self-hosted runners, workers need some way to communicate back to
+the orchestrator server. But GitHub Actions runners aren't externally
+addressable. We worked around this by having the pytest-orchestrator CI step
+work more like a k8s operator that creates a temporary, deterministically
+named namespace / pod in the same CI/CD Kubernetes cluster.</p>
+<p>Each worker knows what namespace to look for based on run-specific identifiers,
+and has a connection grace period where it waits for them to come up.</p>
+<p>It has been revealed that with a pytest-split type of setup, rerunning just a subset of workers would
+rerun the same subset of tests. Now that tests are distributed dynamically, it's
+not trivial to rerun just the failing tests. If only one worker fails, rerunning
+failed jobs essentially amounts to running the full test suite with just a
+single worker. Slow.</p>
+<p>Instead of always rerunning all jobs, we've set each worker to wait until all
+batches are finished, then let the orchestrator decide if the run was clean or
+not. If it wasn't, then all workers fail. All test failures / stack traces
+show up in the orchestrator's outputs, so you don't need to inspect every
+individual worker for failures. But now since they all fail, rerunning failed
+jobs starts up the right number of workers for the test suite.</p>
+<p>To avoid drift between pytest config and CI logic, we've opted to keep pytest
+responsible for test collection (as opposed to basic file globbing
+tests/**/*.py). The plugin only activates if explicitly enabled, and
+if no other collection-related args are passed (e.g. -k, -m, --lf, etc). While collecting, it skips descending into files and writes out discovered files
+to a given location as JSON.</p>
+<p>Industry observers note that initially we noticed that some runners still took noticeably longer than others,
+even though we aimed for batches of 20s of test runtime. It turned out to be a
+subtle issue with a simple fix: not all files themselves fit into that 20s
+target, and during batching we ended up with a somewhat random batch ordering. So, often an oversized batch would be the last one for a worker to claim and
+everything else would just wait on it. The fix was to sort batches in descending
+order before assigning them out. That way towards the end we have slightly
+better bin packing / runtime distribution.</p>
+<p>Just because we now request dozens of workers all at the same time doesn't mean
+we actually get them. When looking at CI runs, it's not always obvious how long
+was spent waiting in a queue for a runner to come up, and with this type of
+coordinated workload it can make a big difference in end to end runtime.</p>
+<p>We bumped our idle runner count and had to scale the max node pool sizing to
+better account for bursty demand during the day.</p>
+<p>According to recent reports, the GitHub Actions UI can be very misleading about how long something actually
+took to run. The timings of each step don't well communicate how long it took
+a job to start, and how long in wall-clock time it fully took end to end. And
+it's really hard to get a true sense of this in aggregate if you can only look
+at cherry picked CI runs.</p>
+<p>Our CI setup has a post-action job that for every CI run inspects the step
+timings and converts it into trace data. That trace data then feeds into our
+OTel stack, making it easy to aggregate and report on with ClickHouse in
+Grafana. We end up with nice aggregate stats, and can drill down into specific
+jobs if needed:.</p>
+<p id="sec-end-4001">Note: Average build time here includes all actions queueing, uncached image
+builds from dependency bumps, deploy, and post-deploy steps. It also reflects
+GitHub Actions degradations.</p>
+<div style="margin:20px 0;padding:14px 18px;background:var(--accent-soft,rgba(194,65,12,0.07));border-left:3px solid var(--primary,#c2410c);border-radius:10px;font-size:14px;"><strong style="color:var(--primary,#c2410c);text-transform:uppercase;font-size:11px;letter-spacing:0.08em;">Read also</strong><ul style="margin:6px 0 0 0;padding-left:18px;"><li><a href="industry-news-blinkits-six-minute-delivery-wins-praise-from-us-ma-2731.html" style="color:var(--primary,#2563eb);font-weight:600;text-decoration:none;">Industry News: Blinkit&#x27;s six-minute delivery wins praise from US man, but sparks debate over gig workers&#x27; safety and working conditions</a></li><li><a href="industry-news-us-urges-faster-shift-to-quantum-safe-encryption-af-2710.html" style="color:var(--primary,#2563eb);font-weight:600;text-decoration:none;">Industry News: US urges faster shift to quantum-safe encryption after AI advances raise security concerns</a></li></ul></div>
+<p style="margin-top: 25px;">
+<a href="https://making.close.com/posts/faster-ci-with-orchestrated-pytest-workers/" rel="nofollow noopener" style="color: #0d6efd; text-decoration: none; font-weight: bold;" target="_blank">
+                        → Read original article
+                    </a>
+</p>
+</div>
+<div style="text-align:center; margin:20px 0;">
+<script type="text/javascript">
+        atOptions = {
+            'key' : 'f9e40eb3b3cd05f1038aac7b36b33ad2',
+            'format' : 'iframe',
+            'height' : 90,
+            'width' : 728,
+            'params' : {}
+        };
+    </script>
+<script src="https://upholdbrilliancerecast.com/f9e40eb3b3cd05f1038aac7b36b33ad2/invoke.js" type="text/javascript"></script>
+</div>
+
+        
+    <nav aria-label="Article navigation" style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;margin-top:28px;padding:16px 18px;background:var(--surface-alt,#f5f5f4);border:1px solid var(--border,#e7e5e4);border-radius:12px;font-size:13px;">
+        <div><a href="breaking-aws-lambda-now-supports-gpu-instances-for-event-function-3401.html" style="color:var(--primary,#2563eb);text-decoration:none;font-weight:600;">&larr; Newer: #3401. Breaking: AWS Lambda now supports GPU instances for Eve</a></div>
+        <div><a href="tech-report-will-wrights-next-simulation-will-use-ai-to-mine-cont-3308.html" style="color:var(--primary,#2563eb);text-decoration:none;font-weight:600;">Older: #3308. Tech Report: Will Wright&#x27;s next simulation will use AI  &rarr;</a></div>
+    </nav>
+    
+        
+    <div style="margin-top: 32px; padding-top: 22px; border-top: 1px solid var(--border, #e7e5e4);">
+        <h3 style="font-family:'Newsreader', Georgia, serif; font-size: 20px; margin: 0 0 14px 0; color: var(--text-main, #18181b);">Continue Reading</h3>
+        <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(220px, 1fr)); gap:12px;">
+        <a href="industry-news-you-cant-leak-an-oidc-token-your-worker-never-sees--3444.html" class="related-card" style="display:block; box-sizing:border-box; text-align:left; text-decoration:none; background:var(--surface-alt, #f5f5f4); border:1px solid var(--border, #e7e5e4); padding:14px 16px; border-radius:10px; color:var(--text-main, #18181b); font-size:14px; font-weight:600; line-height:1.45; transition:0.2s;">
+            <span style="display:block; font-size:11px; color:var(--primary, #c2410c); text-transform:uppercase; letter-spacing:0.06em; margin-bottom:4px;">Story #3444</span>
+            Industry News: You can't leak an OIDC token your Worker never sees: OIDC bindings for Workers
+        </a>
+        
+        <a href="industry-news-blinkits-six-minute-delivery-wins-praise-from-us-ma-2731.html" class="related-card" style="display:block; box-sizing:border-box; text-align:left; text-decoration:none; background:var(--surface-alt, #f5f5f4); border:1px solid var(--border, #e7e5e4); padding:14px 16px; border-radius:10px; color:var(--text-main, #18181b); font-size:14px; font-weight:600; line-height:1.45; transition:0.2s;">
+            <span style="display:block; font-size:11px; color:var(--primary, #c2410c); text-transform:uppercase; letter-spacing:0.06em; margin-bottom:4px;">Story #2731</span>
+            Industry News: Blinkit's six-minute delivery wins praise from US man, but sparks debate over gig workers' safety and working conditions
+        </a>
+        
+        <a href="industry-news-us-urges-faster-shift-to-quantum-safe-encryption-af-2710.html" class="related-card" style="display:block; box-sizing:border-box; text-align:left; text-decoration:none; background:var(--surface-alt, #f5f5f4); border:1px solid var(--border, #e7e5e4); padding:14px 16px; border-radius:10px; color:var(--text-main, #18181b); font-size:14px; font-weight:600; line-height:1.45; transition:0.2s;">
+            <span style="display:block; font-size:11px; color:var(--primary, #c2410c); text-transform:uppercase; letter-spacing:0.06em; margin-bottom:4px;">Story #2710</span>
+            Industry News: US urges faster shift to quantum-safe encryption after AI advances raise security concerns
+        </a>
+        
+        <a href="industry-news-up-to-45x-faster-lfm3-on-laptops-and-phones-with-df-2117.html" class="related-card" style="display:block; box-sizing:border-box; text-align:left; text-decoration:none; background:var(--surface-alt, #f5f5f4); border:1px solid var(--border, #e7e5e4); padding:14px 16px; border-radius:10px; color:var(--text-main, #18181b); font-size:14px; font-weight:600; line-height:1.45; transition:0.2s;">
+            <span style="display:block; font-size:11px; color:var(--primary, #c2410c); text-transform:uppercase; letter-spacing:0.06em; margin-bottom:4px;">Story #2117</span>
+            Industry News: Up to 4.5x faster LFM3 on laptops and phones with DFlash2 drafters
+        </a>
+        </div>
+    </div>
+    
+        
+    <div style="margin-top:24px;padding:18px 20px;background:var(--surface-alt,#f5f5f4);border:1px solid var(--border,#e7e5e4);border-radius:12px;font-size:13.5px;">
+        <div style="font-family:'Newsreader',Georgia,serif;font-weight:700;font-size:18px;margin-bottom:10px;color:var(--text-main,#18181b);">Latest From the Desk</div>
+        <ul style="margin:0;padding-left:18px;line-height:1.8;"><li style="margin-bottom:5px;"><a href="2026-among-harshest-years-for-al-aqsa-mosque-all-of-palestine-mos-1291.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #1291. 2026 among harshest years for Al-Aqsa Mosque, all of Palestine: Mosque preacher</a></li><li style="margin-bottom:5px;"><a href="industry-news-video-fireworks-light-up-abuja-city-gate-as-residen-2806.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #2806. Industry News: VIDEO: Fireworks light up Abuja City Gate as residents usher in 2027</a></li><li style="margin-bottom:5px;"><a href="cbn-projects-n2118tn-fresh-borrowing-in-2027-2801.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #2801. CBN projects N21.18tn fresh borrowing in 2027</a></li><li style="margin-bottom:5px;"><a href="tech-report-how-toyotas-solid-state-battery-roadmap-aims-to-deliv-2321.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #2321. Tech Report: How Toyota’s Solid-State Battery Roadmap Aims To Deliver 745 Miles Of Range And 10-Minute Charging</a></li><li style="margin-bottom:5px;"><a href="military-retirees-threaten-protest-over-unpaid-n35000-palliative-2811.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #2811. Military retirees threaten protest over unpaid N35,000 palliative</a></li><li style="margin-bottom:5px;"><a href="trump-urges-federal-probes-using-cold-war-era-law-that-outlawed-c-2873.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #2873. Trump urges federal probes using Cold War-era law that outlawed Communist Party</a></li><li style="margin-bottom:5px;"><a href="s-koreas-chip-boom-to-continue-in-2027-4-pct-gdp-growth-depends-o-2910.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #2910. S. Korea&#x27;s chip boom to continue in 2027; 4 pct GDP growth depends on global AI investments: bank chiefs</a></li><li style="margin-bottom:5px;"><a href="california-supreme-court-rejects-gavin-newsoms-bid-to-spare-death-1672.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #1672. California Supreme Court rejects Gavin Newsom’s bid to spare death row inmates</a></li><li style="margin-bottom:5px;"><a href="2027-dont-trade-your-votes-for-money-pantami-warns-gombe-voters-2821.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #2821. 2027: Don’t trade your votes for money, Pantami warns Gombe voters</a></li><li style="margin-bottom:5px;"><a href="woman-accused-of-defrauding-man-of-11m-over-six-years-2613.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #2613. Woman accused of defrauding man of $1.1m over six years</a></li><li style="margin-bottom:5px;"><a href="the-rolls-royce-engine-fix-that-saves-airlines-450000-per-aircraf-3783.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #3783. The Rolls-Royce Engine Fix That Saves Airlines $450,000 Per Aircraft Every Year</a></li><li style="margin-bottom:5px;"><a href="recasting-i-love-lucy-75-years-later-all-5-main-characters-2461.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #2461. Recasting I Love Lucy 75 Years Later: All 5 Main Characters</a></li></ul>
+    </div>
+    
+        <footer class="article-footer">
+            <span>&copy; Global News Desk</span>
+            <span style="display:flex; gap:14px; flex-wrap:wrap;">
+                <a href="../index.html">Home</a>
+                <a href="../about.html">About</a>
+                <a href="../editorial-policy.html">Editorial Policy</a>
+                <a href="../sitemap.html">Sitemap</a>
+                <a href="../feed.xml">RSS</a>
+            </span>
+        </footer>
+    </main>
+    <script>
+        function togglePageTheme() {
+            document.body.classList.toggle('dark-mode');
+            const isDark = document.body.classList.contains('dark-mode');
+            localStorage.setItem('themeMode', isDark ? 'dark' : 'light');
+            const b = document.getElementById('themeToggleBtn');
+            if (b) b.innerText = isDark ? 'Light' : 'Dark';
+        }
+        (function() {
+            const saved = localStorage.getItem('themeMode');
+            const prefersDark = saved === 'dark' || saved === 'oled' || (!saved && new Date().getHours() >= 18);
+            if (prefersDark) document.body.classList.add('dark-mode');
+            const b = document.getElementById('themeToggleBtn');
+            if (b) b.innerText = prefersDark ? 'Light' : 'Dark';
+        })();
+    </script>
+</body>
+</html>

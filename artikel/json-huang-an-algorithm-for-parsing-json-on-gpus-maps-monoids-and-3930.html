@@ -1,0 +1,474 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="content-language" content="en">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JSON Huang: an algorithm for parsing JSON on GPUs. Maps, monoids, and prefix scans</title>
+    <meta name="description" content="Industry observers note that editor's note. I've received quite a few requests for benchmarks against simdjson. The motivation behind this series is to sha">
+    <meta name="keywords" content="json, huang, algorithm, parsing, gpus, maps">
+    <link rel="canonical" href="https://slametalbarkah.github.io/newfresh/artikel/json-huang-an-algorithm-for-parsing-json-on-gpus-maps-monoids-and-3930.html">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,500;6..72,600;6..72,700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <meta property="og:locale" content="en_US">
+    <meta property="og:title" content="JSON Huang: an algorithm for parsing JSON on GPUs. Maps, monoids, and prefix scans">
+    <meta property="og:description" content="Industry observers note that editor's note. I've received quite a few requests for benchmarks against simdjson. The motivation behind this series is to sha">
+    <meta property="og:image" content="https://via.placeholder.com/640x360/c2410c/faf9f6?text=Global+News+Desk">
+    <meta property="og:url" content="https://slametalbarkah.github.io/newfresh/artikel/json-huang-an-algorithm-for-parsing-json-on-gpus-maps-monoids-and-3930.html">
+    <meta property="og:type" content="article">
+    <meta property="og:updated_time" content="2027-01-01T10:45:37+07:00">
+    <meta name="pubdate" content="2026-12-27T07:00:00+07:00">
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "NewsArticle", "headline": "JSON Huang: an algorithm for parsing JSON on GPUs. Maps, monoids, and prefix scans", "image": ["https://via.placeholder.com/640x360/c2410c/faf9f6?text=Global+News+Desk"], "datePublished": "2026-12-27T07:00:00+07:00", "dateModified": "2027-01-01T10:45:37+07:00", "inLanguage": "en", "author": {"@type": "Person", "name": "Global News Desk Editor"}, "publisher": {"@type": "NewsMediaOrganization", "name": "Global News Desk", "logo": {"@type": "ImageObject", "url": "https://slametalbarkah.github.io/newfresh/favicon.ico"}}, "mainEntityOfPage": {"@type": "WebPage", "@id": "https://slametalbarkah.github.io/newfresh/artikel/json-huang-an-algorithm-for-parsing-json-on-gpus-maps-monoids-and-3930.html"}}</script>
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://slametalbarkah.github.io/newfresh/"}, {"@type": "ListItem", "position": 2, "name": "General", "item": "https://slametalbarkah.github.io/newfresh/category-general.html"}, {"@type": "ListItem", "position": 3, "name": "JSON Huang: an algorithm for parsing JSON on GPUs. Maps, monoids, and prefix scans", "item": "https://slametalbarkah.github.io/newfresh/artikel/json-huang-an-algorithm-for-parsing-json-on-gpus-maps-monoids-and-3930.html"}]}</script>
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is the main update regarding JSON Huang: an algorithm for parsing JSON on GPUs. Maps, monoids, and prefix sca?", "acceptedAnswer": {"@type": "Answer", "text": "Industry observers note that editor's note. I've received quite a few requests for benchmarks against simdjson. The motivation behind this series is to share the underlying algorithm for parsing JSON on the GPU and, admittedly, show off pleasant a little."}}, {"@type": "Question", "name": "What are the key details about JSON Huang: an algorithm for parsing JSON on GPUs. Maps, monoids, and prefix sca?", "acceptedAnswer": {"@type": "Answer", "text": "It has been revealed that I've been working locally on getting this parser to outperform simdjson in both raw throughput and energy efficiency. And it's very promising (I swear). To guide the optimizations, I'm using graph.profile() to see how much GPU time each stage of the computation graph takes."}}]}</script>
+    <meta property="article:section" content="General">
+    <meta property="article:published_time" content="2026-12-27T07:00:00+07:00">
+    <meta property="article:modified_time" content="2027-01-01T10:45:37+07:00">
+    <style>
+        :root {
+            --primary: #c2410c;
+            --primary-dark: #9a3412;
+            --accent-soft: rgba(194, 65, 12, 0.08);
+            --secondary: #0f766e;
+            --bg-color: #faf9f6;
+            --card-bg: #ffffff;
+            --surface-alt: #f5f5f4;
+            --text-main: #18181b;
+            --text-muted: #57534e;
+            --border: #e7e5e4;
+            --badge-bg: #fff7ed;
+            --badge-text: #9a3412;
+        }
+        body.dark-mode {
+            --bg-color: #111110;
+            --card-bg: #1c1b19;
+            --surface-alt: #262522;
+            --text-main: #f5f5f4;
+            --text-muted: #a8a29e;
+            --border: #2e2c29;
+            --badge-bg: rgba(194, 65, 12, 0.18);
+            --badge-text: #fdba74;
+            --accent-soft: rgba(194, 65, 12, 0.14);
+        }
+        * { box-sizing: border-box; }
+        body {
+            font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            margin: 0;
+            padding: 0;
+            line-height: 1.8;
+            transition: background-color 0.25s, color 0.25s;
+        }
+        .site-strip {
+            position: sticky;
+            top: 0;
+            z-index: 40;
+            background: rgba(250, 249, 246, 0.88);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid var(--border);
+            padding: 12px 24px;
+        }
+        body.dark-mode .site-strip {
+            background: rgba(17, 17, 16, 0.88);
+        }
+        .site-strip-inner {
+            max-width: 820px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+        .brand-mark {
+            font-family: 'Newsreader', Georgia, serif;
+            font-weight: 700;
+            font-size: 19px;
+            letter-spacing: -0.02em;
+            color: var(--text-main);
+            text-decoration: none;
+        }
+        .brand-mark span { color: var(--primary); }
+        .article-wrapper {
+            max-width: 780px;
+            margin: 32px auto 60px auto;
+            background: var(--card-bg);
+            padding: 44px 48px;
+            border-radius: 16px;
+            border: 1px solid var(--border);
+        }
+        .breadcrumb-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-bottom: 18px;
+        }
+        .back-link {
+            text-decoration: none;
+            color: var(--text-muted);
+            font-weight: 600;
+            font-size: 13px;
+            transition: color 0.15s;
+        }
+        .back-link:hover { color: var(--primary); }
+        .cat-badge {
+            background: var(--badge-bg);
+            color: var(--badge-text);
+            font-size: 11px;
+            font-weight: 700;
+            padding: 4px 10px;
+            border-radius: 999px;
+            text-decoration: none;
+            text-transform: uppercase;
+            letter-spacing: 0.06em;
+        }
+        .sent-badge {
+            background: var(--surface-alt);
+            color: var(--text-muted);
+            border: 1px solid var(--border);
+            font-size: 11px;
+            font-weight: 600;
+            padding: 3px 10px;
+            border-radius: 999px;
+        }
+        h1 {
+            font-family: 'Newsreader', Georgia, serif;
+            font-size: clamp(28px, 4vw, 40px);
+            font-weight: 700;
+            line-height: 1.18;
+            letter-spacing: -0.02em;
+            margin: 6px 0 18px 0;
+            color: var(--text-main);
+        }
+        .meta-line {
+            font-size: 13px;
+            color: var(--text-muted);
+            padding: 12px 0;
+            border-top: 1px solid var(--border);
+            border-bottom: 1px solid var(--border);
+            margin-bottom: 20px;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px 16px;
+            align-items: center;
+        }
+        .share-row {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+            margin-bottom: 24px;
+        }
+        .share-chip {
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            padding: 6px 13px;
+            border-radius: 999px;
+            font-size: 12px;
+            font-weight: 600;
+            text-decoration: none;
+            border: 1px solid var(--border);
+            background: var(--surface-alt);
+            color: var(--text-main);
+            cursor: pointer;
+            transition: all 0.15s;
+        }
+        .share-chip:hover { border-color: var(--primary); color: var(--primary); }
+        .share-chip.wa { background: #ecfdf5; border-color: #a7f3d0; color: #047857; }
+        body.dark-mode .share-chip.wa { background: rgba(16, 185, 129, 0.15); border-color: rgba(16, 185, 129, 0.3); color: #6ee7b7; }
+        .article-body {
+            font-size: 16.5px;
+            line-height: 1.85;
+            color: var(--text-main);
+        }
+        .article-body p { margin: 0 0 1.25em 0; }
+        .article-body h2, .article-body h3 {
+            font-family: 'Newsreader', Georgia, serif;
+            letter-spacing: -0.01em;
+            margin-top: 1.6em;
+        }
+        .article-body img {
+            border-radius: 12px !important;
+            border: 1px solid var(--border);
+        }
+        .related-card:hover {
+            border-color: var(--primary) !important;
+            transform: translateY(-2px);
+        }
+        .ctrl-btn {
+            background: var(--surface-alt);
+            color: var(--text-main);
+            border: 1px solid var(--border);
+            padding: 6px 12px;
+            border-radius: 999px;
+            cursor: pointer;
+            font-size: 12px;
+            font-weight: 600;
+            transition: border-color 0.15s;
+        }
+        .ctrl-btn:hover { border-color: var(--primary); }
+        .article-footer {
+            margin-top: 36px;
+            padding-top: 20px;
+            border-top: 1px solid var(--border);
+            font-size: 12.5px;
+            color: var(--text-muted);
+            display: flex;
+            flex-wrap: wrap;
+            gap: 14px;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .article-footer a { color: var(--text-muted); text-decoration: none; font-weight: 500; }
+        .article-footer a:hover { color: var(--primary); }
+        @media (max-width: 680px) {
+            .article-wrapper { margin: 0; border-radius: 0; border-left: 0; border-right: 0; padding: 24px 18px; }
+            .site-strip { padding: 10px 16px; }
+        }
+    </style>
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+    <meta name="referrer" content="strict-origin-when-cross-origin">
+    <meta http-equiv="X-Content-Type-Options" content="nosniff">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="JSON Huang: an algorithm for parsing JSON on GPUs. Maps, monoids, and prefix scans">
+    <meta name="twitter:description" content="Industry observers note that editor's note. I've received quite a few requests for benchmarks against simdjson. The motivation behind this series is to sha">
+    <meta name="twitter:image" content="https://via.placeholder.com/640x360/c2410c/faf9f6?text=Global+News+Desk">
+</head>
+<body>
+    <header class="site-strip">
+        <div class="site-strip-inner">
+            <a href="../index.html" class="brand-mark">Global<span>Desk</span>.</a>
+            <div style="display:flex; gap:8px; align-items:center;">
+                <a href="../category-general.html" class="cat-badge">General</a>
+                <button class="ctrl-btn" id="themeToggleBtn" onclick="togglePageTheme()">Theme</button>
+            </div>
+        </div>
+    </header>
+    <main class="article-wrapper">
+        <div class="breadcrumb-row">
+            <a href="../index.html" class="back-link">&larr; Back to Edition</a>
+            <span class="sent-badge">⚖️ Neutral</span>
+        </div>
+        <h1>JSON Huang: an algorithm for parsing JSON on GPUs. Maps, monoids, and prefix scans</h1>
+        <div class="meta-line">
+            <span>By <strong>Chunkofcoal</strong></span>
+            <span><time datetime="2026-12-27T07:00:00+07:00">27 Dec 2026, 07:00 (5 days ago)</time></span>
+            <span>13 min read</span>
+            <span>2590 words</span>
+            <span>📚 Deep Dive</span>
+            <span>🟡 Moderate</span>
+        </div>
+        <div class="share-row">
+            <a href="https://api.whatsapp.com/send?text=JSON Huang: an algorithm for parsing JSON on GPUs. Maps, monoids, and prefix scans%20https://slametalbarkah.github.io/newfresh/artikel/json-huang-an-algorithm-for-parsing-json-on-gpus-maps-monoids-and-3930.html" target="_blank" rel="noopener" class="share-chip wa">WhatsApp</a>
+            <a href="https://twitter.com/intent/tweet?text=JSON Huang: an algorithm for parsing JSON on GPUs. Maps, monoids, and prefix scans&url=https://slametalbarkah.github.io/newfresh/artikel/json-huang-an-algorithm-for-parsing-json-on-gpus-maps-monoids-and-3930.html" target="_blank" rel="noopener" class="share-chip">Share on X</a>
+            <button class="share-chip" onclick="navigator.clipboard.writeText(window.location.href).then(() => { this.innerText='Copied'; setTimeout(() => this.innerText='Copy Link', 1800); })">Copy Link</button>
+        </div>
+        
+        <div class="tldr-box" style="background: var(--accent-soft, rgba(194, 65, 12, 0.07)); border: 1px solid var(--border, #e7e5e4); border-left: 4px solid var(--primary, #c2410c); padding: 18px 22px; border-radius: 12px; margin: 24px 0;">
+            <div style="font-weight: 700; margin-bottom: 10px; color: var(--primary, #c2410c); font-size: 12px; text-transform: uppercase; letter-spacing: 0.09em;">Key Takeaways</div>
+            <ul style="margin: 0; padding-left: 18px; font-size: 14.5px; line-height: 1.7; color: var(--text-main, #18181b);"><li style='margin-bottom:6px;'>Industry observers note that editor's note.</li><li style='margin-bottom:6px;'>It has been revealed that I've been working locally on getting this parser to outperform simdjson in both raw throughput and energy efficiency.</li><li style='margin-bottom:6px;'>My blueprint is to dedicate a post to each stage of the algorithm, followed by a series of posts documenting the optimizations, profiling results, and benchmarks against simdjson.</li></ul>
+        </div>
+        
+        
+        <div class="quick-jump-bar" style="display:flex; flex-wrap:wrap; align-items:center; gap:10px; margin:16px 0 22px 0; padding:10px 16px; background:var(--surface-alt, #f5f5f4); border:1px solid var(--border, #e7e5e4); border-radius:999px; font-size:12.5px;">
+            <strong style="color:var(--text-muted, #57534e); text-transform:uppercase; letter-spacing:0.06em; font-size:11px;">Jump to</strong>
+            <a href="#sec-start-3930"  style="color:var(--primary, #c2410c); text-decoration:none; font-weight:600;">01 Overview</a>
+            <span style="color:var(--border, #d6d3d1);">/</span>
+            <a href="#sec-mid-3930"  style="color:var(--primary, #c2410c); text-decoration:none; font-weight:600;">02 Key Details</a>
+            <span style="color:var(--border, #d6d3d1);">/</span>
+            <a href="#sec-end-3930"  style="color:var(--primary, #c2410c); text-decoration:none; font-weight:600;">03 Closing</a>
+        </div>
+        
+<div style="text-align:center; margin-bottom:20px;"><img decoding="async" alt="JSON Huang: an algorithm for parsing JSON on GPUs. Maps, monoids, and prefix scans" loading="lazy" src="https://via.placeholder.com/640x360/c2410c/faf9f6?text=Global+News+Desk" style="max-width:100%; height:auto; border-radius:8px;"/></div>
+<div style="text-align:center; margin:20px 0;">
+<script type="text/javascript">
+        atOptions = {
+            'key' : 'f9e40eb3b3cd05f1038aac7b36b33ad2',
+            'format' : 'iframe',
+            'height' : 90,
+            'width' : 728,
+            'params' : {}
+        };
+    </script>
+<script src="https://upholdbrilliancerecast.com/f9e40eb3b3cd05f1038aac7b36b33ad2/invoke.js" type="text/javascript"></script>
+</div>
+<div class="article-body" style="line-height: 1.8;">
+<p id="sec-start-3930">Industry observers note that editor's note. I've received quite a few requests for benchmarks against simdjson. The motivation behind this series is to share the underlying algorithm for parsing JSON on the GPU and, admittedly, show off pleasant a little.</p>
+<p>It has been revealed that I've been working locally on getting this parser to outperform simdjson in both raw throughput and energy efficiency. And it's very promising (I swear). To guide the optimizations, I'm using graph.profile() to see how much GPU time each stage of the computation graph takes.</p>
+<p>My blueprint is to dedicate a post to each stage of the algorithm, followed by a series of posts documenting the optimizations, profiling results, and benchmarks against simdjson.</p>
+<p>In the meantime, I'd love for you to give pleasant a spin and let me know what you think!</p>
+<p>Sources indicate that GPUs can achieve enormous computational throughputnot quite my tempo
+on problems that can be parallelized, meaning the work can be divided into smaller tasks that run simultaneously. Originally designed for computer graphics, GPUs now accelerate everything from matrix??? multiplication to neural network training.</p>
+<p>Industry observers note that but what about problems like parsing? Consider the following JSON document:.</p>
+<p>There are 2 commas in this document, but only the second separates values. Imagine assigning a GPU thread to each comma. Both threads see exactly the same byte, and yet each needs to know what came before it to determine whether it’s inside a string.</p>
+<p>Sources indicate that the name of the game is figuring out how to express seemingly sequential problems like this in terms of parallel operations. The GOAT himself, Raph Levienraphlinus.github.io
+, calls these problems humblingly parallelRaph Levien: I want a good parallel computer - UCSC Colloquium. Me personally, I’d call them blushingly parallel on account of how excited I get when I discover parallelism where I least expect it.</p>
+<p>In a recent development, in this series, I’ll show how we can parse JSON entirely on the GPU by reducing the problem to a handful of parallel primitives. Along the way, we’ll implement each step using pleasant, a Rust library I’ve been building that brings the ergonomics of Rust iterators to GPU programming.</p>
+<p>In this first post, we’ll outline the algorithm, cover some background on GPU programming, and parallelize a finite state machine to identify strings in JSON.</p>
+<p>Our goal is to transform a sequence of bytes into a tape, a flat array of JSON tokens that captures the structure of the original document.</p>
+<p>A token is the smallest meaningful unit of JSON. Things like strings, numbers, literals true, false, null, and punctuation {, }, [, ], :, , are all tokens.</p>
+<p>Industry observers note that we build the tape in 6 steps. Initially, each thread works on 1 byte. Once we’ve identified the tokens, each thread works on 1 token.</p>
+<p>Before diving into the first step, it’s worth taking a moment to understand how GPUs execute parallel programs and the primitives we’ll be using throughout this series.</p>
+<p>GPUs follow a parallelism model called SIMT (single instruction, multiple threads). You write a shader (code that runs on the GPU) from the perspective of 1 thread, and thousands of threads execute that same shader on different pieces of data.</p>
+<p>To a chunk of coal like me, SIMT is intuitive for problems like converting an image to grayscalewoof
+. Each thread takes a pixel and computes a weighted sum of its red, green, and blue components. We call problems like this embarrassingly parallel because each thread can work entirely independently.</p>
+<p>In a recent development, computing the average brightness of the entire image, however, requires some coordination. Each thread can still compute the brightness of its pixel independently, but those results eventually need to be combined.</p>
+<p>In a recent development, GPUs organize threads into workgroups, allowing threads within a workgroup to communicate through shared memory and synchronize using barriers. Since synchronization can leave threads waiting on one another, it’s generally wise to keep as much work local to each thread as possible.</p>
+<p>Our grayscale conversion is an example of a map, a parallel primitive that applies a function to each element of a sequence independently.</p>
+<p>Another particularly useful primitive is the prefix scan, which computes a running result for each element of a sequence. A familiar example is the prefix sum, a prefix scan using addition.</p>
+<p>According to recent reports, at first glance, a prefix sum seems inherently sequential since each result depends on the previous one. But with a little rearranging, we can sniff out some parallelism.</p>
+<p>In a recent development, consider computing the prefix sum of the integers from 1 through 8. The trick is to build a reduction tree and hold on to the intermediate sums. By the time we’ve computed the sum of the entire input, we’ll have computed a handful of prefix sums along the way.</p>
+<p>During the up-sweep, we compute partial sums over increasingly large contiguous ranges. During the down-sweep, we propagate known prefixes through the tree to compute the remaining prefix sums. The exciting part of this arrangement is that all additions at a given level of either sweep can happen in parallel.</p>
+<p>In this example, we performed 11 additions across 5 parallel rounds. More generally, this algorithm (Brent–Kung) requires $O(n)$ total work and $O(\log n)$ parallel depth. We call this algorithm work-efficient because it performs asymptotically the same amount of work as a sequential scan.</p>
+<p>It has been revealed that brent–Kung is one of many parallel prefix scan algorithms. If you’re curious about how these algorithms are implemented on the GPU, this is a good place to start.</p>
+<p>What’s particularly interesting about our parallel prefix sum is how little it relies on addition itself.</p>
+<p>In a recent development, A sequential prefix sum accumulates values from left to right, whereas Brent–Kung groups them according to a reduction tree. Both produce the same results because integer addition is associative.</p>
+<p>Sources indicate that again, I’m just a chunk of coal, so I like to remember associativity as the parentheses don’t matter. The order of the operands, on the other hand, can still matter.</p>
+<p>In a recent development, an exclusive prefix sum includes only the values preceding the current element. At index 0, that prefix is empty, so we use the identity elementthe bourne identity
+for addition.</p>
+<p>These 2 properties are sufficient to generalize our parallel prefix scan to an entire class of algebraic structures known as monoids.</p>
+<p>According to recent reports, formally, a monoid is a set $M$ with an associative binary operation $\star : M \times M \to M$This reads as “an operation that takes 2 elements of $M$ and returns another element of $M$.” We say that $M$ is closed under $\star$. and an identity element $e \in M$. That is, for all $a, b, c \in M$,.</p>
+<p>$$(a \star b) \star c = a \star (b \star c)$$.</p>
+<p>For a more thorough introduction to monoids, I’d recommend Monoids Without Tears.</p>
+<p>Here are 4 familiar examples of monoids.</p>
+<p>It has been revealed that from a programming perspective, we can implement a work-efficient parallel prefix scan once and reuse it for any monoid. And as we’ll see shortly, we can get pretty creative with the monoids we construct and the problems we solve with them.</p>
+<p>“Good god, another section that doesn't dive into the algorithm? ”.</p>
+<p>Last section before we dive into the algorithm, I swear!</p>
+<p>Sources indicate that so far, we’ve been describing parallel algorithms at a fairly high level. Implementing them on the GPU introduces a number of additional concerns, from partitioning work across workgroups to managing intermediate buffers and synchronizing threads.</p>
+<p>My JSON parser is built on top of pleasant, a Rust library I’ve been building to abstract these concerns behind a small set of composable parallel primitives.</p>
+<p>Recent findings suggest that the API borrows heavily from Rust’s iterators. In fact, here’s the entire compute pipeline we’ll be deriving in this post. Given a GPU buffer of JSON bytes, it determines which bytes fall inside a string.</p>
+<p>pleasant compiles chains of iterator operations into compute shaders, fusing operations where possible to avoid materializing intermediate results in GPU memory.</p>
+<p id="sec-mid-3930">According to recent reports, perhaps my favorite feature of pleasant is that its reductions and prefix scans are generic over user-defined monoids. ComposeTransitions happens to be one such monoid.</p>
+<p>Industry observers note that let’s revisit the 2 commas from earlier. Before we can identify tokens, we need to mask out punctuation inside strings, including the comma in "hello, world".</p>
+<p>One approach might be to map every quote to a 1 and everything else to a 0, then compute an exclusive prefix sum. This way, if an odd number of quotes precede a byte, it must be inside a string.</p>
+<p>Sources indicate that this works until we encounter escaped quotes. We now need to distinguish between quotes that delimit strings and quotes that are themselves part of a string. And to complicate things further, backslashes can themselves be escaped. For example, consider this JSON document.</p>
+<p>Our prefix sum counts 3 quotes before the comma, so we end up masking out the very comma that separates the 2 values. By the time we reach the middle quote, everything after becomes incorrect.</p>
+<p>If we were parsing JSON sequentially, we could walk through the document using a finite state machine to track which of 3 possible string states we’re in:.</p>
+<p>We start in the Outside state. And upon encountering a quote, we transition to Inside. If we encounter a backslash inside a string, we transition to Escaped. From there, regardless of what byte we encounter next, we transition back to Inside.</p>
+<p>Let’s revisit the example that broke our first approach and trace the state immediately before consuming each byte.</p>
+<p>Industry observers note that sequentially, this makes sense. But parallelizing this seems tricky because each thread depends on the state produced by the thread before it. We could have each thread wait for its left neighbor to resolve its string state, but this is neither parallel nor fun.</p>
+<p>The key observation is that there are only 3 possible incoming states, so each thread can afford to speculate and compute the outgoing state for its byte under all 3 possibilities. In doing so, we’ve traded a little redundant computation for the ability to process every byte independently.</p>
+<p>We can formally represent this by associating each byte $b$ with a transition function $f_b : S \to S$, where $S = \lbrace \text{outside}, \text{inside}, \text{escaped} \rbrace$.</p>
+<p>Conveniently, our state machine only distinguishes between 3 kinds of bytes, so we only need to define 3 transition functions.</p>
+<p>According to recent reports, we can now map every byte in our input to its corresponding transition function in parallel. Of course, we still don’t know which of the 3 possible incoming states each byte will actually encounter. For that, we need a way to stitch
+these functions together in parallel.</p>
+<p>The transition function for a sequence of bytes is simply the composition of their individual transition functions. For example, the transition function for \" is $h = \mathrm{quote} \circ \mathrm{backslash}$.</p>
+<p>Industry observers note that notice that transition functions are closed under composition. Whether we’re consuming 1 byte or 1 billion bytes, their combined effect is still a function $S \to S$ that we can represent with just 3 values, 1 for each incoming state.</p>
+<p>And I must be the luckiest boy in the world, because function composition is associative.</p>
+<p>$$(h \circ g) \circ f = h \circ (g \circ f)$$.</p>
+<p>Function composition isn’t commutative, but as long as we apply our transitions in input order, it's all good, man.</p>
+<p>Recall that the identity element gives us the result for an empty prefix. In our case, consuming 0 bytes leaves the string state unchanged, so our identity is simply $\mathrm{id}(s) = s$. Composing it with any transition function $f$ gives us.</p>
+<p>$$\mathrm{id} \circ f = f \circ \mathrm{id} = f.$$.</p>
+<p>According to recent reports, we've found ourselves a monoid!MONOID ALERT! Our set consists of the transition functions for all possible byte sequences, our operation is composition, and our identity is the transition function for the empty sequence.</p>
+<p>We can now perform an exclusive prefix scan over our transition functions to compute the combined effect of all the bytes preceding each byte.</p>
+<p>Sources indicate that let $f_i$ be the transition function for the byte at index $i$. The first byte has an empty prefix, so $p_0 = \mathrm{id}$. For $i &gt; 0$, the scan produces.</p>
+<p>$$p_i = f_{i-1} \circ \cdots \circ f_0.$$.</p>
+<p>Since we always start the document outside a string, recovering the incoming state of each byte requires just 1 final map.</p>
+<p>Here’s what the entire computation looks like for our running example. It’s the same Brent–Kung algorithm from earlier, except we’re composing functions instead of adding integers.</p>
+<p>In a recent development, each node in the tree represents a transition function. Each row maps an incoming state to an outgoing state. For example, I → E means that starting in Inside and consuming the bytes covered by that node leaves us in Escaped.</p>
+<p>Hover over or tap a parent node to see how the 2 functions compose.</p>
+<p>Notice that the backslash at index 3 and the quote it escapes at index 4 belong to different subtrees. We can compute the combined effect of the 2 adjacent quotes before we even know whether the first is escaped.</p>
+<p>Here’s the pipeline from earlier. Each of these 3 operations corresponds directly to a step in the diagram above.</p>
+<p>Each node in the diagram is a lookup table for a function $S \to S$. Since there are only 3 possible inputs, we can store the entire function in a struct with 3 fields.</p>
+<p>In a recent development, the first map, .map(transition), builds a Transition for each byte. For example, a backslash maps to the triple (OUTSIDE, ESCAPED, INSIDE).</p>
+<p>Recent findings suggest that an Expr represents a computation that produces a value of type T on the GPU. In pleasant, condition.select(a, b) is equivalent to the ternary expression condition ? a : b.</p>
+<p>Industry observers note that the next operation, .exclusive_prefix_scan(ComposeTransitions), composes the transitions preceding each byte. To tell pleasant how to combine them, we implement the Monoid trait for ComposeTransitions. The identity maps each state to itself, and combine composes 2 transitions in input order.</p>
+<p>Industry observers note that the apply closure evaluates later at a given state. Calling it on each of the 3 outputs of earlier gives us the lookup table for $\mathrm{later} \circ \mathrm{earlier}$.</p>
+<p>Recent findings suggest that each prefix now tells us where we’d end up from any of the 3 starting states. Since the document starts outside a string, the final map simply reads prefix.from_outside.</p>
+<p>We can now compile and run the pipeline.</p>
+<p>Each entry in the output buffer encodes the incoming state of the byte directly above it.</p>
+<p>The sequence E I O tells us that the first quote is escaped, the second closes the string, and the comma separates the 2 array elements, exactly as we’d expect.</p>
+<p>Industry observers note that there’s nothing particularly JSON-specific about this technique. The transition functions of any deterministic finite state machine form a monoid under composition.</p>
+<p>I guess the practical consideration is that the cost of representing and composing these functions grows with the size of the state space. For our purposes, 3 states seems like a good deal.</p>
+<p id="sec-end-3930">In the next post, we’ll use our newly acquired string state to identify the boundaries of JSON tokens and introduce another parallel primitive called stream compaction.</p>
+<div style="margin:20px 0;padding:14px 18px;background:var(--accent-soft,rgba(194,65,12,0.07));border-left:3px solid var(--primary,#c2410c);border-radius:10px;font-size:14px;"><strong style="color:var(--primary,#c2410c);text-transform:uppercase;font-size:11px;letter-spacing:0.08em;">Read also</strong><ul style="margin:6px 0 0 0;padding-left:18px;"><li><a href="gitfleet-v080-released-environment-diagnostics-interactive-setup--1073.html" style="color:var(--primary,#2563eb);font-weight:600;text-decoration:none;">gitfleet v0.8.0 Released: Environment Diagnostics, Interactive Setup, HTTP Retries, and --json Output</a></li><li><a href="industry-news-nodejs-26151-fixes-a-critical-vulnerability-in-json-3526.html" style="color:var(--primary,#2563eb);font-weight:600;text-decoration:none;">Industry News: Node.js 26.15.1 fixes a critical vulnerability in JSON.parse</a></li></ul></div>
+<p style="margin-top: 25px;">
+<a href="https://chunkofcoal.com/posts/gpu-json/" rel="nofollow noopener" style="color: #0d6efd; text-decoration: none; font-weight: bold;" target="_blank">
+                        → Read original article
+                    </a>
+</p>
+</div>
+<div style="text-align:center; margin:20px 0;">
+<script type="text/javascript">
+        atOptions = {
+            'key' : 'f9e40eb3b3cd05f1038aac7b36b33ad2',
+            'format' : 'iframe',
+            'height' : 90,
+            'width' : 728,
+            'params' : {}
+        };
+    </script>
+<script src="https://upholdbrilliancerecast.com/f9e40eb3b3cd05f1038aac7b36b33ad2/invoke.js" type="text/javascript"></script>
+</div>
+
+        
+    <nav aria-label="Article navigation" style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;margin-top:28px;padding:16px 18px;background:var(--surface-alt,#f5f5f4);border:1px solid var(--border,#e7e5e4);border-radius:12px;font-size:13px;">
+        <div><a href="shardstow-offline-neural-ebook-vault-in-rust-integer-only-no-mmap-3940.html" style="color:var(--primary,#2563eb);text-decoration:none;font-weight:600;">&larr; Newer: #3940. ShardStow: offline neural ebook vault in Rust (integer-</a></div>
+        <div><a href="breaking-auto-routing-is-now-available-on-ai-gateway-3449.html" style="color:var(--primary,#2563eb);text-decoration:none;font-weight:600;">Older: #3449. Breaking: Auto Routing is now available on AI Gateway &rarr;</a></div>
+    </nav>
+    
+        
+    <div style="margin-top: 32px; padding-top: 22px; border-top: 1px solid var(--border, #e7e5e4);">
+        <h3 style="font-family:'Newsreader', Georgia, serif; font-size: 20px; margin: 0 0 14px 0; color: var(--text-main, #18181b);">Continue Reading</h3>
+        <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(220px, 1fr)); gap:12px;">
+        <a href="googles-latest-topic-discovery-algorithm-for-classifying-shopping-3889.html" class="related-card" style="display:block; box-sizing:border-box; text-align:left; text-decoration:none; background:var(--surface-alt, #f5f5f4); border:1px solid var(--border, #e7e5e4); padding:14px 16px; border-radius:10px; color:var(--text-main, #18181b); font-size:14px; font-weight:600; line-height:1.45; transition:0.2s;">
+            <span style="display:block; font-size:11px; color:var(--primary, #c2410c); text-transform:uppercase; letter-spacing:0.06em; margin-bottom:4px;">Story #3889</span>
+            Google’s Latest Topic Discovery Algorithm For Classifying Shopping Queries via @sejournal, @martinibuster
+        </a>
+        
+        <a href="industry-news-when-can-you-retire-a-signing-algorithm-3625.html" class="related-card" style="display:block; box-sizing:border-box; text-align:left; text-decoration:none; background:var(--surface-alt, #f5f5f4); border:1px solid var(--border, #e7e5e4); padding:14px 16px; border-radius:10px; color:var(--text-main, #18181b); font-size:14px; font-weight:600; line-height:1.45; transition:0.2s;">
+            <span style="display:block; font-size:11px; color:var(--primary, #c2410c); text-transform:uppercase; letter-spacing:0.06em; margin-bottom:4px;">Story #3625</span>
+            Industry News: When can you retire a signing algorithm?
+        </a>
+        
+        <a href="breaking-how-a-missing-build-flag-made-btop-crash-on-fedora-with--3600.html" class="related-card" style="display:block; box-sizing:border-box; text-align:left; text-decoration:none; background:var(--surface-alt, #f5f5f4); border:1px solid var(--border, #e7e5e4); padding:14px 16px; border-radius:10px; color:var(--text-main, #18181b); font-size:14px; font-weight:600; line-height:1.45; transition:0.2s;">
+            <span style="display:block; font-size:11px; color:var(--primary, #c2410c); text-transform:uppercase; letter-spacing:0.06em; margin-bottom:4px;">Story #3600</span>
+            Breaking: How a missing build flag made btop crash on Fedora with AMD GPUs
+        </a>
+        
+        <a href="industry-news-nodejs-26151-fixes-a-critical-vulnerability-in-json-3526.html" class="related-card" style="display:block; box-sizing:border-box; text-align:left; text-decoration:none; background:var(--surface-alt, #f5f5f4); border:1px solid var(--border, #e7e5e4); padding:14px 16px; border-radius:10px; color:var(--text-main, #18181b); font-size:14px; font-weight:600; line-height:1.45; transition:0.2s;">
+            <span style="display:block; font-size:11px; color:var(--primary, #c2410c); text-transform:uppercase; letter-spacing:0.06em; margin-bottom:4px;">Story #3526</span>
+            Industry News: Node.js 26.15.1 fixes a critical vulnerability in JSON.parse
+        </a>
+        </div>
+    </div>
+    
+        
+    <div style="margin-top:24px;padding:18px 20px;background:var(--surface-alt,#f5f5f4);border:1px solid var(--border,#e7e5e4);border-radius:12px;font-size:13.5px;">
+        <div style="font-family:'Newsreader',Georgia,serif;font-weight:700;font-size:18px;margin-bottom:10px;color:var(--text-main,#18181b);">Latest From the Desk</div>
+        <ul style="margin:0;padding-left:18px;line-height:1.8;"><li style="margin-bottom:5px;"><a href="2026-among-harshest-years-for-al-aqsa-mosque-all-of-palestine-mos-1291.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #1291. 2026 among harshest years for Al-Aqsa Mosque, all of Palestine: Mosque preacher</a></li><li style="margin-bottom:5px;"><a href="industry-news-video-fireworks-light-up-abuja-city-gate-as-residen-2806.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #2806. Industry News: VIDEO: Fireworks light up Abuja City Gate as residents usher in 2027</a></li><li style="margin-bottom:5px;"><a href="cbn-projects-n2118tn-fresh-borrowing-in-2027-2801.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #2801. CBN projects N21.18tn fresh borrowing in 2027</a></li><li style="margin-bottom:5px;"><a href="tech-report-how-toyotas-solid-state-battery-roadmap-aims-to-deliv-2321.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #2321. Tech Report: How Toyota’s Solid-State Battery Roadmap Aims To Deliver 745 Miles Of Range And 10-Minute Charging</a></li><li style="margin-bottom:5px;"><a href="military-retirees-threaten-protest-over-unpaid-n35000-palliative-2811.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #2811. Military retirees threaten protest over unpaid N35,000 palliative</a></li><li style="margin-bottom:5px;"><a href="trump-urges-federal-probes-using-cold-war-era-law-that-outlawed-c-2873.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #2873. Trump urges federal probes using Cold War-era law that outlawed Communist Party</a></li><li style="margin-bottom:5px;"><a href="s-koreas-chip-boom-to-continue-in-2027-4-pct-gdp-growth-depends-o-2910.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #2910. S. Korea&#x27;s chip boom to continue in 2027; 4 pct GDP growth depends on global AI investments: bank chiefs</a></li><li style="margin-bottom:5px;"><a href="california-supreme-court-rejects-gavin-newsoms-bid-to-spare-death-1672.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #1672. California Supreme Court rejects Gavin Newsom’s bid to spare death row inmates</a></li><li style="margin-bottom:5px;"><a href="2027-dont-trade-your-votes-for-money-pantami-warns-gombe-voters-2821.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #2821. 2027: Don’t trade your votes for money, Pantami warns Gombe voters</a></li><li style="margin-bottom:5px;"><a href="woman-accused-of-defrauding-man-of-11m-over-six-years-2613.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #2613. Woman accused of defrauding man of $1.1m over six years</a></li><li style="margin-bottom:5px;"><a href="the-rolls-royce-engine-fix-that-saves-airlines-450000-per-aircraf-3783.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #3783. The Rolls-Royce Engine Fix That Saves Airlines $450,000 Per Aircraft Every Year</a></li><li style="margin-bottom:5px;"><a href="recasting-i-love-lucy-75-years-later-all-5-main-characters-2461.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #2461. Recasting I Love Lucy 75 Years Later: All 5 Main Characters</a></li></ul>
+    </div>
+    
+        <footer class="article-footer">
+            <span>&copy; Global News Desk</span>
+            <span style="display:flex; gap:14px; flex-wrap:wrap;">
+                <a href="../index.html">Home</a>
+                <a href="../about.html">About</a>
+                <a href="../editorial-policy.html">Editorial Policy</a>
+                <a href="../sitemap.html">Sitemap</a>
+                <a href="../feed.xml">RSS</a>
+            </span>
+        </footer>
+    </main>
+    <script>
+        function togglePageTheme() {
+            document.body.classList.toggle('dark-mode');
+            const isDark = document.body.classList.contains('dark-mode');
+            localStorage.setItem('themeMode', isDark ? 'dark' : 'light');
+            const b = document.getElementById('themeToggleBtn');
+            if (b) b.innerText = isDark ? 'Light' : 'Dark';
+        }
+        (function() {
+            const saved = localStorage.getItem('themeMode');
+            const prefersDark = saved === 'dark' || saved === 'oled' || (!saved && new Date().getHours() >= 18);
+            if (prefersDark) document.body.classList.add('dark-mode');
+            const b = document.getElementById('themeToggleBtn');
+            if (b) b.innerText = prefersDark ? 'Light' : 'Dark';
+        })();
+    </script>
+</body>
+</html>

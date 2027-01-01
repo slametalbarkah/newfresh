@@ -1,0 +1,599 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="content-language" content="en">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Asahi Linux Progress Report: Linux 7.4</title>
+    <meta name="description" content="Happy holidays everyone! Linux 7.4 has finally released, and with it another progress report. We continued to post patches to the kernel mailing lists this">
+    <meta name="keywords" content="asahi, linux, progress">
+    <link rel="canonical" href="https://slametalbarkah.github.io/newfresh/artikel/asahi-linux-progress-report-linux-74-3932.html">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,500;6..72,600;6..72,700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <meta property="og:locale" content="en_US">
+    <meta property="og:title" content="Asahi Linux Progress Report: Linux 7.4">
+    <meta property="og:description" content="Happy holidays everyone! Linux 7.4 has finally released, and with it another progress report. We continued to post patches to the kernel mailing lists this">
+    <meta property="og:image" content="https://asahilinux.org/img/AsahiLinux_logomark_256px.png">
+    <meta property="og:url" content="https://slametalbarkah.github.io/newfresh/artikel/asahi-linux-progress-report-linux-74-3932.html">
+    <meta property="og:type" content="article">
+    <meta property="og:updated_time" content="2027-01-01T10:45:37+07:00">
+    <meta name="pubdate" content="2026-12-27T16:33:17+07:00">
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "NewsArticle", "headline": "Asahi Linux Progress Report: Linux 7.4", "image": ["https://asahilinux.org/img/AsahiLinux_logomark_256px.png"], "datePublished": "2026-12-27T16:33:17+07:00", "dateModified": "2027-01-01T10:45:37+07:00", "inLanguage": "en", "author": {"@type": "Person", "name": "Global News Desk Editor"}, "publisher": {"@type": "NewsMediaOrganization", "name": "Global News Desk", "logo": {"@type": "ImageObject", "url": "https://slametalbarkah.github.io/newfresh/favicon.ico"}}, "mainEntityOfPage": {"@type": "WebPage", "@id": "https://slametalbarkah.github.io/newfresh/artikel/asahi-linux-progress-report-linux-74-3932.html"}}</script>
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://slametalbarkah.github.io/newfresh/"}, {"@type": "ListItem", "position": 2, "name": "General", "item": "https://slametalbarkah.github.io/newfresh/category-general.html"}, {"@type": "ListItem", "position": 3, "name": "Asahi Linux Progress Report: Linux 7.4", "item": "https://slametalbarkah.github.io/newfresh/artikel/asahi-linux-progress-report-linux-74-3932.html"}]}</script>
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is the main update regarding Asahi Linux Progress Report: Linux 7.4?", "acceptedAnswer": {"@type": "Answer", "text": "Happy holidays everyone! Linux 7.4 has finally released, and with it another progress\nreport."}}, {"@type": "Question", "name": "What are the key details about Asahi Linux Progress Report: Linux 7.4?", "acceptedAnswer": {"@type": "Answer", "text": "We continued to post patches to the kernel mailing lists this cycle, with some exciting\nchanges coming down the pipe. Yureka submitted initial DeviceTrees for M5 family devices,\nwhich are enough to boot to penguins in a framebuffer. Michael Reeves has also\nsubmitted CPU operating point information f"}}]}</script>
+    <meta property="article:section" content="General">
+    <meta property="article:published_time" content="2026-12-27T16:33:17+07:00">
+    <meta property="article:modified_time" content="2027-01-01T10:45:37+07:00">
+    <style>
+        :root {
+            --primary: #c2410c;
+            --primary-dark: #9a3412;
+            --accent-soft: rgba(194, 65, 12, 0.08);
+            --secondary: #0f766e;
+            --bg-color: #faf9f6;
+            --card-bg: #ffffff;
+            --surface-alt: #f5f5f4;
+            --text-main: #18181b;
+            --text-muted: #57534e;
+            --border: #e7e5e4;
+            --badge-bg: #fff7ed;
+            --badge-text: #9a3412;
+        }
+        body.dark-mode {
+            --bg-color: #111110;
+            --card-bg: #1c1b19;
+            --surface-alt: #262522;
+            --text-main: #f5f5f4;
+            --text-muted: #a8a29e;
+            --border: #2e2c29;
+            --badge-bg: rgba(194, 65, 12, 0.18);
+            --badge-text: #fdba74;
+            --accent-soft: rgba(194, 65, 12, 0.14);
+        }
+        * { box-sizing: border-box; }
+        body {
+            font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            margin: 0;
+            padding: 0;
+            line-height: 1.8;
+            transition: background-color 0.25s, color 0.25s;
+        }
+        .site-strip {
+            position: sticky;
+            top: 0;
+            z-index: 40;
+            background: rgba(250, 249, 246, 0.88);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid var(--border);
+            padding: 12px 24px;
+        }
+        body.dark-mode .site-strip {
+            background: rgba(17, 17, 16, 0.88);
+        }
+        .site-strip-inner {
+            max-width: 820px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+        .brand-mark {
+            font-family: 'Newsreader', Georgia, serif;
+            font-weight: 700;
+            font-size: 19px;
+            letter-spacing: -0.02em;
+            color: var(--text-main);
+            text-decoration: none;
+        }
+        .brand-mark span { color: var(--primary); }
+        .article-wrapper {
+            max-width: 780px;
+            margin: 32px auto 60px auto;
+            background: var(--card-bg);
+            padding: 44px 48px;
+            border-radius: 16px;
+            border: 1px solid var(--border);
+        }
+        .breadcrumb-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-bottom: 18px;
+        }
+        .back-link {
+            text-decoration: none;
+            color: var(--text-muted);
+            font-weight: 600;
+            font-size: 13px;
+            transition: color 0.15s;
+        }
+        .back-link:hover { color: var(--primary); }
+        .cat-badge {
+            background: var(--badge-bg);
+            color: var(--badge-text);
+            font-size: 11px;
+            font-weight: 700;
+            padding: 4px 10px;
+            border-radius: 999px;
+            text-decoration: none;
+            text-transform: uppercase;
+            letter-spacing: 0.06em;
+        }
+        .sent-badge {
+            background: var(--surface-alt);
+            color: var(--text-muted);
+            border: 1px solid var(--border);
+            font-size: 11px;
+            font-weight: 600;
+            padding: 3px 10px;
+            border-radius: 999px;
+        }
+        h1 {
+            font-family: 'Newsreader', Georgia, serif;
+            font-size: clamp(28px, 4vw, 40px);
+            font-weight: 700;
+            line-height: 1.18;
+            letter-spacing: -0.02em;
+            margin: 6px 0 18px 0;
+            color: var(--text-main);
+        }
+        .meta-line {
+            font-size: 13px;
+            color: var(--text-muted);
+            padding: 12px 0;
+            border-top: 1px solid var(--border);
+            border-bottom: 1px solid var(--border);
+            margin-bottom: 20px;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px 16px;
+            align-items: center;
+        }
+        .share-row {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+            margin-bottom: 24px;
+        }
+        .share-chip {
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            padding: 6px 13px;
+            border-radius: 999px;
+            font-size: 12px;
+            font-weight: 600;
+            text-decoration: none;
+            border: 1px solid var(--border);
+            background: var(--surface-alt);
+            color: var(--text-main);
+            cursor: pointer;
+            transition: all 0.15s;
+        }
+        .share-chip:hover { border-color: var(--primary); color: var(--primary); }
+        .share-chip.wa { background: #ecfdf5; border-color: #a7f3d0; color: #047857; }
+        body.dark-mode .share-chip.wa { background: rgba(16, 185, 129, 0.15); border-color: rgba(16, 185, 129, 0.3); color: #6ee7b7; }
+        .article-body {
+            font-size: 16.5px;
+            line-height: 1.85;
+            color: var(--text-main);
+        }
+        .article-body p { margin: 0 0 1.25em 0; }
+        .article-body h2, .article-body h3 {
+            font-family: 'Newsreader', Georgia, serif;
+            letter-spacing: -0.01em;
+            margin-top: 1.6em;
+        }
+        .article-body img {
+            border-radius: 12px !important;
+            border: 1px solid var(--border);
+        }
+        .related-card:hover {
+            border-color: var(--primary) !important;
+            transform: translateY(-2px);
+        }
+        .ctrl-btn {
+            background: var(--surface-alt);
+            color: var(--text-main);
+            border: 1px solid var(--border);
+            padding: 6px 12px;
+            border-radius: 999px;
+            cursor: pointer;
+            font-size: 12px;
+            font-weight: 600;
+            transition: border-color 0.15s;
+        }
+        .ctrl-btn:hover { border-color: var(--primary); }
+        .article-footer {
+            margin-top: 36px;
+            padding-top: 20px;
+            border-top: 1px solid var(--border);
+            font-size: 12.5px;
+            color: var(--text-muted);
+            display: flex;
+            flex-wrap: wrap;
+            gap: 14px;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .article-footer a { color: var(--text-muted); text-decoration: none; font-weight: 500; }
+        .article-footer a:hover { color: var(--primary); }
+        @media (max-width: 680px) {
+            .article-wrapper { margin: 0; border-radius: 0; border-left: 0; border-right: 0; padding: 24px 18px; }
+            .site-strip { padding: 10px 16px; }
+        }
+    </style>
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+    <meta name="referrer" content="strict-origin-when-cross-origin">
+    <meta http-equiv="X-Content-Type-Options" content="nosniff">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Asahi Linux Progress Report: Linux 7.4">
+    <meta name="twitter:description" content="Happy holidays everyone! Linux 7.4 has finally released, and with it another progress report. We continued to post patches to the kernel mailing lists this">
+    <meta name="twitter:image" content="https://asahilinux.org/img/AsahiLinux_logomark_256px.png">
+</head>
+<body>
+    <header class="site-strip">
+        <div class="site-strip-inner">
+            <a href="../index.html" class="brand-mark">Global<span>Desk</span>.</a>
+            <div style="display:flex; gap:8px; align-items:center;">
+                <a href="../category-general.html" class="cat-badge">General</a>
+                <button class="ctrl-btn" id="themeToggleBtn" onclick="togglePageTheme()">Theme</button>
+            </div>
+        </div>
+    </header>
+    <main class="article-wrapper">
+        <div class="breadcrumb-row">
+            <a href="../index.html" class="back-link">&larr; Back to Edition</a>
+            <span class="sent-badge">⚖️ Neutral</span>
+        </div>
+        <h1>Asahi Linux Progress Report: Linux 7.4</h1>
+        <div class="meta-line">
+            <span>By <strong>Asahilinux</strong></span>
+            <span><time datetime="2026-12-27T16:33:17+07:00">27 Dec 2026, 16:33 (4 days ago)</time></span>
+            <span>13 min read</span>
+            <span>2693 words</span>
+            <span>📚 Deep Dive</span>
+            <span>🟡 Moderate</span>
+        </div>
+        <div class="share-row">
+            <a href="https://api.whatsapp.com/send?text=Asahi Linux Progress Report: Linux 7.4%20https://slametalbarkah.github.io/newfresh/artikel/asahi-linux-progress-report-linux-74-3932.html" target="_blank" rel="noopener" class="share-chip wa">WhatsApp</a>
+            <a href="https://twitter.com/intent/tweet?text=Asahi Linux Progress Report: Linux 7.4&url=https://slametalbarkah.github.io/newfresh/artikel/asahi-linux-progress-report-linux-74-3932.html" target="_blank" rel="noopener" class="share-chip">Share on X</a>
+            <button class="share-chip" onclick="navigator.clipboard.writeText(window.location.href).then(() => { this.innerText='Copied'; setTimeout(() => this.innerText='Copy Link', 1800); })">Copy Link</button>
+        </div>
+        
+        <div class="tldr-box" style="background: var(--accent-soft, rgba(194, 65, 12, 0.07)); border: 1px solid var(--border, #e7e5e4); border-left: 4px solid var(--primary, #c2410c); padding: 18px 22px; border-radius: 12px; margin: 24px 0;">
+            <div style="font-weight: 700; margin-bottom: 10px; color: var(--primary, #c2410c); font-size: 12px; text-transform: uppercase; letter-spacing: 0.09em;">Key Takeaways</div>
+            <ul style="margin: 0; padding-left: 18px; font-size: 14.5px; line-height: 1.7; color: var(--text-main, #18181b);"><li style='margin-bottom:6px;'>Linux 7.4 has finally released, and with it another progress
+report.</li><li style='margin-bottom:6px;'>We continued to post patches to the kernel mailing lists this cycle, with some exciting
+changes coming down the pipe.</li><li style='margin-bottom:6px;'>Industry observers note that work also continues on getting substantial-ticket items upstream.</li></ul>
+        </div>
+        
+        
+        <div class="quick-jump-bar" style="display:flex; flex-wrap:wrap; align-items:center; gap:10px; margin:16px 0 22px 0; padding:10px 16px; background:var(--surface-alt, #f5f5f4); border:1px solid var(--border, #e7e5e4); border-radius:999px; font-size:12.5px;">
+            <strong style="color:var(--text-muted, #57534e); text-transform:uppercase; letter-spacing:0.06em; font-size:11px;">Jump to</strong>
+            <a href="#sec-start-3932"  style="color:var(--primary, #c2410c); text-decoration:none; font-weight:600;">01 Overview</a>
+            <span style="color:var(--border, #d6d3d1);">/</span>
+            <a href="#sec-mid-3932"  style="color:var(--primary, #c2410c); text-decoration:none; font-weight:600;">02 Key Details</a>
+            <span style="color:var(--border, #d6d3d1);">/</span>
+            <a href="#sec-end-3932"  style="color:var(--primary, #c2410c); text-decoration:none; font-weight:600;">03 Closing</a>
+        </div>
+        
+<div style="text-align:center; margin-bottom:20px;"><img decoding="async" alt="Asahi Linux Progress Report: Linux 7.4" loading="lazy" src="https://asahilinux.org/img/AsahiLinux_logomark_256px.png" style="max-width:100%; height:auto; border-radius:8px;"/></div>
+<div style="text-align:center; margin:20px 0;">
+<script type="text/javascript">
+        atOptions = {
+            'key' : 'f9e40eb3b3cd05f1038aac7b36b33ad2',
+            'format' : 'iframe',
+            'height' : 90,
+            'width' : 728,
+            'params' : {}
+        };
+    </script>
+<script src="https://upholdbrilliancerecast.com/f9e40eb3b3cd05f1038aac7b36b33ad2/invoke.js" type="text/javascript"></script>
+</div>
+<div class="article-body" style="line-height: 1.8;">
+<p id="sec-start-3932">Happy holidays everyone! Linux 7.4 has finally released, and with it another progress
+report.</p>
+<p>We continued to post patches to the kernel mailing lists this cycle, with some exciting
+changes coming down the pipe. Yureka submitted initial DeviceTrees for M5 family devices,
+which are enough to boot to penguins in a framebuffer. Michael Reeves has also
+submitted CPU operating point information for M3 family SoCs, which is vital for
+Energy-Aware Scheduling and CPU frequency control.</p>
+<p>Industry observers note that work also continues on getting substantial-ticket items upstream. Discussions around the AVD driver,
+macaudio driver, and USB support for M3 devices are ongoing on the mailing list, so stay
+tuned!</p>
+<p>In a recent development, apple makes use of multiple models of speaker amplifier chip. Most machines have a variant
+of the Texas Instruments TAS2764, however the M1 MacBook Air and 13" M1 MacBook Pro (the
+one with the touchbar) use a variant of TI’s TAS2770. The headset jack on all machines
+use yet another set of chips, this time two different variants of Cirrus Logic’s CS42L42.</p>
+<p>When we first enabled speaker support on M1 and M2 machines, we had locked down the hardware
+sample rate to 48 kHz to mirror macOS’s behaviour. While this worked well, it resulted
+in a lot of unnecessary resampling when playing back audio at other sample rates. This
+resampling adds a small amount of delay to the processing graph, which is something that
+we already have enough of.</p>
+<p>To remedy this situation, we recently enabled playback support for sample rates up to
+96 kHz on the speakers, and up to 192 kHz on the headset jack. This worked perfectly
+for most of our supported machines and reduced CPU use in most situations while
+also improving audio quality and latency! We were very happy with the outcome, until
+we started receiving reports of speakersafetyd crashes on the M1 MacBook Air and M1
+MacBook Pro….</p>
+<p>There did not seem to be any rhyme or reason to these crashes, other than each one
+having the same failure mode: speakersafetyd would complain about corrupted voltage
+and current sensing data coming back from one or more codec(s). After some investigation
+and more reports, it was found that this was only happening when playing back audio
+at 96 kHz.</p>
+<p>According to recent reports, I2S has two main clocks, the bit clock (BCLK) and frame clock (FCLK). BCLK
+is the actual data rate, while FCLK pulses for each fresh word of data. In normal
+operation, BCLK is latched on the falling edge of the clock, and data is sampled
+from the following rising edge. This relationship can be inverted in some circumstances,
+and data is expected to be received on the falling edge of the clock. Naturally, it
+follows that any transmitted data should do the opposite; transmit on the falling edge
+in normal operation and on the rising edge when BCLK is inverted.</p>
+<p>According to recent reports, on reset, both TAS2764 and TAS2770 configure themselves to transmit and receive
+I2S data on the falling and rising edges of BCLK respectively, assuming
+a “normal” BCLK polarity. While working on speakersafetyd, we noticed that the TAS2764
+driver did not properly configure these settings when BCLK is inverted, and patched it. We did not do the same for TAS2770, which correctly set the receiving edge but left
+the transmit edge at its default value. This resulted in both receive and transmit
+happening on the same clock edge on platforms with an inverted BCLK. Platforms such
+as ours.</p>
+<p>At lower sample rates, this seems to have just worked by coincidence. Once we enabled
+96 kHz playback however, things fell apart; the voltage and current sense transmit frames
+ended up filled with 1s, causing speakersafetyd to panic and crash. A patch to properly
+configure the transmit clock edge on TAS2770 has been merged upstream for Linux 7.4,
+and has been shipping in our downstream kernel since version 7.3.7!</p>
+<p>Video processing pipelines are complicated, especially in the embedded world. Many of
+the jobs required to turn a stream of bits into a video watchable by human eyes are highly
+specialised and require dedicated hardware to do efficiently. We have spoken at length about
+AVD1, and our efforts to bring you hardware-accelerated
+video decoding in Asahi Linux. AVD is only part of the story though; it is only
+concerned with taking a compressed video bitstream and unpacking it into a raw (or Apple
+Interchange) framebuffer. It does not care about the video’s colour space, transfer
+function, dimensions, or any other property we may consider notable to the video’s
+watchability. For example, we may pass AVD an AV1 bitstream encoding a video that is
+720x576 pixels, using 8-bit semiplanar YCbCr 4:2:0 (also known as NV12), with video-range
+colours in the BT.601 colour space. When it decodes this, AVD simply gives us back
+a framebuffer with those exact same properties. It cannot do anything else.</p>
+<p>Sources indicate that this is 2026. No one is plugging their expensive Mac into a 720x576 video-range
+display with BT.601 colours. Or maybe you are, and you’re using your Mac solely
+to emulate retro consoles on a PAL CRT, in which case you can stop reading here ;).</p>
+<p>Sources indicate that let’s assume you’re not doing that though, and you’re trying to play this video
+on a modern 1440p monitor. That’s 2560x1440 pixels, likely using 10-bit full-range
+RGB with no chroma subsampling, and—if you have HDR enabled—the BT.2020 colourspace
+and PQ2 transfer function. If we were to try and display AVD’s output without
+modification on such a display, it would be a tiny square of washed out, ugly
+pixels in the middle of the screen. To make sure the decoded video plays back
+properly, we need to do a few things:.</p>
+<p>Industry observers note that DCP can do some of this work itself. It is capable of limited framebuffer scaling,
+as well as colour space, pixel format and transfer function conversion. This is great
+if we are directly scanning out AVD’s framebuffer on to a DCP plane, however direct
+scanout is not viable in all circumstances; any sort of content occluding the
+video (a cursor, media player HUD, drop shadow of another window, etc.) will disable
+direct scanout and fall back to software compositing. We need another
+way to bend the video framebuffer to our will. Falling back on the GPU to do this
+is at least guaranteed to work, however this very quickly erases the power savings
+enabled by using AVD in the first place. Apple also thought about this, and so gave
+us yet another toy to play with: MSR.</p>
+<p>We aren’t quite sure what MSR stands for, however given its job we think it might
+be Media Scaler (and) Rotator. It is an AVD-adjacent hardware block responsible for
+scaling, rotation, and various conversions including colour space and transfer
+function.</p>
+<p>Chaining disparate hardware blocks and video processing stages together into
+a decoding pipeline is extremely common, and both V4L2 and VAAPI include support
+for this arrangement. Based on reverse engineering work done by R, Sofus has written
+an MSR driver for V4L2 and wired up support for it into our VAAPI wrapper, using
+the VAAPI Video Processing Pipeline API. This allows VAAPI-aware applications to
+discover and make use of MSR when constructing decoding pipelines, offloading work
+that may have been destined for the GPU on to more efficient fixed-function
+hardware.</p>
+<p>Recent findings suggest that apple’s trackpad is actually quite a complex bit of hardware. It is a forcepad/pressurepad,
+a type of trackpad with no “traditional” moving parts or buttons. All it can
+do is track your contact with its surface and measure the amount of force you’re
+applying to it.</p>
+<p>Sources indicate that since the trackpad itself does not provide any physical feedback to your inputs,
+it needs another way to provide haptics. Every Apple trackpad integrates the
+Taptic Engine, a force feedback device first developed for the iPhone to replace
+its vibration motors and enable finer-grained haptics in response to various events.</p>
+<p>The Taptic Engine is essentially a tiny spring-loaded weight pushed around a box
+by electromagnetic induction. It is therefore capable of extremely precise and
+fast movement. For example, by carefully timing the Taptic
+Engine’s vibrations, wavefronts can be made to constructively interfere at any
+given point on the surface of the trackpad, which is why every click feels like
+it comes from directly under your finger. It is also possible to fine-tune the
+timbre of the haptics too, making clicks “sound” different depending on the
+circumstance. macOS also leverages the Taptic Engine for all sorts of cool
+force feedback tricks; when scrubbing through a video in QuickTime or Final
+Cut Pro for example, the trackpad will vibrate, simulating the detents of a physical
+rotary encoder!</p>
+<p id="sec-mid-3932">Apple’s trackpads also support Force Touch, a feature originating on the iPhone
+that differentiates between a “normal” and a “deep” click, where the behaviour
+for each can be configured.</p>
+<p>Industry observers note that all of this functionality is primarily controlled by a blob of firmware running
+on an STM32 microcontroller inside the trackpad unit itself. The firmware is
+responsible for initialising the trackpad with defaults for things like click
+strength and palm rejection. macOS then reconfigures the trackpad
+with its own settings, some of which can be fine-tuned by the user in the Settings app. On Asahi Linux however, we decided to simply rely on the defaults. Reverse engineering
+the configuration protocol was not high on the priority list at the time, and
+the defaults seemed to us to be good enough. Our people thought different.</p>
+<p>Palm rejection specifically was apparently so bad for some folks that a community fix started
+doing the rounds, tricking libinput into thinking the trackpad was smaller than
+it really is. Luckily for us, Yicong Hui felt
+strongly enough about the problem to look into it and try solving it the correct
+way.</p>
+<p>Enabled by its complex blob of firmware, the trackpad reports some rather detailed
+information in each HID event. It tracks each “contact” with the surface of the
+trackpad, and is able to discern whether it is being contacted by your thumb,
+a fingertip, or your palm. It also has a state machine for each contact event,
+tracking from the first detected touch through to the contact being lifted
+off the trackpad’s surface. Each HID report emitted by the trackpad contains
+both of these data points. Yicong wired up these data points in the hid-magicmouse
+driver (which we share with the Magic Trackpad and x86 Macs), and set it up to
+both report palm contact to libinput and filter out click events that are
+not in one of the “deliberate click” states. This has vastly
+improved palm rejection by default on all trackpads, and is shipping now!</p>
+<p>It has been revealed that but Yicong didn’t stop there. The Taptic Engine itself is configured via
+HID requests, which can be sent to it over the same interface that the
+trackpad sends its own HID reports. Yicong built a HID driver for the
+Taptic Engine, allowing it to be initialised properly and configured
+similar to how macOS does. Once libinput gains proper support for these
+types of trackpads, users will be able to configure not only the pressure
+and timbre of click events, but also whether or not to register deep clicks
+and what to do with them, effectively bringing Force Touch to Linux!</p>
+<p>Recent findings suggest that if you’ve used qemu-system to emulate an embedded system on a desktop
+before, you’ll know what a joyless, awful experience it can be. Because QEMU
+must simulate the entire system in software, it can be excruciatingly slow,
+and you are limited to the basic hardware components that can be emulated for
+the given platform.</p>
+<p>Sources indicate that before VT-x and AMD-V were introduced around 2006, all VMs were like this4. Hardware-assisted virtualisation and paravirtualisation both make the modern
+fast, stable and extensible VM experience we are accustomed to possible. For
+this to work however, the hardware platform needs to expose that support and
+hypervisors need to be able to make use of it.</p>
+<p>On x86 platforms, this is not too difficult. There are for all intents and
+purposes only two vendors implementing two sets of hardware and virtualisation
+extensions. There are significantly more than two ARM SoC vendors though….</p>
+<p>Thankfully, most of what is required to support host-accelerated virtualisation
+is architecturally mandated by the ARM spec itself, meaning that application
+cores advertising accelerated virtualisation support must conform to the specification. This theoretically gives hypervisor developers one implementation to target,
+making this much easier on them. Most vendors play ball, and most simply use
+Arm’s IP anyway, whether that be their application cores, their interrupt
+controller, or both. Most that is except for Apple, which of course uses neither….</p>
+<p>For KVM (the Linux kernel’s hypervisor) to work properly on ARM platforms,
+it expects SoCs to conform to Arm’s specification. This means that the interrupt
+controller must support certain features, as must the host application cores. Apple implements almost everything that is required, however their SoCs do not
+use Arm’s interrupt controller, nor do they use Arm’s Performance Monitoring
+Unit (PMU) in their application cores. When a guest queries its virtualised
+interrupt controller for SError Interrupt Support (SEIS), it will receive
+an answer in the affirmative. Apple’s interrupt controller does not do
+SEIS however, and so guest VMs explode. Similarly, Apple’s application cores
+pretend to support Arm’s PMUv3 specification when asked, however they do
+not and hypervisors will not trap a guest’s virtualised PMUv3 register accesses
+properly.</p>
+<p>In a recent development, luckily, the Linux kernel allows us to work around these problems by expressing
+them as errata, similar to how silicon bugs are dealt with. All supported Apple SoCs
+exhibit this behaviour, and as such the kernel already has workarounds in place for
+the M1 and M2 series to enable virtualisation. Michael Reeves has
+kindly submitted patches upstream to add M3 series support to these workarounds,
+enabling the use of hardware-accelerated VMs on all devices with an M3 series
+SoC! We are also shipping these patches in our downstream kernel, so VMs should
+Just Work there too.</p>
+<p>According to recent reports, being the holiday season, it is of course almost time for another Chaos Communication
+Congress! This year’s should be pretty interesting, given the… uhh, eventful…
+few months most of the world has had in regards to cybersecurity and communications
+technologies.</p>
+<p>Asahi will be once again represented, this time in two capacities! Lukas Radermacher,
+a PhD student who has been working with Sven, will be presenting a talk
+on SPTM and how we managed to work our way around it as an obstacle to reverse
+engineering M4 and newer hardware. Be sure to check it out!</p>
+<p>It has been revealed that in addition to Lukas’s talk, we will also be hosting an Assembly. Sven, Janne,
+Yureka and Alyssa Milburn will all be in attendance, so be sure to stop by and
+say hello if you’re around.</p>
+<p>2026 has been hectic. We have finally seen the fruits of our upstreaming
+efforts start to pay off, which enabled us to turn our attention back on hardware
+enablement. Some highlights from this year include:.</p>
+<p>We’ve got even more planned for next year, so stay tuned for updates! Of
+course, nothing we do would be remotely possible without our generous
+supporters on both OpenCollective and
+GitHub Sponsors. For the past two
+years, they have helped us keep the lights on and procure the (very expensive)
+hardware required to do our work. We sincerely thank each and every one of you
+both past and present, and hope we can continue to count on your support in
+2027 and beyond!</p>
+<p>Perceptual Quantiser, the de-facto standard transfer function for HDR displays and content ↩︎.</p>
+<p>Analogue video using the BT.601 colourspace had no defined transfer function, however
+BT.1886 was standardised alongside BT.709 to be the digital-native equivalent of
+standard definition analogue video playing back on a CRT, and is used when playing
+back digitised BT.601 content. BT.1886 is also sometimes referred to as gamma 2.4. ↩︎.</p>
+<p id="sec-end-3932">Industry observers note that yes yes, System/370 and VM/CMS and LPAR. Big Iron doesn’t count. ↩︎.</p>
+<div style="margin:20px 0;padding:14px 18px;background:var(--accent-soft,rgba(194,65,12,0.07));border-left:3px solid var(--primary,#c2410c);border-radius:10px;font-size:14px;"><strong style="color:var(--primary,#c2410c);text-transform:uppercase;font-size:11px;letter-spacing:0.08em;">Read also</strong><ul style="margin:6px 0 0 0;padding-left:18px;"><li><a href="industry-news-kubernetes-v138-reporting-node-drain-progress-3479.html" style="color:var(--primary,#2563eb);font-weight:600;text-decoration:none;">Industry News: Kubernetes v1.38: Reporting Node Drain Progress</a></li><li><a href="mit-at-cop31-progress-beyond-the-negotiating-table-2121.html" style="color:var(--primary,#2563eb);font-weight:600;text-decoration:none;">MIT at COP31: Progress beyond the negotiating table</a></li></ul></div>
+<p style="margin-top: 25px;">
+<a href="https://asahilinux.org/2026/12/progress-report-7-4/" rel="nofollow noopener" style="color: #0d6efd; text-decoration: none; font-weight: bold;" target="_blank">
+                        → Read original article
+                    </a>
+</p>
+</div>
+<div style="text-align:center; margin:20px 0;">
+<script type="text/javascript">
+        atOptions = {
+            'key' : 'f9e40eb3b3cd05f1038aac7b36b33ad2',
+            'format' : 'iframe',
+            'height' : 90,
+            'width' : 728,
+            'params' : {}
+        };
+    </script>
+<script src="https://upholdbrilliancerecast.com/f9e40eb3b3cd05f1038aac7b36b33ad2/invoke.js" type="text/javascript"></script>
+</div>
+
+        
+    <nav aria-label="Article navigation" style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;margin-top:28px;padding:16px 18px;background:var(--surface-alt,#f5f5f4);border:1px solid var(--border,#e7e5e4);border-radius:12px;font-size:13px;">
+        <div><a href="fia-pleased-with-one-aspect-of-f1s-2026-regulations-we-do-get-thi-2436.html" style="color:var(--primary,#2563eb);text-decoration:none;font-weight:600;">&larr; Newer: #2436. FIA pleased with one aspect of F1&#x27;s 2026 regulations: &quot;</a></div>
+        <div><a href="breaking-the-force-is-strong-in-his-family-hollywood-maestro-john-2737.html" style="color:var(--primary,#2563eb);text-decoration:none;font-weight:600;">Older: #2737. Breaking: The Force is strong in his family: Hollywood  &rarr;</a></div>
+    </nav>
+    
+        
+    <div style="margin-top: 32px; padding-top: 22px; border-top: 1px solid var(--border, #e7e5e4);">
+        <h3 style="font-family:'Newsreader', Georgia, serif; font-size: 20px; margin: 0 0 14px 0; color: var(--text-main, #18181b);">Continue Reading</h3>
+        <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(220px, 1fr)); gap:12px;">
+        <a href="covid-19-could-reverse-decades-of-progress-toward-eliminating-pre-4073.html" class="related-card" style="display:block; box-sizing:border-box; text-align:left; text-decoration:none; background:var(--surface-alt, #f5f5f4); border:1px solid var(--border, #e7e5e4); padding:14px 16px; border-radius:10px; color:var(--text-main, #18181b); font-size:14px; font-weight:600; line-height:1.45; transition:0.2s;">
+            <span style="display:block; font-size:11px; color:var(--primary, #c2410c); text-transform:uppercase; letter-spacing:0.06em; margin-bottom:4px;">Story #4073</span>
+            COVID-19 could reverse decades of progress toward eliminating preventable child deaths, agencies warn
+        </a>
+        
+        <a href="melissa-wen-weird-colors-fixed-hdr-on-the-linux-desktop-with-amd-4007.html" class="related-card" style="display:block; box-sizing:border-box; text-align:left; text-decoration:none; background:var(--surface-alt, #f5f5f4); border:1px solid var(--border, #e7e5e4); padding:14px 16px; border-radius:10px; color:var(--text-main, #18181b); font-size:14px; font-weight:600; line-height:1.45; transition:0.2s;">
+            <span style="display:block; font-size:11px; color:var(--primary, #c2410c); text-transform:uppercase; letter-spacing:0.06em; margin-bottom:4px;">Story #4007</span>
+            Melissa Wen: Weird colors, fixed: HDR on the Linux desktop with AMD
+        </a>
+        
+        <a href="tech-report-progress-on-fearless-simd-since-v10-3970.html" class="related-card" style="display:block; box-sizing:border-box; text-align:left; text-decoration:none; background:var(--surface-alt, #f5f5f4); border:1px solid var(--border, #e7e5e4); padding:14px 16px; border-radius:10px; color:var(--text-main, #18181b); font-size:14px; font-weight:600; line-height:1.45; transition:0.2s;">
+            <span style="display:block; font-size:11px; color:var(--primary, #c2410c); text-transform:uppercase; letter-spacing:0.06em; margin-bottom:4px;">Story #3970</span>
+            Tech Report: Progress on Fearless SIMD since v1.0
+        </a>
+        
+        <a href="tech-report-concurrency-in-the-linux-ip-stack-using-rss-and-ip-fr-3969.html" class="related-card" style="display:block; box-sizing:border-box; text-align:left; text-decoration:none; background:var(--surface-alt, #f5f5f4); border:1px solid var(--border, #e7e5e4); padding:14px 16px; border-radius:10px; color:var(--text-main, #18181b); font-size:14px; font-weight:600; line-height:1.45; transition:0.2s;">
+            <span style="display:block; font-size:11px; color:var(--primary, #c2410c); text-transform:uppercase; letter-spacing:0.06em; margin-bottom:4px;">Story #3969</span>
+            Tech Report: Concurrency in the Linux IP stack using RSS and IP fragmentation
+        </a>
+        </div>
+    </div>
+    
+        
+    <div style="margin-top:24px;padding:18px 20px;background:var(--surface-alt,#f5f5f4);border:1px solid var(--border,#e7e5e4);border-radius:12px;font-size:13.5px;">
+        <div style="font-family:'Newsreader',Georgia,serif;font-weight:700;font-size:18px;margin-bottom:10px;color:var(--text-main,#18181b);">Latest From the Desk</div>
+        <ul style="margin:0;padding-left:18px;line-height:1.8;"><li style="margin-bottom:5px;"><a href="2026-among-harshest-years-for-al-aqsa-mosque-all-of-palestine-mos-1291.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #1291. 2026 among harshest years for Al-Aqsa Mosque, all of Palestine: Mosque preacher</a></li><li style="margin-bottom:5px;"><a href="industry-news-video-fireworks-light-up-abuja-city-gate-as-residen-2806.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #2806. Industry News: VIDEO: Fireworks light up Abuja City Gate as residents usher in 2027</a></li><li style="margin-bottom:5px;"><a href="cbn-projects-n2118tn-fresh-borrowing-in-2027-2801.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #2801. CBN projects N21.18tn fresh borrowing in 2027</a></li><li style="margin-bottom:5px;"><a href="tech-report-how-toyotas-solid-state-battery-roadmap-aims-to-deliv-2321.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #2321. Tech Report: How Toyota’s Solid-State Battery Roadmap Aims To Deliver 745 Miles Of Range And 10-Minute Charging</a></li><li style="margin-bottom:5px;"><a href="military-retirees-threaten-protest-over-unpaid-n35000-palliative-2811.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #2811. Military retirees threaten protest over unpaid N35,000 palliative</a></li><li style="margin-bottom:5px;"><a href="trump-urges-federal-probes-using-cold-war-era-law-that-outlawed-c-2873.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #2873. Trump urges federal probes using Cold War-era law that outlawed Communist Party</a></li><li style="margin-bottom:5px;"><a href="s-koreas-chip-boom-to-continue-in-2027-4-pct-gdp-growth-depends-o-2910.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #2910. S. Korea&#x27;s chip boom to continue in 2027; 4 pct GDP growth depends on global AI investments: bank chiefs</a></li><li style="margin-bottom:5px;"><a href="california-supreme-court-rejects-gavin-newsoms-bid-to-spare-death-1672.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #1672. California Supreme Court rejects Gavin Newsom’s bid to spare death row inmates</a></li><li style="margin-bottom:5px;"><a href="2027-dont-trade-your-votes-for-money-pantami-warns-gombe-voters-2821.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #2821. 2027: Don’t trade your votes for money, Pantami warns Gombe voters</a></li><li style="margin-bottom:5px;"><a href="woman-accused-of-defrauding-man-of-11m-over-six-years-2613.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #2613. Woman accused of defrauding man of $1.1m over six years</a></li><li style="margin-bottom:5px;"><a href="the-rolls-royce-engine-fix-that-saves-airlines-450000-per-aircraf-3783.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #3783. The Rolls-Royce Engine Fix That Saves Airlines $450,000 Per Aircraft Every Year</a></li><li style="margin-bottom:5px;"><a href="recasting-i-love-lucy-75-years-later-all-5-main-characters-2461.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #2461. Recasting I Love Lucy 75 Years Later: All 5 Main Characters</a></li></ul>
+    </div>
+    
+        <footer class="article-footer">
+            <span>&copy; Global News Desk</span>
+            <span style="display:flex; gap:14px; flex-wrap:wrap;">
+                <a href="../index.html">Home</a>
+                <a href="../about.html">About</a>
+                <a href="../editorial-policy.html">Editorial Policy</a>
+                <a href="../sitemap.html">Sitemap</a>
+                <a href="../feed.xml">RSS</a>
+            </span>
+        </footer>
+    </main>
+    <script>
+        function togglePageTheme() {
+            document.body.classList.toggle('dark-mode');
+            const isDark = document.body.classList.contains('dark-mode');
+            localStorage.setItem('themeMode', isDark ? 'dark' : 'light');
+            const b = document.getElementById('themeToggleBtn');
+            if (b) b.innerText = isDark ? 'Light' : 'Dark';
+        }
+        (function() {
+            const saved = localStorage.getItem('themeMode');
+            const prefersDark = saved === 'dark' || saved === 'oled' || (!saved && new Date().getHours() >= 18);
+            if (prefersDark) document.body.classList.add('dark-mode');
+            const b = document.getElementById('themeToggleBtn');
+            if (b) b.innerText = prefersDark ? 'Light' : 'Dark';
+        })();
+    </script>
+</body>
+</html>

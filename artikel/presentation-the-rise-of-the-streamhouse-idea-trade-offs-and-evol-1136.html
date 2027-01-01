@@ -1,0 +1,455 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="content-language" content="en">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Presentation: The Rise of the Streamhouse: Idea, Trade-Offs, and Evolution</title>
+    <meta name="description" content="InfoQ Homepage Presentations The Rise of the Streamhouse: Idea, Trade-Offs, and Evolution. It has been revealed that giannis Polyzos and Anton Borisov expl">
+    <meta name="keywords" content="presentation, rise, streamhouse, idea, trade, offs">
+    <link rel="canonical" href="https://slametalbarkah.github.io/newfresh/artikel/presentation-the-rise-of-the-streamhouse-idea-trade-offs-and-evol-1136.html">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,500;6..72,600;6..72,700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <meta property="og:locale" content="en_US">
+    <meta property="og:title" content="Presentation: The Rise of the Streamhouse: Idea, Trade-Offs, and Evolution">
+    <meta property="og:description" content="InfoQ Homepage Presentations The Rise of the Streamhouse: Idea, Trade-Offs, and Evolution. It has been revealed that giannis Polyzos and Anton Borisov expl">
+    <meta property="og:image" content="https://res.infoq.com/presentations/apache-fluss-streamhouse-streaming-lakehouse/en/card_header_image/twitterCard-1795610225564.jpg">
+    <meta property="og:url" content="https://slametalbarkah.github.io/newfresh/artikel/presentation-the-rise-of-the-streamhouse-idea-trade-offs-and-evol-1136.html">
+    <meta property="og:type" content="article">
+    <meta property="og:updated_time" content="2027-01-01T09:55:39+07:00">
+    <meta name="pubdate" content="2026-12-30T18:00:00+07:00">
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "NewsArticle", "headline": "Presentation: The Rise of the Streamhouse: Idea, Trade-Offs, and Evolution", "image": ["https://res.infoq.com/presentations/apache-fluss-streamhouse-streaming-lakehouse/en/card_header_image/twitterCard-1795610225564.jpg"], "datePublished": "2026-12-30T18:00:00+07:00", "dateModified": "2027-01-01T09:55:39+07:00", "inLanguage": "en", "author": {"@type": "Person", "name": "Global News Desk Editor"}, "publisher": {"@type": "NewsMediaOrganization", "name": "Global News Desk", "logo": {"@type": "ImageObject", "url": "https://slametalbarkah.github.io/newfresh/favicon.ico"}}, "mainEntityOfPage": {"@type": "WebPage", "@id": "https://slametalbarkah.github.io/newfresh/artikel/presentation-the-rise-of-the-streamhouse-idea-trade-offs-and-evol-1136.html"}}</script>
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://slametalbarkah.github.io/newfresh/"}, {"@type": "ListItem", "position": 2, "name": "Business & Policy", "item": "https://slametalbarkah.github.io/newfresh/category-business-policy.html"}, {"@type": "ListItem", "position": 3, "name": "Presentation: The Rise of the Streamhouse: Idea, Trade-Offs, and Evolution", "item": "https://slametalbarkah.github.io/newfresh/artikel/presentation-the-rise-of-the-streamhouse-idea-trade-offs-and-evol-1136.html"}]}</script>
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is the main update regarding Presentation: The Rise of the Streamhouse: Idea, Trade-Offs, and Evolution?", "acceptedAnswer": {"@type": "Answer", "text": "InfoQ Homepage\nPresentations\nThe Rise of the Streamhouse: Idea, Trade-Offs, and Evolution."}}, {"@type": "Question", "name": "What are the key details about Presentation: The Rise of the Streamhouse: Idea, Trade-Offs, and Evolution?", "acceptedAnswer": {"@type": "Answer", "text": "It has been revealed that giannis Polyzos and Anton Borisov explore Apache Fluss, an open-source streaming storage engine designed for the Streamhouse architecture. They explain how modeling streams as queryable tables backed by Apache Arrow, RocksDB, and zero-copy lakehouse tiering simplifies state"}}]}</script>
+    <meta property="article:section" content="Business &amp; Policy">
+    <meta property="article:published_time" content="2026-12-30T18:00:00+07:00">
+    <meta property="article:modified_time" content="2027-01-01T09:55:39+07:00">
+    <style>
+        :root {
+            --primary: #c2410c;
+            --primary-dark: #9a3412;
+            --accent-soft: rgba(194, 65, 12, 0.08);
+            --secondary: #0f766e;
+            --bg-color: #faf9f6;
+            --card-bg: #ffffff;
+            --surface-alt: #f5f5f4;
+            --text-main: #18181b;
+            --text-muted: #57534e;
+            --border: #e7e5e4;
+            --badge-bg: #fff7ed;
+            --badge-text: #9a3412;
+        }
+        body.dark-mode {
+            --bg-color: #111110;
+            --card-bg: #1c1b19;
+            --surface-alt: #262522;
+            --text-main: #f5f5f4;
+            --text-muted: #a8a29e;
+            --border: #2e2c29;
+            --badge-bg: rgba(194, 65, 12, 0.18);
+            --badge-text: #fdba74;
+            --accent-soft: rgba(194, 65, 12, 0.14);
+        }
+        * { box-sizing: border-box; }
+        body {
+            font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            margin: 0;
+            padding: 0;
+            line-height: 1.8;
+            transition: background-color 0.25s, color 0.25s;
+        }
+        .site-strip {
+            position: sticky;
+            top: 0;
+            z-index: 40;
+            background: rgba(250, 249, 246, 0.88);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid var(--border);
+            padding: 12px 24px;
+        }
+        body.dark-mode .site-strip {
+            background: rgba(17, 17, 16, 0.88);
+        }
+        .site-strip-inner {
+            max-width: 820px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+        .brand-mark {
+            font-family: 'Newsreader', Georgia, serif;
+            font-weight: 700;
+            font-size: 19px;
+            letter-spacing: -0.02em;
+            color: var(--text-main);
+            text-decoration: none;
+        }
+        .brand-mark span { color: var(--primary); }
+        .article-wrapper {
+            max-width: 780px;
+            margin: 32px auto 60px auto;
+            background: var(--card-bg);
+            padding: 44px 48px;
+            border-radius: 16px;
+            border: 1px solid var(--border);
+        }
+        .breadcrumb-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-bottom: 18px;
+        }
+        .back-link {
+            text-decoration: none;
+            color: var(--text-muted);
+            font-weight: 600;
+            font-size: 13px;
+            transition: color 0.15s;
+        }
+        .back-link:hover { color: var(--primary); }
+        .cat-badge {
+            background: var(--badge-bg);
+            color: var(--badge-text);
+            font-size: 11px;
+            font-weight: 700;
+            padding: 4px 10px;
+            border-radius: 999px;
+            text-decoration: none;
+            text-transform: uppercase;
+            letter-spacing: 0.06em;
+        }
+        .sent-badge {
+            background: var(--surface-alt);
+            color: var(--text-muted);
+            border: 1px solid var(--border);
+            font-size: 11px;
+            font-weight: 600;
+            padding: 3px 10px;
+            border-radius: 999px;
+        }
+        h1 {
+            font-family: 'Newsreader', Georgia, serif;
+            font-size: clamp(28px, 4vw, 40px);
+            font-weight: 700;
+            line-height: 1.18;
+            letter-spacing: -0.02em;
+            margin: 6px 0 18px 0;
+            color: var(--text-main);
+        }
+        .meta-line {
+            font-size: 13px;
+            color: var(--text-muted);
+            padding: 12px 0;
+            border-top: 1px solid var(--border);
+            border-bottom: 1px solid var(--border);
+            margin-bottom: 20px;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px 16px;
+            align-items: center;
+        }
+        .share-row {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+            margin-bottom: 24px;
+        }
+        .share-chip {
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            padding: 6px 13px;
+            border-radius: 999px;
+            font-size: 12px;
+            font-weight: 600;
+            text-decoration: none;
+            border: 1px solid var(--border);
+            background: var(--surface-alt);
+            color: var(--text-main);
+            cursor: pointer;
+            transition: all 0.15s;
+        }
+        .share-chip:hover { border-color: var(--primary); color: var(--primary); }
+        .share-chip.wa { background: #ecfdf5; border-color: #a7f3d0; color: #047857; }
+        body.dark-mode .share-chip.wa { background: rgba(16, 185, 129, 0.15); border-color: rgba(16, 185, 129, 0.3); color: #6ee7b7; }
+        .article-body {
+            font-size: 16.5px;
+            line-height: 1.85;
+            color: var(--text-main);
+        }
+        .article-body p { margin: 0 0 1.25em 0; }
+        .article-body h2, .article-body h3 {
+            font-family: 'Newsreader', Georgia, serif;
+            letter-spacing: -0.01em;
+            margin-top: 1.6em;
+        }
+        .article-body img {
+            border-radius: 12px !important;
+            border: 1px solid var(--border);
+        }
+        .related-card:hover {
+            border-color: var(--primary) !important;
+            transform: translateY(-2px);
+        }
+        .ctrl-btn {
+            background: var(--surface-alt);
+            color: var(--text-main);
+            border: 1px solid var(--border);
+            padding: 6px 12px;
+            border-radius: 999px;
+            cursor: pointer;
+            font-size: 12px;
+            font-weight: 600;
+            transition: border-color 0.15s;
+        }
+        .ctrl-btn:hover { border-color: var(--primary); }
+        .article-footer {
+            margin-top: 36px;
+            padding-top: 20px;
+            border-top: 1px solid var(--border);
+            font-size: 12.5px;
+            color: var(--text-muted);
+            display: flex;
+            flex-wrap: wrap;
+            gap: 14px;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .article-footer a { color: var(--text-muted); text-decoration: none; font-weight: 500; }
+        .article-footer a:hover { color: var(--primary); }
+        @media (max-width: 680px) {
+            .article-wrapper { margin: 0; border-radius: 0; border-left: 0; border-right: 0; padding: 24px 18px; }
+            .site-strip { padding: 10px 16px; }
+        }
+    </style>
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+    <meta name="referrer" content="strict-origin-when-cross-origin">
+    <meta http-equiv="X-Content-Type-Options" content="nosniff">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Presentation: The Rise of the Streamhouse: Idea, Trade-Offs, and Evolution">
+    <meta name="twitter:description" content="InfoQ Homepage Presentations The Rise of the Streamhouse: Idea, Trade-Offs, and Evolution. It has been revealed that giannis Polyzos and Anton Borisov expl">
+    <meta name="twitter:image" content="https://res.infoq.com/presentations/apache-fluss-streamhouse-streaming-lakehouse/en/card_header_image/twitterCard-1795610225564.jpg">
+</head>
+<body>
+    <header class="site-strip">
+        <div class="site-strip-inner">
+            <a href="../index.html" class="brand-mark">Global<span>Desk</span>.</a>
+            <div style="display:flex; gap:8px; align-items:center;">
+                <a href="../category-business-policy.html" class="cat-badge">Business & Policy</a>
+                <button class="ctrl-btn" id="themeToggleBtn" onclick="togglePageTheme()">Theme</button>
+            </div>
+        </div>
+    </header>
+    <main class="article-wrapper">
+        <div class="breadcrumb-row">
+            <a href="../index.html" class="back-link">&larr; Back to Edition</a>
+            <span class="sent-badge">📈 Bullish</span>
+        </div>
+        <h1>Presentation: The Rise of the Streamhouse: Idea, Trade-Offs, and Evolution</h1>
+        <div class="meta-line">
+            <span>By <strong>Infoq</strong></span>
+            <span><time datetime="2026-12-30T18:00:00+07:00">30 Dec 2026, 18:00 (1 day ago)</time></span>
+            <span>37 min read</span>
+            <span>7412 words</span>
+            <span>📚 Deep Dive</span>
+            <span>🟡 Moderate</span>
+        </div>
+        <div class="share-row">
+            <a href="https://api.whatsapp.com/send?text=Presentation: The Rise of the Streamhouse: Idea, Trade-Offs, and Evolution%20https://slametalbarkah.github.io/newfresh/artikel/presentation-the-rise-of-the-streamhouse-idea-trade-offs-and-evol-1136.html" target="_blank" rel="noopener" class="share-chip wa">WhatsApp</a>
+            <a href="https://twitter.com/intent/tweet?text=Presentation: The Rise of the Streamhouse: Idea, Trade-Offs, and Evolution&url=https://slametalbarkah.github.io/newfresh/artikel/presentation-the-rise-of-the-streamhouse-idea-trade-offs-and-evol-1136.html" target="_blank" rel="noopener" class="share-chip">Share on X</a>
+            <button class="share-chip" onclick="navigator.clipboard.writeText(window.location.href).then(() => { this.innerText='Copied'; setTimeout(() => this.innerText='Copy Link', 1800); })">Copy Link</button>
+        </div>
+        
+        <div class="tldr-box" style="background: var(--accent-soft, rgba(194, 65, 12, 0.07)); border: 1px solid var(--border, #e7e5e4); border-left: 4px solid var(--primary, #c2410c); padding: 18px 22px; border-radius: 12px; margin: 24px 0;">
+            <div style="font-weight: 700; margin-bottom: 10px; color: var(--primary, #c2410c); font-size: 12px; text-transform: uppercase; letter-spacing: 0.09em;">Key Takeaways</div>
+            <ul style="margin: 0; padding-left: 18px; font-size: 14.5px; line-height: 1.7; color: var(--text-main, #18181b);"><li style='margin-bottom:6px;'>InfoQ Homepage
+Presentations
+The Rise of the Streamhouse: Idea, Trade-Offs, and Evolution.</li><li style='margin-bottom:6px;'>It has been revealed that giannis Polyzos and Anton Borisov explore Apache Fluss, an open-source streaming storage engine designed for the Streamhouse architecture.</li><li style='margin-bottom:6px;'>According to recent reports, giannis Polyzos is a Principal Streaming Architect at Ververica and Apache Fluss PPMC member focused on Apache Flink and large-scale real-time infrastructure.</li></ul>
+        </div>
+        
+        
+        <div class="quick-jump-bar" style="display:flex; flex-wrap:wrap; align-items:center; gap:10px; margin:16px 0 22px 0; padding:10px 16px; background:var(--surface-alt, #f5f5f4); border:1px solid var(--border, #e7e5e4); border-radius:999px; font-size:12.5px;">
+            <strong style="color:var(--text-muted, #57534e); text-transform:uppercase; letter-spacing:0.06em; font-size:11px;">Jump to</strong>
+            <a href="#sec-start-1136"  style="color:var(--primary, #c2410c); text-decoration:none; font-weight:600;">01 Overview</a>
+            <span style="color:var(--border, #d6d3d1);">/</span>
+            <a href="#sec-mid-1136"  style="color:var(--primary, #c2410c); text-decoration:none; font-weight:600;">02 Key Details</a>
+            <span style="color:var(--border, #d6d3d1);">/</span>
+            <a href="#sec-end-1136"  style="color:var(--primary, #c2410c); text-decoration:none; font-weight:600;">03 Closing</a>
+        </div>
+        
+<div style="text-align:center; margin-bottom:20px;"><img decoding="async" alt="Presentation: The Rise of the Streamhouse: Idea, Trade-Offs, and Evolution" loading="lazy" src="https://res.infoq.com/presentations/apache-fluss-streamhouse-streaming-lakehouse/en/card_header_image/twitterCard-1795610225564.jpg" style="max-width:100%; height:auto; border-radius:8px;"/></div>
+<div style="text-align:center; margin:20px 0;">
+<script type="text/javascript">
+        atOptions = {
+            'key' : 'f9e40eb3b3cd05f1038aac7b36b33ad2',
+            'format' : 'iframe',
+            'height' : 90,
+            'width' : 728,
+            'params' : {}
+        };
+    </script>
+<script src="https://upholdbrilliancerecast.com/f9e40eb3b3cd05f1038aac7b36b33ad2/invoke.js" type="text/javascript"></script>
+</div>
+<div class="article-body" style="line-height: 1.8;">
+<p id="sec-start-1136">InfoQ Homepage
+Presentations
+The Rise of the Streamhouse: Idea, Trade-Offs, and Evolution.</p>
+<p>It has been revealed that giannis Polyzos and Anton Borisov explore Apache Fluss, an open-source streaming storage engine designed for the Streamhouse architecture. They explain how modeling streams as queryable tables backed by Apache Arrow, RocksDB, and zero-copy lakehouse tiering simplifies stateful Flink processing, cuts network costs via server-side pruning, and unifies real-time analytics and AI workloads.</p>
+<p>According to recent reports, giannis Polyzos is a Principal Streaming Architect at Ververica and Apache Fluss PPMC member focused on Apache Flink and large-scale real-time infrastructure. Anton Borisov is a Principal Data Architect at Fresha building customer-facing real-time analytics platforms, known for technical deep-dives on Flink, Fluss, Iceberg, and StarRocks that turn cutting-edge ideas into production systems.</p>
+<p>Software is changing the world. QCon London empowers software development by facilitating the spread of knowledge and innovation in the developer community. A practitioner-driven conference, QCon is designed for technical team leads, architects, engineering directors, and project managers who influence innovation in their teams.</p>
+<p>Presented by: Lee Faus - CEO and Founder at Atomic.dev.</p>
+<p>Recent findings suggest that giannis Polyzos: Who is ready for some streaming here? My name is Giannis. I work at Ververica as Principal Streaming Architect. I'm also an Apache Fluss PMC, which is also the main hero of this presentation here. We are here to share about our work and contributions in the stream and stream processing space.</p>
+<p>In a recent development, anton Borisov: I'm Anton. I'm Principal Data Architect at Fresha. I do a lot of things around data, databases, streaming, and also open source. I'm an Apache Fluss incubating contributor, specifically in Fluss Rust part.</p>
+<p>Industry observers note that giannis Polyzos: How many of you here have built streaming data platforms maybe with Kafka and Apache Flink? Is there any chance here anyone has heard about Apache Fluss before? We're going to start with a little bit of philosophy. I'm going to start with, everything is a stream. This is something that I have been following as a philosophy since the beginning of my career. What this means in practice is that everything around us is event simulations that happen and we need to react in real time. Like right now, I'm talking with you and interacting with you. However, in order to be able to extract and provide meaningful outcomes and responses, I need to take into account all of my historical context. This is how we also want to reason about our data systems, let's say, if we want to also deliver the next day of real-time intelligence.</p>
+<p>According to recent reports, the second part is how we like to differentiate this, because there is so much streaming versus batch, the way I like to reason about this, is that streaming is all about machine decisions and batch is all about human decisions. At the end of the day, it's not one versus the other. It's about both. It's like two sides of the same coin, and it's like yin and yang. With the technologies we have had until today, we are engineers, you can always do everything. The question is always about what complexity, cost, and engineering effort. At least for you that are already working with Kafka and Flink, I want you to try and rethink what you know, because we try to present here a different approach in architecture in terms of building modern data systems. For those of you that don't, maybe it can provide some solid foundations to evaluate more solutions if and when you go down that direction, because eventually it will come.</p>
+<p>We're going to start by going back to the core primitives. The core primitive is databases. In databases, as you can see on the right, we have the primary key table, the database table that reasons and keeps the latest state based on some particular key. However, when we interact with the database, the users do different kinds of operations. Everything gets recorded into a write-ahead log, basically keeps track of all the insert, update, and delete operations that take place. This is extremely important when you want, basically in case of failure, to reach the end state and be able to re-read this log and build the latest state. On the one hand, we have a really important primitive, which is the WAL. On the other side, we have the primary key table. The other thing is you can reason about tables, you can see how it evolves at different points in time.</p>
+<p>In a recent development, here +I stands for inserts, -U for patch before, like what was the record we tried to subtract, +U, the upcoming value that was added, and -D for deletes. This is what we call a changelog, it's similar to the write-ahead log, but it keeps track of all the updates. Then we go there to the table, which is the later stage. In Flink and other stream processors, everything is a table. For those of you also familiar with Flink, you know that Flink for a long time has been one of the first engines that tried to reason about stream and batch unification. As I stated, going back to the primitives, Kafka only took the write-ahead log, and Kafka was designed for streaming events, and it's amazing with that. However, it was never built for analytics and AI. This stage, when we are creating streaming data architectures, we might come into multiple limitations.</p>
+<p>This is a log-centric architecture. For those of you that are building streaming data platforms, this is what you're all familiar with, this is what I was familiar with, and this is also what I call the multiple system taxonomy. For every single problem you have, every single time you have to introduce a newly introduced specialized system. How it started, is we started ingesting events into Kafka, and we have the Kafka topics. Now because Kafka only transmits raw bytes and doesn't reason about schemas, we need to maintain an external schema registry. Then you attach some kind of stateful stream processor to do the stateful stream processing. However, as I remarked, because Kafka doesn't reason about keys, Flink, for example, needs to generate all these changelogs, which is basically every data state, and keep all these things into state. To make things worse, if you want to consume the same topic again and again, for multiple jobs to do the same processing, then you need to copy the same data again and again.</p>
+<p>It has been revealed that then you write the results back to Kafka, you consume the results again. If you want to enrich your data or feed it to some external consumers, you need to maintain an external key-value store and perform key-value lookups. Because Kafka is not queryable, you need to sync all the data into some kind of follow-up engine, like ClickHouse, StarRocks, or Pinot to run real-time queries on the data. This is the streaming and real-time aspect. The other world is the batch world, and this stage is popular to use open table formats like Apache Paimon, Hudi, Iceberg, data lake, to build data lakehouse on top of data lakes. Data lakes typically has this logical layering with the bronze, silver, and gold tables, where the bronze layer is about the raw data ingestion. Then you typically have some kind of silver layer where you clean and process your data, and finally the gold layer, which is about business aggregates.</p>
+<p>Now there, how things typically work, we have some Spark jobs that run typically to the hourly or daily interval and produce these other layers. Scheduled jobs that in most cases result into re-computing the same results again. If we take a step back and try and evaluate this architecture, we can see that first we have to maintain an external schema registry. We need to copy the data again and again to multiple places, like we have data on Kafka, we need to copy data on Flink state, we need to copy data onto some follow-up engine just to query the data. We need to copy the data again onto the data lakes. At the same time, we have high network data transfer costs, because even in reality, especially in many ML and AI use cases, you only need to operate on a certain subset of the columns, because Kafka only transmits bytes.</p>
+<p>Sources indicate that you always have to transmit the whole row, even for example if you need 10% of those columns. You need to maintain an excellent key-value store. You need to re-compute the same results again and again. As I said, for every single case, you need specialized systems. For example, here, if I wanted to perform and store vectors, I need to use another vector search database. At the same time, what about queries on real-time data? What about stream and batch communication? If you think about it, at the end of the day, Kafka topic has zero business value. It's just an intermediate pipe for just getting data from point A to point B, because as I said, this was what it was built for. If you also notice now here, and if you are into math, you can notice that every single system we are using, is modeling everything as a table. Kafka or message queues are the only systems that actually use the topic as a single abstraction. We also can't extract a common denominator to reason about these things.</p>
+<p>A few years back, we tried and took a bold approach compared to when everyone was building a Kafka-compatible API and just get another better Kafka. We stated, what if we started from scratch? What we want to have is all the properties from streaming that we have from Kafka, like an append-only order log, but make it actually queryable. We want it similar to databases to have a key-value store that can keep track of the latest state, but at the same time, being backed by a changelog, so we can keep track of all the changes that take place. This also solves another problem. Basically, if you're using something like Kafka as a message queue, and something like Redis or another key-value store to store the latest state, you often also result into scenarios of cache invalidation, where, for example, a change might be propagated to Kafka, but it hasn't been reflected because of backpressures or other concerns to the cache yet, so you also run into these cache invalidation scenarios.</p>
+<p>The third part is that we want to have the properties also in streaming that we get from database, so data lakehouse state like partitioning, have column pruning, partition pruning, be able to run predicate pushdowns, so we can always query all the data we need. We took all these things together, and the result of this is Apache Fluss. Apache Fluss has a logo, an otter, and this is why this presentation is so otter-heavy. Have you met Apache Fluss? Now you have. The idea with Fluss is we are modeling streams as tables, so we go from topics and partitions, which is the level of parallelism to Kafka, to actually tables and buckets. The bucket is the level of parallelism on Fluss. We also have optional partitioning, but compared to Kafka partitioning, it's like database partition, like you can partition by date or month, for example. Now, the append-only log is also based on Apache Arrow IPC streaming format, and this is what also gives Fluss, columnar streaming capabilities.</p>
+<p>It has been revealed that now the foundations. As I remarked, a massive part of our work is try to work towards unified batch and streaming architectures. Taking the lakehouse as a foundation, and open table formats like Iceberg, or every single other table format, what do we have here? We can think of it as the batch or cold layer, where we store data on object storage. It's shared storage, and this shared storage is actually accessible from multiple compute engines. Here you have open table formats as tables. Following this mental model, we can also, because we are modeling as tables on Fluss, we add a hot layer on top of the data lakehouse, because Fluss comes with a lakehouse native architecture, and we have tables on the hot layer, tables on the warm and cold layer. Again, following this mental model, the end result is a single table abstraction, what we like to call one table, one SQL query, and the only thing that changes is the data freshness of the table.</p>
+<p>According to recent reports, the whole data actually live on Fluss. It's the same logical entity, if you query it, you can get the combined results and the view of both. What changes is that after some time interval, the data gets offloaded with zero copy on the warm and cold layers. The other thing is that this approach also, and table formats also like Apache Paimon allow that, but for Iceberg users, for example, it also unlocks a pattern of data continuity. What the pattern of data continuity means is that now, change propagation just flows between the different layers. In scenarios like Iceberg, for example, it might have the greatest update capability, so you want lower data freshness. Data just flows and Fluss handles the update for Iceberg, and then everything gets offloaded as Iceberg tables.</p>
+<p>Sources indicate that we go from the previous architecture, the log-centric architecture, to something like this table-centric architecture, where you have, again, continuous data ingestion. You can use things like Flink CDC to perform change data capture and get data from operational databases. You can use API clients to just ingest data. There we have now two different kinds of tables, we have the log table that is backed by a log store, which is exactly like Kafka, but actually queryable. Then we have the primary key table, which has two kinds of stores, it has the key-value store that keeps the latest state, and it also has the log store that stores the changelog that we saw before. It has a tiering service built in, so all the tables with zero copy get offloaded from Fluss servers to object stores in open table formats directly. You can also query only the data you need, because now you're able to run things like predicate pushdowns, partitions, and column pruning, and minimize your network data transfer costs.</p>
+<p>This kind of architecture we call the Streamhouse. This is a lakehouse native architecture that combines both streaming and data lakehouse. By embracing the Streamhouse, the following benefits you can see, basically you're collapsing the multiple system taxonomy, so instead of having multiple specialized systems, you can leverage Fluss and open table formats to actually have a single system that you can do the streaming and messaging, you can provide a key-value store, and have a single place for all the queries. It has a streaming lakehouse architecture, and you have one single copy of your data, and all the metadata on table changes, for example, bucketing design or partitioning design gets propagated and reflected from the hot layer to the cold layer. For those of you that are actually doing stateful stream processing, a really big part here of the story is the compute-storage separation, and this is what is also attractive in many Flink users.</p>
+<p>It has been revealed that if you're not familiar with stateful stream processing, when you're actually running at scale, the longer your job runs, the more state it starts accumulating over time. At some point, the stream processors, instead of focusing on what it was meant for, and actually doing the processing, you start spending more and more time to actually manage states. What we try to do now with Fluss is we actually externalize the states, and instead of having the states live in isolation with the stream processor, like aggregation states, join states, even window states. Now the states can actually live on Fluss as shared states and accessible from different jobs. Because now the stream processor doesn't have to reason about states, it can only focus on what it was meant for, and this is stream processing, and because, again, it doesn't have to reason about that. When you need to recover your jobs or rescale your jobs, because it doesn't have to rebuild the already distributed states, it results in a really fast recovery.</p>
+<p>According to recent reports, the fourth part is what I already mentioned about partition pruning, column pruning, and predicate pushdown. I will touch in the feature store and context store in a bit. Finally, is the ecosystem openness. What we try to achieve, similar to Iceberg, is to have one open shared streaming storage that you can actually access from multiple compute engines. Right now, we have Flink, we have Spark support, the Trino work is in place, and also, the StarRocks work has also started, and there is also a DuckDB plugin, but we need to improve the ecosystem as well.</p>
+<p>In a recent development, of course, everyone needs an AI story. Fluss is no different. How it started is that when Fluss was open sourced, we were also not aware of all the possibilities or use cases ourselves. We started seeing lots of demand also in terms of using Fluss as a feature store. Then we are also in the exploratory phase, because we saw the primitives are there. How Fluss fits greatly there is that because it can act as a centralized repository, there are companies like Lunar Bank for example that try to leverage that, because it offers a row store, a columnar store, a vector store that also integrates with LanceDB. It has automatic schema evolution. A really big problem that companies try to solve with ML and feature stores is actually having a unified dataset and not having to use for example something like Redis for real-time features, or something like BigQuery or DynamoDB for more historical features, and they have this training/service skew glitch.</p>
+<p>According to recent reports, the other part is the multi-modal data ingestion, because it also supports vectors and the Lance as their format, you can ingest multi-modal data and it actually operates on those. Finally, thanks to the changelog tables, which is built on Fluss changelog, when you have models that need to take decisions and reach an end state, you can use the changelog tables for actually doing decision tracking and auditing. This means I can easily track and debug why a model reached a state and what actions actually were applied for the model to come to that state and take the decision it took.</p>
+<p>Anton Borisov: We all heard significant ideas and the gaps that Fluss tries to fill. That is right, but every great idea's philosophy needs some implementation details, and that's what we're about to dig in. Let's get back on the same page. We have two types of tables. Log table, which is append-only log, and KV table, which is also append-only log, but of a changelog that you can materialize into a durable index, which is RocksDB. What does it mean? It allows us to enforce stream/table duality. For example, I have a list of changelogs. This list of changelogs, it represents the streaming nature of Fluss key-value store. Then you have an optional materialization. Basically, you aggregate all these changelogs, and have some queryable store, which is a RocksDB table. Then it allows us to achieve stream/table duality exactly in one entity. This is how it looks in a nutshell.</p>
+<p>Industry observers note that you have putKV RPC call, then you need to generate a correct changelog. To generate a correct changelog, you need to use Prewrite Buffer. Once you know exactly the record that you wish to generate, you need to write it to the actual log and replicate this. Once this is replicated, you can say, now I can move high watermark and flush to the RocksDB. Then wire format is Arrow format, and you can optionally tier to a lakehouse. All good, as you have guessed from this slide. Contrary to the suffix, DB, RocksDB is not the source of truth. The source of truth is the log. It has some serious implications. Because for example, let's think, what happens if I need to generate a changelog for the record that is at the moment not being flushed into RocksDB? This is a problem, because I use RocksDB to actually know the last state of the record.</p>
+<p>To understand that, I already had this record, now I need to generate upgrade before changelog record and update after changelog record. Because it's not fully replicated and it's not flushed to RocksDB, we have a problem. This is exactly the space that Prewrite Buffer fills in this space. Prewrite Buffer is a simple data structure, actually two of them. You have a HashMap. You use HashMap when you want to know the exact last state of the record, for the key, for example, A. Then you have a Linked List. A Linked List is used when you wish to flush the prepared records to generate a newly introduced snapshot in RocksDB. You just follow the next pointers. If you need to truncate, if something went wrong, you just follow the path for the prev pointers. All good. Let's take a look at the actual write path. You have a key, A.</p>
+<p>You search into Prewrite Buffer the last state of the record. If you find this, that's ok. That's all that you need. If you don't find it, you go to RocksDB and fetch the last known state. Then you generate a changelog, because you know the last state. Then the source of truth for the next write is a Prewrite Buffer. Right now, you see that A currently has 42 values. Then you insert it into the log and you wait until this log has been replicated. Once it's replicated, you can move high watermark and say like, now I know that my log as a source of truth has actually moved and I have my data durable and consistent. Now I can flush it and materialize into RocksDB. This allows us to talk about three views. One view is speculative. It's Prewrite Buffer territory. It may be rollback, but it also helps throughput, because, think about it, I want to write at the maximum throughput, but if I don't know what is the correct consistent state of my data, I need to wait until the data is replicated.</p>
+<p>Recent findings suggest that then you're out of luck. If you use Prewrite Buffer, you can write into Prewrite Buffer and then find the last record that you need to generate changelog to. Then you have a durable state store. It's a confirmed log segment, just high watermark and replication, and materialized RocksDB, which is lookupable. You can use this view as a materialized index that your query engines of choice can work with.</p>
+<p>In a recent development, what happens during the recovery? You have a latest leader elected. What happens with the old leader? You need to drop key-value state. You need to truncate to high watermark, because high watermark represents the state where you are sure that the data is consistent and replicated across different replicas. Then, new leader. You already know high watermark, so you can literally recover from a RocksDB snapshot until this point. Then the data that is presently in flight for this replica because it was half replicated or whatever, we can just replay it into the Prewrite Buffer, and right now it's the source of truth, so all consistent. It allows us to use it as a base of a powerful design technique in Fluss, it's called Delta Join. It's related more to Flink, but yes, it's currently possible with Fluss. Let's take a look. Imagine that we have orders and, for example, payments, and we wish to do a stream-to-stream join between them.</p>
+<p>What is the problem of stream-to-stream join? It's a state because you need to first react to the changes, and it's a changelogs territory, and then you need to also promptly find a matching record on the other part of the stream join. We already talked that Fluss actually enforces this table/stream duality. We have changelog. We also have the support to actually find and look up some record by the key. We can just use it. That's the whole idea of Delta Join. That simple.</p>
+<p id="sec-mid-1136">In a recent development, let's return to this slide and take a look at Arrow. It's a very interesting decision. Arrow is not only about serialization. Arrow is also about memory layout, and this actually enables a set of different tradeoffs, because Arrow is a columnar format, and streaming is usually associated with row-based layout. The implications of this, so if you use Arrow, you can achieve very powerful techniques. For example, you can do server-side column pruning. You can do partition pruning as well. Then predicate pushdown looks a little bit different than you expect in a lot of other systems. I will focus on column pruning because it's very easy to prove a point with it. How does Fluss record batch look like? You have a wrapper, and it's a batch header. This batch header is used by Fluss as a coordinator to understand how to importantly write, how to filter the data, is this batch needed, how many records it does have, sequence of the batch.</p>
+<p>Then you have CDC side vector, actually 1 byte per row. It's our changelog. Then we have the actual Arrow IPC payload, so FlatBuffers metadata, and column buffers with validity and data. Then, let's talk about a very simple thing, CDC side vector. On the left side we have Debezium-like systems when we store a changelog mark alongside with the row data. Then on the right side we have how Fluss stores it. Fluss data doesn't store CDC data along with the rows. It's the actual CDC side vector. There are some really simple benefits. It's a cleaner schema. You don't need to transmit CDC side vector for append-only records. If you have append-only records, you don't pay additional storage and complexity. I invite you to think about this. For example, if you support predicate pushdown, what actually happens? For example, what if I want to filter out all the records with ID1 which are deleted?</p>
+<p>Maybe I want to do some cache invalidation for this. It's pretty easy, because I don't need to read the actual data, serialize, deserialize it. I can only consult my CDC vector. Then I can consult only one single column, which is the filter. Then, I don't need to decode the actual data. It's very simple, and it's all happening server-side. Let's try to trace what happens with a projectedField call, which is actually column pruning. I want to project columns 0 and 3. On the disk I have the usual layout. I have Fluss header, so CDC side vector, FlatBuffers, and a set of Arrow buffers. Then, what do I need to do? As I remarked, Arrow is a memory layout format as well. What I can do, I can say, ok, I know the exact location of the column 0 and the column 3. It means that I can build a fresh FlatBuffer metadata, and say, ok, this is my new FlatBuffer metadata, which only contains the data and pointers to the buffers 0 and 3.</p>
+<p>Industry observers note that then I assemble a response. I also need to change Fluss's wrapper header. Then I only send this as a response. What we are talking about is a very interesting distinction between, for example, Kafka. In Kafka, the payload is actually opaque bytes. I cannot do server-side pruning. Even if I have a substantial record in Kafka, I cannot say, ok, actually I need only a chunk of this data. I need to transmit it to the client, and then the client needs to filter this out. As you all know, network costs are the most heavy cost in data processing. What does Fluss actually allow us to do? Imagine if our data for column buffers is in page cache. It means that I can just use some file, syscall, and transmit this data directly to NIC with DMA. What does it mean exactly? It means that my data doesn't need to be copied from kernel to user space in order to be processed, modified, and whatever.</p>
+<p>I literally don't do any copying. I just directly send it through NIC. The only data that passes the boundary of the JVM to actually be copied to user space is the data that I need to construct newly introduced headers. That's only a handful of bytes. It allows us a very powerful pattern with not so much cost, zero cost.</p>
+<p>Then let's take a look at the last component, it's the Flink tiering service. Flink tiering service is an example of an external tiering service. As an example of another way to do tiering, it's an embedded tiering service, which is, for example, Kafka. I prepared a slide with some analysis, like a simplistic one, to differentiate between these two types of tiering. It can be all summarized but at the cost of additional orchestration, you have a better resource isolation in an external tiering, which is an example of Fluss. Let's take a look at what I'm talking about, like an additional orchestration required in this way of doing tiering. It's very simple. It's a Flink tiering job, so you generate splits per bucket. These splits per bucket read the data until some offsets. Then you send these offsets and data to a tiering committer. This is a parallelism one, so just to allow it to commit atomically.</p>
+<p>Also, we have this current sync, which is actually not very crucial, because it's just to satisfy interface for the Flink jobs. Then the actual protocol. Let's start from the PPS phase. What we're talking about. We read the data for the different buffers, then we received some offsets. We also have some offsets being stored in our coordinator. We need to merge these offsets to generate a new candidate commit that would signify that it's actually the data that I tiered to the lake of choice. I do exactly like this. I receive these new offsets from the Flink tiering job. I merge these offsets. I commit it into object storage of choice in JSON format. Then I try to do lakehouse snapshot with the data that I received. Also, I fill a metadata field, so offset property, where I just specify the path of the file that I generated in the previous state.</p>
+<p>Industry observers note that then I need to notify my coordinator so it updates metadata and it actually knows that, yes, I actually tiered this data up to this point. Everything is consistent. Then, orchestration. What happens if something goes wrong between this lake snapshot generation and notification of the coordinator? I have my data consistently committed to my lakehouse of choice, but my coordinator doesn't know it. Another round of tiering job would detect it in the check, in the first step, and say, I have an inconsistent data so my coordinator doesn't know that we have a new lake snapshot that was actually committed successfully. I need to run an additional empty loop until I notify the coordinator about the lake snapshot that we generated. This is the basis of another powerful feature, and it's called union read. If you have different tiers of data, and these different tiers of data have different offsets, so I can support powerful patterns where I read the data up to some offsets and then switch to the streaming read from real-time data from Fluss tables, not from lakehouse tables.</p>
+<p>In a recent development, I contribute heavily to Fluss Rust. I think that Fluss Rust SDK is the same for Fluss as Liberty-Kafka for Kafka. The part of the popularity of Apache Kafka is the rich ecosystem. If you want to do something successful, you need to learn from the best. We decided to use Rust to develop an SDK so that the clients can work natively with Arrow format without an additional copying. It's just very powerful. If you have an Arrow, which is, as I remarked, a memory layout choice as well, you obviously use the powerful language that allows you to do powerful manipulations with memory, so with Rust. We right now support Rust native client. We currently support C++ client, and also a Python client for data scientists, whatever. Then, you can think about it.</p>
+<p>You told us about an idea and philosophy about Fluss. What's the point? Is it something that you just get when you use Fluss? Not exactly, because I actually have a small case study that allows us to see how you can come to the sources of this architecture naturally when you develop and design a data platform. I work for Fresha. Fresha is a booking provider in the industry of beauty, wellness, and healthcare. We provide services for some of our partners. The people go to these partners to book their appointment. We need to support these rich dashboards, widgets. This is the scope of the problem. It's 600k bookings, 3,000 requests per second. The problem is these models are pretty complicated, so 20 to 30 joins and a lot of subqueries is not that uncommon. Also, we need to create data from different data sources. What did we have?</p>
+<p>Sources indicate that we had Postgres and we had also what I call BI-driven architecture. We just stream the data with Debezium in CDC to a Snowflake. Then we just run Debezium materialization every 20 minutes. Would it work for real-time dashboards that our clients want to see? No, of course not. We were forced to use Postgres. This is the problem in Datadog charts. If you take a look, so p99 and p99.9 is pretty high. The biggest problem with this is that at the bottom you can see timeouts. This timeout is actually 15 seconds. If the data is in Postgres buffercache, everything is fine. If the data is not in Postgres buffercache, you have a problem, because your query will time out and your client will need to reload the page. Then you will see the actual nice dashboards. We decided to come with a newly introduced architecture. It was a very simplistic one.</p>
+<p>Industry observers note that we have a compute plane with Flink Spark. We have a Lakehouse plane for historical data and for canonical data representation. We can support a different part. The interesting part in this is StarRocks. StarRocks is an analytical engine. Though this talk is not about StarRocks, we use StarRocks to model and provide a unified interface for our data. If you take a look at the data paths available with this architecture, you can literally see a lot of places where StarRocks appears. It allows us to think about different freshness tiers of data. It's a hot tier where we expect the data to be the most real-time as possible. Then we have deep history data, which is mostly immutable and stored in our lakehouse, and something in between, which is the most complicated part of all this, it's the warm data. We need to do various tricks to model this data, of course.</p>
+<p>It has been revealed that how do we model this? It turns out that StarRocks has pretty sophisticated federation capabilities. Which means we can say, ok, this is MySQL, and I reference my cold data in lakehouse format. This is hot data, which is stored in StarRocks native tables. Then we model the data. We apply a set of filters, and say, ok, then suddenly we have this. We define a view in DBT with a boundary of three months. We model the data like this. Then under the hood, it's just like this union. It's more complicated for warm data, because you need to operate on staging like tables, where you can relate changes that are not yet applied to cold layer, which is, for example, Iceberg Lakehouse. Yes, we solved the problem. This is how the thing looks. We saved a lot of money. We actually don't duplicate data, and we pay less money, because we store the data in data lake.</p>
+<p>There are some questions. We use DBT as the unification layer. All good, but it actually places a burden on engineers trying to unify and send all these RPC queries to get the data in the format that is suitable for them to do the queries, to analysts designing this modeling in DBT. There is another question. We use Flink jobs. Flink jobs, they are required to have state. This state, it's very hard to manage. I already put an example when I was talking about DeltaDroid. Yes, we want to somehow reuse this state, because our biggest table was present in every state for Flink, which is a problem. Can we do it with something better? We started looking into Fluss. That was our story with Fluss to begin with. Then we actually noticed that Fluss can be a much more generic solution to all of these problems. Because what we design is like Streamhouse analytical kind of pattern. What if we want to support other engines? What if we want to work with point queries? Then suddenly maybe the solution is Fluss. We are testing it right now and it's working fine so far.</p>
+<p>Industry observers note that streamhouse is an architectural pattern around stream and batch unification. Fluss is a tool specifically designed to fill the gap in the current niche for streaming lakehouse architectures. Then, Streamhouse emerges naturally when you try to get rid of ETL. You want to have a single unified interface around this, and when you wish to externalize the data to make it available for other query engines.</p>
+<p>Participant 1: How do you convert from a Kafka stream to a changelog? How does the key get configured?</p>
+<p>Giannis Polyzos: How do you configure a Kafka stream to a changelog? All these things are about correctness at scale. Kafka streams also have the KV tables of this stream/table duality between the library. I don't remember or think it even generates changelog. I don't think it does.</p>
+<p>It has been revealed that anton Borisov: We can generate changelogs with Fluss. You just need to read the Kafka stream, for example, with Flink. I think it's available. Then you can insert into your key-value tables with the mechanism that I described, and it should work.</p>
+<p>Participant 2: What's your story on geographical replication? What's your story on sampling where you only wanted one point for every five minutes or what have you? Imagine that you've got a stream of data every second and what have you, and sometimes there's data missing. Somebody indicates, I actually only want a data point every five minutes or so. Is that a thing that you do?</p>
+<p>It has been revealed that giannis Polyzos: Out of the box there is no such thing as a geo-replication solution. You have different approaches there. One could be to set up different clusters and have a Flink job just do the mirroring. The other thing is basically because Fluss only keeps the whole data on local disk, to set up different paths for your object storage, or even multi-cloud because we're working on a proposal of it to solve this glitch.</p>
+<p>Participant 2: What happens if you have more data than you actually want to retrieve?</p>
+<p>Giannis Polyzos: What happens if you have more data than you actually want to retrieve?</p>
+<p>Participant 2: Yes, so only 1 in 10.</p>
+<p>Sources indicate that giannis Polyzos: This is where it goes back to what we said before about running things like predicate pushdown, for example. Like you can select, you can run a query like you would do in a database and only retrieve the data you need. No more. Because you always have more data than you want to query.</p>
+<p>Industry observers note that anton Borisov: Technically, it also should be mentioned, so if you have more data than you wish to transmit, yes, there are two options. You can prune it server-side, which is column pruning. Then you can also prune this data, for example, with predicate pushdown. You can do some pruning on server-side. Basically, you say like, ok, I know the statistics for this column. If this batch doesn't contain any values that matches for this batch, I can skip this batch. It's like a way to optimize the data transfer. Then you receive this data on your client. On your client, you can additionally filter the data even more.</p>
+<p>According to recent reports, participant 3: All the things that you mentioned here in Fluss, it looks like there are a lot of things moving. There are too many things to orchestrate. I do wonder, how does it look? From the data engineering perspective, how much we need to orchestrate on all these streaming, where to register or not? Or Fluss actually offers this, not as a black box, but as a solution. When you start using Fluss, you can actually query and all the orchestration that is happening, finding the streams, the changelog, and writing to the key.</p>
+<p>Sources indicate that giannis Polyzos: All these things happen behind the scenes of Fluss directly. You don't need to worry about these things.</p>
+<p>Sources indicate that anton Borisov: Flink tiering job, you can totally take a look. The whole idea, I think, of the systems like Fluss is actually hide all the complexity and the need of additional ETLs, and just provide you a user-friendly interface that you can take a look. Yes, sometimes it doesn't work. We are working hard. It's still a young system. At the same time, the whole idea is to provide you an ability to work with different tiers of data without an additional orchestration and without an additional extra thought in this. Yes, you should monitor. For example, for an external tiering job, the whole idea is to have a better resource separation. If you have something being tiered heavily, it shouldn't affect your main Fluss cluster. That's the idea. All the other parts are done around this. Fluss also has a concept of remote segment steering. For example, you don't wish to replicate all the data, and then it's a question of how to recover this data if something happens with your cluster. This means that you wish to store on your actual nodes of Fluss the least amount of data. Once the segment is closed, you tier it remotely to S3. Then the actual amount of data that is in question is very low. There are a lot of different tradeoffs here.</p>
+<p>Recent findings suggest that participant 3: One tiny thing. You mentioned that you can tier it and offload it into S3.</p>
+<p>Industry observers note that participant 3: At the very beginning, you were showing the difference with Flink jobs. Does this mean that we can reutilize the state? One of the big pains on Flink actually gets gone with Fluss?</p>
+<p>It has been revealed that giannis Polyzos: Exactly. This is the idea. Because also Fluss started to gather the Flink umbrella, these were some of the initial use cases, although we hadn't realized the point of how many actual use cases Fluss could enable. This is what we found out over the last year. When you're working with Flink, I think the best streaming storage you can use right now, actually, there is no better streaming storage from Fluss, but there is also the reality that Kafka is everywhere.</p>
+<p>See more presentations with transcripts.</p>
+<p id="sec-end-1136">Recent findings suggest that microsoft Ignite 2026; Explore What's Next in AI and Software Engineering - Learn how to architect agentic systems, modernize cloud infrastructure, and tackle emerging engineering challenges. Get practical insights from Microsoft experts and industry leaders. Watch on demand.</p>
+<div style="margin:20px 0;padding:14px 18px;background:var(--accent-soft,rgba(194,65,12,0.07));border-left:3px solid var(--primary,#c2410c);border-radius:10px;font-size:14px;"><strong style="color:var(--primary,#c2410c);text-transform:uppercase;font-size:11px;letter-spacing:0.08em;">Read also</strong><ul style="margin:6px 0 0 0;padding-left:18px;"><li><a href="how-bitcoin-backed-loans-and-sba-loans-offer-small-businesses-dif-1138.html" style="color:var(--primary,#2563eb);font-weight:600;text-decoration:none;">How Bitcoin-Backed Loans and SBA Loans Offer Small Businesses Different Trade-Offs on Speed, Terms and Risk</a></li><li><a href="the-next-evolution-in-laptop-tech-starts-with-your-screen-1242.html" style="color:var(--primary,#2563eb);font-weight:600;text-decoration:none;">The Next Evolution in Laptop Tech Starts With Your Screen</a></li></ul></div>
+<p style="margin-top: 25px;">
+<a href="https://www.infoq.com/presentations/apache-fluss-streamhouse-streaming-lakehouse/" rel="nofollow noopener" style="color: #0d6efd; text-decoration: none; font-weight: bold;" target="_blank">
+                        → Read original article
+                    </a>
+</p>
+</div>
+<div style="text-align:center; margin:20px 0;">
+<script type="text/javascript">
+        atOptions = {
+            'key' : 'f9e40eb3b3cd05f1038aac7b36b33ad2',
+            'format' : 'iframe',
+            'height' : 90,
+            'width' : 728,
+            'params' : {}
+        };
+    </script>
+<script src="https://upholdbrilliancerecast.com/f9e40eb3b3cd05f1038aac7b36b33ad2/invoke.js" type="text/javascript"></script>
+</div>
+
+        
+    <nav aria-label="Article navigation" style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;margin-top:28px;padding:16px 18px;background:var(--surface-alt,#f5f5f4);border:1px solid var(--border,#e7e5e4);border-radius:12px;font-size:13px;">
+        <div><a href="from-hubble-to-roman-to-webb-2026-was-the-year-of-the-space-teles-1206.html" style="color:var(--primary,#2563eb);text-decoration:none;font-weight:600;">&larr; Newer: #1206. From Hubble to Roman to Webb, 2026 was the year of the </a></div>
+        <div><a href="the-year-that-maha-crashed-and-burned-958.html" style="color:var(--primary,#2563eb);text-decoration:none;font-weight:600;">Older: #958. The Year That MAHA Crashed and Burned &rarr;</a></div>
+    </nav>
+    
+        
+    <div style="margin-top: 32px; padding-top: 22px; border-top: 1px solid var(--border, #e7e5e4);">
+        <h3 style="font-family:'Newsreader', Georgia, serif; font-size: 20px; margin: 0 0 14px 0; color: var(--text-main, #18181b);">Continue Reading</h3>
+        <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(220px, 1fr)); gap:12px;">
+        <a href="how-bitcoin-backed-loans-and-sba-loans-offer-small-businesses-dif-1138.html" class="related-card" style="display:block; box-sizing:border-box; text-align:left; text-decoration:none; background:var(--surface-alt, #f5f5f4); border:1px solid var(--border, #e7e5e4); padding:14px 16px; border-radius:10px; color:var(--text-main, #18181b); font-size:14px; font-weight:600; line-height:1.45; transition:0.2s;">
+            <span style="display:block; font-size:11px; color:var(--primary, #c2410c); text-transform:uppercase; letter-spacing:0.06em; margin-bottom:4px;">Story #1138</span>
+            How Bitcoin-Backed Loans and SBA Loans Offer Small Businesses Different Trade-Offs on Speed, Terms and Risk
+        </a>
+        
+        <a href="china-backed-car-plant-could-expose-vietnam-to-us-and-eu-trade-re-4108.html" class="related-card" style="display:block; box-sizing:border-box; text-align:left; text-decoration:none; background:var(--surface-alt, #f5f5f4); border:1px solid var(--border, #e7e5e4); padding:14px 16px; border-radius:10px; color:var(--text-main, #18181b); font-size:14px; font-weight:600; line-height:1.45; transition:0.2s;">
+            <span style="display:block; font-size:11px; color:var(--primary, #c2410c); text-transform:uppercase; letter-spacing:0.06em; margin-bottom:4px;">Story #4108</span>
+            China-backed car plant could expose Vietnam to U.S. and EU trade restrictions
+        </a>
+        
+        <a href="latest-update-does-this-group-presentation-have-any-redundant-rel-3895.html" class="related-card" style="display:block; box-sizing:border-box; text-align:left; text-decoration:none; background:var(--surface-alt, #f5f5f4); border:1px solid var(--border, #e7e5e4); padding:14px 16px; border-radius:10px; color:var(--text-main, #18181b); font-size:14px; font-weight:600; line-height:1.45; transition:0.2s;">
+            <span style="display:block; font-size:11px; color:var(--primary, #c2410c); text-transform:uppercase; letter-spacing:0.06em; margin-bottom:4px;">Story #3895</span>
+            Latest Update: Does this group presentation have any redundant relators?
+        </a>
+        
+        <a href="ransomware-attacks-are-on-the-rise-3411.html" class="related-card" style="display:block; box-sizing:border-box; text-align:left; text-decoration:none; background:var(--surface-alt, #f5f5f4); border:1px solid var(--border, #e7e5e4); padding:14px 16px; border-radius:10px; color:var(--text-main, #18181b); font-size:14px; font-weight:600; line-height:1.45; transition:0.2s;">
+            <span style="display:block; font-size:11px; color:var(--primary, #c2410c); text-transform:uppercase; letter-spacing:0.06em; margin-bottom:4px;">Story #3411</span>
+            Ransomware Attacks are on the Rise
+        </a>
+        </div>
+    </div>
+    
+        
+    <div style="margin-top:24px;padding:18px 20px;background:var(--surface-alt,#f5f5f4);border:1px solid var(--border,#e7e5e4);border-radius:12px;font-size:13.5px;">
+        <div style="font-family:'Newsreader',Georgia,serif;font-weight:700;font-size:18px;margin-bottom:10px;color:var(--text-main,#18181b);">Latest From the Desk</div>
+        <ul style="margin:0;padding-left:18px;line-height:1.8;"><li style="margin-bottom:5px;"><a href="2026-among-harshest-years-for-al-aqsa-mosque-all-of-palestine-mos-1291.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #1291. 2026 among harshest years for Al-Aqsa Mosque, all of Palestine: Mosque preacher</a></li><li style="margin-bottom:5px;"><a href="industry-news-video-fireworks-light-up-abuja-city-gate-as-residen-2806.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #2806. Industry News: VIDEO: Fireworks light up Abuja City Gate as residents usher in 2027</a></li><li style="margin-bottom:5px;"><a href="cbn-projects-n2118tn-fresh-borrowing-in-2027-2801.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #2801. CBN projects N21.18tn fresh borrowing in 2027</a></li><li style="margin-bottom:5px;"><a href="tech-report-how-toyotas-solid-state-battery-roadmap-aims-to-deliv-2321.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #2321. Tech Report: How Toyota’s Solid-State Battery Roadmap Aims To Deliver 745 Miles Of Range And 10-Minute Charging</a></li><li style="margin-bottom:5px;"><a href="military-retirees-threaten-protest-over-unpaid-n35000-palliative-2811.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #2811. Military retirees threaten protest over unpaid N35,000 palliative</a></li><li style="margin-bottom:5px;"><a href="trump-urges-federal-probes-using-cold-war-era-law-that-outlawed-c-2873.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #2873. Trump urges federal probes using Cold War-era law that outlawed Communist Party</a></li><li style="margin-bottom:5px;"><a href="s-koreas-chip-boom-to-continue-in-2027-4-pct-gdp-growth-depends-o-2910.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #2910. S. Korea&#x27;s chip boom to continue in 2027; 4 pct GDP growth depends on global AI investments: bank chiefs</a></li><li style="margin-bottom:5px;"><a href="california-supreme-court-rejects-gavin-newsoms-bid-to-spare-death-1672.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #1672. California Supreme Court rejects Gavin Newsom’s bid to spare death row inmates</a></li><li style="margin-bottom:5px;"><a href="2027-dont-trade-your-votes-for-money-pantami-warns-gombe-voters-2821.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #2821. 2027: Don’t trade your votes for money, Pantami warns Gombe voters</a></li><li style="margin-bottom:5px;"><a href="woman-accused-of-defrauding-man-of-11m-over-six-years-2613.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #2613. Woman accused of defrauding man of $1.1m over six years</a></li><li style="margin-bottom:5px;"><a href="the-rolls-royce-engine-fix-that-saves-airlines-450000-per-aircraf-3783.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #3783. The Rolls-Royce Engine Fix That Saves Airlines $450,000 Per Aircraft Every Year</a></li><li style="margin-bottom:5px;"><a href="recasting-i-love-lucy-75-years-later-all-5-main-characters-2461.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #2461. Recasting I Love Lucy 75 Years Later: All 5 Main Characters</a></li></ul>
+    </div>
+    
+        <footer class="article-footer">
+            <span>&copy; Global News Desk</span>
+            <span style="display:flex; gap:14px; flex-wrap:wrap;">
+                <a href="../index.html">Home</a>
+                <a href="../about.html">About</a>
+                <a href="../editorial-policy.html">Editorial Policy</a>
+                <a href="../sitemap.html">Sitemap</a>
+                <a href="../feed.xml">RSS</a>
+            </span>
+        </footer>
+    </main>
+    <script>
+        function togglePageTheme() {
+            document.body.classList.toggle('dark-mode');
+            const isDark = document.body.classList.contains('dark-mode');
+            localStorage.setItem('themeMode', isDark ? 'dark' : 'light');
+            const b = document.getElementById('themeToggleBtn');
+            if (b) b.innerText = isDark ? 'Light' : 'Dark';
+        }
+        (function() {
+            const saved = localStorage.getItem('themeMode');
+            const prefersDark = saved === 'dark' || saved === 'oled' || (!saved && new Date().getHours() >= 18);
+            if (prefersDark) document.body.classList.add('dark-mode');
+            const b = document.getElementById('themeToggleBtn');
+            if (b) b.innerText = prefersDark ? 'Light' : 'Dark';
+        })();
+    </script>
+</body>
+</html>

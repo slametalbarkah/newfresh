@@ -1,0 +1,671 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="content-language" content="en">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>reLoaD: An open-source, modular and low-cost Framework for Centrifugal Microfluidic Platforms</title>
+    <meta name="description" content="Despite its potential to make Point-of-Care diagnostic testing widely accessible, centrifugal microfluidics has not been adopted as widely as anticipated. ">
+    <meta name="keywords" content="reload, open, source, modular, cost, framework">
+    <link rel="canonical" href="https://slametalbarkah.github.io/newfresh/artikel/reload-an-open-source-modular-and-low-cost-framework-for-centrifu-3822.html">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,500;6..72,600;6..72,700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <meta property="og:locale" content="en_US">
+    <meta property="og:title" content="reLoaD: An open-source, modular and low-cost Framework for Centrifugal Microfluidic Platforms">
+    <meta property="og:description" content="Despite its potential to make Point-of-Care diagnostic testing widely accessible, centrifugal microfluidics has not been adopted as widely as anticipated. ">
+    <meta property="og:image" content="https://media.springernature.com/m685/springer-static/image/art%3A10.1038%2Fs41598-026-80586-y/MediaObjects/41598_2026_80586_Fig1_HTML.png">
+    <meta property="og:url" content="https://slametalbarkah.github.io/newfresh/artikel/reload-an-open-source-modular-and-low-cost-framework-for-centrifu-3822.html">
+    <meta property="og:type" content="article">
+    <meta property="og:updated_time" content="2027-01-01T10:24:11+07:00">
+    <meta name="pubdate" content="2026-12-23T07:00:00+07:00">
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "NewsArticle", "headline": "reLoaD: An open-source, modular and low-cost Framework for Centrifugal Microfluidic Platforms", "image": ["https://media.springernature.com/m685/springer-static/image/art%3A10.1038%2Fs41598-026-80586-y/MediaObjects/41598_2026_80586_Fig1_HTML.png"], "datePublished": "2026-12-23T07:00:00+07:00", "dateModified": "2027-01-01T10:24:11+07:00", "inLanguage": "en", "author": {"@type": "Person", "name": "Global News Desk Editor"}, "publisher": {"@type": "NewsMediaOrganization", "name": "Global News Desk", "logo": {"@type": "ImageObject", "url": "https://slametalbarkah.github.io/newfresh/favicon.ico"}}, "mainEntityOfPage": {"@type": "WebPage", "@id": "https://slametalbarkah.github.io/newfresh/artikel/reload-an-open-source-modular-and-low-cost-framework-for-centrifu-3822.html"}}</script>
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://slametalbarkah.github.io/newfresh/"}, {"@type": "ListItem", "position": 2, "name": "General", "item": "https://slametalbarkah.github.io/newfresh/category-general.html"}, {"@type": "ListItem", "position": 3, "name": "reLoaD: An open-source, modular and low-cost Framework for Centrifugal Microfluidic Platforms", "item": "https://slametalbarkah.github.io/newfresh/artikel/reload-an-open-source-modular-and-low-cost-framework-for-centrifu-3822.html"}]}</script>
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is the main update regarding reLoaD: An open-source, modular and low-cost Framework for Centrifugal Microflui?", "acceptedAnswer": {"@type": "Answer", "text": "Despite its potential to make Point-of-Care diagnostic testing widely accessible, centrifugal microfluidics has not been adopted as widely as anticipated. While centrifugal microfluidics gains advantages from its fundamental feature, rotation, this also causes significant limitations. The processes "}}, {"@type": "Question", "name": "What are the key details about reLoaD: An open-source, modular and low-cost Framework for Centrifugal Microflui?", "acceptedAnswer": {"@type": "Answer", "text": "Unlike previous systems, the reLoaD framework is an integrated system which can operate ‘out of the box’ and so makes the field of centrifugal microfluidics more accessible. We demonstrate the reLoaD framework by showing its capability to perform rotationally actuated valving, integrate co-rotating "}}]}</script>
+    <meta property="article:section" content="General">
+    <meta property="article:published_time" content="2026-12-23T07:00:00+07:00">
+    <meta property="article:modified_time" content="2027-01-01T10:24:11+07:00">
+    <style>
+        :root {
+            --primary: #c2410c;
+            --primary-dark: #9a3412;
+            --accent-soft: rgba(194, 65, 12, 0.08);
+            --secondary: #0f766e;
+            --bg-color: #faf9f6;
+            --card-bg: #ffffff;
+            --surface-alt: #f5f5f4;
+            --text-main: #18181b;
+            --text-muted: #57534e;
+            --border: #e7e5e4;
+            --badge-bg: #fff7ed;
+            --badge-text: #9a3412;
+        }
+        body.dark-mode {
+            --bg-color: #111110;
+            --card-bg: #1c1b19;
+            --surface-alt: #262522;
+            --text-main: #f5f5f4;
+            --text-muted: #a8a29e;
+            --border: #2e2c29;
+            --badge-bg: rgba(194, 65, 12, 0.18);
+            --badge-text: #fdba74;
+            --accent-soft: rgba(194, 65, 12, 0.14);
+        }
+        * { box-sizing: border-box; }
+        body {
+            font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            margin: 0;
+            padding: 0;
+            line-height: 1.8;
+            transition: background-color 0.25s, color 0.25s;
+        }
+        .site-strip {
+            position: sticky;
+            top: 0;
+            z-index: 40;
+            background: rgba(250, 249, 246, 0.88);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid var(--border);
+            padding: 12px 24px;
+        }
+        body.dark-mode .site-strip {
+            background: rgba(17, 17, 16, 0.88);
+        }
+        .site-strip-inner {
+            max-width: 820px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+        .brand-mark {
+            font-family: 'Newsreader', Georgia, serif;
+            font-weight: 700;
+            font-size: 19px;
+            letter-spacing: -0.02em;
+            color: var(--text-main);
+            text-decoration: none;
+        }
+        .brand-mark span { color: var(--primary); }
+        .article-wrapper {
+            max-width: 780px;
+            margin: 32px auto 60px auto;
+            background: var(--card-bg);
+            padding: 44px 48px;
+            border-radius: 16px;
+            border: 1px solid var(--border);
+        }
+        .breadcrumb-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-bottom: 18px;
+        }
+        .back-link {
+            text-decoration: none;
+            color: var(--text-muted);
+            font-weight: 600;
+            font-size: 13px;
+            transition: color 0.15s;
+        }
+        .back-link:hover { color: var(--primary); }
+        .cat-badge {
+            background: var(--badge-bg);
+            color: var(--badge-text);
+            font-size: 11px;
+            font-weight: 700;
+            padding: 4px 10px;
+            border-radius: 999px;
+            text-decoration: none;
+            text-transform: uppercase;
+            letter-spacing: 0.06em;
+        }
+        .sent-badge {
+            background: var(--surface-alt);
+            color: var(--text-muted);
+            border: 1px solid var(--border);
+            font-size: 11px;
+            font-weight: 600;
+            padding: 3px 10px;
+            border-radius: 999px;
+        }
+        h1 {
+            font-family: 'Newsreader', Georgia, serif;
+            font-size: clamp(28px, 4vw, 40px);
+            font-weight: 700;
+            line-height: 1.18;
+            letter-spacing: -0.02em;
+            margin: 6px 0 18px 0;
+            color: var(--text-main);
+        }
+        .meta-line {
+            font-size: 13px;
+            color: var(--text-muted);
+            padding: 12px 0;
+            border-top: 1px solid var(--border);
+            border-bottom: 1px solid var(--border);
+            margin-bottom: 20px;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px 16px;
+            align-items: center;
+        }
+        .share-row {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+            margin-bottom: 24px;
+        }
+        .share-chip {
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            padding: 6px 13px;
+            border-radius: 999px;
+            font-size: 12px;
+            font-weight: 600;
+            text-decoration: none;
+            border: 1px solid var(--border);
+            background: var(--surface-alt);
+            color: var(--text-main);
+            cursor: pointer;
+            transition: all 0.15s;
+        }
+        .share-chip:hover { border-color: var(--primary); color: var(--primary); }
+        .share-chip.wa { background: #ecfdf5; border-color: #a7f3d0; color: #047857; }
+        body.dark-mode .share-chip.wa { background: rgba(16, 185, 129, 0.15); border-color: rgba(16, 185, 129, 0.3); color: #6ee7b7; }
+        .article-body {
+            font-size: 16.5px;
+            line-height: 1.85;
+            color: var(--text-main);
+        }
+        .article-body p { margin: 0 0 1.25em 0; }
+        .article-body h2, .article-body h3 {
+            font-family: 'Newsreader', Georgia, serif;
+            letter-spacing: -0.01em;
+            margin-top: 1.6em;
+        }
+        .article-body img {
+            border-radius: 12px !important;
+            border: 1px solid var(--border);
+        }
+        .related-card:hover {
+            border-color: var(--primary) !important;
+            transform: translateY(-2px);
+        }
+        .ctrl-btn {
+            background: var(--surface-alt);
+            color: var(--text-main);
+            border: 1px solid var(--border);
+            padding: 6px 12px;
+            border-radius: 999px;
+            cursor: pointer;
+            font-size: 12px;
+            font-weight: 600;
+            transition: border-color 0.15s;
+        }
+        .ctrl-btn:hover { border-color: var(--primary); }
+        .article-footer {
+            margin-top: 36px;
+            padding-top: 20px;
+            border-top: 1px solid var(--border);
+            font-size: 12.5px;
+            color: var(--text-muted);
+            display: flex;
+            flex-wrap: wrap;
+            gap: 14px;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .article-footer a { color: var(--text-muted); text-decoration: none; font-weight: 500; }
+        .article-footer a:hover { color: var(--primary); }
+        @media (max-width: 680px) {
+            .article-wrapper { margin: 0; border-radius: 0; border-left: 0; border-right: 0; padding: 24px 18px; }
+            .site-strip { padding: 10px 16px; }
+        }
+    </style>
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+    <meta name="referrer" content="strict-origin-when-cross-origin">
+    <meta http-equiv="X-Content-Type-Options" content="nosniff">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="reLoaD: An open-source, modular and low-cost Framework for Centrifugal Microfluidic Platforms">
+    <meta name="twitter:description" content="Despite its potential to make Point-of-Care diagnostic testing widely accessible, centrifugal microfluidics has not been adopted as widely as anticipated. ">
+    <meta name="twitter:image" content="https://media.springernature.com/m685/springer-static/image/art%3A10.1038%2Fs41598-026-80586-y/MediaObjects/41598_2026_80586_Fig1_HTML.png">
+</head>
+<body>
+    <header class="site-strip">
+        <div class="site-strip-inner">
+            <a href="../index.html" class="brand-mark">Global<span>Desk</span>.</a>
+            <div style="display:flex; gap:8px; align-items:center;">
+                <a href="../category-general.html" class="cat-badge">General</a>
+                <button class="ctrl-btn" id="themeToggleBtn" onclick="togglePageTheme()">Theme</button>
+            </div>
+        </div>
+    </header>
+    <main class="article-wrapper">
+        <div class="breadcrumb-row">
+            <a href="../index.html" class="back-link">&larr; Back to Edition</a>
+            <span class="sent-badge">⚖️ Neutral</span>
+        </div>
+        <h1>reLoaD: An open-source, modular and low-cost Framework for Centrifugal Microfluidic Platforms</h1>
+        <div class="meta-line">
+            <span>By <strong>Nature</strong></span>
+            <span><time datetime="2026-12-23T07:00:00+07:00">23 Dec 2026, 07:00 (9 days ago)</time></span>
+            <span>37 min read</span>
+            <span>7483 words</span>
+            <span>📚 Deep Dive</span>
+            <span>🟢 Easy</span>
+        </div>
+        <div class="share-row">
+            <a href="https://api.whatsapp.com/send?text=reLoaD: An open-source, modular and low-cost Framework for Centrifugal Microfluidic Platforms%20https://slametalbarkah.github.io/newfresh/artikel/reload-an-open-source-modular-and-low-cost-framework-for-centrifu-3822.html" target="_blank" rel="noopener" class="share-chip wa">WhatsApp</a>
+            <a href="https://twitter.com/intent/tweet?text=reLoaD: An open-source, modular and low-cost Framework for Centrifugal Microfluidic Platforms&url=https://slametalbarkah.github.io/newfresh/artikel/reload-an-open-source-modular-and-low-cost-framework-for-centrifu-3822.html" target="_blank" rel="noopener" class="share-chip">Share on X</a>
+            <button class="share-chip" onclick="navigator.clipboard.writeText(window.location.href).then(() => { this.innerText='Copied'; setTimeout(() => this.innerText='Copy Link', 1800); })">Copy Link</button>
+        </div>
+        
+        <div class="tldr-box" style="background: var(--accent-soft, rgba(194, 65, 12, 0.07)); border: 1px solid var(--border, #e7e5e4); border-left: 4px solid var(--primary, #c2410c); padding: 18px 22px; border-radius: 12px; margin: 24px 0;">
+            <div style="font-weight: 700; margin-bottom: 10px; color: var(--primary, #c2410c); font-size: 12px; text-transform: uppercase; letter-spacing: 0.09em;">Key Takeaways</div>
+            <ul style="margin: 0; padding-left: 18px; font-size: 14.5px; line-height: 1.7; color: var(--text-main, #18181b);"><li style='margin-bottom:6px;'>Despite its potential to make Point-of-Care diagnostic testing widely accessible, centrifugal microfluidics has not been adopted as widely as anticipated.</li><li style='margin-bottom:6px;'>Unlike previous systems, the reLoaD framework is an integrated system which can operate ‘out of the box’ and so makes the field of centrifugal microfluidics more accessible.</li><li style='margin-bottom:6px;'>It has been revealed that in the 1990s, decentralised Point-of-Care (PoC) diagnostics was anticipated to revolutionise healthcare by enabling rapid and accessible diagnostic testing outside of a traditional laboratory setting.</li></ul>
+        </div>
+        
+        
+        <div class="quick-jump-bar" style="display:flex; flex-wrap:wrap; align-items:center; gap:10px; margin:16px 0 22px 0; padding:10px 16px; background:var(--surface-alt, #f5f5f4); border:1px solid var(--border, #e7e5e4); border-radius:999px; font-size:12.5px;">
+            <strong style="color:var(--text-muted, #57534e); text-transform:uppercase; letter-spacing:0.06em; font-size:11px;">Jump to</strong>
+            <a href="#sec-start-3822"  style="color:var(--primary, #c2410c); text-decoration:none; font-weight:600;">01 Overview</a>
+            <span style="color:var(--border, #d6d3d1);">/</span>
+            <a href="#sec-mid-3822"  style="color:var(--primary, #c2410c); text-decoration:none; font-weight:600;">02 Key Details</a>
+            <span style="color:var(--border, #d6d3d1);">/</span>
+            <a href="#sec-end-3822"  style="color:var(--primary, #c2410c); text-decoration:none; font-weight:600;">03 Closing</a>
+        </div>
+        
+<div style="text-align:center; margin-bottom:20px;"><img decoding="async" alt="reLoaD: An open-source, modular and low-cost Framework for Centrifugal Microfluidic Platforms" loading="lazy" src="https://media.springernature.com/m685/springer-static/image/art%3A10.1038%2Fs41598-026-80586-y/MediaObjects/41598_2026_80586_Fig1_HTML.png" style="max-width:100%; height:auto; border-radius:8px;"/></div>
+<div style="text-align:center; margin:20px 0;">
+<script type="text/javascript">
+        atOptions = {
+            'key' : 'f9e40eb3b3cd05f1038aac7b36b33ad2',
+            'format' : 'iframe',
+            'height' : 90,
+            'width' : 728,
+            'params' : {}
+        };
+    </script>
+<script src="https://upholdbrilliancerecast.com/f9e40eb3b3cd05f1038aac7b36b33ad2/invoke.js" type="text/javascript"></script>
+</div>
+<div class="article-body" style="line-height: 1.8;">
+<p id="sec-start-3822">Despite its potential to make Point-of-Care diagnostic testing widely accessible, centrifugal microfluidics has not been adopted as widely as anticipated. While centrifugal microfluidics gains advantages from its fundamental feature, rotation, this also causes significant limitations. The processes besides liquid handling needed to automate an assay, such as heating and detection, become challenging to integrate into centrifugal microfluidic systems due to the disc rotation. In this paper we introduce the open source reLoaD framework, essentially an ‘Arduino for centrifugal microfluidics’, designed to support researchers to overcome these challenges and composed of three parts: First, the Spinner module that co-rotates with the disc and on which heaters and sensors can be mounted. Second, the stationary Base module wirelessly powers the Spinner and accepts optical actuators and sensors for sequential interrogation of multiple disc locations. Third, the Motor module enables rapid spinning and accurate positioning of the disc.</p>
+<p>Unlike previous systems, the reLoaD framework is an integrated system which can operate ‘out of the box’ and so makes the field of centrifugal microfluidics more accessible. We demonstrate the reLoaD framework by showing its capability to perform rotationally actuated valving, integrate co-rotating heaters, and optical detection of multiple wells with a single sensor.</p>
+<p>It has been revealed that in the 1990s, decentralised Point-of-Care (PoC) diagnostics was anticipated to revolutionise healthcare by enabling rapid and accessible diagnostic testing outside of a traditional laboratory setting. The emerging field of microfluidics gave hope for fast and accurate PoC diagnostics utilising small and inexpensive instruments. Despite its potential, PoC diagnostics has not reached its promised widespread adoption. While it offers significant advantages in terms of convenience and test speed, the high costs associated with the necessary instruments have been a major barrier.</p>
+<p>In highly industrialised countries centralised laboratories are widely available, capable of providing a wide range of diagnostic tests1. PoC testing directly competes with centralised laboratory testing and must offer a better cost-benefit ratio. Assays that require sample processing steps, such as nucleic acid amplification tests (NAATs), often need expensive instruments to provide comparable sensitivity to centralised lab testing. For instance, the cost for PoC PCR instruments can be more than US $10,000, requiring significant upfront investment2. As a result, PoC testing has mainly been adopted for simple instrument-free tests or in settings where time is very critical, while centralised laboratory testing still makes up more than 70% of testing3,4. However, centralised laboratory testing is often not available in resource-constrained settings, making PoC diagnostics a promising alternative for disease testing. In lower-income regions, allocating more than US $10,000 for a single instrument can be prohibitive, as it corresponds to approximately 25 times the net value added percapita in rural India in 1 year5. Thus, much effort has been made to develop fully integrated PoC systems which can be delivered at low-cost.</p>
+<p>Recent findings suggest that poC testing platforms, often described as Lab-on-a-Chip devices6 can be classified into different categories, based on their various features and modes of operations. The first commercial PoC platform was introduced to the UK market as the Clearview lateral-flow pregnancy test in the 1980s. Nowadays, lateral-flow tests (LFTs) have a market volume of more than USD 10 billion7 and are widely regarded as the most successful PoC testing platform, primarily due to the low cost and elimination of a dedicated instrument. Their simplicity, however, makes it challenging to integrate multi-step operations such as sample extraction, purification, concentration or amplification, which may be required to achieve sufficient sensitivity for some pathogen-detection assays8. In pressure-driven microfluidic PoC platforms, flow is directed via pumps and valves through a network of fluidic channels to conduct Laboratory Unit Operations9. This enables more complex assays by allowing the integration of sample processing steps. However, the pumps, valves and associated interfaces can increase instrument and manufacturing complexity, depending on the implementation. Centrifugal microfluidics emerged in the 2000s as a promising solution for cost-effective PoC platforms, proposing the replacement of complex valve and pumping systems with a single motor to drive fluid from the centre to the periphery of the rotating disc under the influence of centrifugal force10. A wide variety of fluidic operations such as sample metering, reagents mixing, dilutions, and fluidic valving have been developed and optimised through the years by several research groups11. Consequently, liquid unit operations can be directly transferred from ‘on bench’ to ‘on disc’, allowing to apply assays developed for centralised labs at the PoC.</p>
+<p>Compared to traditional pump-driven microfluidics, the main disadvantage in centrifugal microfluidics is the fact that the microfluidic chip moves. This complicates interfacing the disc with the sensors and actuators necessary to leverage centrifugal microfluidics for sample-to-answer PoC diagnostics. In research settings, this is often addressed with bulky, expensive setups; an approach that does not translate well to commercial products. This translational gap contributes to why centrifugal microfluidic platforms remain expensive and are not yet widely adopted in healthcare. To facilitate the transfer from research systems to truly affordable commercial systems in the future, one first needs to understand how current commercial systems interface sensors and actuators with the disc, and what components drive system cost. Table 1 summarises 28 commercial centrifugal microfluidic systems based on publications, patents and other available materials.</p>
+<p>The first noteworthy pattern is that all systems except for one employ stationary sensors. So, while the disc is spun in a sequence of various speeds to perform LUOs, the sensors stay in place. This configuration simplifies connectivity and enables a single sensor to analyse multiple reaction chambers, thus facilitating multiplexing on centrifugal microfluidic systems. However, it adds the requirement of precise disc positioning for alignment and only allows measurements while the disc is not spinning or with fast stroboscopic measurements. Besides sensing, two of the analysed systems incorporate a stationary laser for valving, which also requires precise alignment of the disc34,35. We conclude that it is a core requirement for centrifugal microfluidic systems to integrate a motor capable of both high-speed rotation for liquid unit operations but also of accurate (stopping) positioning for the integration of stationary sensors. This is a major obstacle to making PoC instruments affordable, since such requirements are uncommon in consumer products and are typically only met by large, high-power, and costly industrial motors. Thus, there is a need for an affordable motor solution capable of high angular velocity together with stopped angular positioning.</p>
+<p>Our analysis also found that the predominant actuators used in centrifugal microfluidic systems are heating elements. Heating is necessary for nucleic acid amplification testing, a rapidly growing market in the realm of point-of-care diagnostics7. However, the integration of heaters can be seen as one of the major cost-drivers in centrifugal microfluidic systems for NAAT, as all current solutions bear significant technical challenges. Among the six commercial systems integrating heaters, four different solutions were chosen: Air heaters, used in the CapitalBio RTisochip38, Meridian Bioscience Revogene33 and RevoSketch DigiQuark39, as well as the indirect electromagnetic heater used in the Diasorin Liaison MDX34, require much power to heat the disc sufficiently and typically have low cooling rates. Stationary contact heaters, used in the AMDI Fast PCR system35 and Pall GeneDisc® Cycler36 require movable components leading to additional complexity and require the disc to stop for heating, necessitating a method to seal individual reaction chambers during heating. The Spindiag Rhonda37 employed a solution, where contact heaters co-rotate with the disc, which solves the problems of the other systems. However, it is based on the use of slip-rings, which are bulky, expensive and prone to wear especially at high spin rates. Triboelectric nanogenerators (TENGs) could be considered for auxiliary energy supply. Recent studies have demonstrated energy harvesting from flow-induced vibration using directional tuning60 and fish-school-inspired arrays61, while asymmetric TENG structures enable direct capacitor charging without a rectifier62. These approaches may be of interest for low-power sensors on rotating platforms, but do not provide sufficient power for heating applications. With the electrified-Lab-on-a-Disc (eLoaD), a PCB that could be mounted under the spinning disc and powered with a Qi charger, was previously introduced40,41,42,43. Additional solutions employing wireless power transfer (WPT) were explored for integrating imaging and electrokinetic applications on the spinning disc44,45,46,47. However, the power capabilities of existing platforms are insufficient to supply the kinds of heaters required for NAAT with power and no commercial adoption for this application occurred. Consequently, we infer that the integration of heaters remains a major challenge and cost factor for centrifugal microfluidic systems for NAAT. To implement co-rotating heaters efficiently, we observe a need for an affordable and compact power transfer component to the spinning disc. Ultimately, we identify a research gap in the need for an affordable, open-source platform, that can spin a disc rapidly but also position it precisely, while providing a co-rotating electronic component with sufficient power for heating. As shown in Table 2, no existing centrifugal microfluidic open-source platform supports rapid spinning and positioning. Furthermore, no electrified centrifugal microfluidic platform employing WPT can supply sufficient power for NAAT. With the reconfigurable Lab-on-a-Disc (reLoaD) framework, we introduce an instrument consisting of three modules (Fig. 1) that addresses this research gap: The reLoaD Motor module enables high speed spinning and precise positioning requirements for sensor interfacing, while the Base and Spinner modules in combination support both stationary and co-rotating sensor/actuator configurations. Crucially, the Base and Spinner pairing enables the integration of co-rotating heaters via a 16 W wireless power transfer link. All modules are compact, modular, and reconfigurable, supporting the development of portable, application-specific centrifugal microfluidic systems. An accompanying open-source, web-based control software replaces expensive, hardware-dependent commercial solutions, lowering barriers for low-resource research settings. The novelty and engineering contribution of the reLoaD framework therefore lies in providing a plug-and-play system that combines all core requirements for a centrifugal microfluidic platform, which can be configured for any kind of application. We show that we are able to spin a microfluidic disc at up to 2700 revolutions per minute (RPM) as well as position it accurately below 1°, perform absorbance-based detection of multiple wells with a single sensor, and heat liquid in a microfluidic disc to 65 °C using co-rotating heaters through a WPT system designed to support a modelled PCR thermal load. With that, we aim to facilitate the development and deployment of centrifugal microfluidic systems in both clinical PoC settings, but also low-resource areas.</p>
+<p>According to recent reports, the instrument part of the reLoaD framework can be defined in terms of subsystems that include the Motor, the Base, and the Spinner modules (Fig. 1A). The Base and the Spinner modules serve as platforms that allow connecting Shields, i.e., boards that contain spatially defined sensors and actuators for applications defined by the user. Components that should be in direct contact with the microfluidic disc as it spins should be placed on a Spinner Shield that plugs into the Spinner module. This might include contact heaters for thermocycling and isothermal applications or contacts for electrodes. Optical components like sensors and lasers can be integrated on a Base Shield that plugs into the Base module. This allows interfacing them with various points on the disc by rotating the motor.</p>
+<p>Overview of an instrument based on the reLoaD framework. (A) Exploded view. (B) Left side view with dimensions.</p>
+<p>Recent findings suggest that collectively, the Motor, the Base, and the Spinner modules should have a footprint no larger than that of a CD (~ 120 mm diameter). This matches the typical size of the centrifugal discs used in our work and supports compact benchtop or enclosed prototype instruments (Fig. 1B). Furthermore, the Motor, the Base, and the Spinner modules are designed to operate from a 12 V supply with a combined peak power draw of less than 95 W. Consequently, reLoaD instruments can be powered with a standard laptop charger or a battery. The architecture uses consumer components and low-volume PCB fabrication to reduce component cost and support affordable prototyping. Table 3 shows the core specifications of the reLoaD framework. Furthermore, a bill of materials for the reusable core hardware is provided in Table 4; application-specific Shields can be added without redesigning the three core modules. The following sections will explain in detail the module-specific requirements and implementation details for the Motor, Base, and Spinner.</p>
+<p>120 × 120 × 65 mm (excluding base plate).</p>
+<p>Communication protocols (inter-module).</p>
+<p>USB, UART, Bluetooth Low Energy, Wifi, ESP-NOW.</p>
+<p>Communication protocols (within module).</p>
+<p>2750 RPM (balanced load), 2400 RPM (unbalanced Spinner Shield).</p>
+<p>Sources indicate that recommended max. Shield dimensions.</p>
+<p>Recommended WPT operating range.</p>
+<p>16.5 W VCC, 2.5 W 5 V, 0.83 W 3.3 V.</p>
+<p>Shield connector current rating.</p>
+<p>Sources indicate that recommended max. sampling rates.</p>
+<p>83,333 samples/s absolute ADC limit, 2,000 samples/s for SD-card write, 2,000 samples/s for ESP-NOW wireless transmission.</p>
+<p>According to recent reports, to design the reLoaD system for maximal function the Motor module is critical because it must address two system requirements to be interoperable with a wider range of centrifugal microfluidic technologies; accurate speed control is required to open rotationally actuated valves on-disc and for accurate pumping to implement liquid unit operations while deterministic stopped angular resolution and repeatable positioning is required to integrate with off-disc components such as stationary sensors or a laser for valving48. In order to understand the bandwidth of specifications on maximum rotational speed, angular positioning accuracy and the type of motor, we examined core publications in three major application sectors where centrifugal microfluidics was effectively applied. These included immunoassays49,50,51, nucleic acid amplification tests52,53,54 and electrochemical assays55,56,57. Figure 2A summarises the performance requirements derived from literature and the resulting specifications targeted for the reLoaD Motor module.</p>
+<p>According to recent reports, using the criteria described above, we determined that the Motor module must be capable of operating between 0 and 2700 RPM with a disc attached to support routine liquid unit operations. In terms of angular positioning accuracy, the features commonly used in centrifugal microfluidic architectures require positioning accuracy of ± 1° and a settling time of less than 1 s. With these specifications, the motor should be capable of reliably aligning the disc with stationary sensors and actuators.</p>
+<p>Unfortunately, no commercially-available motor was able to meet all these criteria out of the box. Industrial servo motors meet speed and positioning requirements but fail on cost, size, and power consumption. Stepper motors provide high holding torque and inherent angular indexing, but their available torque decreases with speed because winding inductance and back electromotive force limit the phase current at high commutation frequencies. The commercially available, low-cost NEMA-17 motors considered here provided holding torques of 0.45–0.65 N·m, but their manufacturer-specified torque–speed curves at 24 V extended only to approximately 600–1,200 RPM, substantially below the required 2,700 RPM. Although specialised stepper systems can operate at this speed, for example, a 48 V, 5.5 A three-phase NEMA-23 motor retains approximately 0.28 N·m at 3,000 RPM, these require larger motors and higher-power drivers. Brushless DC (BLDC) motors present an alternative as they operate in a manner similar to stepper motors, but are optimised for smooth, high-speed rotation with high torque at lower voltages. These motors are often intended for remote-controlled aircraft and inexpensive, as well as capable of meeting the required spin speed. However, their standard electronic speed controllers generally lack fine speed regulation and do not offer position control. Moreover, high-speed BLDC motors also tend to be unstable under position control due to their low pole count.</p>
+<p>Recent developments in gimbal motors, low-speed BLDC motors with smooth motion characteristics, combined with usability of calculation intensive field-oriented control (FOC) due to fast microcontrollers and the emergence of the open-source SimpleFOC library58 have made custom position-controlled BLDC systems feasible. However, gimbal motors cannot achieve the high rotational speeds required for centrifugal microfluidics.</p>
+<p>In our assessment, certain heavy-lift drone motors occupy a useful middle ground between high-speed BLDCs and conventional gimbal motors. These motors can deliver both sufficient torque for position control and adequate speed, as well as acceleration, for liquid unit operations. Hence, we selected a generic, widely-available 750 Kv drone motor and developed a custom controller PCB around the SimpleFOC framework, incorporating a three-phase H-bridge and an SPI-based magnetic encoder for accurate position feedback. The controller enables both USB-C and Bluetooth Low Energy communication interfaces (Fig. 2B).</p>
+<p>It has been revealed that figure 2C reveals the resulting Motor module consisting of the custom controller PCB with the drone motor attached. It achieves positioning within ± 0.9° with a settling time of 1 s, enabling interaction with multiple locations on the disc using a single stationary sensor (Fig. 2E). As shown in Fig. 2F, the Motor module reliably reaches target velocities up to 2750 RPM with a velocity coefficient of variation &lt; 0.5%. As a result, the Motor module meets the requirements set out in Fig. 2A. The acceleration of the Motor module is intentionally limited in software to reduce power draw and to make it compatible with a typical laptop power supply. While slow acceleration can limit mixing capabilities, optimisation of passive valves can be mitigated by gradual velocity increase to identify the burst velocity. Higher accelerations may be achievable by tuning the software and equipping the system with a higher power supply.</p>
+<p>It has been revealed that motor module. (A) Velocity and positioning requirements derived from literature. The blue box indicates the requirements for the Motor module. (B) Pinout diagram of the Motor module. (C) Assembled Motor module. (D) Diagram of the Motor module. (E) Target position vs. actual position graph for various example positions. (F) Target velocity vs. actual velocity graph for various example velocities. (G) Target velocity vs. actual velocity graph with a slightly unbalanced Spinner Shield. (H) Target velocity vs. actual velocity graph with a strongly unbalanced Spinner Shield until strong vibrations.</p>
+<p>Sources indicate that for the Base and Spinner modules, no direct alternative exists for classical centrifugal microfluidics, and thus, the requirements cannot be derived from the literature. To identify the requirements, we analysed the underlying demands of the sensors and actuators that would be incorporated in these modules for applications of interest. The most critical factor is the power requirement for co-rotating components, especially with nucleic acid amplification tests which impose the highest power demands due to the heaters required for thermocycling in PCR. To establish a minimum specification for the WPT link, we modelled a PCR system incorporating a co-rotating heater. The details from this modelling can be found in the Supplemental Materials, but the following section summarizes those findings. As indicated in Fig. 3A, around 4.5 W are required for holding the temperature of 200 µl of reaction mix, which corresponds to 10–20 reactions, at 95 °C while spinning the microfluidic disc with 1000 RPM due to conductive, convective and radiative losses. Around 8.8 W are required for a ramp rate of 3 °C/s, resulting in a peak power output of 13.3 W. Cooling is typically performed using stationary fans, and therefore not part of the power budget considerations for the WPT link.</p>
+<p>Based on this analysis, we defined a minimum delivered power of 16 W to accommodate a 20% margin. To satisfy the requirement that the reLoaD modules require less than 65 W in total, we conclude a minimum efficiency of 50% for the wireless power transfer (WPT) link.</p>
+<p>Although 16 W WPT links are common in modern smartphones, centrifugal microfluidic systems still rely on slip-rings. A key reason is the lack of suitable receiver components: while Qi-standard transmitters are widely available, Qi receivers are integrated into smartphones using ultra-small ball grid array (BGA) IC packages incompatible with standard PCB fabrication processes. Custom manufacturing of such boards is only economical with the large-scale manufacturing of the smartphone industry. Conversely, non-Qi receivers are easy to build but inexpensive non-Qi transmitters are rarely available. This mismatch leaves no accessible WPT solution that delivers more than 16 W in custom systems.</p>
+<p>It has been revealed that to address this gap, we developed a custom non-Qi wireless power transfer system comprising both transmitter and receiver. The Spinner module integrates a simple rectifier as the receiver. While generic WPT transmitter ICs are scarce, we noted that driving a WPT coil is fundamentally similar to driving a BLDC motor. Consequently, we repurposed the same motor driver IC used in the Motor module as the transmitter for the Base module.</p>
+<p>With a 13 Ω load attached to the Spinner module, we verified that the system delivers 16 W at a 12 V supply (Fig. 3B). A peak end-to-end efficiency of 60.9% was achieved at 230 kHz, and efficiencies of at least 50% were maintained across 175–275 kHz, satisfying the defined requirement. The frequency band falls within the permitted band in Europe and the US, but would require modification by adjusting the resonance capacitors for compliance with regulations in China59.</p>
+<p>In a recent development, to assess the WPT link during rotation, we used the resistive heater on the Spinner Shield shown in Fig. S10 as the load and recorded the receiver voltage while stationary and at 500, 1000, 1500 and 2000 RPM. Three 10 s recordings were acquired per speed. The voltage traces and power spectral densities show rotation-dependent periodic components alongside fluctuations already present under stationary conditions (Fig. 3C–D). Mean estimated transmitter-to-heater efficiency ranged from 55.8% to 56.3%, without a systematic reduction under rotation (Fig. 3E). The mean within-recording temporal SD of estimated heater power was 0.35 W while stationary and 0.42 to 0.44 W during rotation. The temporal standard deviation of estimated heater power increased by less than 0.1 W compared with stationary operation, remaining small relative to the power delivered to heaters.</p>
+<p>Recent findings suggest that the Base and Spinner modules are custom PCBs equipped with WPT coils. An ESP32-S3 microcontroller was selected for each module due to its large number of I/O pins and flexible internal pin matrix, which allows peripherals such as SPI or I²C to be mapped to any pin. Both 3.3 V and 5 V regulated power rails are provided. A pinout diagram is shown in Fig. 3F. In Fig. 3G, a reLoaD setup with both modules attached is shown and Fig. 3H illustrates the setup with the Spinner module removed.</p>
+<p>For the design of Spinner Shields, it is important to balance components to avoid vibration of the system and allow spinning the disc at high speeds. The mass of components used on Spinner Shields should be taken from the manufacturer datasheet. These masses can then be used to position the components in electronic computer aided design software (eCAD) to make the custom Spinner Shield balanced. We therefore recommend positioning the parts first and subsequently routing the circuits. To assess the operating speed for a custom Shield, we recommend increasing the motor speed in 100 RPM increments while monitoring the measured speed and the onset of vibration, as shown in Fig. 2G–H. The ramp should be stopped when pronounced speed oscillations or vibration appear, and a lower speed selected for operation.</p>
+<p>Programming support is provided via C + + or MicroPython using the Arduino IDE or PlatformIO, and example implementations are included in the supplementary materials.</p>
+<p>Sources indicate that base and Spinner modules. (A) Power distribution in the example of a thermocycling system spinning at 1000 RPM with 200 µl of reaction mix volume at 95 °C. (B) Power curve of the wireless power transfer link between the Base and Spinner modules over a frequency range from 100 kHz to 300 kHz. (C) Voltage on VCC output of Spinner at various spin speeds. (D) Voltage PSD graph at various spin speeds. (E) Impact of spin speed on efficiency. (F) Pinout diagrams of the Base and Spinner modules. (G) reLoaD instrument with Base and Spinner modules attached. (H) reLoaD instrument with Spinner module removed. (I) Diagram of the Base and Spinner modules.</p>
+<p>To provide a platform-independent control interface that requires no client-side installation, we implemented a web-based architecture that enables users to operate the instrument through a browser on a computer or mobile device.</p>
+<p>The control software, shown in Fig. 4, allows people to configure automated workflows for reLoaD instruments by adding actions to a timeline, while a sandbox mode allows individual commands to be tested interactively. The software architecture is intentionally generic, enabling compatibility with all reLoaD modules and their various Shields without modification.</p>
+<p>Control software. An illustration of the control software next to an example reLoaD instrument configuration.</p>
+<p>To demonstrate the practical capabilities of the reLoaD framework as a ‘plug and play’ system for various centrifugal microfluidics research groups, we show how valving, heating and sensing can be integrated.</p>
+<p>Valving is demonstrated with a microfluidic disc where a liquid is metered and aliquoted using a metering structure with subsequent capillary burst valves (Fig. 5A). The programmed rotational sequence transferred the metered partitions into the final chambers.</p>
+<p>Closed-loop heating to heat liquid in a microfluidic disc to 65 °C is demonstrated with a custom Spinner Shield (Fig. 5B) which incorporates a ring-shaped resistive heater formed directly from a thin copper track on the top PCB layer, eliminating the need for discrete heating elements. Four temperature sensors mounted on the other side of the PCB allow for monitoring the temperature of the ring heater. Since no components occupy the top surface, a microfluidic disc can be placed directly on the Shield. The Spinner module was flashed with a program that integrates a PID control algorithm, which allows the heater ring to accurately reach and maintain a temperature set via BLE (Fig. 5B), e.g. to employ isothermal amplification such as loop-mediated isothermal amplification.</p>
+<p>Figure 5C reveals a reLoaD instrument capable of performing absorbance measurements from multiple reaction wells in a disc using a custom Base Shield with a stationary photometric reader. Here, the precise positioning capability of the Motor module is used to sequentially align the reaction wells with the detector consisting of a 450 nm LED and an OPT3002 light-to-digital sensor. The resulting absorbance readings are highly reproducible and demonstrate excellent linearity in accordance with the Beer-Lambert law (Fig. 5D).</p>
+<p>Sources indicate that A fieldable instrument with a hatch, as well as a tilt mechanism for a stationary spectral sensor to allow for the ability to place discs is shown Fig. 5E.</p>
+<p>Industry observers note that validation of sensor and actuator integration with the reLoaD framework. (A) Metering and aliquoting using rotational valves in a microfluidic disc. (B) Temperature control curve of the Spinner Shield for a liquid temperature of around 65 °C. (C) Prototype instrument with stationary absorbance sensors and co-rotating single-chamber heater. (D) Validation of absorbance sensor. (E) An assembled reLoaD instrument in enclosure next to a laptop running the control software.</p>
+<p>In a recent development, the reLoaD framework integrates high-speed rotation with the ability to bring the disc to halt at defined angular positions, wireless power transfer and exchangeable stationary and co-rotating Shields within one compact platform. The highly flexible system architecture is the central contribution: It provides standardised mechanical, electrical and software interfaces which allows application-specific sensors, heaters and optical components to be added without rebuilding the motion, power and control subsystems. This modularity addresses a practical translational bottleneck in centrifugal microfluidics by enabling to develop fresh assays while only having to modify the device where needed. Thereby, one always has compact, application-specific instrument prototypes, that do not need to be completely reinvented for a possible application in the field.</p>
+<p>In the tested configuration, the Motor module reached 2750 RPM, stopped within ± 0.9°, delivered 16 W wirelessly, actuated rotational valves, controlled a co-rotating heater PCB and sequentially measured absorbance in multiple wells with one stationary detector. The power capabilities are designed to support a modeled PCR thermal load, but PCR and nucleic acid amplification testing require separate validation. The use of consumer-grade components and a CD-scale footprint further supports affordable integration and enclosure into product-like prototypes. Accordingly, the reLoaD framework can aid early translation from laboratory demonstrations toward commercial system development, where the same core modules can be retained while Shields and discs are adapted to the target application.</p>
+<p>It has been revealed that the present validation focuses on these core platform capabilities. Each new disc and Shield configuration will require assessment of balance, safe operating speed, thermal coupling and assay-specific performance. Commercial deployment will additionally require design-for-manufacture, regulatory, reliability and field validation. The framework provides a common engineering base for these application-specific development steps.</p>
+<p>The printed circuit boards (PCBs) for the modules were designed by using Computer Aided Design (CAD) software and fabricated by JLCPCB (Shenzhen, China). The Motor module contains a 5010 750 Kv brushless DC motor (Alibaba Group, Hangzhou, China). A diametrically magnetised magnet (Amazon.com, Inc., Seattle, United States) is glued to the underside of the shaft using super glue. The three motor leads are soldered to pads on the motor controller PCB. The PCB and the motor are assembled using a 3D printed mount and 10 mm M3 screws. For the Base and Spinner modules, 8 µH wireless power transfer coils were used (Würth Elektronik eiSos GmbH &amp; Co. KG, Waldenburg, Germany). For both coils, a hole was cut into the centre of the ferrite sheet to make space for the shaft. The leads of the coils are soldered to pads on the respective PCB. The Base and Spinner are assembled with a 3D-printed part each, to which the PCB is screwed with 8 mm M3 screws and M3 nuts and the coil mounted with super glue. The Motor module is then screwed into the Base module mount with 8 mm M3 screws. Lastly, the Spinner module is screwed into the motor with 20 mm M3 screws. It is notable that Nylon screws are used here to avoid unintended inductive heating.</p>
+<p>The mechanical components of the instrument were designed by using Autodesk Fusion 360 software. The majority of the instrument parts were fabricated by using a Bambu Lab A1 Mini 3D printer (Bambu Lab, Shenzhen, China) with white and black Polylactic Acid (PLA) filament (Bambu Lab). The mount for the Spinner module was fabricated by using a Bambu Lab P1S 3D printer (Bambu Lab) with Acrylonitrile Styrene Acrylate (ASA) filament (Bambu Lab).</p>
+<p>The microfluidic disc layers were designed by using Autodesk Fusion 360 software. The microfluidic discs consist of multiple layers of PMMA in thicknesses ranging from 175 μm to 3 mm and were fabricated individually by using an xTool P2S 55 W Desktop CO2 Laser Cutter (xTool, Shenzhen, China).</p>
+<p>Sources indicate that motor performance was characterised using the custom controller firmware and the on-board magnetic encoder. For the stationary positioning measurements, example target angles were commanded and the encoder-reported angle was recorded after a 1 s settling period. The motor speed is limited to 100 RPM in positioning mode, as higher speeds are not necessary in this mode. For the velocity measurements, a 140 mm diameter × 6 mm thick PMMA disc was mounted to the Motor module, target speeds up to 2750 RPM were commanded and encoder-reported velocities were recorded.</p>
+<p>Industry observers note that the heating requirement was estimated with a lumped energy balance including conductive, convective and radiative losses for 200 µL of reaction mixture at 95 °C while rotating at 1000 RPM. A 3 °C s − 1 heating ramp and a 20% design margin were used to define the 16 W target. The WPT link was characterised from 100 to 300 kHz at a 12 V supply with a 13 Ω resistive load connected to the Spinner module. Delivered power was calculated from the load voltage and resistance, and end-to-end efficiency was calculated as delivered power divided by electrical input power. Characterisation of the WPT link with a rotating Spinner module was performed by using the Spinner Shield utlised for the heater control demonstration below with a voltage divider consisting of 22k Ω and 2.7k Ω resistors wired in parallel to the heater and connected to an ADC pin of the Spinner module. Voltage samples were recorded at 2 kS/s and written to an SD card plugged into the SD card slot of the Spinner module. The current for the efficiency calculations was calculated by temperature-correcting the resistance of the heater using the temperature coefficient of resistance α₂₀ = 0.00393 °C⁻¹ for copper.</p>
+<p>The control software employs a Flask backend with a Vanilla JavaScript frontend. Communication with the instrument is established via Bluetooth Low Energy (BLE).</p>
+<p>Sources indicate that the valving sequence was recorded on one microfluidic disc as a qualitative demonstration. The disc was first spun at 500 RPM and then at 1100 RPM to meter the liquid before the speed was increased to 2200 RPM to burst the valves and transfer the metered aliquots to the final chambers. For real-time observation, a stationary stroboscope and camera may be used.</p>
+<p>The heater Shield incorporated a ring-shaped resistive heater formed from a thin copper track on the top PCB layer. The top surface was left free of components so that a microfluidic disc could be placed directly on the Shield for thermal coupling. Four TMP112 digital temperature sensors (Texas Instruments, Dallas, TX, USA) were mounted on the underside of the Shield at four positions around the resistive ring, as shown in Fig. S10. The firmware sampled the sensors and used the mean of valid readings as the input to a PID controller updated every 100 ms; the setpoint was provided via BLE. Simultaneously, the temperature in a 15 µl liquid volume in a disc with 24 chambers was measured with a thermocouple.</p>
+<p>Sources indicate that A stock dye solution was prepared by mixing 20 mL of deionised water with 1 mL of commercial yellow food colouring (Lidl Ireland GmbH, Dublin, Ireland). A dilution series consisting of 0%, 20%, 40%, 60%, 80%, and 100% stock concentration was filled up using deionised water. For each measurement, 120 µL of the respective sample was pipetted into a loading chamber of the microfluidic disc and spun at 1300 RPM for 30 s to transfer the fluid into the detection chamber.</p>
+<p>Sources indicate that the current vesrion of the design files, code, raw data of the figures and more information are available in the Github repository github.com/nicklas-rondot/reLoaD. The raw data of the graphs and a freeze of the current GitHub status can be foud under: 10.35097/rcfscaa1u4m5sywn.</p>
+<p>According to recent reports, design files, code and validation data is available in the Github repository github.com/nicklas-rondot/reLoaD. Additional information is available from the authors on request.</p>
+<p>Lee-Lewandrowski, E., Gregory, K. &amp; Lewandrowski, K. Point of care testing in a large urban academic medical center: evolving test menu and clinical applications. Clin. Chim. Acta. 411, 1799–1805 (2010).</p>
+<p>Article 
+    CAS 
+    PubMed 
+    
+                    Google Scholar.</p>
+<p>GeneXpert, M. T. B. R. I. F. Wikipedia, The Free Encyclopedia. https://en.wikipedia.org/wiki/GeneXpert_MTB/RIF (2026).</p>
+<p>According to recent reports, in Vitro Diagnostics Market. https://www.grandviewresearch.com/industry-analysis/in-vitro-diagnostics-ivd-market (2026–2033).</p>
+<p>In a recent development, point of Care Diagnostics Market Size. https://www.fortunebusinessinsights.com/industry-reports/point-of-care-diagnostics-market-101072 (2026 – 2034).</p>
+<p>Per Capita Income in Rural and Urban Areas. https://www.pib.gov.in/PressReleaseIframePage (2023).</p>
+<p>Manz, A., Graber, N. &amp; Widmer, H. M. Miniaturized total chemical analysis systems: a novel concept for chemical sensing. Sens. Actuators B Chem. 1, 244–248 (1990).</p>
+<p>Article 
+    CAS 
+    
+                    Google Scholar.</p>
+<p>Sources indicate that nucleic Acid Amplification Testing Market Size Report. https://www.grandviewresearch.com/industry-analysis/nucleic-acid-amplification-testing-naat-market (2033).</p>
+<p>Sources indicate that budd, J. et al. Lateral flow test engineering and lessons learned from COVID-19. Nat. Rev. Bioeng. 1, 13–31 (2023).</p>
+<p>Article 
+    CAS 
+    
+                    Google Scholar.</p>
+<p>Oh, K. W., Lee, K., Ahn, B. &amp; Furlani, E. P. Design of pressure-driven microfluidic networks using electric circuit analogy. Lab. Chip. 12, 515–545 (2012).</p>
+<p>Article 
+    CAS 
+    PubMed 
+    
+                    Google Scholar.</p>
+<p>Madou, M. J. &amp; Kellogg, G. J. LabCD: a centrifuge-based microfluidic platform for diagnostics. in Systems and Technologies for Clinical Diagnostics and Drug Discovery(ed. Cohn, G. E.) SPIE, https://doi.org/10.1117/12.307314 (1998).</p>
+<p>Recent findings suggest that strohmeier, O. et al. Centrifugal microfluidic platforms: advanced unit operations and applications. Chem. Soc. Rev. 44, 6187–6229 (2015).</p>
+<p>Article 
+    CAS 
+    PubMed 
+    
+                    Google Scholar.</p>
+<p>Industry observers note that kido, H., Norton, J. &amp; Egan, J. W. Jr. Liquid analysis cartridge. US Patent (2014). https://patentimages.storage.googleapis.com/ee/b6/9c/6a91ae5db826a5/US8734734.pdf.</p>
+<p>Schembri, C. T., Ostoich, V., Lingane, P. J., Burd, T. L. &amp; Buhl, S. N. Portable simultaneous multiple analyte whole-blood analyzer for point-of-care testing. Clin. Chem. 38, 1665–1670 (1992).</p>
+<p>Article 
+    CAS 
+    PubMed 
+    
+                    Google Scholar.</p>
+<p>Industry observers note that element, R. C. scil animal care company GmbH https://www.scilvet.com/products/laboratory-diagnostics.</p>
+<p>Sources indicate that noahcali-100 Animal Blood Chemistry Analyzer. Tianjin LOCMEDT Technologies Co., Ltd. https://www.locmedt.net/veterinary-biochemisty-analyzer/noahcali-100-animal-blood-chemistry-analyzer.html.</p>
+<p>Veterinary, C., Analyzer &amp; BA-VA-120. Infitek Co., Ltd. https://infitek.com/products/veterinary-chemistry-analyzer-ba-va-120/.</p>
+<p>Seamaty, S. D. SMT-120 biochemical analyzer and reagent tray introduction. https://en.seamaty.com/index.php?s=/sys/132.html.</p>
+<p>In a recent development, immunoassay Analyzer - Samsung Labgeo IB10. Immunoassay Analyzer - Samsung Labgeo IB10 https://www.silver-states.com/Immunoassay-Analyzer/Samsung-Labgeo-IB10.</p>
+<p>It has been revealed that lee, B. S., Kim, J. W., Lee, J. G. &amp; Kim, K. H. Centrifugal-based microfluidic apparatus, method of fabricating the same, and method of testing samples using the microfluidic apparatus. US Patent (2013). https://patentimages.storage.googleapis.com/ad/37/99/ef96f9b6c388d9/US8367398.pdf.</p>
+<p>cobas® b 101 system. Diagnostics https://diagnostics.roche.com/global/en/products/instruments/cobas-b-101-ins-2892.html.</p>
+<p>Sources indicate that borch, S. M. Sample processing cartridge and method of processing and/or analysing a sample under centrifugal force. US Patent (2015). https://patentimages.storage.googleapis.com/58/fd/3c/959898f6c33717/US9162227.pdf.</p>
+<p>Andersson, P., Aksberg, A., Ekstrand, G. &amp; Berg, B. Microfluid analysis device. World Patent (2001).</p>
+<p id="sec-mid-3822">In a recent development, biosurfit. biosurfit https://www.biosurfit.com/en/.</p>
+<p>In a recent development, ceppa, J. Kinsey Yu. Veterinary Blood Analyzer. Behance. https://www.behance.net/gallery/101061129/Veterinary-Blood-Analyzer (2020).</p>
+<p>Sources indicate that kellogg, G., O’Brien, J., O’Nuallain, E. &amp; Curtin, D. Microfluidic disc for use in with bead-based immunoassays. US Patent (2018). https://patentimages.storage.googleapis.com/b2/cb/eb/5d28ff7c3c0c57/US9897596.pdf.</p>
+<p>Kleinemolen, I., Hawkins, J. A., Marrinucci, D. &amp; Abi-Samra, K. M. Devices With Optically Readable Liquid Reservoirs. US Patent (2024). https://patentimages.storage.googleapis.com/e6/b8/05/a9586085bde35d/US20240264072A1.pdf.</p>
+<p>Koussa, M. A. et al. VitalOne™: a point-of-care platform for rapid, comprehensive, central-lab quality blood testing. Sens. Diagn. 3, 1899–1922 (2024).</p>
+<p>Article 
+    CAS 
+    
+                    Google Scholar.</p>
+<p>Bacterial Endotoxins Testing Platform. https://www.watertechnologies.com/products/analyzers-instruments/sievers-eclipse (2023).</p>
+<p>Fluilux Diagnostics. https://www.fluilux.com/.</p>
+<p>Fock, J. et al. Centrifugal microfluidic device with blocking and detection chambers. US Patent (2023). https://patentimages.storage.googleapis.com/5e/37/a2/7d0e3adbfe3de3/US20230088767A1.pdf.</p>
+<p>Industry observers note that forster, R., Spain, E., Adamson, K. &amp; Carthy, E. &amp; Boyle, D. Microfluidic device for detection of analytes. US Patent (2023). https://patentimages.storage.googleapis.com/41/a7/ba/6fa52acba5244e/US11850588.pdf.</p>
+<p>In a recent development, hou, J., Wu, H., Zeng, X., Rao, H. &amp; Zhao, P. Clinical evaluation of the loop-mediated isothermal amplification assay for the detection of common lower respiratory pathogens in patients with respiratory symptoms. Med. (Baltim). 97, e13660 (2018).</p>
+<p>Article 
+    
+                    Google Scholar.</p>
+<p>It has been revealed that peytavi, R. &amp; Chapdelaine, S. Fluidic centripetal device. US Patent (2019). https://patentimages.storage.googleapis.com/0a/a7/d0/972611347dba0d/US9725762.pdf.</p>
+<p>Industry observers note that ludowise, P. D. et al. Systems and methods for detecting the presence of a selected volume of material in a sample processing device. US Patent (2017). https://patentimages.storage.googleapis.com/0a/a7/d0/972611347dba0d/US9725762.pdf.</p>
+<p>Peytavi, R. &amp; Kido, H. Rotatable Disks and Systems and Methods for Sample Analysis. Patent (2024). https://patents.google.com/patent/US20260092319A1.</p>
+<p>Recent findings suggest that pall, C. https://www.pall.com/content/dam/pall/food-beverage/literature-library/non-gated/11-4449_USD2811_GenedisCycler_SS_LR.pdf.</p>
+<p>Industry observers note that groß-Czilwik, G., Hess, J., Kosse, P. D., Paust, N. &amp; Schwemmer, F. Cartridge for an analysis method which is rotation-based and utilizes one-sided heat input, and rotation-based analysis method. US Patent (2023). https://patentimages.storage.googleapis.com/4c/d7/ab/65185a8e922a6b/US20230201828A1.pdf.</p>
+<p>CapitalBio Isothermal Amplification Microfluidic Chip Analyzer RTisochip A. CapitalBiotech Co., Ltd. https://www.capitalbiotechnology.com/products/isothermal-nucleic-acid-amplification-microfluidic-chip-analyzer-rtisochip-a/.</p>
+<p>Industry observers note that shin, J. C. et al. Developing centrifugal force real-time digital PCR for detecting extremely low DNA concentration. Sci. Rep. 14, 11522 (2024).</p>
+<p>Article 
+    CAS 
+    PubMed 
+    PubMed Central 
+    
+                    Google Scholar.</p>
+<p>Sources indicate that höfflin, J., Sandoval, T. D. S. M., Korvink, F. S., Mager, D. &amp; J. G. &amp; Electrifying the disk: A modular rotating platform for wireless power and data transmission for Lab on a disk application. Lab. Chip. 15, 2584–2587 (2015).</p>
+<p>Article 
+    PubMed 
+    
+                    Google Scholar.</p>
+<p>Delgado, S. M. T. et al. Fully automated chemiluminescence detection using an electrified-Lab-on-a-Disc (eLoaD) platform. Lab. Chip. 16, 4002–4011 (2016).</p>
+<p>Article 
+    CAS 
+    PubMed 
+    
+                    Google Scholar.</p>
+<p>Torres Delgado, S. M., Korvink, J. G. &amp; Mager, D. The eLoaD platform endows centrifugal microfluidics with on-disc power and communication. Biosens. Bioelectron. 117, 464–473 (2018).</p>
+<p>Article 
+    CAS 
+    PubMed 
+    
+                    Google Scholar.</p>
+<p>Julius, L. A. et al. Programmable fluidic networks on centrifugal microfluidic discs. Anal. Chim. Acta. 1288, 342159 (2024).</p>
+<p>Article 
+    CAS 
+    PubMed 
+    
+                    Google Scholar.</p>
+<p>It has been revealed that ishimoto, A., Yamaguchi, A., Zór, K., Boisen, A. &amp; Hwu, E. T. APELLA: Open-Source, miniaturized All-in-One powered Lab-on-a-Disc platform. HardwareX (2023).</p>
+<p>It has been revealed that kordzadeh-Kermani, V. et al. Electrified lab on disc systems: A comprehensive review on electrokinetic applications. Biosens. Bioelectron. 214, 114381 (2022).</p>
+<p>Article 
+    CAS 
+    PubMed 
+    
+                    Google Scholar.</p>
+<p>Rondot, N., Yan, S., Mager, D. &amp; Kulinsky, L. A low-cost printed circuit board-based centrifugal microfluidic platform for dielectrophoresis. Microsyst. Nanoeng. 11, 23 (2025).</p>
+<p>Article 
+    CAS 
+    PubMed 
+    PubMed Central 
+    
+                    Google Scholar.</p>
+<p>Recent findings suggest that kordzadeh-Kermani, V. et al. Low-cost optical sensors in electrified lab-on-a-disc platforms: liquid-phase boundary detection and automated diagnostics. Microsyst. Nanoeng. 11, 61 (2025).</p>
+<p>Article 
+    CAS 
+    PubMed 
+    PubMed Central 
+    
+                    Google Scholar.</p>
+<p>Garcia-Cordero, J. L. et al. Optically addressable single-use microfluidic valves by laser printer lithography. Lab. Chip. 10, 2680–2687 (2010).</p>
+<p>Article 
+    CAS 
+    PubMed 
+    
+                    Google Scholar.</p>
+<p>Recent findings suggest that park, J., Sunkara, V., Kim, T. H., Hwang, H. &amp; Cho, Y. K. Lab-on-a-disc for fully integrated multiplex immunoassays. Anal. Chem. 84, 2133–2140 (2012).</p>
+<p>Article 
+    CAS 
+    PubMed 
+    
+                    Google Scholar.</p>
+<p>In a recent development, lai, S. et al. Design of a compact disk-like microfluidic platform for enzyme-linked immunosorbent assay. Anal. Chem. 76, 1832–1837 (2004).</p>
+<p>Article 
+    CAS 
+    PubMed 
+    
+                    Google Scholar.</p>
+<p>Sources indicate that johannsen, B. et al. ImmunoDisk-A fully automated bead-based immunoassay cartridge with all reagents pre-stored. Biosens. (Basel). 12, 413 (2022).</p>
+<p>Article 
+    CAS 
+    
+                    Google Scholar.</p>
+<p>Amasia, M., Cozzens, M. &amp; Madou, M. J. Centrifugal microfluidic platform for rapid PCR amplification using integrated thermoelectric heating and ice-valving. Sens. Actuators B Chem. 161, 1191–1197 (2012).</p>
+<p>Article 
+    CAS 
+    
+                    Google Scholar.</p>
+<p>According to recent reports, czilwik, G. et al. Rapid and fully automated bacterial pathogen detection on a centrifugal-microfluidic LabDisk using highly sensitive nested PCR with integrated sample preparation. Lab. Chip. 15, 3749–3759 (2015).</p>
+<p>Article 
+    CAS 
+    PubMed 
+    
+                    Google Scholar.</p>
+<p>In a recent development, kim, T. H., Park, J., Kim, C. J. &amp; Cho, Y. K. Fully integrated lab-on-a-disc for nucleic acid analysis of food-borne pathogens. Anal. Chem. 86, 3841–3848 (2014).</p>
+<p>Article 
+    CAS 
+    PubMed 
+    
+                    Google Scholar.</p>
+<p>In a recent development, andreasen, S. Z. et al. Integrating electrochemical detection with centrifugal microfluidics for real-time and fully automated sample testing. RSC Adv. 5, 17187–17193 (2015).</p>
+<p>Article 
+    CAS 
+    
+                    Google Scholar.</p>
+<p>Sources indicate that abi-Samra, K. et al. Electrochemical velocimetry on centrifugal microfluidic platforms. Lab. Chip. 13, 3253–3260 (2013).</p>
+<p>Article 
+    CAS 
+    PubMed 
+    
+                    Google Scholar.</p>
+<p>Carthy, É. Development of a novel electrochemical lab-on-a-disc, bio-sensors and bio-assays for pathogen capture and detection. (2019).</p>
+<p>Skuric, A., Bank, H. S., Unger, R. &amp; Williams, O. González-Reyes, D. SimpleFOC: A field oriented control (FOC) library for controlling brushless direct current (BLDC) and stepper motors. J. Open. Source Softw. 7, 4232 (2022).</p>
+<p>Article 
+    
+                    Google Scholar.</p>
+<p>Qi Wireless Charging–, Standards, T. &amp; Compliance IB-Lenhardt AG https://ib-lenhardt.com/kb/qi-wireless-charging.</p>
+<p>Zhang, S. et al. Harvesting multidirectional wind energy based on flow-induced vibration triboelectric nanogenerator with directional tuning mechanism. Sens. Actuators Phys. 379, 115974 (2024).</p>
+<p>Article 
+    CAS 
+    
+                    Google Scholar.</p>
+<p>Zhang, S. et al. Fish schooling effect triboelectric nanogenerators array. Nano Energy. 142, 111263 (2025).</p>
+<p>Article 
+    CAS 
+    
+                    Google Scholar.</p>
+<p>Shi, Z. et al. Enhancing source-level DC component of AC triboelectric nanogenerator via mirror asymmetry mechanism. Chem. Eng. J. 543, 177838 (2026).</p>
+<p>Article 
+    CAS 
+    
+                    Google Scholar.</p>
+<p>According to recent reports, this work was supported by Research Ireland (22/RP/10680) and by the Materials Systems Engineering program within the Research Field Information of the Helmholtz Association (PoF IV - 43.35.02). The authors acknowledge the Institute for Research Advances in Personalized Integrated Diagnostics (RAPID) at Dublin City University (DCU), the Karlsruhe Institute of Technology (KIT), and the Henry Samueli School of Engineering at the University of California, Irvine (UCI) for providing the research facilities and technical support necessary for this work.</p>
+<p>Recent findings suggest that open Access funding enabled and organized by Projekt DEAL. Research Ireland 22/RP/10680. Helmholtz Association PoF IV - 43.35.02.</p>
+<p>Institute for Research Advances in Personalized Integrated Diagnostics (RAPID), Dublin, Ireland.</p>
+<p>Sources indicate that nicklas Rondot, Conor Curley, Nigel Kent, James P. Landers &amp; David Kinahan.</p>
+<p>School of Mechanical and Manufacturing Engineering, Dublin City University, Dublin, Ireland.</p>
+<p>Nicklas Rondot, Conor Curley, Nigel Kent &amp; David Kinahan.</p>
+<p>Henry Samueli School of Engineering, University of California, Irvine, USA.</p>
+<p>Nicklas Rondot &amp; Lawrence Kulinsky.</p>
+<p>School of Biotechnology, Dublin City University, Dublin, Ireland.</p>
+<p>Institute of Microstructure Technology, Karlsruhe Institute of Technology, Karlsruhe, Germany.</p>
+<p>Search author on:PubMed Google Scholar.</p>
+<p>Search author on:PubMed Google Scholar.</p>
+<p>Search author on:PubMed Google Scholar.</p>
+<p>Search author on:PubMed Google Scholar.</p>
+<p>Search author on:PubMed Google Scholar.</p>
+<p>Search author on:PubMed Google Scholar.</p>
+<p>Search author on:PubMed Google Scholar.</p>
+<p>D.M. and N.R. conceived the project. N.R. designed and built the system. N.R. conducted the experiments. N.R. and D.M. wrote the manuscript. D.M., J.L., D.K., N.K. and L.K. supervised the project. All authors edited and reviewed the manuscript.</p>
+<p>The authors declare no competing interests.</p>
+<p>Springer Nature remains neutral with regard to jurisdictional claims in published maps and institutional affiliations.</p>
+<p>Below is the link to the electronic supplementary material.</p>
+<p>Rondot, N., Curley, C., Kulinsky, L. et al. reLoaD: An open-source, modular and low-cost Framework for Centrifugal Microfluidic Platforms. Sci Rep 16, 43856 (2026). https://doi.org/10.1038/s41598-026-80586-y.</p>
+<p>Version of record: 23 December 2026.</p>
+<p>DOI: https://doi.org/10.1038/s41598-026-80586-y.</p>
+<p>Anyone you share the following link with will be able to read this content:.</p>
+<p>Sorry, a shareable link is not presently available for this article.</p>
+<p id="sec-end-3822">Provided by the Springer Nature SharedIt content-sharing initiative.</p>
+<div style="margin:20px 0;padding:14px 18px;background:var(--accent-soft,rgba(194,65,12,0.07));border-left:3px solid var(--primary,#c2410c);border-radius:10px;font-size:14px;"><strong style="color:var(--primary,#c2410c);text-transform:uppercase;font-size:11px;letter-spacing:0.08em;">Read also</strong><ul style="margin:6px 0 0 0;padding-left:18px;"><li><a href="system-informer-is-the-free-open-source-task-manager-windows-11-s-1904.html" style="color:var(--primary,#2563eb);font-weight:600;text-decoration:none;">System Informer is the free, open-source Task Manager Windows 11 should ship with</a></li><li><a href="warren-spectors-cancelled-stealth-game-goes-open-source-as-fate-o-919.html" style="color:var(--primary,#2563eb);font-weight:600;text-decoration:none;">Warren Spector&#x27;s cancelled stealth game goes open source as fate of studio remains unknown</a></li></ul></div>
+<p style="margin-top: 25px;">
+<a href="https://www.nature.com/articles/s41598-026-80586-y" rel="nofollow noopener" style="color: #0d6efd; text-decoration: none; font-weight: bold;" target="_blank">
+                        → Read original article
+                    </a>
+</p>
+</div>
+<div style="text-align:center; margin:20px 0;">
+<script type="text/javascript">
+        atOptions = {
+            'key' : 'f9e40eb3b3cd05f1038aac7b36b33ad2',
+            'format' : 'iframe',
+            'height' : 90,
+            'width' : 728,
+            'params' : {}
+        };
+    </script>
+<script src="https://upholdbrilliancerecast.com/f9e40eb3b3cd05f1038aac7b36b33ad2/invoke.js" type="text/javascript"></script>
+</div>
+
+        
+    <nav aria-label="Article navigation" style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;margin-top:28px;padding:16px 18px;background:var(--surface-alt,#f5f5f4);border:1px solid var(--border,#e7e5e4);border-radius:12px;font-size:13px;">
+        <div><a href="graph-enhanced-multi-city-hbox-pm25-and-hbox-pm10-forecasting-acr-3823.html" style="color:var(--primary,#2563eb);text-decoration:none;font-weight:600;">&larr; Newer: #3823. Graph-enhanced multi-city $$\hbox {PM}_{2.5}$$ and $$\h</a></div>
+        <div><a href="breaking-spatio-temporal-variability-and-related-atmospheric-patt-3819.html" style="color:var(--primary,#2563eb);text-decoration:none;font-weight:600;">Older: #3819. Breaking: Spatio-temporal variability and related atmos &rarr;</a></div>
+    </nav>
+    
+        
+    <div style="margin-top: 32px; padding-top: 22px; border-top: 1px solid var(--border, #e7e5e4);">
+        <h3 style="font-family:'Newsreader', Georgia, serif; font-size: 20px; margin: 0 0 14px 0; color: var(--text-main, #18181b);">Continue Reading</h3>
+        <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(220px, 1fr)); gap:12px;">
+        <a href="agento11y-open-source-safety-and-observability-for-local-coding-a-3647.html" class="related-card" style="display:block; box-sizing:border-box; text-align:left; text-decoration:none; background:var(--surface-alt, #f5f5f4); border:1px solid var(--border, #e7e5e4); padding:14px 16px; border-radius:10px; color:var(--text-main, #18181b); font-size:14px; font-weight:600; line-height:1.45; transition:0.2s;">
+            <span style="display:block; font-size:11px; color:var(--primary, #c2410c); text-transform:uppercase; letter-spacing:0.06em; margin-bottom:4px;">Story #3647</span>
+            agento11y: open source safety and observability for local coding agents, by Grafana Labs
+        </a>
+        
+        <a href="the-impact-of-digital-sovereignty-on-open-source-companies-3576.html" class="related-card" style="display:block; box-sizing:border-box; text-align:left; text-decoration:none; background:var(--surface-alt, #f5f5f4); border:1px solid var(--border, #e7e5e4); padding:14px 16px; border-radius:10px; color:var(--text-main, #18181b); font-size:14px; font-weight:600; line-height:1.45; transition:0.2s;">
+            <span style="display:block; font-size:11px; color:var(--primary, #c2410c); text-transform:uppercase; letter-spacing:0.06em; margin-bottom:4px;">Story #3576</span>
+            The Impact of Digital Sovereignty on Open Source Companies
+        </a>
+        
+        <a href="hottest-cybersecurity-open-source-tools-of-the-month-december-202-3389.html" class="related-card" style="display:block; box-sizing:border-box; text-align:left; text-decoration:none; background:var(--surface-alt, #f5f5f4); border:1px solid var(--border, #e7e5e4); padding:14px 16px; border-radius:10px; color:var(--text-main, #18181b); font-size:14px; font-weight:600; line-height:1.45; transition:0.2s;">
+            <span style="display:block; font-size:11px; color:var(--primary, #c2410c); text-transform:uppercase; letter-spacing:0.06em; margin-bottom:4px;">Story #3389</span>
+            Hottest cybersecurity open-source tools of the month: December 2026
+        </a>
+        
+        <a href="chicane-open-source-deception-proxy-for-ai-attackers-3341.html" class="related-card" style="display:block; box-sizing:border-box; text-align:left; text-decoration:none; background:var(--surface-alt, #f5f5f4); border:1px solid var(--border, #e7e5e4); padding:14px 16px; border-radius:10px; color:var(--text-main, #18181b); font-size:14px; font-weight:600; line-height:1.45; transition:0.2s;">
+            <span style="display:block; font-size:11px; color:var(--primary, #c2410c); text-transform:uppercase; letter-spacing:0.06em; margin-bottom:4px;">Story #3341</span>
+            Chicane: Open-source deception proxy for AI attackers
+        </a>
+        </div>
+    </div>
+    
+        
+    <div style="margin-top:24px;padding:18px 20px;background:var(--surface-alt,#f5f5f4);border:1px solid var(--border,#e7e5e4);border-radius:12px;font-size:13.5px;">
+        <div style="font-family:'Newsreader',Georgia,serif;font-weight:700;font-size:18px;margin-bottom:10px;color:var(--text-main,#18181b);">Latest From the Desk</div>
+        <ul style="margin:0;padding-left:18px;line-height:1.8;"><li style="margin-bottom:5px;"><a href="2026-among-harshest-years-for-al-aqsa-mosque-all-of-palestine-mos-1291.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #1291. 2026 among harshest years for Al-Aqsa Mosque, all of Palestine: Mosque preacher</a></li><li style="margin-bottom:5px;"><a href="industry-news-video-fireworks-light-up-abuja-city-gate-as-residen-2806.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #2806. Industry News: VIDEO: Fireworks light up Abuja City Gate as residents usher in 2027</a></li><li style="margin-bottom:5px;"><a href="cbn-projects-n2118tn-fresh-borrowing-in-2027-2801.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #2801. CBN projects N21.18tn fresh borrowing in 2027</a></li><li style="margin-bottom:5px;"><a href="tech-report-how-toyotas-solid-state-battery-roadmap-aims-to-deliv-2321.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #2321. Tech Report: How Toyota’s Solid-State Battery Roadmap Aims To Deliver 745 Miles Of Range And 10-Minute Charging</a></li><li style="margin-bottom:5px;"><a href="military-retirees-threaten-protest-over-unpaid-n35000-palliative-2811.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #2811. Military retirees threaten protest over unpaid N35,000 palliative</a></li><li style="margin-bottom:5px;"><a href="trump-urges-federal-probes-using-cold-war-era-law-that-outlawed-c-2873.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #2873. Trump urges federal probes using Cold War-era law that outlawed Communist Party</a></li><li style="margin-bottom:5px;"><a href="s-koreas-chip-boom-to-continue-in-2027-4-pct-gdp-growth-depends-o-2910.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #2910. S. Korea&#x27;s chip boom to continue in 2027; 4 pct GDP growth depends on global AI investments: bank chiefs</a></li><li style="margin-bottom:5px;"><a href="california-supreme-court-rejects-gavin-newsoms-bid-to-spare-death-1672.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #1672. California Supreme Court rejects Gavin Newsom’s bid to spare death row inmates</a></li><li style="margin-bottom:5px;"><a href="2027-dont-trade-your-votes-for-money-pantami-warns-gombe-voters-2821.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #2821. 2027: Don’t trade your votes for money, Pantami warns Gombe voters</a></li><li style="margin-bottom:5px;"><a href="woman-accused-of-defrauding-man-of-11m-over-six-years-2613.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #2613. Woman accused of defrauding man of $1.1m over six years</a></li><li style="margin-bottom:5px;"><a href="the-rolls-royce-engine-fix-that-saves-airlines-450000-per-aircraf-3783.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #3783. The Rolls-Royce Engine Fix That Saves Airlines $450,000 Per Aircraft Every Year</a></li><li style="margin-bottom:5px;"><a href="recasting-i-love-lucy-75-years-later-all-5-main-characters-2461.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #2461. Recasting I Love Lucy 75 Years Later: All 5 Main Characters</a></li></ul>
+    </div>
+    
+        <footer class="article-footer">
+            <span>&copy; Global News Desk</span>
+            <span style="display:flex; gap:14px; flex-wrap:wrap;">
+                <a href="../index.html">Home</a>
+                <a href="../about.html">About</a>
+                <a href="../editorial-policy.html">Editorial Policy</a>
+                <a href="../sitemap.html">Sitemap</a>
+                <a href="../feed.xml">RSS</a>
+            </span>
+        </footer>
+    </main>
+    <script>
+        function togglePageTheme() {
+            document.body.classList.toggle('dark-mode');
+            const isDark = document.body.classList.contains('dark-mode');
+            localStorage.setItem('themeMode', isDark ? 'dark' : 'light');
+            const b = document.getElementById('themeToggleBtn');
+            if (b) b.innerText = isDark ? 'Light' : 'Dark';
+        }
+        (function() {
+            const saved = localStorage.getItem('themeMode');
+            const prefersDark = saved === 'dark' || saved === 'oled' || (!saved && new Date().getHours() >= 18);
+            if (prefersDark) document.body.classList.add('dark-mode');
+            const b = document.getElementById('themeToggleBtn');
+            if (b) b.innerText = prefersDark ? 'Light' : 'Dark';
+        })();
+    </script>
+</body>
+</html>

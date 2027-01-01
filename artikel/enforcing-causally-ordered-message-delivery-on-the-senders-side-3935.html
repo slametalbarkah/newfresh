@@ -1,0 +1,416 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="content-language" content="en">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Enforcing causally-ordered message delivery on the sender’s side</title>
+    <meta name="description" content="Industry observers note that update (April 2026): Three years afer writing this post, my students Yan Tong, Nathan Liittschwager, and I have published a pa">
+    <meta name="keywords" content="enforcing, causally, ordered, message, delivery, sender">
+    <link rel="canonical" href="https://slametalbarkah.github.io/newfresh/artikel/enforcing-causally-ordered-message-delivery-on-the-senders-side-3935.html">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,500;6..72,600;6..72,700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <meta property="og:locale" content="en_US">
+    <meta property="og:title" content="Enforcing causally-ordered message delivery on the sender’s side">
+    <meta property="og:description" content="Industry observers note that update (April 2026): Three years afer writing this post, my students Yan Tong, Nathan Liittschwager, and I have published a pa">
+    <meta property="og:image" content="https://via.placeholder.com/640x360/c2410c/faf9f6?text=Global+News+Desk">
+    <meta property="og:url" content="https://slametalbarkah.github.io/newfresh/artikel/enforcing-causally-ordered-message-delivery-on-the-senders-side-3935.html">
+    <meta property="og:type" content="article">
+    <meta property="og:updated_time" content="2027-01-01T10:45:37+07:00">
+    <meta name="pubdate" content="2023-01-18T19:55:00+07:00">
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "NewsArticle", "headline": "Enforcing causally-ordered message delivery on the sender’s side", "image": ["https://via.placeholder.com/640x360/c2410c/faf9f6?text=Global+News+Desk"], "datePublished": "2023-01-18T19:55:00+07:00", "dateModified": "2027-01-01T10:45:37+07:00", "inLanguage": "en", "author": {"@type": "Person", "name": "Global News Desk Editor"}, "publisher": {"@type": "NewsMediaOrganization", "name": "Global News Desk", "logo": {"@type": "ImageObject", "url": "https://slametalbarkah.github.io/newfresh/favicon.ico"}}, "mainEntityOfPage": {"@type": "WebPage", "@id": "https://slametalbarkah.github.io/newfresh/artikel/enforcing-causally-ordered-message-delivery-on-the-senders-side-3935.html"}}</script>
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://slametalbarkah.github.io/newfresh/"}, {"@type": "ListItem", "position": 2, "name": "General", "item": "https://slametalbarkah.github.io/newfresh/category-general.html"}, {"@type": "ListItem", "position": 3, "name": "Enforcing causally-ordered message delivery on the sender’s side", "item": "https://slametalbarkah.github.io/newfresh/artikel/enforcing-causally-ordered-message-delivery-on-the-senders-side-3935.html"}]}</script>
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is the main update regarding Enforcing causally-ordered message delivery on the sender’s side?", "acceptedAnswer": {"@type": "Answer", "text": "Industry observers note that update (April 2026): Three years afer writing this post, my students Yan Tong, Nathan Liittschwager, and I have published a paper about the “can you keep a secret” protocol that I sketched out here. It appeared this month at the PaPoC workshop at EuroSys 2026, and you ca"}}, {"@type": "Question", "name": "What are the key details about Enforcing causally-ordered message delivery on the sender’s side?", "acceptedAnswer": {"@type": "Answer", "text": "Last August, I wrote about a classic protocol published by Raynal et al. in 1991 for ensuring that unicast messages in a distributed system are delivered in causal order. The Raynal et al. protocol works by queuing received messages on the recipient’s end until they’re deemed deliverable. It determi"}}]}</script>
+    <meta property="article:section" content="General">
+    <meta property="article:published_time" content="2023-01-18T19:55:00+07:00">
+    <meta property="article:modified_time" content="2027-01-01T10:45:37+07:00">
+    <style>
+        :root {
+            --primary: #c2410c;
+            --primary-dark: #9a3412;
+            --accent-soft: rgba(194, 65, 12, 0.08);
+            --secondary: #0f766e;
+            --bg-color: #faf9f6;
+            --card-bg: #ffffff;
+            --surface-alt: #f5f5f4;
+            --text-main: #18181b;
+            --text-muted: #57534e;
+            --border: #e7e5e4;
+            --badge-bg: #fff7ed;
+            --badge-text: #9a3412;
+        }
+        body.dark-mode {
+            --bg-color: #111110;
+            --card-bg: #1c1b19;
+            --surface-alt: #262522;
+            --text-main: #f5f5f4;
+            --text-muted: #a8a29e;
+            --border: #2e2c29;
+            --badge-bg: rgba(194, 65, 12, 0.18);
+            --badge-text: #fdba74;
+            --accent-soft: rgba(194, 65, 12, 0.14);
+        }
+        * { box-sizing: border-box; }
+        body {
+            font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            margin: 0;
+            padding: 0;
+            line-height: 1.8;
+            transition: background-color 0.25s, color 0.25s;
+        }
+        .site-strip {
+            position: sticky;
+            top: 0;
+            z-index: 40;
+            background: rgba(250, 249, 246, 0.88);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid var(--border);
+            padding: 12px 24px;
+        }
+        body.dark-mode .site-strip {
+            background: rgba(17, 17, 16, 0.88);
+        }
+        .site-strip-inner {
+            max-width: 820px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+        .brand-mark {
+            font-family: 'Newsreader', Georgia, serif;
+            font-weight: 700;
+            font-size: 19px;
+            letter-spacing: -0.02em;
+            color: var(--text-main);
+            text-decoration: none;
+        }
+        .brand-mark span { color: var(--primary); }
+        .article-wrapper {
+            max-width: 780px;
+            margin: 32px auto 60px auto;
+            background: var(--card-bg);
+            padding: 44px 48px;
+            border-radius: 16px;
+            border: 1px solid var(--border);
+        }
+        .breadcrumb-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-bottom: 18px;
+        }
+        .back-link {
+            text-decoration: none;
+            color: var(--text-muted);
+            font-weight: 600;
+            font-size: 13px;
+            transition: color 0.15s;
+        }
+        .back-link:hover { color: var(--primary); }
+        .cat-badge {
+            background: var(--badge-bg);
+            color: var(--badge-text);
+            font-size: 11px;
+            font-weight: 700;
+            padding: 4px 10px;
+            border-radius: 999px;
+            text-decoration: none;
+            text-transform: uppercase;
+            letter-spacing: 0.06em;
+        }
+        .sent-badge {
+            background: var(--surface-alt);
+            color: var(--text-muted);
+            border: 1px solid var(--border);
+            font-size: 11px;
+            font-weight: 600;
+            padding: 3px 10px;
+            border-radius: 999px;
+        }
+        h1 {
+            font-family: 'Newsreader', Georgia, serif;
+            font-size: clamp(28px, 4vw, 40px);
+            font-weight: 700;
+            line-height: 1.18;
+            letter-spacing: -0.02em;
+            margin: 6px 0 18px 0;
+            color: var(--text-main);
+        }
+        .meta-line {
+            font-size: 13px;
+            color: var(--text-muted);
+            padding: 12px 0;
+            border-top: 1px solid var(--border);
+            border-bottom: 1px solid var(--border);
+            margin-bottom: 20px;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px 16px;
+            align-items: center;
+        }
+        .share-row {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+            margin-bottom: 24px;
+        }
+        .share-chip {
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            padding: 6px 13px;
+            border-radius: 999px;
+            font-size: 12px;
+            font-weight: 600;
+            text-decoration: none;
+            border: 1px solid var(--border);
+            background: var(--surface-alt);
+            color: var(--text-main);
+            cursor: pointer;
+            transition: all 0.15s;
+        }
+        .share-chip:hover { border-color: var(--primary); color: var(--primary); }
+        .share-chip.wa { background: #ecfdf5; border-color: #a7f3d0; color: #047857; }
+        body.dark-mode .share-chip.wa { background: rgba(16, 185, 129, 0.15); border-color: rgba(16, 185, 129, 0.3); color: #6ee7b7; }
+        .article-body {
+            font-size: 16.5px;
+            line-height: 1.85;
+            color: var(--text-main);
+        }
+        .article-body p { margin: 0 0 1.25em 0; }
+        .article-body h2, .article-body h3 {
+            font-family: 'Newsreader', Georgia, serif;
+            letter-spacing: -0.01em;
+            margin-top: 1.6em;
+        }
+        .article-body img {
+            border-radius: 12px !important;
+            border: 1px solid var(--border);
+        }
+        .related-card:hover {
+            border-color: var(--primary) !important;
+            transform: translateY(-2px);
+        }
+        .ctrl-btn {
+            background: var(--surface-alt);
+            color: var(--text-main);
+            border: 1px solid var(--border);
+            padding: 6px 12px;
+            border-radius: 999px;
+            cursor: pointer;
+            font-size: 12px;
+            font-weight: 600;
+            transition: border-color 0.15s;
+        }
+        .ctrl-btn:hover { border-color: var(--primary); }
+        .article-footer {
+            margin-top: 36px;
+            padding-top: 20px;
+            border-top: 1px solid var(--border);
+            font-size: 12.5px;
+            color: var(--text-muted);
+            display: flex;
+            flex-wrap: wrap;
+            gap: 14px;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .article-footer a { color: var(--text-muted); text-decoration: none; font-weight: 500; }
+        .article-footer a:hover { color: var(--primary); }
+        @media (max-width: 680px) {
+            .article-wrapper { margin: 0; border-radius: 0; border-left: 0; border-right: 0; padding: 24px 18px; }
+            .site-strip { padding: 10px 16px; }
+        }
+    </style>
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+    <meta name="referrer" content="strict-origin-when-cross-origin">
+    <meta http-equiv="X-Content-Type-Options" content="nosniff">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Enforcing causally-ordered message delivery on the sender’s side">
+    <meta name="twitter:description" content="Industry observers note that update (April 2026): Three years afer writing this post, my students Yan Tong, Nathan Liittschwager, and I have published a pa">
+    <meta name="twitter:image" content="https://via.placeholder.com/640x360/c2410c/faf9f6?text=Global+News+Desk">
+</head>
+<body>
+    <header class="site-strip">
+        <div class="site-strip-inner">
+            <a href="../index.html" class="brand-mark">Global<span>Desk</span>.</a>
+            <div style="display:flex; gap:8px; align-items:center;">
+                <a href="../category-general.html" class="cat-badge">General</a>
+                <button class="ctrl-btn" id="themeToggleBtn" onclick="togglePageTheme()">Theme</button>
+            </div>
+        </div>
+    </header>
+    <main class="article-wrapper">
+        <div class="breadcrumb-row">
+            <a href="../index.html" class="back-link">&larr; Back to Edition</a>
+            <span class="sent-badge">⚖️ Neutral</span>
+        </div>
+        <h1>Enforcing causally-ordered message delivery on the sender’s side</h1>
+        <div class="meta-line">
+            <span>By <strong>Decomposition</strong></span>
+            <span><time datetime="2023-01-18T19:55:00+07:00">18 Jan 2023, 19:55 (1443 days ago)</time></span>
+            <span>11 min read</span>
+            <span>2268 words</span>
+            <span>📚 Deep Dive</span>
+            <span>🟡 Moderate</span>
+        </div>
+        <div class="share-row">
+            <a href="https://api.whatsapp.com/send?text=Enforcing causally-ordered message delivery on the sender’s side%20https://slametalbarkah.github.io/newfresh/artikel/enforcing-causally-ordered-message-delivery-on-the-senders-side-3935.html" target="_blank" rel="noopener" class="share-chip wa">WhatsApp</a>
+            <a href="https://twitter.com/intent/tweet?text=Enforcing causally-ordered message delivery on the sender’s side&url=https://slametalbarkah.github.io/newfresh/artikel/enforcing-causally-ordered-message-delivery-on-the-senders-side-3935.html" target="_blank" rel="noopener" class="share-chip">Share on X</a>
+            <button class="share-chip" onclick="navigator.clipboard.writeText(window.location.href).then(() => { this.innerText='Copied'; setTimeout(() => this.innerText='Copy Link', 1800); })">Copy Link</button>
+        </div>
+        
+        <div class="tldr-box" style="background: var(--accent-soft, rgba(194, 65, 12, 0.07)); border: 1px solid var(--border, #e7e5e4); border-left: 4px solid var(--primary, #c2410c); padding: 18px 22px; border-radius: 12px; margin: 24px 0;">
+            <div style="font-weight: 700; margin-bottom: 10px; color: var(--primary, #c2410c); font-size: 12px; text-transform: uppercase; letter-spacing: 0.09em;">Key Takeaways</div>
+            <ul style="margin: 0; padding-left: 18px; font-size: 14.5px; line-height: 1.7; color: var(--text-main, #18181b);"><li style='margin-bottom:6px;'>Industry observers note that update (April 2026): Three years afer writing this post, my students Yan Tong, Nathan Liittschwager, and I have published a paper about the “can you keep a secret” protocol that I sketched out here.</li><li style='margin-bottom:6px;'>Last August, I wrote about a classic protocol published by Raynal et al.</li><li style='margin-bottom:6px;'>In a 1995 article1, Mattern and Fünfrocken propose an alternative approach.</li></ul>
+        </div>
+        
+        
+        <div class="quick-jump-bar" style="display:flex; flex-wrap:wrap; align-items:center; gap:10px; margin:16px 0 22px 0; padding:10px 16px; background:var(--surface-alt, #f5f5f4); border:1px solid var(--border, #e7e5e4); border-radius:999px; font-size:12.5px;">
+            <strong style="color:var(--text-muted, #57534e); text-transform:uppercase; letter-spacing:0.06em; font-size:11px;">Jump to</strong>
+            <a href="#sec-start-3935"  style="color:var(--primary, #c2410c); text-decoration:none; font-weight:600;">01 Overview</a>
+            <span style="color:var(--border, #d6d3d1);">/</span>
+            <a href="#sec-mid-3935"  style="color:var(--primary, #c2410c); text-decoration:none; font-weight:600;">02 Key Details</a>
+            <span style="color:var(--border, #d6d3d1);">/</span>
+            <a href="#sec-end-3935"  style="color:var(--primary, #c2410c); text-decoration:none; font-weight:600;">03 Closing</a>
+        </div>
+        
+<div style="text-align:center; margin-bottom:20px;"><img decoding="async" alt="Enforcing causally-ordered message delivery on the sender’s side" loading="lazy" src="https://via.placeholder.com/640x360/c2410c/faf9f6?text=Global+News+Desk" style="max-width:100%; height:auto; border-radius:8px;"/></div>
+<div style="text-align:center; margin:20px 0;">
+<script type="text/javascript">
+        atOptions = {
+            'key' : 'f9e40eb3b3cd05f1038aac7b36b33ad2',
+            'format' : 'iframe',
+            'height' : 90,
+            'width' : 728,
+            'params' : {}
+        };
+    </script>
+<script src="https://upholdbrilliancerecast.com/f9e40eb3b3cd05f1038aac7b36b33ad2/invoke.js" type="text/javascript"></script>
+</div>
+<div class="article-body" style="line-height: 1.8;">
+<p id="sec-start-3935">Industry observers note that update (April 2026): Three years afer writing this post, my students Yan Tong, Nathan Liittschwager, and I have published a paper about the “can you keep a secret” protocol that I sketched out here. It appeared this month at the PaPoC workshop at EuroSys 2026, and you can read it on arXiv!</p>
+<p>Last August, I wrote about a classic protocol published by Raynal et al. in 1991 for ensuring that unicast messages in a distributed system are delivered in causal order. The Raynal et al. protocol works by queuing received messages on the recipient’s end until they’re deemed deliverable. It determines the deliverability of a message by inspecting the causal metadata attached to the message. This kind of receiver-side enforcement of causal message delivery seems to be the standard approach – for instance, Birman et al.’s classic causal broadcast protocol does something similar in the setting of broadcast messages.</p>
+<p>In a 1995 article1, Mattern and Fünfrocken propose an alternative approach. Instead of eagerly sending messages and delaying delivery on the recipient’s side, their protocol delays messages on the sender’s side until they’re safely sendable, then unconditionally delivers messages on the recipient’s side as soon as they’re received. This sender-side approach to enforcement of causally-ordered delivery seems to be rather less widely used than the receiver-side approach. Let’s take a closer look at how the sender-side approach works and and consider the pros and cons of each.</p>
+<p>I’ll begin by briefly recapping the motivating example from my post about the Raynal et al. algorithm. Suppose that Alice, Bob, and Carol work together. One day, Alice messages Carol, saying “Let’s meet at 3pm to talk about the Foo project.”  Alice then decides that Bob should be in the meeting, too, so she messages Bob, asking, “Can you join a meeting with Carol and me at 3pm?”  Both messages go out over an asynchronous network, meaning that there’s no bound on how long they may take to arrive at their destination. In this case, it so happens that Bob sees the message from Alice pretty quickly, and he then messages Carol: “What’s the 3pm meeting with Alice about?”  But Carol hasn’t yet heard anything from Alice about a meeting, so she’s confused.</p>
+<p>What went wrong here? Alice sent a message to Carol before she sent one to Bob, so we know that her message to Carol happened before, or causally preceded, her message to Bob.2  Likewise, we know that Alice’s message to Bob happened before Bob’s message to Carol, because Bob received Alice’s message before sending one to Carol. Because the happens-before relation is transitive, we can put those two relationships together to see that Alice’s message to Carol happened before Bob’s message to Carol – but that’s not the order Carol saw them in. No wonder Carol is confused.</p>
+<p>We can solve this problem by using a messaging protocol that ensures causal message delivery: if a message \(m\) happens before a message \(m'\), then any process delivering both messages should deliver \(m\) before delivering \(m'\). (In distributed systems jargon, delivering a message is something that the process receiving the message can do. It means taking the received message and processing it in some way, such as by handing it off to whatever application might be waiting for it, like Carol’s chat client.).</p>
+<p>The Raynal et al. protocol uses the receiver-side approach. It decouples message reception from message delivery: when Bob’s message arrives at Carol, the protocol delays delivery of that message until Alice’s message to Carol has been both received and delivered on Carol’s end. Here’s a simplified visualization:.</p>
+<p>According to recent reports, I won’t go into details here about how the Raynal et al. algorithm works, since that’s already discussed in detail in my post from last August. In a nutshell, though, the decision about whether a message is deliverable is made based on causal metadata attached to the message, which requires each participant in the system to do some extra bookkeeping. Worse, it increases the size of each message. In particular, in the Raynal et al. algorithm, the size of the causal metadata is \(O(n^2)\) in a system of \(n\) participants, which could quickly become prohibitively large if we need to scale up to lots of participants.</p>
+<p>Mattern and Fünfrocken’s protocol takes a different approach. Instead of delaying message delivery on the receiver’s end, it works by delaying message sending. In the case of Alice, Bob, and Carol’s interaction, Alice’s message to Bob goes into an outgoing message queue, where it waits to be sent until an acknowledgment comes from Carol. There’s therefore no chance of Bob’s message to Carol overtaking Alice’s message to Carol. Here’s a simplified visualization:.</p>
+<p>Sender-side enforcement of causal message delivery has some advantages. We don’t need to worry about whether or not to deliver a received message – if a process gets to the point of receiving it, it’s always okay to deliver! As a result, there’s no need to keep track of causal metadata or attach it to messages, so there’s no concern with scaling the protocol to lots of participants. An obvious downside, though, is that having to wait for acknowledgements from message recipients could make things slow compared to the receiver-side approach. We’ll consider this trade-off further in a bit.</p>
+<p>According to recent reports, in Mattern and Fünfrocken’s protocol, the key idea is that after sending a message, a process must wait for an acknowledgment before sending another message. If we treat acknowledgments just like ordinary messages, though, this approach can lead to a deadlock, as Mattern and Fünfrocken explain. In particular, if two processes concurrently send messages to each other, each can get stuck waiting for the other’s acknowledgment, as we can see in the following example with Alice and Bob.</p>
+<p>To avoid deadlocks like this, Mattern and Fünfrocken suggest adding an output buffer to each process. The output buffer is a FIFO queue where ordinary outgoing messages (that is, not acknowledgment messages) hang out. Whenever a process has an ordinary message to send, the process enqueues the message in its output buffer. The output buffer waits for messages to appear. Whenever the buffer isn’t empty, it dequeues the next message and transmits it to its destination, then waits for an acknowledgment from the destination process before dequeuing and transmitting another message.</p>
+<p>According to recent reports, crucially, acknowledgment messages don’t go through the output buffer of their sender. They’re sent immediately, as soon as an ordinary message is received. On the receiving end, acknowledgment messages go right to the output buffer of the original message’s sender, letting it know that it’s cleared to dequeue and transmit more messages, if there are any.</p>
+<p>Adding this level of indirection lets us avoid deadlocks, as illustrated below:.</p>
+<p>In Mattern and Fünfrocken’s paper, the setup is a bit more complicated than this: each process also has an explicit input buffer, another FIFO queue that hands incoming messages off to the process and is responsible for transmitting acknowledgments back to their senders. In other words, the “main thread” of the process doesn’t do any external communication; the input and output buffers handle it all. In real life, something like Mattern and Fünfrocken’s input buffer would certainly exist at some level of the networking stack. In this post, though, I’m leaving the input buffers out of the diagrams to keep the discussion simple, essentially collapsing their functionality into the main thread. (I’m not pulling any sneaky tricks here; keep in mind that the input buffer doesn’t need to do anything smart to check whether a message’s causal dependencies have been satisfied, as would be necessary in receiver-side enforcement of causal delivery. Rather, it’s merely a FIFO queue that also sends an ack whenever a message gets dequeued.).</p>
+<p id="sec-mid-3935">With output buffers in place, we can see how Mattern and Fünfrocken’s protocol avoids the awkward work situation we saw earlier. Alice’s outgoing messages go into her output buffer, and her message to Carol can be transmitted over the network right away. However, Alice’s message to Bob has to sit in her output buffer until she’s gotten an acknowledgment that Carol has received (and delivered) her first message. Only then can Alice’s second message be transmitted to Bob. Because Bob’s “What’s the meeting about?” message to Carol is caused by Alice’s message to Bob, that message is naturally also sent later, and so there’s no risk of it overtaking Alice’s message to Carol. Everyone’s messages can always be delivered as soon as they show up on the receiving end. Here’s what the whole execution looks like:.</p>
+<p>Recent findings suggest that and that’s all there is to it! Just by instituting a simple “don’t send a message until you get an acknowledgment of the last one you sent” policy, we get causal order, without any need to track causal metadata and attach it to messages.</p>
+<p>The reason the sender-side approach does the job is because it approximates synchronous communication on top of an asynchronous network. It’s well known that synchronous communication is stronger than causal communication (that is, synchronous executions are a subset of causal executions)3, and so any approach that gives you synchronous communication gives you causal communication for free.</p>
+<p>That’s also the weakness of the sender-side approach, though – it’s more conservative than necessary. In particular, the protocol is “pessimistic” in the sense that Alice’s message to Bob gets delayed, even though it wouldn’t be a violation of causal delivery for it to be delivered earlier. The receiver-side approach is “optimistic” in the sense that it goes ahead and sends messages whenever, and leaves it to the receving end to sort it out.</p>
+<p>Lately, my students and I have been thinking about ways to modify the sender-side approach to regain some of the optimism of the receiver-side approach, while keeping the lack of metadata overhead that the sender-side approach enjoys. One reason to do this: suppose Bob has a time-consuming task to do as a result of receiving a message from Alice, and which needs to be done before he can take further actions (like talking to Carol). If that’s the case, then the delay imposed by the sender-side approach especially sucks, because it prevents Bob from getting started on the time-consuming task.</p>
+<p>It’d be nice if Bob could get started on any time-consuming tasks optimistically, with a solemn promise to not tell anyone about the result until Alice has told him that it’s okay.</p>
+<p>In a recent development, to that end, here’s a slight tweak to the Mattern and Fünfrocken protocol. In our example execution, things start out the same as before: Alice queues up her message to Carol, and it gets transmitted right away.</p>
+<p>Recent findings suggest that alice then queues up her message to Bob. This is where things differ from the original protocol: because the destination of this message differs from that of the previous, thus far unacknowledged message, Alice does what we’ll call an eager send: she sends the message with a caveat that the receiver cannot take any externally observable actions, such as sending messages, until it gets a follow-up from Alice that indicates it’s okay. (Messages back to Alice, however, are fine.).</p>
+<p>Sources indicate that when Bob gets Alice’s message, he can get started on any time-consuming tasks right away. When Alice has received both the acknowledgment of her eager send and the acknowledgment of her previous normal send, she sends another message to Bob that says, essentially, “OK, now you can tell.”  At that point, Bob can send messages or do whatever he wants.</p>
+<p>In a nutshell: if a message in the output buffer has a different destination than preceding messages in the output, then it can be “eagerly” sent and later followed up with a “now you can tell” message. The receiver cannot send any messages (except back to the eager sender) until receiving the “now you can tell” message, but it may take internal actions and receive messages.</p>
+<p>According to recent reports, is this a done thing? If there are existing protocols that use this kind of “here you go, but don’t tell yet”/”now you can tell” approach, I’d be interested to hear about it!</p>
+<p>Here are a couple of things to consider when designing a “can you keep a secret?” protocol:.</p>
+<p>Industry observers note that there’s also a non-paywalled tech report version. ↩.</p>
+<p>In a recent development, we’re glibly throwing around the phrase “causally preceded” here, but don’t read too much into it: Lamport’s happens-before relation doesn’t actually tell us that a message caused another message, only that it could have caused that message. For instance, Alice might happen to send two unrelated messages in sequence, and then they would be related by happens-before even though they have no meaningful causal relationship. Moreover, in real life, causal relationships could be created via a side channel, in which case we don’t even know that messages that are causally related will be related by happens-before! For instance, Alice could message Carol about the 3pm meeting and then run into Bob in the hallway and verbally ask him to join the meeting, and Bob could then message Carol asking what the meeting is about. Alas, the causal message delivery protocols we’re discussing in this post have no way to prevent Carol’s confusion in such a side-channel scenario. ↩.</p>
+<p id="sec-end-3935">A cool paper appearing this week at POPL puts several flavors of message-passing communication in a strict hierarchy, with asynchronous the weakest, synchronous the strongest, and causal in the middle. (That particular result isn’t upcoming, but the paper has other novel results.) ↩.</p>
+<div style="margin:20px 0;padding:14px 18px;background:var(--accent-soft,rgba(194,65,12,0.07));border-left:3px solid var(--primary,#c2410c);border-radius:10px;font-size:14px;"><strong style="color:var(--primary,#c2410c);text-transform:uppercase;font-size:11px;letter-spacing:0.08em;">Read also</strong><ul style="margin:6px 0 0 0;padding-left:18px;"><li><a href="restaurant-review-1947-a-hidden-gem-in-soweto-that-comes-with-a-s-2830.html" style="color:var(--primary,#2563eb);font-weight:600;text-decoration:none;">RESTAURANT REVIEW: 1947: A hidden gem in Soweto that comes with a side order of history</a></li><li><a href="open-water-swimming-war-on-one-side-wildlife-on-the-other-2835.html" style="color:var(--primary,#2563eb);font-weight:600;text-decoration:none;">OPEN-WATER SWIMMING: War on one side, wildlife on the other</a></li></ul></div>
+<p style="margin-top: 25px;">
+<a href="https://decomposition.al/blog/2023/01/18/enforcing-causally-ordered-message-delivery-on-the-senders-side/" rel="nofollow noopener" style="color: #0d6efd; text-decoration: none; font-weight: bold;" target="_blank">
+                        → Read original article
+                    </a>
+</p>
+</div>
+<div style="text-align:center; margin:20px 0;">
+<script type="text/javascript">
+        atOptions = {
+            'key' : 'f9e40eb3b3cd05f1038aac7b36b33ad2',
+            'format' : 'iframe',
+            'height' : 90,
+            'width' : 728,
+            'params' : {}
+        };
+    </script>
+<script src="https://upholdbrilliancerecast.com/f9e40eb3b3cd05f1038aac7b36b33ad2/invoke.js" type="text/javascript"></script>
+</div>
+
+        
+    <nav aria-label="Article navigation" style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;margin-top:28px;padding:16px 18px;background:var(--surface-alt,#f5f5f4);border:1px solid var(--border,#e7e5e4);border-radius:12px;font-size:13px;">
+        <div><a href="top-10-ai-tools-in-2023-that-will-make-your-life-easier-1791.html" style="color:var(--primary,#2563eb);text-decoration:none;font-weight:600;">&larr; Newer: #1791. Top 10 AI Tools in 2023 That Will Make Your Life Easier</a></div>
+        <div><a href="the-new-years-eve-events-taking-place-in-spains-main-cities-2973.html" style="color:var(--primary,#2563eb);text-decoration:none;font-weight:600;">Older: #2973. The New Year’s Eve events taking place in Spain&#x27;s main  &rarr;</a></div>
+    </nav>
+    
+        
+    <div style="margin-top: 32px; padding-top: 22px; border-top: 1px solid var(--border, #e7e5e4);">
+        <h3 style="font-family:'Newsreader', Georgia, serif; font-size: 20px; margin: 0 0 14px 0; color: var(--text-main, #18181b);">Continue Reading</h3>
+        <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(220px, 1fr)); gap:12px;">
+        <a href="ai-designed-protein-assemblies-programmable-rna-delivery-beyond-n-3675.html" class="related-card" style="display:block; box-sizing:border-box; text-align:left; text-decoration:none; background:var(--surface-alt, #f5f5f4); border:1px solid var(--border, #e7e5e4); padding:14px 16px; border-radius:10px; color:var(--text-main, #18181b); font-size:14px; font-weight:600; line-height:1.45; transition:0.2s;">
+            <span style="display:block; font-size:11px; color:var(--primary, #c2410c); text-transform:uppercase; letter-spacing:0.06em; margin-bottom:4px;">Story #3675</span>
+            AI-designed protein assemblies: programmable RNA delivery beyond natural capsid geometries
+        </a>
+        
+        <a href="when-opentelemetry-context-survives-a-message-broker-and-when-it--3631.html" class="related-card" style="display:block; box-sizing:border-box; text-align:left; text-decoration:none; background:var(--surface-alt, #f5f5f4); border:1px solid var(--border, #e7e5e4); padding:14px 16px; border-radius:10px; color:var(--text-main, #18181b); font-size:14px; font-weight:600; line-height:1.45; transition:0.2s;">
+            <span style="display:block; font-size:11px; color:var(--primary, #c2410c); text-transform:uppercase; letter-spacing:0.06em; margin-bottom:4px;">Story #3631</span>
+            When OpenTelemetry context survives a message broker, and when it doesn’t
+        </a>
+        
+        <a href="code-behind-the-air-gap-ship-at-cloud-speed-high-side-devx-with-g-3499.html" class="related-card" style="display:block; box-sizing:border-box; text-align:left; text-decoration:none; background:var(--surface-alt, #f5f5f4); border:1px solid var(--border, #e7e5e4); padding:14px 16px; border-radius:10px; color:var(--text-main, #18181b); font-size:14px; font-weight:600; line-height:1.45; transition:0.2s;">
+            <span style="display:block; font-size:11px; color:var(--primary, #c2410c); text-transform:uppercase; letter-spacing:0.06em; margin-bottom:4px;">Story #3499</span>
+            Code behind the air gap, ship at cloud speed: High-side DevX with Google Antigravity on Google Distributed Cloud
+        </a>
+        
+        <a href="industry-news-jensen-huang-and-the-dark-side-of-the-founder-myth-3203.html" class="related-card" style="display:block; box-sizing:border-box; text-align:left; text-decoration:none; background:var(--surface-alt, #f5f5f4); border:1px solid var(--border, #e7e5e4); padding:14px 16px; border-radius:10px; color:var(--text-main, #18181b); font-size:14px; font-weight:600; line-height:1.45; transition:0.2s;">
+            <span style="display:block; font-size:11px; color:var(--primary, #c2410c); text-transform:uppercase; letter-spacing:0.06em; margin-bottom:4px;">Story #3203</span>
+            Industry News: Jensen Huang and the dark side of the founder myth
+        </a>
+        </div>
+    </div>
+    
+        
+    <div style="margin-top:24px;padding:18px 20px;background:var(--surface-alt,#f5f5f4);border:1px solid var(--border,#e7e5e4);border-radius:12px;font-size:13.5px;">
+        <div style="font-family:'Newsreader',Georgia,serif;font-weight:700;font-size:18px;margin-bottom:10px;color:var(--text-main,#18181b);">Latest From the Desk</div>
+        <ul style="margin:0;padding-left:18px;line-height:1.8;"><li style="margin-bottom:5px;"><a href="2026-among-harshest-years-for-al-aqsa-mosque-all-of-palestine-mos-1291.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #1291. 2026 among harshest years for Al-Aqsa Mosque, all of Palestine: Mosque preacher</a></li><li style="margin-bottom:5px;"><a href="industry-news-video-fireworks-light-up-abuja-city-gate-as-residen-2806.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #2806. Industry News: VIDEO: Fireworks light up Abuja City Gate as residents usher in 2027</a></li><li style="margin-bottom:5px;"><a href="cbn-projects-n2118tn-fresh-borrowing-in-2027-2801.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #2801. CBN projects N21.18tn fresh borrowing in 2027</a></li><li style="margin-bottom:5px;"><a href="tech-report-how-toyotas-solid-state-battery-roadmap-aims-to-deliv-2321.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #2321. Tech Report: How Toyota’s Solid-State Battery Roadmap Aims To Deliver 745 Miles Of Range And 10-Minute Charging</a></li><li style="margin-bottom:5px;"><a href="military-retirees-threaten-protest-over-unpaid-n35000-palliative-2811.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #2811. Military retirees threaten protest over unpaid N35,000 palliative</a></li><li style="margin-bottom:5px;"><a href="trump-urges-federal-probes-using-cold-war-era-law-that-outlawed-c-2873.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #2873. Trump urges federal probes using Cold War-era law that outlawed Communist Party</a></li><li style="margin-bottom:5px;"><a href="s-koreas-chip-boom-to-continue-in-2027-4-pct-gdp-growth-depends-o-2910.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #2910. S. Korea&#x27;s chip boom to continue in 2027; 4 pct GDP growth depends on global AI investments: bank chiefs</a></li><li style="margin-bottom:5px;"><a href="california-supreme-court-rejects-gavin-newsoms-bid-to-spare-death-1672.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #1672. California Supreme Court rejects Gavin Newsom’s bid to spare death row inmates</a></li><li style="margin-bottom:5px;"><a href="2027-dont-trade-your-votes-for-money-pantami-warns-gombe-voters-2821.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #2821. 2027: Don’t trade your votes for money, Pantami warns Gombe voters</a></li><li style="margin-bottom:5px;"><a href="woman-accused-of-defrauding-man-of-11m-over-six-years-2613.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #2613. Woman accused of defrauding man of $1.1m over six years</a></li><li style="margin-bottom:5px;"><a href="the-rolls-royce-engine-fix-that-saves-airlines-450000-per-aircraf-3783.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #3783. The Rolls-Royce Engine Fix That Saves Airlines $450,000 Per Aircraft Every Year</a></li><li style="margin-bottom:5px;"><a href="recasting-i-love-lucy-75-years-later-all-5-main-characters-2461.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #2461. Recasting I Love Lucy 75 Years Later: All 5 Main Characters</a></li></ul>
+    </div>
+    
+        <footer class="article-footer">
+            <span>&copy; Global News Desk</span>
+            <span style="display:flex; gap:14px; flex-wrap:wrap;">
+                <a href="../index.html">Home</a>
+                <a href="../about.html">About</a>
+                <a href="../editorial-policy.html">Editorial Policy</a>
+                <a href="../sitemap.html">Sitemap</a>
+                <a href="../feed.xml">RSS</a>
+            </span>
+        </footer>
+    </main>
+    <script>
+        function togglePageTheme() {
+            document.body.classList.toggle('dark-mode');
+            const isDark = document.body.classList.contains('dark-mode');
+            localStorage.setItem('themeMode', isDark ? 'dark' : 'light');
+            const b = document.getElementById('themeToggleBtn');
+            if (b) b.innerText = isDark ? 'Light' : 'Dark';
+        }
+        (function() {
+            const saved = localStorage.getItem('themeMode');
+            const prefersDark = saved === 'dark' || saved === 'oled' || (!saved && new Date().getHours() >= 18);
+            if (prefersDark) document.body.classList.add('dark-mode');
+            const b = document.getElementById('themeToggleBtn');
+            if (b) b.innerText = prefersDark ? 'Light' : 'Dark';
+        })();
+    </script>
+</body>
+</html>

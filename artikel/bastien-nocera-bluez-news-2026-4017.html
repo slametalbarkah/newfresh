@@ -1,0 +1,409 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="content-language" content="en">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bastien Nocera: bluez news 2026</title>
+    <meta name="description" content="It's been a while since I've been able to post about something I've been working on, such is the fate of a software “maintenance” engineer[1]. Here are som">
+    <meta name="keywords" content="bastien, nocera, bluez">
+    <link rel="canonical" href="https://slametalbarkah.github.io/newfresh/artikel/bastien-nocera-bluez-news-2026-4017.html">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,500;6..72,600;6..72,700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <meta property="og:locale" content="en_US">
+    <meta property="og:title" content="Bastien Nocera: bluez news 2026">
+    <meta property="og:description" content="It's been a while since I've been able to post about something I've been working on, such is the fate of a software “maintenance” engineer[1]. Here are som">
+    <meta property="og:image" content="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEjxW0WmYODMpRPZt1zCROcMq8WcIhQ8pG0BCWY_nnG38VWwa98vZH8eu1_KkqVbq1jjnU9DaHOuqDzW0bTAdbRJ23T1p6ZmQ2wD5l7MbAWwl2sLF6DnMYG7Q3adrbk0gIQrEBmpl1kn4TlHsGFFu0TPzP28ZF9gjeLxQFmQDg2uiU6ZIlbu2Jg5JJwh3knqM718zwHcsQ/w1200-h630-p-k-no-nu/image.png">
+    <meta property="og:url" content="https://slametalbarkah.github.io/newfresh/artikel/bastien-nocera-bluez-news-2026-4017.html">
+    <meta property="og:type" content="article">
+    <meta property="og:updated_time" content="2027-01-01T10:45:47+07:00">
+    <meta name="pubdate" content="2026-11-26T19:06:49+07:00">
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "NewsArticle", "headline": "Bastien Nocera: bluez news 2026", "image": ["https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEjxW0WmYODMpRPZt1zCROcMq8WcIhQ8pG0BCWY_nnG38VWwa98vZH8eu1_KkqVbq1jjnU9DaHOuqDzW0bTAdbRJ23T1p6ZmQ2wD5l7MbAWwl2sLF6DnMYG7Q3adrbk0gIQrEBmpl1kn4TlHsGFFu0TPzP28ZF9gjeLxQFmQDg2uiU6ZIlbu2Jg5JJwh3knqM718zwHcsQ/w1200-h630-p-k-no-nu/image.png"], "datePublished": "2026-11-26T19:06:49+07:00", "dateModified": "2027-01-01T10:45:47+07:00", "inLanguage": "en", "author": {"@type": "Person", "name": "Global News Desk Editor"}, "publisher": {"@type": "NewsMediaOrganization", "name": "Global News Desk", "logo": {"@type": "ImageObject", "url": "https://slametalbarkah.github.io/newfresh/favicon.ico"}}, "mainEntityOfPage": {"@type": "WebPage", "@id": "https://slametalbarkah.github.io/newfresh/artikel/bastien-nocera-bluez-news-2026-4017.html"}}</script>
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://slametalbarkah.github.io/newfresh/"}, {"@type": "ListItem", "position": 2, "name": "General", "item": "https://slametalbarkah.github.io/newfresh/category-general.html"}, {"@type": "ListItem", "position": 3, "name": "Bastien Nocera: bluez news 2026", "item": "https://slametalbarkah.github.io/newfresh/artikel/bastien-nocera-bluez-news-2026-4017.html"}]}</script>
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is the main update regarding Bastien Nocera: bluez news 2026?", "acceptedAnswer": {"@type": "Answer", "text": "It's been a while since I've been able to post about something I've been working on, such is the fate of a software “maintenance” engineer[1]."}}, {"@type": "Question", "name": "What are the key details about Bastien Nocera: bluez news 2026?", "acceptedAnswer": {"@type": "Answer", "text": "Here are some things that I've been working on, on the bluez side of Linux Bluetooth. My colleague David Marlin and I used to share the load on the kernel work, with me doing some user-space incursions, but it was decided early 2025 that I focus solely on the user-space side, leaving the kernel side"}}]}</script>
+    <meta property="article:section" content="General">
+    <meta property="article:published_time" content="2026-11-26T19:06:49+07:00">
+    <meta property="article:modified_time" content="2027-01-01T10:45:47+07:00">
+    <style>
+        :root {
+            --primary: #c2410c;
+            --primary-dark: #9a3412;
+            --accent-soft: rgba(194, 65, 12, 0.08);
+            --secondary: #0f766e;
+            --bg-color: #faf9f6;
+            --card-bg: #ffffff;
+            --surface-alt: #f5f5f4;
+            --text-main: #18181b;
+            --text-muted: #57534e;
+            --border: #e7e5e4;
+            --badge-bg: #fff7ed;
+            --badge-text: #9a3412;
+        }
+        body.dark-mode {
+            --bg-color: #111110;
+            --card-bg: #1c1b19;
+            --surface-alt: #262522;
+            --text-main: #f5f5f4;
+            --text-muted: #a8a29e;
+            --border: #2e2c29;
+            --badge-bg: rgba(194, 65, 12, 0.18);
+            --badge-text: #fdba74;
+            --accent-soft: rgba(194, 65, 12, 0.14);
+        }
+        * { box-sizing: border-box; }
+        body {
+            font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            margin: 0;
+            padding: 0;
+            line-height: 1.8;
+            transition: background-color 0.25s, color 0.25s;
+        }
+        .site-strip {
+            position: sticky;
+            top: 0;
+            z-index: 40;
+            background: rgba(250, 249, 246, 0.88);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid var(--border);
+            padding: 12px 24px;
+        }
+        body.dark-mode .site-strip {
+            background: rgba(17, 17, 16, 0.88);
+        }
+        .site-strip-inner {
+            max-width: 820px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+        .brand-mark {
+            font-family: 'Newsreader', Georgia, serif;
+            font-weight: 700;
+            font-size: 19px;
+            letter-spacing: -0.02em;
+            color: var(--text-main);
+            text-decoration: none;
+        }
+        .brand-mark span { color: var(--primary); }
+        .article-wrapper {
+            max-width: 780px;
+            margin: 32px auto 60px auto;
+            background: var(--card-bg);
+            padding: 44px 48px;
+            border-radius: 16px;
+            border: 1px solid var(--border);
+        }
+        .breadcrumb-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-bottom: 18px;
+        }
+        .back-link {
+            text-decoration: none;
+            color: var(--text-muted);
+            font-weight: 600;
+            font-size: 13px;
+            transition: color 0.15s;
+        }
+        .back-link:hover { color: var(--primary); }
+        .cat-badge {
+            background: var(--badge-bg);
+            color: var(--badge-text);
+            font-size: 11px;
+            font-weight: 700;
+            padding: 4px 10px;
+            border-radius: 999px;
+            text-decoration: none;
+            text-transform: uppercase;
+            letter-spacing: 0.06em;
+        }
+        .sent-badge {
+            background: var(--surface-alt);
+            color: var(--text-muted);
+            border: 1px solid var(--border);
+            font-size: 11px;
+            font-weight: 600;
+            padding: 3px 10px;
+            border-radius: 999px;
+        }
+        h1 {
+            font-family: 'Newsreader', Georgia, serif;
+            font-size: clamp(28px, 4vw, 40px);
+            font-weight: 700;
+            line-height: 1.18;
+            letter-spacing: -0.02em;
+            margin: 6px 0 18px 0;
+            color: var(--text-main);
+        }
+        .meta-line {
+            font-size: 13px;
+            color: var(--text-muted);
+            padding: 12px 0;
+            border-top: 1px solid var(--border);
+            border-bottom: 1px solid var(--border);
+            margin-bottom: 20px;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px 16px;
+            align-items: center;
+        }
+        .share-row {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+            margin-bottom: 24px;
+        }
+        .share-chip {
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            padding: 6px 13px;
+            border-radius: 999px;
+            font-size: 12px;
+            font-weight: 600;
+            text-decoration: none;
+            border: 1px solid var(--border);
+            background: var(--surface-alt);
+            color: var(--text-main);
+            cursor: pointer;
+            transition: all 0.15s;
+        }
+        .share-chip:hover { border-color: var(--primary); color: var(--primary); }
+        .share-chip.wa { background: #ecfdf5; border-color: #a7f3d0; color: #047857; }
+        body.dark-mode .share-chip.wa { background: rgba(16, 185, 129, 0.15); border-color: rgba(16, 185, 129, 0.3); color: #6ee7b7; }
+        .article-body {
+            font-size: 16.5px;
+            line-height: 1.85;
+            color: var(--text-main);
+        }
+        .article-body p { margin: 0 0 1.25em 0; }
+        .article-body h2, .article-body h3 {
+            font-family: 'Newsreader', Georgia, serif;
+            letter-spacing: -0.01em;
+            margin-top: 1.6em;
+        }
+        .article-body img {
+            border-radius: 12px !important;
+            border: 1px solid var(--border);
+        }
+        .related-card:hover {
+            border-color: var(--primary) !important;
+            transform: translateY(-2px);
+        }
+        .ctrl-btn {
+            background: var(--surface-alt);
+            color: var(--text-main);
+            border: 1px solid var(--border);
+            padding: 6px 12px;
+            border-radius: 999px;
+            cursor: pointer;
+            font-size: 12px;
+            font-weight: 600;
+            transition: border-color 0.15s;
+        }
+        .ctrl-btn:hover { border-color: var(--primary); }
+        .article-footer {
+            margin-top: 36px;
+            padding-top: 20px;
+            border-top: 1px solid var(--border);
+            font-size: 12.5px;
+            color: var(--text-muted);
+            display: flex;
+            flex-wrap: wrap;
+            gap: 14px;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .article-footer a { color: var(--text-muted); text-decoration: none; font-weight: 500; }
+        .article-footer a:hover { color: var(--primary); }
+        @media (max-width: 680px) {
+            .article-wrapper { margin: 0; border-radius: 0; border-left: 0; border-right: 0; padding: 24px 18px; }
+            .site-strip { padding: 10px 16px; }
+        }
+    </style>
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+    <meta name="referrer" content="strict-origin-when-cross-origin">
+    <meta http-equiv="X-Content-Type-Options" content="nosniff">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Bastien Nocera: bluez news 2026">
+    <meta name="twitter:description" content="It's been a while since I've been able to post about something I've been working on, such is the fate of a software “maintenance” engineer[1]. Here are som">
+    <meta name="twitter:image" content="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEjxW0WmYODMpRPZt1zCROcMq8WcIhQ8pG0BCWY_nnG38VWwa98vZH8eu1_KkqVbq1jjnU9DaHOuqDzW0bTAdbRJ23T1p6ZmQ2wD5l7MbAWwl2sLF6DnMYG7Q3adrbk0gIQrEBmpl1kn4TlHsGFFu0TPzP28ZF9gjeLxQFmQDg2uiU6ZIlbu2Jg5JJwh3knqM718zwHcsQ/w1200-h630-p-k-no-nu/image.png">
+</head>
+<body>
+    <header class="site-strip">
+        <div class="site-strip-inner">
+            <a href="../index.html" class="brand-mark">Global<span>Desk</span>.</a>
+            <div style="display:flex; gap:8px; align-items:center;">
+                <a href="../category-general.html" class="cat-badge">General</a>
+                <button class="ctrl-btn" id="themeToggleBtn" onclick="togglePageTheme()">Theme</button>
+            </div>
+        </div>
+    </header>
+    <main class="article-wrapper">
+        <div class="breadcrumb-row">
+            <a href="../index.html" class="back-link">&larr; Back to Edition</a>
+            <span class="sent-badge">⚖️ Neutral</span>
+        </div>
+        <h1>Bastien Nocera: bluez news 2026</h1>
+        <div class="meta-line">
+            <span>By <strong>Hadess</strong></span>
+            <span><time datetime="2026-11-26T19:06:49+07:00">26 Nov 2026, 19:06 (35 days ago)</time></span>
+            <span>6 min read</span>
+            <span>1229 words</span>
+            <span>📚 Deep Dive</span>
+            <span>🔴 Dense</span>
+        </div>
+        <div class="share-row">
+            <a href="https://api.whatsapp.com/send?text=Bastien Nocera: bluez news 2026%20https://slametalbarkah.github.io/newfresh/artikel/bastien-nocera-bluez-news-2026-4017.html" target="_blank" rel="noopener" class="share-chip wa">WhatsApp</a>
+            <a href="https://twitter.com/intent/tweet?text=Bastien Nocera: bluez news 2026&url=https://slametalbarkah.github.io/newfresh/artikel/bastien-nocera-bluez-news-2026-4017.html" target="_blank" rel="noopener" class="share-chip">Share on X</a>
+            <button class="share-chip" onclick="navigator.clipboard.writeText(window.location.href).then(() => { this.innerText='Copied'; setTimeout(() => this.innerText='Copy Link', 1800); })">Copy Link</button>
+        </div>
+        
+        <div class="tldr-box" style="background: var(--accent-soft, rgba(194, 65, 12, 0.07)); border: 1px solid var(--border, #e7e5e4); border-left: 4px solid var(--primary, #c2410c); padding: 18px 22px; border-radius: 12px; margin: 24px 0;">
+            <div style="font-weight: 700; margin-bottom: 10px; color: var(--primary, #c2410c); font-size: 12px; text-transform: uppercase; letter-spacing: 0.09em;">Key Takeaways</div>
+            <ul style="margin: 0; padding-left: 18px; font-size: 14.5px; line-height: 1.7; color: var(--text-main, #18181b);"><li style='margin-bottom:6px;'>It's been a while since I've been able to post about something I've been working on, such is the fate of a software “maintenance” engineer[1].</li><li style='margin-bottom:6px;'>Here are some things that I've been working on, on the bluez side of Linux Bluetooth.</li><li style='margin-bottom:6px;'>Since summer 2025, I've been refining a patch set to port bluez from autotools to meson.</li></ul>
+        </div>
+        
+        
+        <div class="quick-jump-bar" style="display:flex; flex-wrap:wrap; align-items:center; gap:10px; margin:16px 0 22px 0; padding:10px 16px; background:var(--surface-alt, #f5f5f4); border:1px solid var(--border, #e7e5e4); border-radius:999px; font-size:12.5px;">
+            <strong style="color:var(--text-muted, #57534e); text-transform:uppercase; letter-spacing:0.06em; font-size:11px;">Jump to</strong>
+            <a href="#sec-start-4017"  style="color:var(--primary, #c2410c); text-decoration:none; font-weight:600;">01 Overview</a>
+            <span style="color:var(--border, #d6d3d1);">/</span>
+            <a href="#sec-mid-4017"  style="color:var(--primary, #c2410c); text-decoration:none; font-weight:600;">02 Key Details</a>
+            <span style="color:var(--border, #d6d3d1);">/</span>
+            <a href="#sec-end-4017"  style="color:var(--primary, #c2410c); text-decoration:none; font-weight:600;">03 Closing</a>
+        </div>
+        
+<div style="text-align:center; margin-bottom:20px;"><img decoding="async" alt="Bastien Nocera: bluez news 2026" loading="lazy" src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEjxW0WmYODMpRPZt1zCROcMq8WcIhQ8pG0BCWY_nnG38VWwa98vZH8eu1_KkqVbq1jjnU9DaHOuqDzW0bTAdbRJ23T1p6ZmQ2wD5l7MbAWwl2sLF6DnMYG7Q3adrbk0gIQrEBmpl1kn4TlHsGFFu0TPzP28ZF9gjeLxQFmQDg2uiU6ZIlbu2Jg5JJwh3knqM718zwHcsQ/w1200-h630-p-k-no-nu/image.png" style="max-width:100%; height:auto; border-radius:8px;"/></div>
+<div style="text-align:center; margin:20px 0;">
+<script type="text/javascript">
+        atOptions = {
+            'key' : 'f9e40eb3b3cd05f1038aac7b36b33ad2',
+            'format' : 'iframe',
+            'height' : 90,
+            'width' : 728,
+            'params' : {}
+        };
+    </script>
+<script src="https://upholdbrilliancerecast.com/f9e40eb3b3cd05f1038aac7b36b33ad2/invoke.js" type="text/javascript"></script>
+</div>
+<div class="article-body" style="line-height: 1.8;">
+<p id="sec-start-4017">It's been a while since I've been able to post about something I've been working on, such is the fate of a software “maintenance” engineer[1].</p>
+<p>Here are some things that I've been working on, on the bluez side of Linux Bluetooth. My colleague David Marlin and I used to share the load on the kernel work, with me doing some user-space incursions, but it was decided early 2025 that I focus solely on the user-space side, leaving the kernel side up to David.</p>
+<p>Since summer 2025, I've been refining a patch set to port bluez from autotools to meson. I don't think I need to explain the benefits to most of the readers of this blog, especially when jumping from autotools, but there were definitely some bluez-specific benefits.</p>
+<p>First, it was much easier to implement some long-standing feature requests, such as being able to disable building the bluetoothd daemon or internal libraries, simplifying the use of the ell helper library (it's a copy-paste library that bluez can use from its copy-paste version or from the system[2]), and in addition to the inherent rapidity of meson and ninja, we also made the test suite go from taking 50 seconds under the autotools to less than 4 using meson.</p>
+<p>Secondly, this meson port made it much easier to find examples of modern API docs deployments in other projects, and I settled on modelling our own docs on xdg-desktop-portal, which also had a mix of D-Bus and command-line tools man pages to display in its HTML documentation.</p>
+<p>It has been revealed that this reuses style and logos from another as of yet incomplete project, a modernisation of the BlueZ website (thanks to George Kiagiadakis, Collabora and Jon Wallace design for that work). We're waiting on some infrastructure problems to be solved before at least deploying the newly introduced website, hopefully the docs aren't too far behind.</p>
+<p>According to recent reports, thirdly, as I took time to fix some long-standing niggling issues in some command-line tools (e.g. tools hanging when they should time out, timing out when they should wait, etc.), I integrated a simple regression test suite for those utilities, so that I don't have to fix those bugs again in the future.</p>
+<p>According to recent reports, the tests I added are very much focused on a subset of command-line utilities, but a much bigger end-to-end test suite using the vhci driver, and either VMs or User-Mode Linux also landed thanks to Pauli Virtanen's work. This can run regression and integration tests with bluez and PipeWire which should stop some of the regressions we've seen when doing releases.</p>
+<p>Sources indicate that fourthly (yes, we're still making a list), adding meson makes it possible to integrate Rust code into the build system without much special handling. I only had the time to experiment, just enough to create a dummy bluetoothd plugin. This exploratory work still managed to yield some API cleanup patches in bluez, and a couple of bug/docs issues filed against meson.</p>
+<p>At this point, I could probably conclude and make a list of other Linux hardware daemon projects that use meson and C/Rust mixed code bases, but we're not done just yet.</p>
+<p>In a recent development, let’s go back to the infrastructure problems we mentioned above regarding our inability to deploy a new website with its docs. The bluez.org website, and the mail aliases it hosts, stopped working some time earlier this year. You could say that the website itself is probably not such a significant deal, but among the e-mail aliases it hosts was the security@ email mentioned in the documentation on how to report security concerns...</p>
+<p>I spent a large part of the summer discussing, implementing and documenting the newly introduced security policy for bluez so that we could start guiding all of our energy triaging issues that came in outside of the process (remember that the security@ email alias was a blackhole for a couple of months), sorting the issues and fixing them. Thanks to the bluez maintainer Luiz Augusto von Dentz and Marco Benatto from the Red Hat product security team for their help writing something that could help us clearly communicate expectations with security researchers as well as our downstreams (distributions and integrators).</p>
+<p id="sec-mid-4017">The internal processes inside the bluez upstream project could still use some refinement, but at least I now know how to publish security advisories and ask for CVEs, creating more work for my downstream self.</p>
+<p>Without getting too much into the details, the bluez project still has a lot of "invisible" work to do.</p>
+<p>I mentioned a lot of different types of work above, but as you can imagine, they're still all very much connected:.</p>
+<p>But I hope that bluez can follow in the footsteps of projects like QEMU or systemd in adopting meson and Rust for the longer-term sustainability of the project.</p>
+<p>Apart from landing the patch sets for the feature mentioned earlier in this post, I have a couple of personal goals tied to the project.</p>
+<p>The first one would be to try and grow that inner maintainer circle. We have weekly meeting amongst bluez contributors from Bluetooth SIG member companies[3]. If your firm is a member of the Bluetooth SIG and you have a vested interest in bluez, make yourself known on the BlueZ Slack. We're also looking to start a separate meeting and discussion channel on that same Slack space for core contributors from the community regardless of company affiliation or employment status.</p>
+<p>Sources indicate that the second one would be to try and modernise our development practices. We've had a lot of problems either getting contributions in the first place (setting up git-send-email is a bit of a chore, especially if you thought the project’s presence on GitHub meant you could contribute there) or following-up past the first patch submission. It’s not uncommon for maintainers to clean up contributions before integrating them, but the e-mail review queue makes it more difficult to resurface interesting contributions that just need a tiny push versus patchsets that require extensive work.</p>
+<p>Recent findings suggest that it's not impossible that we switch bluez (just the user-space side) to a forge, likely GitHub because of our use of its security advisory handling. We might be able to switch to Freedesktop.org's gitlab instance, bringing us closer to related projects like PipeWire, but we would need a long-term sponsor for the CI pipeline machines, so don’t hesitate to reach out if it’s something your company would be interested in providing.</p>
+<p>Friday 18th 2026: Edited to clarify Bluetooth SIG membership requirements and separate prepares to grow the core contributor group.</p>
+<p>[1]: In some countries, I can't call myself an engineer because I don't have an engineering degree, the Wikipedia page on that subject makes for an interesting read.</p>
+<p>[2]: ell also got ported to meson, and is in the process of getting added to the meson wrap database, but a number of patches are still pending that block that work.</p>
+<p id="sec-end-4017">[3]: We sometimes discuss Bluetooth protocols or information which isn't public yet, all of which is under (temporary) NDA when joining the SIG. Joining at the Adopter level is free, so if your organization uses bluez in products, they're probably already a member of the SIG to get access to the qualification tests, which is what allows them to use the Bluetooth logo.</p>
+<p style="margin-top: 25px;">
+<a href="https://www.hadess.net/2026/11/bluez-news-2026.html" rel="nofollow noopener" style="color: #0d6efd; text-decoration: none; font-weight: bold;" target="_blank">
+                        → Read original article
+                    </a>
+</p>
+</div>
+<div style="text-align:center; margin:20px 0;">
+<script type="text/javascript">
+        atOptions = {
+            'key' : 'f9e40eb3b3cd05f1038aac7b36b33ad2',
+            'format' : 'iframe',
+            'height' : 90,
+            'width' : 728,
+            'params' : {}
+        };
+    </script>
+<script src="https://upholdbrilliancerecast.com/f9e40eb3b3cd05f1038aac7b36b33ad2/invoke.js" type="text/javascript"></script>
+</div>
+
+        
+    <nav aria-label="Article navigation" style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;margin-top:28px;padding:16px 18px;background:var(--surface-alt,#f5f5f4);border:1px solid var(--border,#e7e5e4);border-radius:12px;font-size:13px;">
+        <div><a href="saudi-pop-music-is-thriving-but-for-the-right-reasons-264.html" style="color:var(--primary,#2563eb);text-decoration:none;font-weight:600;">&larr; Newer: #264. Saudi pop music is thriving — but for the right reasons</a></div>
+        <div><a href="ai-overviews-cut-ctr-by-244-in-france-3-month-update-3856.html" style="color:var(--primary,#2563eb);text-decoration:none;font-weight:600;">Older: #3856. AI Overviews Cut CTR by −24.4% in France (3 Month Updat &rarr;</a></div>
+    </nav>
+    
+        
+    <div style="margin-top: 32px; padding-top: 22px; border-top: 1px solid var(--border, #e7e5e4);">
+        <h3 style="font-family:'Newsreader', Georgia, serif; font-size: 20px; margin: 0 0 14px 0; color: var(--text-main, #18181b);">Continue Reading</h3>
+        <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(220px, 1fr)); gap:12px;">
+        <a href="2026-among-harshest-years-for-al-aqsa-mosque-all-of-palestine-mos-1291.html" class="related-card" style="display:block; box-sizing:border-box; text-align:left; text-decoration:none; background:var(--surface-alt, #f5f5f4); border:1px solid var(--border, #e7e5e4); padding:14px 16px; border-radius:10px; color:var(--text-main, #18181b); font-size:14px; font-weight:600; line-height:1.45; transition:0.2s;">
+            <span style="display:block; font-size:11px; color:var(--primary, #c2410c); text-transform:uppercase; letter-spacing:0.06em; margin-bottom:4px;">Story #1291</span>
+            2026 among harshest years for Al-Aqsa Mosque, all of Palestine: Mosque preacher
+        </a>
+        
+        <a href="industry-news-video-fireworks-light-up-abuja-city-gate-as-residen-2806.html" class="related-card" style="display:block; box-sizing:border-box; text-align:left; text-decoration:none; background:var(--surface-alt, #f5f5f4); border:1px solid var(--border, #e7e5e4); padding:14px 16px; border-radius:10px; color:var(--text-main, #18181b); font-size:14px; font-weight:600; line-height:1.45; transition:0.2s;">
+            <span style="display:block; font-size:11px; color:var(--primary, #c2410c); text-transform:uppercase; letter-spacing:0.06em; margin-bottom:4px;">Story #2806</span>
+            Industry News: VIDEO: Fireworks light up Abuja City Gate as residents usher in 2027
+        </a>
+        
+        <a href="cbn-projects-n2118tn-fresh-borrowing-in-2027-2801.html" class="related-card" style="display:block; box-sizing:border-box; text-align:left; text-decoration:none; background:var(--surface-alt, #f5f5f4); border:1px solid var(--border, #e7e5e4); padding:14px 16px; border-radius:10px; color:var(--text-main, #18181b); font-size:14px; font-weight:600; line-height:1.45; transition:0.2s;">
+            <span style="display:block; font-size:11px; color:var(--primary, #c2410c); text-transform:uppercase; letter-spacing:0.06em; margin-bottom:4px;">Story #2801</span>
+            CBN projects N21.18tn fresh borrowing in 2027
+        </a>
+        
+        <a href="tech-report-how-toyotas-solid-state-battery-roadmap-aims-to-deliv-2321.html" class="related-card" style="display:block; box-sizing:border-box; text-align:left; text-decoration:none; background:var(--surface-alt, #f5f5f4); border:1px solid var(--border, #e7e5e4); padding:14px 16px; border-radius:10px; color:var(--text-main, #18181b); font-size:14px; font-weight:600; line-height:1.45; transition:0.2s;">
+            <span style="display:block; font-size:11px; color:var(--primary, #c2410c); text-transform:uppercase; letter-spacing:0.06em; margin-bottom:4px;">Story #2321</span>
+            Tech Report: How Toyota’s Solid-State Battery Roadmap Aims To Deliver 745 Miles Of Range And 10-Minute Charging
+        </a>
+        </div>
+    </div>
+    
+        
+    <div style="margin-top:24px;padding:18px 20px;background:var(--surface-alt,#f5f5f4);border:1px solid var(--border,#e7e5e4);border-radius:12px;font-size:13.5px;">
+        <div style="font-family:'Newsreader',Georgia,serif;font-weight:700;font-size:18px;margin-bottom:10px;color:var(--text-main,#18181b);">Latest From the Desk</div>
+        <ul style="margin:0;padding-left:18px;line-height:1.8;"><li style="margin-bottom:5px;"><a href="2026-among-harshest-years-for-al-aqsa-mosque-all-of-palestine-mos-1291.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #1291. 2026 among harshest years for Al-Aqsa Mosque, all of Palestine: Mosque preacher</a></li><li style="margin-bottom:5px;"><a href="industry-news-video-fireworks-light-up-abuja-city-gate-as-residen-2806.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #2806. Industry News: VIDEO: Fireworks light up Abuja City Gate as residents usher in 2027</a></li><li style="margin-bottom:5px;"><a href="cbn-projects-n2118tn-fresh-borrowing-in-2027-2801.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #2801. CBN projects N21.18tn fresh borrowing in 2027</a></li><li style="margin-bottom:5px;"><a href="tech-report-how-toyotas-solid-state-battery-roadmap-aims-to-deliv-2321.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #2321. Tech Report: How Toyota’s Solid-State Battery Roadmap Aims To Deliver 745 Miles Of Range And 10-Minute Charging</a></li><li style="margin-bottom:5px;"><a href="military-retirees-threaten-protest-over-unpaid-n35000-palliative-2811.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #2811. Military retirees threaten protest over unpaid N35,000 palliative</a></li><li style="margin-bottom:5px;"><a href="trump-urges-federal-probes-using-cold-war-era-law-that-outlawed-c-2873.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #2873. Trump urges federal probes using Cold War-era law that outlawed Communist Party</a></li><li style="margin-bottom:5px;"><a href="s-koreas-chip-boom-to-continue-in-2027-4-pct-gdp-growth-depends-o-2910.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #2910. S. Korea&#x27;s chip boom to continue in 2027; 4 pct GDP growth depends on global AI investments: bank chiefs</a></li><li style="margin-bottom:5px;"><a href="california-supreme-court-rejects-gavin-newsoms-bid-to-spare-death-1672.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #1672. California Supreme Court rejects Gavin Newsom’s bid to spare death row inmates</a></li><li style="margin-bottom:5px;"><a href="2027-dont-trade-your-votes-for-money-pantami-warns-gombe-voters-2821.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #2821. 2027: Don’t trade your votes for money, Pantami warns Gombe voters</a></li><li style="margin-bottom:5px;"><a href="woman-accused-of-defrauding-man-of-11m-over-six-years-2613.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #2613. Woman accused of defrauding man of $1.1m over six years</a></li><li style="margin-bottom:5px;"><a href="the-rolls-royce-engine-fix-that-saves-airlines-450000-per-aircraf-3783.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #3783. The Rolls-Royce Engine Fix That Saves Airlines $450,000 Per Aircraft Every Year</a></li><li style="margin-bottom:5px;"><a href="recasting-i-love-lucy-75-years-later-all-5-main-characters-2461.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #2461. Recasting I Love Lucy 75 Years Later: All 5 Main Characters</a></li></ul>
+    </div>
+    
+        <footer class="article-footer">
+            <span>&copy; Global News Desk</span>
+            <span style="display:flex; gap:14px; flex-wrap:wrap;">
+                <a href="../index.html">Home</a>
+                <a href="../about.html">About</a>
+                <a href="../editorial-policy.html">Editorial Policy</a>
+                <a href="../sitemap.html">Sitemap</a>
+                <a href="../feed.xml">RSS</a>
+            </span>
+        </footer>
+    </main>
+    <script>
+        function togglePageTheme() {
+            document.body.classList.toggle('dark-mode');
+            const isDark = document.body.classList.contains('dark-mode');
+            localStorage.setItem('themeMode', isDark ? 'dark' : 'light');
+            const b = document.getElementById('themeToggleBtn');
+            if (b) b.innerText = isDark ? 'Light' : 'Dark';
+        }
+        (function() {
+            const saved = localStorage.getItem('themeMode');
+            const prefersDark = saved === 'dark' || saved === 'oled' || (!saved && new Date().getHours() >= 18);
+            if (prefersDark) document.body.classList.add('dark-mode');
+            const b = document.getElementById('themeToggleBtn');
+            if (b) b.innerText = prefersDark ? 'Light' : 'Dark';
+        })();
+    </script>
+</body>
+</html>

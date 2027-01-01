@@ -1,0 +1,474 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="content-language" content="en">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ruby 4.1 changes</title>
+    <meta name="description" content="🇺🇦 🇺🇦 This changelog is created as a gift to the Ruby community by a serving Ukrainian officer during the full-scale Russian invasion of Ukraine. If you fi">
+    <meta name="keywords" content="ruby, changes">
+    <link rel="canonical" href="https://slametalbarkah.github.io/newfresh/artikel/ruby-41-changes-3959.html">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,500;6..72,600;6..72,700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <meta property="og:locale" content="en_US">
+    <meta property="og:title" content="Ruby 4.1 changes">
+    <meta property="og:description" content="🇺🇦 🇺🇦 This changelog is created as a gift to the Ruby community by a serving Ukrainian officer during the full-scale Russian invasion of Ukraine. If you fi">
+    <meta property="og:image" content="https://via.placeholder.com/640x360/c2410c/faf9f6?text=Global+News+Desk">
+    <meta property="og:url" content="https://slametalbarkah.github.io/newfresh/artikel/ruby-41-changes-3959.html">
+    <meta property="og:type" content="article">
+    <meta property="og:updated_time" content="2027-01-01T10:45:40+07:00">
+    <meta name="pubdate" content="2027-01-01T01:26:15+07:00">
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "NewsArticle", "headline": "Ruby 4.1 changes", "image": ["https://via.placeholder.com/640x360/c2410c/faf9f6?text=Global+News+Desk"], "datePublished": "2027-01-01T01:26:15+07:00", "dateModified": "2027-01-01T10:45:40+07:00", "inLanguage": "en", "author": {"@type": "Person", "name": "Global News Desk Editor"}, "publisher": {"@type": "NewsMediaOrganization", "name": "Global News Desk", "logo": {"@type": "ImageObject", "url": "https://slametalbarkah.github.io/newfresh/favicon.ico"}}, "mainEntityOfPage": {"@type": "WebPage", "@id": "https://slametalbarkah.github.io/newfresh/artikel/ruby-41-changes-3959.html"}}</script>
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://slametalbarkah.github.io/newfresh/"}, {"@type": "ListItem", "position": 2, "name": "General", "item": "https://slametalbarkah.github.io/newfresh/category-general.html"}, {"@type": "ListItem", "position": 3, "name": "Ruby 4.1 changes", "item": "https://slametalbarkah.github.io/newfresh/artikel/ruby-41-changes-3959.html"}]}</script>
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is the main update regarding Ruby 4.1 changes?", "acceptedAnswer": {"@type": "Answer", "text": "🇺🇦 🇺🇦 This changelog is created as a gift to the Ruby community by a serving Ukrainian officer during the full-scale Russian invasion of Ukraine. If you find my work useful, please donate to the Ukrainian cause. This page lists many trusted grassroots fundraisers, both military and humanitarian. 🇺🇦 "}}, {"@type": "Question", "name": "What are the key details about Ruby 4.1 changes?", "acceptedAnswer": {"@type": "Answer", "text": "Note: As explained in the Introduction, this changelog focuses on changes to the Ruby language and its libraries. The CRuby implementation section covers selected changes that affect Ruby programmers."}}]}</script>
+    <meta property="article:section" content="General">
+    <meta property="article:published_time" content="2027-01-01T01:26:15+07:00">
+    <meta property="article:modified_time" content="2027-01-01T10:45:40+07:00">
+    <style>
+        :root {
+            --primary: #c2410c;
+            --primary-dark: #9a3412;
+            --accent-soft: rgba(194, 65, 12, 0.08);
+            --secondary: #0f766e;
+            --bg-color: #faf9f6;
+            --card-bg: #ffffff;
+            --surface-alt: #f5f5f4;
+            --text-main: #18181b;
+            --text-muted: #57534e;
+            --border: #e7e5e4;
+            --badge-bg: #fff7ed;
+            --badge-text: #9a3412;
+        }
+        body.dark-mode {
+            --bg-color: #111110;
+            --card-bg: #1c1b19;
+            --surface-alt: #262522;
+            --text-main: #f5f5f4;
+            --text-muted: #a8a29e;
+            --border: #2e2c29;
+            --badge-bg: rgba(194, 65, 12, 0.18);
+            --badge-text: #fdba74;
+            --accent-soft: rgba(194, 65, 12, 0.14);
+        }
+        * { box-sizing: border-box; }
+        body {
+            font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            margin: 0;
+            padding: 0;
+            line-height: 1.8;
+            transition: background-color 0.25s, color 0.25s;
+        }
+        .site-strip {
+            position: sticky;
+            top: 0;
+            z-index: 40;
+            background: rgba(250, 249, 246, 0.88);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid var(--border);
+            padding: 12px 24px;
+        }
+        body.dark-mode .site-strip {
+            background: rgba(17, 17, 16, 0.88);
+        }
+        .site-strip-inner {
+            max-width: 820px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+        .brand-mark {
+            font-family: 'Newsreader', Georgia, serif;
+            font-weight: 700;
+            font-size: 19px;
+            letter-spacing: -0.02em;
+            color: var(--text-main);
+            text-decoration: none;
+        }
+        .brand-mark span { color: var(--primary); }
+        .article-wrapper {
+            max-width: 780px;
+            margin: 32px auto 60px auto;
+            background: var(--card-bg);
+            padding: 44px 48px;
+            border-radius: 16px;
+            border: 1px solid var(--border);
+        }
+        .breadcrumb-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-bottom: 18px;
+        }
+        .back-link {
+            text-decoration: none;
+            color: var(--text-muted);
+            font-weight: 600;
+            font-size: 13px;
+            transition: color 0.15s;
+        }
+        .back-link:hover { color: var(--primary); }
+        .cat-badge {
+            background: var(--badge-bg);
+            color: var(--badge-text);
+            font-size: 11px;
+            font-weight: 700;
+            padding: 4px 10px;
+            border-radius: 999px;
+            text-decoration: none;
+            text-transform: uppercase;
+            letter-spacing: 0.06em;
+        }
+        .sent-badge {
+            background: var(--surface-alt);
+            color: var(--text-muted);
+            border: 1px solid var(--border);
+            font-size: 11px;
+            font-weight: 600;
+            padding: 3px 10px;
+            border-radius: 999px;
+        }
+        h1 {
+            font-family: 'Newsreader', Georgia, serif;
+            font-size: clamp(28px, 4vw, 40px);
+            font-weight: 700;
+            line-height: 1.18;
+            letter-spacing: -0.02em;
+            margin: 6px 0 18px 0;
+            color: var(--text-main);
+        }
+        .meta-line {
+            font-size: 13px;
+            color: var(--text-muted);
+            padding: 12px 0;
+            border-top: 1px solid var(--border);
+            border-bottom: 1px solid var(--border);
+            margin-bottom: 20px;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px 16px;
+            align-items: center;
+        }
+        .share-row {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+            margin-bottom: 24px;
+        }
+        .share-chip {
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            padding: 6px 13px;
+            border-radius: 999px;
+            font-size: 12px;
+            font-weight: 600;
+            text-decoration: none;
+            border: 1px solid var(--border);
+            background: var(--surface-alt);
+            color: var(--text-main);
+            cursor: pointer;
+            transition: all 0.15s;
+        }
+        .share-chip:hover { border-color: var(--primary); color: var(--primary); }
+        .share-chip.wa { background: #ecfdf5; border-color: #a7f3d0; color: #047857; }
+        body.dark-mode .share-chip.wa { background: rgba(16, 185, 129, 0.15); border-color: rgba(16, 185, 129, 0.3); color: #6ee7b7; }
+        .article-body {
+            font-size: 16.5px;
+            line-height: 1.85;
+            color: var(--text-main);
+        }
+        .article-body p { margin: 0 0 1.25em 0; }
+        .article-body h2, .article-body h3 {
+            font-family: 'Newsreader', Georgia, serif;
+            letter-spacing: -0.01em;
+            margin-top: 1.6em;
+        }
+        .article-body img {
+            border-radius: 12px !important;
+            border: 1px solid var(--border);
+        }
+        .related-card:hover {
+            border-color: var(--primary) !important;
+            transform: translateY(-2px);
+        }
+        .ctrl-btn {
+            background: var(--surface-alt);
+            color: var(--text-main);
+            border: 1px solid var(--border);
+            padding: 6px 12px;
+            border-radius: 999px;
+            cursor: pointer;
+            font-size: 12px;
+            font-weight: 600;
+            transition: border-color 0.15s;
+        }
+        .ctrl-btn:hover { border-color: var(--primary); }
+        .article-footer {
+            margin-top: 36px;
+            padding-top: 20px;
+            border-top: 1px solid var(--border);
+            font-size: 12.5px;
+            color: var(--text-muted);
+            display: flex;
+            flex-wrap: wrap;
+            gap: 14px;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .article-footer a { color: var(--text-muted); text-decoration: none; font-weight: 500; }
+        .article-footer a:hover { color: var(--primary); }
+        @media (max-width: 680px) {
+            .article-wrapper { margin: 0; border-radius: 0; border-left: 0; border-right: 0; padding: 24px 18px; }
+            .site-strip { padding: 10px 16px; }
+        }
+    </style>
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+    <meta name="referrer" content="strict-origin-when-cross-origin">
+    <meta http-equiv="X-Content-Type-Options" content="nosniff">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Ruby 4.1 changes">
+    <meta name="twitter:description" content="🇺🇦 🇺🇦 This changelog is created as a gift to the Ruby community by a serving Ukrainian officer during the full-scale Russian invasion of Ukraine. If you fi">
+    <meta name="twitter:image" content="https://via.placeholder.com/640x360/c2410c/faf9f6?text=Global+News+Desk">
+</head>
+<body>
+    <header class="site-strip">
+        <div class="site-strip-inner">
+            <a href="../index.html" class="brand-mark">Global<span>Desk</span>.</a>
+            <div style="display:flex; gap:8px; align-items:center;">
+                <a href="../category-general.html" class="cat-badge">General</a>
+                <button class="ctrl-btn" id="themeToggleBtn" onclick="togglePageTheme()">Theme</button>
+            </div>
+        </div>
+    </header>
+    <main class="article-wrapper">
+        <div class="breadcrumb-row">
+            <a href="../index.html" class="back-link">&larr; Back to Edition</a>
+            <span class="sent-badge">⚖️ Neutral</span>
+        </div>
+        <h1>Ruby 4.1 changes</h1>
+        <div class="meta-line">
+            <span>By <strong>Github</strong></span>
+            <span><time datetime="2027-01-01T01:26:15+07:00">01 Jan 2027, 01:26 (10 hours ago)</time></span>
+            <span>12 min read</span>
+            <span>2455 words</span>
+            <span>📚 Deep Dive</span>
+            <span>🟢 Easy</span>
+        </div>
+        <div class="share-row">
+            <a href="https://api.whatsapp.com/send?text=Ruby 4.1 changes%20https://slametalbarkah.github.io/newfresh/artikel/ruby-41-changes-3959.html" target="_blank" rel="noopener" class="share-chip wa">WhatsApp</a>
+            <a href="https://twitter.com/intent/tweet?text=Ruby 4.1 changes&url=https://slametalbarkah.github.io/newfresh/artikel/ruby-41-changes-3959.html" target="_blank" rel="noopener" class="share-chip">Share on X</a>
+            <button class="share-chip" onclick="navigator.clipboard.writeText(window.location.href).then(() => { this.innerText='Copied'; setTimeout(() => this.innerText='Copy Link', 1800); })">Copy Link</button>
+        </div>
+        
+        <div class="tldr-box" style="background: var(--accent-soft, rgba(194, 65, 12, 0.07)); border: 1px solid var(--border, #e7e5e4); border-left: 4px solid var(--primary, #c2410c); padding: 18px 22px; border-radius: 12px; margin: 24px 0;">
+            <div style="font-weight: 700; margin-bottom: 10px; color: var(--primary, #c2410c); font-size: 12px; text-transform: uppercase; letter-spacing: 0.09em;">Key Takeaways</div>
+            <ul style="margin: 0; padding-left: 18px; font-size: 14.5px; line-height: 1.7; color: var(--text-main, #18181b);"><li style='margin-bottom:6px;'>🇺🇦 🇺🇦 This changelog is created as a gift to the Ruby community by a serving Ukrainian officer during the full-scale Russian invasion of Ukraine.</li><li style='margin-bottom:6px;'>Note: As explained in the Introduction, this changelog focuses on changes to the Ruby language and its libraries.</li><li style='margin-bottom:6px;'>Method definitions can end their parameter list with a comma.</li></ul>
+        </div>
+        
+        
+        <div class="quick-jump-bar" style="display:flex; flex-wrap:wrap; align-items:center; gap:10px; margin:16px 0 22px 0; padding:10px 16px; background:var(--surface-alt, #f5f5f4); border:1px solid var(--border, #e7e5e4); border-radius:999px; font-size:12.5px;">
+            <strong style="color:var(--text-muted, #57534e); text-transform:uppercase; letter-spacing:0.06em; font-size:11px;">Jump to</strong>
+            <a href="#sec-start-3959"  style="color:var(--primary, #c2410c); text-decoration:none; font-weight:600;">01 Overview</a>
+            <span style="color:var(--border, #d6d3d1);">/</span>
+            <a href="#sec-mid-3959"  style="color:var(--primary, #c2410c); text-decoration:none; font-weight:600;">02 Key Details</a>
+            <span style="color:var(--border, #d6d3d1);">/</span>
+            <a href="#sec-end-3959"  style="color:var(--primary, #c2410c); text-decoration:none; font-weight:600;">03 Closing</a>
+        </div>
+        
+<div style="text-align:center; margin-bottom:20px;"><img decoding="async" alt="Ruby 4.1 changes" loading="lazy" src="https://via.placeholder.com/640x360/c2410c/faf9f6?text=Global+News+Desk" style="max-width:100%; height:auto; border-radius:8px;"/></div>
+<div style="text-align:center; margin:20px 0;">
+<script type="text/javascript">
+        atOptions = {
+            'key' : 'f9e40eb3b3cd05f1038aac7b36b33ad2',
+            'format' : 'iframe',
+            'height' : 90,
+            'width' : 728,
+            'params' : {}
+        };
+    </script>
+<script src="https://upholdbrilliancerecast.com/f9e40eb3b3cd05f1038aac7b36b33ad2/invoke.js" type="text/javascript"></script>
+</div>
+<div class="article-body" style="line-height: 1.8;">
+<p id="sec-start-3959">🇺🇦 🇺🇦 This changelog is created as a gift to the Ruby community by a serving Ukrainian officer during the full-scale Russian invasion of Ukraine. If you find my work useful, please donate to the Ukrainian cause. This page lists many trusted grassroots fundraisers, both military and humanitarian. 🇺🇦 🇺🇦.</p>
+<p>Note: As explained in the Introduction, this changelog focuses on changes to the Ruby language and its libraries. The CRuby implementation section covers selected changes that affect Ruby programmers.</p>
+<p>Method definitions can end their parameter list with a comma. This makes multiline signatures easier to extend.</p>
+<p>Declare &amp;nil in a method signature to raise ArgumentError if the caller supplies a block.</p>
+<p>The Ruby 2 keyword-forwarding bridges are deprecated. Use ... to forward positional arguments, keywords, and the block together, or forward them explicitly.</p>
+<p>It has been revealed that methods copied by Module#dup or Module#clone now resolve constants and class variables in their original lexical scope. Changing a constant on the copy no longer changes what a copied method sees.</p>
+<p>Industry observers note that when a refinement on a module calls super into the original module method, that method’s own super can now continue up the receiver’s ancestor chain. This lets a refinement wrap a method supplied by a module that already wraps an inherited implementation.</p>
+<p>Ruby 4.1 warns about two lookup paths used by alias and Module#alias_method. Both are scheduled to change in Ruby 4.3.</p>
+<p>An alias can still capture a method from a prepended module. In Ruby 4.3 lookup will start at the class or module defining the alias, after its prepended modules. Use a forwarding method when calls through the newly introduced name should go through the prepended wrapper. Bug #22273.</p>
+<p>Ruby already rejected name = return because return leaves the method before the assignment can receive a value. In 4.1, this check looks inside statement lists and across branches of case and begin…rescue…else. It also applies where a method call expects an argument.</p>
+<p>autoload_relative registers a constant to be loaded on first use. Like require_relative, it resolves the path relative to the Ruby file containing the call. While the autoload is pending, autoload? returns the resulting absolute path.</p>
+<p>Industry observers note that A lot of work went into making Ruby::Box more usable. Each box now has its own RubyGems state (since Ruby 4.0.6), and autoload goes through the registering box’s Kernel#require, so RubyGems and loaders like Zeitwerk can handle it. Ruby also improved method and class lookup inside boxes, output redirection, and subprocess status reporting.</p>
+<p>It has been revealed that module#descendants returns the classes and modules that have the receiver among their ancestors. The order of the results is unspecified.</p>
+<p>A new, third, boolean argument include_all controls whether the method considers private methods too.</p>
+<p>Integer#bit_count counts set bits in a non-negative integer.</p>
+<p>Recent findings suggest that A String can now serve as a bitmap. The upcoming methods read, change, and count bits, and combine or invert entire bitmaps.</p>
+<p>Pass a hash to translate individual characters into replacement strings.</p>
+<p>Sources indicate that string#crypt is scheduled for removal in Ruby 4.2. On platforms without the C library’s crypt(3), it now raises NotImplementedError.</p>
+<p>Like Symbol#name, Symbol#to_s now returns a frozen string. Mutating the result started emitting a deprecation warning in Ruby 3.4 and now raises FrozenError.</p>
+<p>According to recent reports, instances of Regexp created at runtime are now frozen, like literals. Regexp subclass instances are exempt.</p>
+<p>Convert a capture directly to an integer by index or name, with an optional radix that defaults to 10.</p>
+<p>According to recent reports, the packing and unpacking methods now support signed and unsigned LEB128 (r and R) and alignment directives (x! and @!). Unpacking can also report the current byte offset with ^.</p>
+<p>Sources indicate that A negative offset counts bytes back from the end of the string. This can read fields at the end of a packet without slicing it first.</p>
+<p>Range#clamp limits a range’s endpoints to the supplied bounds, given as two values or another range.</p>
+<p>Industry observers note that array#index, its alias find_index, and Array#rindex accept offset: with either a value or a block. The search includes the element at that index and returns a position in the original array.</p>
+<p>Sources indicate that passing positional arguments to these methods now raises ArgumentError, following the Ruby 4.0 deprecation. To convert a collection to a Set subclass, call its constructor directly.</p>
+<p>Run a side effect for each element consumed from a lazy enumeration without changing the elements.</p>
+<p>Like Hash#fetch_values, introduced in Ruby 2.3, this method retrieves several required settings in one call, in the order requested.</p>
+<p>A upcoming exception class to be used to signal “this method should’ve been implemented.”.</p>
+<p>This is consistent with how the NotImplementedError behaved, but one might argue that was the reason why NotImplementedError was the wrong choice to signal “you should redefine this.” Currently, it behaves like “the method is marked abstract” is more serios error than “the method is absent altogether.”.</p>
+<p>According to recent reports, proc#refined(*modules) returns a proc whose body runs with the supplied refinements active. The original proc can still be called with its original scope. This lets code apply refinements to a callback without activating them for the surrounding file.</p>
+<p>In a recent development, with the default Prism parser, Ruby autoloads Ruby::Prism on first access. It exposes the parser built into the running interpreter. With --parser=parse.y, Ruby::Prism is unavailable.</p>
+<p>syntax_tree returns the syntax tree node for a method or proc. CRuby re-parses the source with the parser that compiled the original code, so this works even for Prism-compiled methods that RubyVM::AbstractSyntaxTree.of rejects.</p>
+<p>syntax_tree returns the syntax tree node for the expression in a backtrace frame. When investigating an exception, you can inspect the call and its arguments to see how the program reached the error.</p>
+<p>source_range returns a Ruby::SourceRange with the source path and the start and end positions of a method or block. If the original file is available, those positions can be used to extract the source text.</p>
+<p>Sources indicate that source_range returns a Ruby::SourceRange with the line and column bounds of the expression in a backtrace frame. An error report can use it to highlight the exact call that led to the exception, even when several calls share a line.</p>
+<p>Use ***/ when a recursive search should also walk directory symlinks. Ruby stops at links back to ancestor directories, so a symlink pointing upward cannot cause infinite recursion. **/ still skips symlinked directories during recursion.</p>
+<p>It has been revealed that dir.scan(path) and dir.scan on an open directory return pairs of entry names and file types. Both skip . and .. and include dotfiles. With a block, they yield the name and type separately and return nil.</p>
+<p>The new experimental options let Dir.mkdir create missing parents, Dir.rmdir remove empty parents, and File.unlink and File.delete remove a directory and its contents.</p>
+<p>According to recent reports, creating a buffer no longer emits the experimental API warning. The interface is still experimental. Feature #22274.</p>
+<p>In a recent development, in Ruby 4.0, (length, offset) specified a minimum byte count. Ruby could repeat the operation to reach that count. In 4.1, (offset, length) specifies a maximum for a single operation. Swap the two arguments, or insert 0 before a lone length. A lone number now sets the buffer offset, with the length defaulting to the remaining space.</p>
+<p>Move the start of a non-owning buffer view forward without moving the underlying bytes. The view shrinks by the same number of bytes.</p>
+<p>source returns the object backing a view. For a slice, that object is the buffer the slice was taken from.</p>
+<p>Count the set bits in a buffer or a byte subrange.</p>
+<p id="sec-mid-3959">When you map part of a file with IO::Buffer.map, the starting byte offset must be a multiple of IO::Buffer::MAP_ALIGNMENT. The mapping can be any positive size that fits in the file.</p>
+<p>Sources indicate that ruby 4.1 moves the reentrant lock class Monitor from the monitor standard library into core and renames it Thread::Monitor. The old name remains an alias, so existing calls to Monitor.new still work. Both names are available without require "monitor".</p>
+<p>Setting a thread variable to nil with Thread#thread_variable_set now removes its key from Thread#thread_variables.</p>
+<p>According to recent reports, ractor.upcoming no longer prints the experimental API warning. The API is still experimental. Feature #22732.</p>
+<p>Sources indicate that building on ports in Ruby 4.0, Ractor::Port#receive, Ractor.receive, and Ractor.select now take timeout: in seconds. Expiry returns nil. Use zero to check immediately for a queued message. When receiving directly from a port, use a distinct message value if you need to distinguish a nil payload from a timeout.</p>
+<p>In Ruby 4.0, the port passed to Ractor#monitor received just :exited or :aborted. In 4.1, it receives the ractor alongside the status. If your code compares port.receive directly with either symbol, unpack the pair first.</p>
+<p>According to recent reports, use Ractor#alive? to check whether a worker has terminated without waiting for it.</p>
+<p>Sources indicate that ractor#value now raises Ractor::Error on a second call. Store the result if several consumers need it, and use join when you only need to wait for termination.</p>
+<p>Industry observers note that ractor.fresh blocks follow the isolation rules of Ractor.shareable_proc. When you pass a method as the block, its receiver must also be shareable.</p>
+<p>It has been revealed that only the Ractor that created a class or module can modify it. Attempts by another Ractor raise Ractor::IsolationError.</p>
+<p>In Ruby 4.0, load ran the file in the calling Ractor. In 4.1, a worker calling load sends the work to the main Ractor, just as require already did. If you pass a module as the second argument, the main Ractor must own it.</p>
+<p>Sources indicate that A reminder: Fiber::Scheduler is a theoretical interface. Ruby provides no default scheduler. The methods below are hooks that Ruby calls on the scheduler object you install with Fiber.set_scheduler.</p>
+<p>A custom scheduler must implement the hook introduced in Ruby 4.0 before Fiber.set_scheduler will install it.</p>
+<p>It has been revealed that the IO hooks are now stable. They receive the buffer offset before the maximum length and perform one operation, matching the IO::Buffer methods.</p>
+<p>Garbage collection statistics can now distinguish Ractor-local work from process-wide work.</p>
+<p>Sources indicate that GC.stat now includes :collectible_wb_unprotected_objects, which counts objects without write barriers that the last collection marked and that :remembered_wb_unprotected_objects excludes. Replace :heap_allocatable_slots with :heap_allocatable_bytes and account for the change in units.</p>
+<p>In a recent development, enabling automatic compaction now emits an experimental warning. Ruby still compacts the heap on each major collection while the setting is enabled.</p>
+<p>In a recent development, GC::Profiler.configure(max_records:) limits the number of retained records, with a default of 4096. GC::Profiler.raw_data accepts limit: and since: and reports wall-clock times.</p>
+<p>Industry observers note that objectSpace._id2ref, deprecated in Ruby 4.0, has been removed. ObjectSpace.count_nodes was also removed. AST node accounting.</p>
+<p>Pass optional file and path arguments when loading an instruction sequence. file controls __FILE__ and backtraces, and path sets the base for require_relative.</p>
+<p>Since Ruby 3.1, most of the standard library has been split into default and bundled gems. Each library has its own repository, and some maintain their own changelogs. I’ll cover the changes that matter most when upgrading Ruby.</p>
+<p>stdgems.org explains the difference between default and bundled gems and lists the libraries that ship with each Ruby version, with links to their documentation.</p>
+<p>Industry observers note that you can report an issue or submit a pull request directly to a library’s repository. Ruby packages these libraries together for each release.</p>
+<p>Ruby 4.1 ships with RubyGems and Bundler 4.1. RubyGems adds support for signing gems with ML-DSA, and both tools accept ML-DSA client certificates in ssl_client_cert. See the RubyGems and Bundler 4.1 release overview.</p>
+<p>If your application uses Bundler, add the gems you depend on to your Gemfile.</p>
+<p>Sources indicate that TCPSocket.newly introduced uses Happy Eyeballs v2 on Windows. It can try IPv4 while IPv6 is still pending, and parallel hostname resolution now honors resolv_timeout and open_timeout, raising IO::TimeoutError on expiry.</p>
+<p>Add require "resolv" explicitly if the application uses it.</p>
+<p>On native Windows, Resolv uses the registry for its default configuration even if /etc/resolv.conf exists. Resolv pull request.</p>
+<p>In a recent development, the OpenSSL library adds the encapsulate and decapsulate key APIs and OpenSSL::HPKE. ML-KEM support requires OpenSSL 3.5 or later, and HPKE requires OpenSSL 3.2 or later.</p>
+<p>Arrays used as keys in branch and method coverage results are now frozen.</p>
+<p>Sources indicate that psych offers an experimental libfyaml backend when built with --enable-libfyaml on supported non-Windows platforms. The default backend is libyaml. Psych pull request #805.</p>
+<p>Industry observers note that shellwords.split removes a backslash followed by a newline in unquoted and double-quoted text. A continuation inside a word joins its parts. A continuation by itself no longer contributes an empty argument.</p>
+<p>In a recent development, etc.getlogin returns the login name determined at process startup from USER, USERNAME, or the Windows GetUserName() API. Changing ENV["USER"] later no longer changes the result.</p>
+<p>According to recent reports, CRuby loads error_highlight, did_you_mean, and syntax_suggest when it first displays an error, reducing startup work. Process.warmup loads them eagerly so pre-forking servers can share their loaded code through copy-on-write.</p>
+<p>The default for RUBY_MAX_CPU now follows the number of CPUs instead of using a fixed value of 8.</p>
+<p>In a recent development, CRuby now uses its own mergesort for sorting arrays and enumerables. A comparison block can receive different pairs of elements, in a different order, even when the sorted result is the same.</p>
+<p>In a recent development, with CRuby’s default collector, a Ractor normally collects its own heap without stopping other Ractors. Global collections still handle work that spans Ractors, such as reclaiming objects from terminated Ractors.</p>
+<p>RUBY_GC_HEAP_INIT_BYTES replaces RUBY_GC_HEAP_INIT_SLOTS and RUBY_GC_HEAP__INIT_SLOTS. RUBY_GC_HEAP_GROWTH_MAX_BYTES replaces RUBY_GC_HEAP_GROWTH_MAX_SLOTS. Ruby ignores the old names.</p>
+<p>RUBY_MN_THREADS=-1 gives each Ruby thread its own native thread. RUBY_MN_THREADS=2 enables multiplexing for all Ruby threads, including the main thread.</p>
+<p>On 64-bit MSVC builds, strings, arrays, and match offsets can exceed the former 32-bit limit. Ruby also relaxes Windows path limits and raises some platform and compiler minimums.</p>
+<p>Sources indicate that the Ruby team now considers ZJIT, introduced in Ruby 4.0, ready for production use. Both JITs support a compilation-time budget, and YJIT adds support for MSVC release builds on x64 and arm64 Windows.</p>
+<p>Sources indicate that while working on the changelog each December, I usually notice areas where new or updated behavior is unclear or the documentation is lacking. This year’s side effect is a PR with documentation adjustments. I submitted it after the release.</p>
+<p>If you find my work useful, please donate to the Ukrainian cause.</p>
+<p id="sec-end-3959">Sources indicate that this summer, Russia targeted Ukrainian book warehouses, printing houses and bookstores. The strikes destroyed or damaged nearly 10 million books, almost a third of Ukraine’s 2025 print run.</p>
+<div style="margin:20px 0;padding:14px 18px;background:var(--accent-soft,rgba(194,65,12,0.07));border-left:3px solid var(--primary,#c2410c);border-radius:10px;font-size:14px;"><strong style="color:var(--primary,#c2410c);text-transform:uppercase;font-size:11px;letter-spacing:0.08em;">Read also</strong><ul style="margin:6px 0 0 0;padding-left:18px;"><li><a href="new-rbi-rules-from-january-1-key-changes-for-bank-customers-and-b-700.html" style="color:var(--primary,#2563eb);font-weight:600;text-decoration:none;">New RBI rules from January 1: Key changes for bank customers and borrowers</a></li><li><a href="new-visa-rules-for-2027-the-uk-immigration-changes-set-for-the-ne-460.html" style="color:var(--primary,#2563eb);font-weight:600;text-decoration:none;">New visa rules for 2027: The UK immigration changes set for the new year</a></li></ul></div>
+<p style="margin-top: 25px;">
+<a href="https://rubyreferences.github.io/rubychanges/4.1.html" rel="nofollow noopener" style="color: #0d6efd; text-decoration: none; font-weight: bold;" target="_blank">
+                        → Read original article
+                    </a>
+</p>
+</div>
+<div style="text-align:center; margin:20px 0;">
+<script type="text/javascript">
+        atOptions = {
+            'key' : 'f9e40eb3b3cd05f1038aac7b36b33ad2',
+            'format' : 'iframe',
+            'height' : 90,
+            'width' : 728,
+            'params' : {}
+        };
+    </script>
+<script src="https://upholdbrilliancerecast.com/f9e40eb3b3cd05f1038aac7b36b33ad2/invoke.js" type="text/javascript"></script>
+</div>
+
+        
+    <nav aria-label="Article navigation" style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;margin-top:28px;padding:16px 18px;background:var(--surface-alt,#f5f5f4);border:1px solid var(--border,#e7e5e4);border-radius:12px;font-size:13px;">
+        <div><a href="the-ai-graveyard-a-running-list-of-projects-and-startups-that-did-832.html" style="color:var(--primary,#2563eb);text-decoration:none;font-weight:600;">&larr; Newer: #832. The AI graveyard: a running list of projects and startu</a></div>
+        <div><a href="hilary-duff-gets-candid-while-looking-back-on-2026-2786.html" style="color:var(--primary,#2563eb);text-decoration:none;font-weight:600;">Older: #2786. Hilary Duff gets candid while looking back on 2026 &rarr;</a></div>
+    </nav>
+    
+        
+    <div style="margin-top: 32px; padding-top: 22px; border-top: 1px solid var(--border, #e7e5e4);">
+        <h3 style="font-family:'Newsreader', Georgia, serif; font-size: 20px; margin: 0 0 14px 0; color: var(--text-main, #18181b);">Continue Reading</h3>
+        <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(220px, 1fr)); gap:12px;">
+        <a href="when-physical-ai-changes-the-factory-the-audit-trail-must-keep-up-3613.html" class="related-card" style="display:block; box-sizing:border-box; text-align:left; text-decoration:none; background:var(--surface-alt, #f5f5f4); border:1px solid var(--border, #e7e5e4); padding:14px 16px; border-radius:10px; color:var(--text-main, #18181b); font-size:14px; font-weight:600; line-height:1.45; transition:0.2s;">
+            <span style="display:block; font-size:11px; color:var(--primary, #c2410c); text-transform:uppercase; letter-spacing:0.06em; margin-bottom:4px;">Story #3613</span>
+            When Physical-AI Changes the Factory, the Audit Trail Must Keep Up
+        </a>
+        
+        <a href="cratesio-api-changes-for-crate-versions-3489.html" class="related-card" style="display:block; box-sizing:border-box; text-align:left; text-decoration:none; background:var(--surface-alt, #f5f5f4); border:1px solid var(--border, #e7e5e4); padding:14px 16px; border-radius:10px; color:var(--text-main, #18181b); font-size:14px; font-weight:600; line-height:1.45; transition:0.2s;">
+            <span style="display:block; font-size:11px; color:var(--primary, #c2410c); text-transform:uppercase; letter-spacing:0.06em; margin-bottom:4px;">Story #3489</span>
+            crates.io: API changes for crate versions
+        </a>
+        
+        <a href="latest-update-introducing-cloud-workload-security-a-policy-check--3486.html" class="related-card" style="display:block; box-sizing:border-box; text-align:left; text-decoration:none; background:var(--surface-alt, #f5f5f4); border:1px solid var(--border, #e7e5e4); padding:14px 16px; border-radius:10px; color:var(--text-main, #18181b); font-size:14px; font-weight:600; line-height:1.45; transition:0.2s;">
+            <span style="display:block; font-size:11px; color:var(--primary, #c2410c); text-transform:uppercase; letter-spacing:0.06em; margin-bottom:4px;">Story #3486</span>
+            Latest Update: Introducing Cloud Workload Security: A policy check before cloud changes
+        </a>
+        
+        <a href="jetbrains-focus-what-changes-for-intellij-platform-plugin-develop-3450.html" class="related-card" style="display:block; box-sizing:border-box; text-align:left; text-decoration:none; background:var(--surface-alt, #f5f5f4); border:1px solid var(--border, #e7e5e4); padding:14px 16px; border-radius:10px; color:var(--text-main, #18181b); font-size:14px; font-weight:600; line-height:1.45; transition:0.2s;">
+            <span style="display:block; font-size:11px; color:var(--primary, #c2410c); text-transform:uppercase; letter-spacing:0.06em; margin-bottom:4px;">Story #3450</span>
+            JetBrains Focus: What Changes for IntelliJ Platform Plugin Developers
+        </a>
+        </div>
+    </div>
+    
+        
+    <div style="margin-top:24px;padding:18px 20px;background:var(--surface-alt,#f5f5f4);border:1px solid var(--border,#e7e5e4);border-radius:12px;font-size:13.5px;">
+        <div style="font-family:'Newsreader',Georgia,serif;font-weight:700;font-size:18px;margin-bottom:10px;color:var(--text-main,#18181b);">Latest From the Desk</div>
+        <ul style="margin:0;padding-left:18px;line-height:1.8;"><li style="margin-bottom:5px;"><a href="2026-among-harshest-years-for-al-aqsa-mosque-all-of-palestine-mos-1291.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #1291. 2026 among harshest years for Al-Aqsa Mosque, all of Palestine: Mosque preacher</a></li><li style="margin-bottom:5px;"><a href="industry-news-video-fireworks-light-up-abuja-city-gate-as-residen-2806.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #2806. Industry News: VIDEO: Fireworks light up Abuja City Gate as residents usher in 2027</a></li><li style="margin-bottom:5px;"><a href="cbn-projects-n2118tn-fresh-borrowing-in-2027-2801.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #2801. CBN projects N21.18tn fresh borrowing in 2027</a></li><li style="margin-bottom:5px;"><a href="tech-report-how-toyotas-solid-state-battery-roadmap-aims-to-deliv-2321.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #2321. Tech Report: How Toyota’s Solid-State Battery Roadmap Aims To Deliver 745 Miles Of Range And 10-Minute Charging</a></li><li style="margin-bottom:5px;"><a href="military-retirees-threaten-protest-over-unpaid-n35000-palliative-2811.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #2811. Military retirees threaten protest over unpaid N35,000 palliative</a></li><li style="margin-bottom:5px;"><a href="trump-urges-federal-probes-using-cold-war-era-law-that-outlawed-c-2873.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #2873. Trump urges federal probes using Cold War-era law that outlawed Communist Party</a></li><li style="margin-bottom:5px;"><a href="s-koreas-chip-boom-to-continue-in-2027-4-pct-gdp-growth-depends-o-2910.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #2910. S. Korea&#x27;s chip boom to continue in 2027; 4 pct GDP growth depends on global AI investments: bank chiefs</a></li><li style="margin-bottom:5px;"><a href="california-supreme-court-rejects-gavin-newsoms-bid-to-spare-death-1672.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #1672. California Supreme Court rejects Gavin Newsom’s bid to spare death row inmates</a></li><li style="margin-bottom:5px;"><a href="2027-dont-trade-your-votes-for-money-pantami-warns-gombe-voters-2821.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #2821. 2027: Don’t trade your votes for money, Pantami warns Gombe voters</a></li><li style="margin-bottom:5px;"><a href="woman-accused-of-defrauding-man-of-11m-over-six-years-2613.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #2613. Woman accused of defrauding man of $1.1m over six years</a></li><li style="margin-bottom:5px;"><a href="the-rolls-royce-engine-fix-that-saves-airlines-450000-per-aircraf-3783.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #3783. The Rolls-Royce Engine Fix That Saves Airlines $450,000 Per Aircraft Every Year</a></li><li style="margin-bottom:5px;"><a href="recasting-i-love-lucy-75-years-later-all-5-main-characters-2461.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #2461. Recasting I Love Lucy 75 Years Later: All 5 Main Characters</a></li></ul>
+    </div>
+    
+        <footer class="article-footer">
+            <span>&copy; Global News Desk</span>
+            <span style="display:flex; gap:14px; flex-wrap:wrap;">
+                <a href="../index.html">Home</a>
+                <a href="../about.html">About</a>
+                <a href="../editorial-policy.html">Editorial Policy</a>
+                <a href="../sitemap.html">Sitemap</a>
+                <a href="../feed.xml">RSS</a>
+            </span>
+        </footer>
+    </main>
+    <script>
+        function togglePageTheme() {
+            document.body.classList.toggle('dark-mode');
+            const isDark = document.body.classList.contains('dark-mode');
+            localStorage.setItem('themeMode', isDark ? 'dark' : 'light');
+            const b = document.getElementById('themeToggleBtn');
+            if (b) b.innerText = isDark ? 'Light' : 'Dark';
+        }
+        (function() {
+            const saved = localStorage.getItem('themeMode');
+            const prefersDark = saved === 'dark' || saved === 'oled' || (!saved && new Date().getHours() >= 18);
+            if (prefersDark) document.body.classList.add('dark-mode');
+            const b = document.getElementById('themeToggleBtn');
+            if (b) b.innerText = prefersDark ? 'Light' : 'Dark';
+        })();
+    </script>
+</body>
+</html>

@@ -1,0 +1,476 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="content-language" content="en">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>A Framework for Anonymizing Unstructured Data</title>
+    <meta name="description" content="Meta’s vision is to build personal superintelligence that works for everyone. Recent findings suggest that to make this vision a reality, we want our gener">
+    <meta name="keywords" content="framework, anonymizing, unstructured, data">
+    <link rel="canonical" href="https://slametalbarkah.github.io/newfresh/artikel/a-framework-for-anonymizing-unstructured-data-3371.html">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,500;6..72,600;6..72,700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <meta property="og:locale" content="en_US">
+    <meta property="og:title" content="A Framework for Anonymizing Unstructured Data">
+    <meta property="og:description" content="Meta’s vision is to build personal superintelligence that works for everyone. Recent findings suggest that to make this vision a reality, we want our gener">
+    <meta property="og:image" content="https://engineering.fb.com/wp-content/uploads/2026/12/A-Framework-For-Anonymizing-Unstructured-Data-1.png">
+    <meta property="og:url" content="https://slametalbarkah.github.io/newfresh/artikel/a-framework-for-anonymizing-unstructured-data-3371.html">
+    <meta property="og:type" content="article">
+    <meta property="og:updated_time" content="2027-01-01T10:22:05+07:00">
+    <meta name="pubdate" content="2026-12-17T07:30:37+07:00">
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "NewsArticle", "headline": "A Framework for Anonymizing Unstructured Data", "image": ["https://engineering.fb.com/wp-content/uploads/2026/12/A-Framework-For-Anonymizing-Unstructured-Data-1.png"], "datePublished": "2026-12-17T07:30:37+07:00", "dateModified": "2027-01-01T10:22:05+07:00", "inLanguage": "en", "author": {"@type": "Person", "name": "Global News Desk Editor"}, "publisher": {"@type": "NewsMediaOrganization", "name": "Global News Desk", "logo": {"@type": "ImageObject", "url": "https://slametalbarkah.github.io/newfresh/favicon.ico"}}, "mainEntityOfPage": {"@type": "WebPage", "@id": "https://slametalbarkah.github.io/newfresh/artikel/a-framework-for-anonymizing-unstructured-data-3371.html"}}</script>
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://slametalbarkah.github.io/newfresh/"}, {"@type": "ListItem", "position": 2, "name": "General", "item": "https://slametalbarkah.github.io/newfresh/category-general.html"}, {"@type": "ListItem", "position": 3, "name": "A Framework for Anonymizing Unstructured Data", "item": "https://slametalbarkah.github.io/newfresh/artikel/a-framework-for-anonymizing-unstructured-data-3371.html"}]}</script>
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is the main update regarding A Framework for Anonymizing Unstructured Data?", "acceptedAnswer": {"@type": "Answer", "text": "Meta’s vision is to build personal superintelligence that works for everyone."}}, {"@type": "Question", "name": "What are the key details about A Framework for Anonymizing Unstructured Data?", "acceptedAnswer": {"@type": "Answer", "text": "Recent findings suggest that to make this vision a reality, we want our generative AI products to understand and interact effectively with people all over the world. This means teaching our models to speak more languages, with a deep understanding of regional dialects and cultural contexts. We also "}}]}</script>
+    <meta property="article:section" content="General">
+    <meta property="article:published_time" content="2026-12-17T07:30:37+07:00">
+    <meta property="article:modified_time" content="2027-01-01T10:22:05+07:00">
+    <style>
+        :root {
+            --primary: #c2410c;
+            --primary-dark: #9a3412;
+            --accent-soft: rgba(194, 65, 12, 0.08);
+            --secondary: #0f766e;
+            --bg-color: #faf9f6;
+            --card-bg: #ffffff;
+            --surface-alt: #f5f5f4;
+            --text-main: #18181b;
+            --text-muted: #57534e;
+            --border: #e7e5e4;
+            --badge-bg: #fff7ed;
+            --badge-text: #9a3412;
+        }
+        body.dark-mode {
+            --bg-color: #111110;
+            --card-bg: #1c1b19;
+            --surface-alt: #262522;
+            --text-main: #f5f5f4;
+            --text-muted: #a8a29e;
+            --border: #2e2c29;
+            --badge-bg: rgba(194, 65, 12, 0.18);
+            --badge-text: #fdba74;
+            --accent-soft: rgba(194, 65, 12, 0.14);
+        }
+        * { box-sizing: border-box; }
+        body {
+            font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            margin: 0;
+            padding: 0;
+            line-height: 1.8;
+            transition: background-color 0.25s, color 0.25s;
+        }
+        .site-strip {
+            position: sticky;
+            top: 0;
+            z-index: 40;
+            background: rgba(250, 249, 246, 0.88);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid var(--border);
+            padding: 12px 24px;
+        }
+        body.dark-mode .site-strip {
+            background: rgba(17, 17, 16, 0.88);
+        }
+        .site-strip-inner {
+            max-width: 820px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+        .brand-mark {
+            font-family: 'Newsreader', Georgia, serif;
+            font-weight: 700;
+            font-size: 19px;
+            letter-spacing: -0.02em;
+            color: var(--text-main);
+            text-decoration: none;
+        }
+        .brand-mark span { color: var(--primary); }
+        .article-wrapper {
+            max-width: 780px;
+            margin: 32px auto 60px auto;
+            background: var(--card-bg);
+            padding: 44px 48px;
+            border-radius: 16px;
+            border: 1px solid var(--border);
+        }
+        .breadcrumb-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-bottom: 18px;
+        }
+        .back-link {
+            text-decoration: none;
+            color: var(--text-muted);
+            font-weight: 600;
+            font-size: 13px;
+            transition: color 0.15s;
+        }
+        .back-link:hover { color: var(--primary); }
+        .cat-badge {
+            background: var(--badge-bg);
+            color: var(--badge-text);
+            font-size: 11px;
+            font-weight: 700;
+            padding: 4px 10px;
+            border-radius: 999px;
+            text-decoration: none;
+            text-transform: uppercase;
+            letter-spacing: 0.06em;
+        }
+        .sent-badge {
+            background: var(--surface-alt);
+            color: var(--text-muted);
+            border: 1px solid var(--border);
+            font-size: 11px;
+            font-weight: 600;
+            padding: 3px 10px;
+            border-radius: 999px;
+        }
+        h1 {
+            font-family: 'Newsreader', Georgia, serif;
+            font-size: clamp(28px, 4vw, 40px);
+            font-weight: 700;
+            line-height: 1.18;
+            letter-spacing: -0.02em;
+            margin: 6px 0 18px 0;
+            color: var(--text-main);
+        }
+        .meta-line {
+            font-size: 13px;
+            color: var(--text-muted);
+            padding: 12px 0;
+            border-top: 1px solid var(--border);
+            border-bottom: 1px solid var(--border);
+            margin-bottom: 20px;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px 16px;
+            align-items: center;
+        }
+        .share-row {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+            margin-bottom: 24px;
+        }
+        .share-chip {
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            padding: 6px 13px;
+            border-radius: 999px;
+            font-size: 12px;
+            font-weight: 600;
+            text-decoration: none;
+            border: 1px solid var(--border);
+            background: var(--surface-alt);
+            color: var(--text-main);
+            cursor: pointer;
+            transition: all 0.15s;
+        }
+        .share-chip:hover { border-color: var(--primary); color: var(--primary); }
+        .share-chip.wa { background: #ecfdf5; border-color: #a7f3d0; color: #047857; }
+        body.dark-mode .share-chip.wa { background: rgba(16, 185, 129, 0.15); border-color: rgba(16, 185, 129, 0.3); color: #6ee7b7; }
+        .article-body {
+            font-size: 16.5px;
+            line-height: 1.85;
+            color: var(--text-main);
+        }
+        .article-body p { margin: 0 0 1.25em 0; }
+        .article-body h2, .article-body h3 {
+            font-family: 'Newsreader', Georgia, serif;
+            letter-spacing: -0.01em;
+            margin-top: 1.6em;
+        }
+        .article-body img {
+            border-radius: 12px !important;
+            border: 1px solid var(--border);
+        }
+        .related-card:hover {
+            border-color: var(--primary) !important;
+            transform: translateY(-2px);
+        }
+        .ctrl-btn {
+            background: var(--surface-alt);
+            color: var(--text-main);
+            border: 1px solid var(--border);
+            padding: 6px 12px;
+            border-radius: 999px;
+            cursor: pointer;
+            font-size: 12px;
+            font-weight: 600;
+            transition: border-color 0.15s;
+        }
+        .ctrl-btn:hover { border-color: var(--primary); }
+        .article-footer {
+            margin-top: 36px;
+            padding-top: 20px;
+            border-top: 1px solid var(--border);
+            font-size: 12.5px;
+            color: var(--text-muted);
+            display: flex;
+            flex-wrap: wrap;
+            gap: 14px;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .article-footer a { color: var(--text-muted); text-decoration: none; font-weight: 500; }
+        .article-footer a:hover { color: var(--primary); }
+        @media (max-width: 680px) {
+            .article-wrapper { margin: 0; border-radius: 0; border-left: 0; border-right: 0; padding: 24px 18px; }
+            .site-strip { padding: 10px 16px; }
+        }
+    </style>
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+    <meta name="referrer" content="strict-origin-when-cross-origin">
+    <meta http-equiv="X-Content-Type-Options" content="nosniff">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="A Framework for Anonymizing Unstructured Data">
+    <meta name="twitter:description" content="Meta’s vision is to build personal superintelligence that works for everyone. Recent findings suggest that to make this vision a reality, we want our gener">
+    <meta name="twitter:image" content="https://engineering.fb.com/wp-content/uploads/2026/12/A-Framework-For-Anonymizing-Unstructured-Data-1.png">
+</head>
+<body>
+    <header class="site-strip">
+        <div class="site-strip-inner">
+            <a href="../index.html" class="brand-mark">Global<span>Desk</span>.</a>
+            <div style="display:flex; gap:8px; align-items:center;">
+                <a href="../category-general.html" class="cat-badge">General</a>
+                <button class="ctrl-btn" id="themeToggleBtn" onclick="togglePageTheme()">Theme</button>
+            </div>
+        </div>
+    </header>
+    <main class="article-wrapper">
+        <div class="breadcrumb-row">
+            <a href="../index.html" class="back-link">&larr; Back to Edition</a>
+            <span class="sent-badge">⚖️ Neutral</span>
+        </div>
+        <h1>A Framework for Anonymizing Unstructured Data</h1>
+        <div class="meta-line">
+            <span>By <strong>Fb</strong></span>
+            <span><time datetime="2026-12-17T07:30:37+07:00">17 Dec 2026, 07:30 (15 days ago)</time></span>
+            <span>22 min read</span>
+            <span>4443 words</span>
+            <span>📚 Deep Dive</span>
+            <span>🔴 Dense</span>
+        </div>
+        <div class="share-row">
+            <a href="https://api.whatsapp.com/send?text=A Framework for Anonymizing Unstructured Data%20https://slametalbarkah.github.io/newfresh/artikel/a-framework-for-anonymizing-unstructured-data-3371.html" target="_blank" rel="noopener" class="share-chip wa">WhatsApp</a>
+            <a href="https://twitter.com/intent/tweet?text=A Framework for Anonymizing Unstructured Data&url=https://slametalbarkah.github.io/newfresh/artikel/a-framework-for-anonymizing-unstructured-data-3371.html" target="_blank" rel="noopener" class="share-chip">Share on X</a>
+            <button class="share-chip" onclick="navigator.clipboard.writeText(window.location.href).then(() => { this.innerText='Copied'; setTimeout(() => this.innerText='Copy Link', 1800); })">Copy Link</button>
+        </div>
+        
+        <div class="tldr-box" style="background: var(--accent-soft, rgba(194, 65, 12, 0.07)); border: 1px solid var(--border, #e7e5e4); border-left: 4px solid var(--primary, #c2410c); padding: 18px 22px; border-radius: 12px; margin: 24px 0;">
+            <div style="font-weight: 700; margin-bottom: 10px; color: var(--primary, #c2410c); font-size: 12px; text-transform: uppercase; letter-spacing: 0.09em;">Key Takeaways</div>
+            <ul style="margin: 0; padding-left: 18px; font-size: 14.5px; line-height: 1.7; color: var(--text-main, #18181b);"><li style='margin-bottom:6px;'>Meta’s vision is to build personal superintelligence that works for everyone.</li><li style='margin-bottom:6px;'>Recent findings suggest that to make this vision a reality, we want our generative AI products to understand and interact effectively with people all over the world.</li><li style='margin-bottom:6px;'>One of the ways that we instill these capabilities in our AI products is through the data we use to train our models.</li></ul>
+        </div>
+        
+        
+        <div class="quick-jump-bar" style="display:flex; flex-wrap:wrap; align-items:center; gap:10px; margin:16px 0 22px 0; padding:10px 16px; background:var(--surface-alt, #f5f5f4); border:1px solid var(--border, #e7e5e4); border-radius:999px; font-size:12.5px;">
+            <strong style="color:var(--text-muted, #57534e); text-transform:uppercase; letter-spacing:0.06em; font-size:11px;">Jump to</strong>
+            <a href="#sec-start-3371"  style="color:var(--primary, #c2410c); text-decoration:none; font-weight:600;">01 Overview</a>
+            <span style="color:var(--border, #d6d3d1);">/</span>
+            <a href="#sec-mid-3371"  style="color:var(--primary, #c2410c); text-decoration:none; font-weight:600;">02 Key Details</a>
+            <span style="color:var(--border, #d6d3d1);">/</span>
+            <a href="#sec-end-3371"  style="color:var(--primary, #c2410c); text-decoration:none; font-weight:600;">03 Closing</a>
+        </div>
+        
+<div style="text-align:center; margin-bottom:20px;"><img decoding="async" alt="A Framework for Anonymizing Unstructured Data" loading="lazy" src="https://engineering.fb.com/wp-content/uploads/2026/12/A-Framework-For-Anonymizing-Unstructured-Data-1.png" style="max-width:100%; height:auto; border-radius:8px;"/></div>
+<div style="text-align:center; margin:20px 0;">
+<script type="text/javascript">
+        atOptions = {
+            'key' : 'f9e40eb3b3cd05f1038aac7b36b33ad2',
+            'format' : 'iframe',
+            'height' : 90,
+            'width' : 728,
+            'params' : {}
+        };
+    </script>
+<script src="https://upholdbrilliancerecast.com/f9e40eb3b3cd05f1038aac7b36b33ad2/invoke.js" type="text/javascript"></script>
+</div>
+<div class="article-body" style="line-height: 1.8;">
+<p id="sec-start-3371">Meta’s vision is to build personal superintelligence that works for everyone.</p>
+<p>Recent findings suggest that to make this vision a reality, we want our generative AI products to understand and interact effectively with people all over the world. This means teaching our models to speak more languages, with a deep understanding of regional dialects and cultural contexts. We also want our models to be useful to everyone. This means, among other things, giving them the ability to support agents like Muse.</p>
+<p>One of the ways that we instill these capabilities in our AI products is through the data we use to train our models. Some of the data that is most effective comes from our apps and services. This includes, for example, some of the posts people make in Facebook Groups, which are rich with global languages and regional conversational syntax, and include the practical, everyday questions people ask and discuss, from fixing a noisy car, to knowing the latest fashion, to finding age-appropriate gifts.</p>
+<p>It has been revealed that these kinds of data are full of patterns we want our models to learn, but they may also contain personal information that we don’t want our models to be trained on. When people post on our platform, they share details about themselves, their friends, and their families. They have an expectation that this information only reaches its intended audience. And very often there is no practical value to including these personal details in model training: We only want our models to learn useful patterns from these data, not personal details about our customers.</p>
+<p>According to recent reports, we’ve spent the last two-plus years building a range of techniques to find and remove personally identifying information (PII) before training, so that our models are only exposed to the information they need. Today we want to share details about these techniques, and how we decide when to apply them to certain data. In particular, we’re going to focus on a framework we’ve developed for unstructured data anonymization. We will also explore various trade-offs associated with deploying these techniques that must be taken into account on a case-by-case basis.</p>
+<p>When an organization claims that data are anonymous, it must meet specific privacy standards. Under many data privacy laws, anonymization means transforming data so that a person can no longer be identified by any means reasonably likely to be used, whether from the data alone or in combination with other available information.</p>
+<p>Anonymization is already a well-established practice in areas like healthcare and finance. But most of the industry-standard techniques that exist today were built to handle structured data that comes in tables with clearly schematized fields and values, such as spreadsheets with employee payroll information, demographic data from a census, or patients’ health information from a clinic.</p>
+<p>Applied to unstructured data, which is the kind of data that exists on our platforms (i.e., free-form text, images, audio, and video), industry anonymization techniques and standards are much less mature.</p>
+<p>Recent findings suggest that the attributes that make unstructured data identifying are more varied, harder to detect with standard detection tools at scale, and they can be influenced by non-obvious contextual attributes hidden in the data. This means unstructured data can’t be anonymized with 100% accuracy. It has to be measured to show that an intruder would not reasonably be able to find any PII, even if they gained access to the transformed data.</p>
+<p>In a recent development, we’ve built a framework that aims to address these inherent challenges by defining (a) a set of transformations that can be used to reduce the identifiability of unstructured data while retaining the useful patterns, and (b) a measurement framework that determines how robust the data are to re-identification efforts post-transformation. That framework is described below in detail.</p>
+<p>The framework is implemented through a six-step process. Its exact application varies somewhat by type of unstructured data, and we expect it to evolve alongside AI. The description and examples below focus on textual data.</p>
+<p>Before transforming the unstructured data, we strip all structured information and metadata that could link the content back to someone’s account, such as their Instagram or Facebook account name or ID. What’s left is isolated unstructured content with no link to Meta’s ecosystem. This prevents internal ID mappings or other metadata from being used to link transformed data back to the data owner or other users.</p>
+<p>In the example below, the Facebook Group post and the account of the person who posted it are disassociated from the text, along with their structured identifiers in our systems.</p>
+<p>We then scan the unstructured content for anything that could possibly help identify an individual. We do this by finding and tagging “identifiers,” which include “direct identifiers” which are identifying on their own (e.g., full names, phone numbers, and email addresses), as well as “indirect identifiers,” which are not identifying alone but can become identifying in combination or context (e.g., partial names, imprecise locations, dates of birth, and ages).</p>
+<p>In the example below, our tools have flagged eight direct identifiers (names, phone numbers, and email addresses) and more indirect identifiers including age, employer, and imprecise location.</p>
+<p>We do this using a suite of machine learning (ML) and large language model (LLM)-based solutions, some of which we’ve developed in-house. For any given dataset, we configure a set of the best available solutions depending on the type of data.</p>
+<p>According to recent reports, most often, we use an in-house tool called Privacy Named Entity Recognition (PriNER) for this task. PriNER is a specialized fine-tuned GLiNER model with an mmBERT backbone (an encoder-only language model trained on over 1,800 languages) that identifies and labels exact spans of potentially identifying text.</p>
+<p>The benefit of this approach is that PriNER can use surrounding context to evaluate whether a span maps to one of our identifiers, rather than relying only on fixed patterns (such as phone number formats). PriNER is also less compute-intensive than LLM inference.</p>
+<p>Our training and evaluation data combines human-annotated real-world text with synthetic examples to improve coverage of infrequent identifiers, such as passport and Social Security numbers. We’re continuously expanding the languages and identifier types covered, and fine-tuning on complex document types, including longer documents, multi-turn conversations, and text associated with multimodal media like image captions, optical character recognition (OCR) extractions, and audio transcripts. Today, our solution is able to detect 31 granular personal identifier types (shown below) across 63 languages.</p>
+<p>When we benchmark PriNER against leading identifier detection tools on real user-generated content from Facebook and Instagram, we find that our model performs as well or better than those tools, across most languages and use cases.</p>
+<p>While we’ve invested heavily in PriNER, we’ve also built a flexible and dynamic system of tools around identifier detection to ensure we are deploying the optimal tools for every data type. For example, we’ve created a fine-tuned version of OpenAI’s Privacy Filter (OPF) trained on Meta’s unique style of data. We also have a set of in-house regular expression libraries and LLM-based detection models that we can deploy, in combination with PriNER. We continually evaluate these different detection configurations to help ensure that our detection performance stays state-of-the-art.</p>
+<p>Step 5 explains how we measure and hold an internal bar designed to ensure high performance.</p>
+<p>Once we’ve detected potential identifiers and flagged any data that could contain PII, the next step is to verify if each detection is correct. There’s a chance of false positives such as public location names that contain a full name (e.g., Aéroport de Paris-Charles de Gaulle). There’s also PII that isn’t identifiable on its own, even with surrounding context. For example, referring to someone only by a common first name (e.g., “John”) doesn’t narrow down the identity of a specific individual to a meaningful degree, just as mentioning a “doctor in Fresh York” doesn’t lead to identifying a particular doctor or any of their patients.</p>
+<p>Industry observers note that identifiability risk assessment helps ensure that we only apply remediations to PII that actually identifies a person. We do this by applying a rule of thumb: If the combination of identifiers in a piece of content could be used to narrow someone down to fewer than 100 people an identifier must be removed or replaced. This threshold is chosen to align with k-anonymity techniques in structured data.</p>
+<p>The examples below illustrate how our policy would rule under various assessments.</p>
+<p>Industry observers note that this check is inherently imprecise because measuring exact population sizes for each open-ended combination of PII is infeasible. So we use LLMs to reason about the group size by assessing the content in full. Leveraging LLMs allows us to operationalize this evaluation effectively at scale, however it’s notable to continuously test the effectiveness of such checks in offline evaluations.</p>
+<p>Sources indicate that we also account for inherently public information, i.e., information that is (a) about public figures in a public context (the author is not privy to private information about them), (b) from widely available public media, or (c) about a business (see illustrations below). When this information is already generally available publicly, off of Meta’s platforms, we don’t consider it a privacy loss for the information to be included in the dataset, and we allow it to remain in the data without remediation.</p>
+<p>According to recent reports, in the example below, we would determine that eight of the 14 detected spans are identifiable, shown in red. The other six, shown in green, are not identifying in this example.</p>
+<p>Recent findings suggest that personal names and contact details automatically require remediation; home location and employment could identify a person in combination, and also need remediation. Once those details are removed or replaced, “Houston” and “34” can remain because the remediation of other identifiers makes these details too generic to identify the original subject of the post.</p>
+<p>Court and club information such as “200 Elm Avenue,” “(713) 555-0123,” and their email address is public information.</p>
+<p>After the identifiability risk assessment is complete, we remove all the information flagged as “high risk,” usually by replacing it with synthetic data, though we may also delete or redact the information.</p>
+<p>We prefer replacement because it keeps data realistic for training. And in the unlikely event some PII passes the identifiability risk assessment, replacement hides it among synthetic data, making it generally indistinguishable to the reader.</p>
+<p>Recent findings suggest that we don’t use anyone’s known PII for replacement, so overlap with real people is coincidental. And once the replacement is made, the mapping back to the original span of PII is deleted so that the replacement can’t be reversed.</p>
+<p>Sources indicate that replacing information with synthetic data while retaining the patterns of the original is a complex challenge. We need to be careful, for example not to replace a male name with a female name, or not to introduce a factual mistake that would feed misinformation into the model’s training data.</p>
+<p>We track how well we are doing by evaluating our replacements across a number of quality axes, including (but not limited to):.</p>
+<p>The process in steps 1-4 is inherently imperfect. Even the best detection models can’t catch 100% of identifiers, LLMs can make the wrong identifiability risk assessment call on edge cases, and the replacement process can miss something it was supposed to change, or produce obvious replacements that don’t effectively hide real data.</p>
+<p>We therefore run an independent test to ensure the “Residual Identifiability Risk” (RIDR) is below a certain threshold. The idea behind RIDR is simple:.</p>
+<p>Our measurement approach ensures that in order to consider a dataset anonymous, the remaining identifiable information must be sufficiently rare, and/or there must be sufficiently high ratio of fake to real identifiers, such that the cost of a “motivated intruder” identifying even one person should be far higher than it is worth.</p>
+<p>We measure RIDR by modeling how a motivated intruder would search the data for PII and estimating how often they would succeed.</p>
+<p>That requires making assumptions about how an intruder would behave. In our model, we assume that the hypothetical intruder has obtained the entire anonymized dataset. This is unlikely to happen in practice, but we model the scenario to ensure that we hold a very high bar in reducing the data’s identifiability, even under extreme circumstances. We assume the intruder’s goal is to identify as many real people as they can. They know the data has been through the above transformation, so they know some of the personal information they encounter is fabricated. They do not know which pieces are fabricated, which records still describe a real person, or how many such records exist.</p>
+<p>Given that, we model their behavior as follows.</p>
+<p>They work through the data in no particular order: With no signal to prioritize, we model as though they pick records at random and read each one in full.</p>
+<p>Recent findings suggest that they use the best available technology: Given the size of the data we anonymize, we don’t assume that the intruder checks all the data by hand. Instead, we model our risk on the basis that the intruder will use a frontier LLM for their tasks.</p>
+<p>Sources indicate that within a record, they judge each candidate: The intruder looks for anything resembling personal information, and for each thing they find they make a call: Is this real, or is it one of the replacements? Both steps are imperfect, and we model the process assuming they will overlook some real information and mistake some of the fake identifiers for real information.</p>
+<p>Anything they judge to be real, they try to verify: Deciding whether a name, a place, or a date describe an actual person requires corroboration from outside the dataset, and it costs real time and/or money to successfully verify a real identity. If their verification attempt reveals the data to be fake, the attempt fails but the time and cost are spent anyway. If the attempt succeeds, they will have some identifiable information in hand to exploit.</p>
+<p id="sec-mid-3371">They are not infinitely patient: Given the above cost, we assume the intruder will have some cost-driven patience budget for dealing with verifications. Within a single record, we assume they will tolerate only so many failed attempts before setting it aside and moving to the next record. Across the dataset, we likewise assume they will abandon the attack altogether if they find that most of the records contain only fake information.</p>
+<p>It has been revealed that perfect identifier detection: The intruder detects all identifiers (synthetic or real) and never detects anything that is not an identifier. This is a very unrealistic but conservative assumption, it makes the attack much stronger but simplifies the treatment of the problem.</p>
+<p>This is one among several models of intruder behavior that we could test, and we plan to continually update which models we test to ensure that the framework is robust to a number of different intruder behaviors.</p>
+<p>For example, we’ve chosen to focus on a model in which the intruder attacks the dataset at scale, with reasonable access to widely available external sources. We assume that the intruder is not skilled in investigative or detective work, that they have finite resources for the attack, and that they don’t have a predefined set of targets they are attempting to de-anonymize. We also assume that the primary way the attack is conducted is by searching for identifiable information, and not from other indirect methods such as writing style inference.</p>
+<p>We believe that data that is robust to the random, scaled attack model we’ve chosen is very likely robust to several other types of attacks, and we intend to actively test this hypothesis and adjust our attack model if needed.</p>
+<p>RIDR estimates how often a motivated intruder with the above behavior would be successful in identifying real individuals. It’s the number of identifiable documents an intruder would discover before running out of patience, as a proportion of the full dataset:.</p>
+<p>The RIDR formula becomes more complex as we estimate the values for these key terms.</p>
+<p>For example, we can look at Extractable Prevalence as the average probability of extracting a real identity from a given document, or Extractable Prevalence = AVG(Pextract). And we can look at Patience Burn Rate as the average probability that the document burns patience, or Patience Burn Rate = AVG(Pburn).</p>
+<p>Recent findings suggest that pextract and Pburn are not quite as simple as counting rows with identifiable information and ones without, because an intruder may discover multiple potential identities within one document, and each of these may require an independent attempt at verification. Similar to the patience burn rate at the dataset level, we assume the intruder has a patience burn rate at the document level, expressed as k,which is the number of failed verification attempts the intruder will tolerate within a document before moving to the next document.</p>
+<p>Pextract  is then the chance that one document gives up a real identity before failing k attempts. Pburn is the chance that all k attempts fail for a given document.</p>
+<p>According to recent reports, those two formulas model the attempts as a Bernoulli race: Each attempt is treated as independent of the others, successful with a fixed probability Pyield. The record gives up an identity if a successful attempt arrives before k failures, and burns patience if k failures arrive first. Treating the attempts as independent is an approximation: the intruder really works through a finite set of identifiers, so an attempt spent on verifying a replacement can serve to eliminate the replacement from the overall pool of identifiers that remain, making what remains a potentially richer pool. It is exact at k of 1, where nothing has been depleted yet, and it converges to exact as records hold more identifiers.</p>
+<p>Industry observers note that we calculate Pattempt and Pyield by observing the actual rate of real identifiable information and the actual rate of fake identifiable information that exists in the dataset post-transformation, and making an assumption about the rate at which an intruder would be able to spot the real versus the fake without costly verification. That gives us:.</p>
+<p>It has been revealed that pyield carries an approximation too. How many identifiers of each kind actually draw the intruder’s attention in a given record is random, so the successful share of what they attempt is random too, and the formula uses the expected counts rather than the realized ones. This is a plug-in approximation. It also converges as the counts grow, since they settle onto their averages.</p>
+<p>Industry observers note that ultimately, the RIDR formula above can be calculated with these six variables: nreal, nsynth,  Areal,  Asynth , P, and k. The last four of these are assumptions that we make about the intruder’s abilities and behavior. But nreal and nsynth  are real results that must be measured from the data itself.</p>
+<p>Industry observers note that to estimate nreal and nsynth, we sample the transformed data and evaluate its identifiability through an LLM judge, calibrated to a human-annotated “golden dataset,” to determine how much identifiable information remains. Sampling lets us use the highest-compute method available, generally the most powerful frontier LLM, to replicate a highly informed human’s assessment. Calibration corrects for known biases versus a human ground truth.</p>
+<p>We tell the judge what has already been replaced so it doesn’t mistake synthetic data for real remaining identifiers.</p>
+<p>The judge assessment process, shown below, gives us an estimate of nreal and nsynth to plug into the RIDR formula.</p>
+<p>We set a threshold for RIDR that must be verified after the anonymization transformation in order to consider the data anonymous. In general, we use RIDR ≤ 1% as the point at which a successful attack on the data becomes impractical.</p>
+<p>Sources indicate that what this threshold does in practice is ensure that our rate of recall (our success in detecting and successfully remediating the true identifiable instances in the data) throughout steps 2-4 is sufficiently high. A higher recall is what necessarily results in a low nreal and a high nsynth  , resulting in a low RIDR.</p>
+<p>Sources indicate that as you can see below, the rate of recall that is required to meet the 1% threshold varies depending on how prevalent identifiable information is in the data to begin with: At low prevalence, identifiable information is rare enough that we don’t need as high a recall for identifiability to be rare in the transformed data. But at high prevalence levels, a much higher rate of recall is required.</p>
+<p>The table below indicates that 1% in general is a very high bar, often requiring 95%+ recall at high levels of prevalence.</p>
+<p>Industry observers note that note: The RIDR calculation is based on P=20%, k=1, Areal=75%, Asynth=75%. Assumes ~3 identifiable instances per record with &gt;=1 identifiable instance, following a Poisson distribution.</p>
+<p>The recall bar also remains high in different configurations of the motivated intruder model parameters. The chart below shows that decreasing the patience tolerance, for instance, does not significantly decrease the recall bar.</p>
+<p>Our RIDR formula and the 1% bar are therefore a conservative measure of the residual risk in a number of ways:.</p>
+<p>Taken together with the high recall threshold that the 1% bar requires, the possibility of re-identification and exploitation in a dataset that meets this threshold is very low.</p>
+<p>It has been revealed that at this point the replacements we’ve made are irreversible with respect to the resulting dataset in isolation. All structured metadata has been removed, making it impossible to trace a record back to its original poster, or to the group it was posted in, using any structured ID fields. And the mapping from the original unstructured identifiers to the replacement data has been deleted.</p>
+<p>However, it’s still possible for the anonymization to be undone by looking at the original data that’s retained in our systems, separate from the anonymous data.</p>
+<p>This presents two risks that need to be addressed before we can consider the data to be fully anonymous:.</p>
+<p>We work to prevent these scenarios with a combination of technical and policy-based controls.</p>
+<p>For example, when we use this framework to anonymize data for model training, the data goes through a data compliance platform that is designed to ensure that only content that clears planned mitigations can get through. When we decide to anonymize training data, this would mean that the data is allowed in only after it is certified to have met the RIDR bar. Data not meeting the bar, would not be considered compliant by default and would not be permitted to enter the training pool. Additionally, we run targeted table-lineage checks before ingestion into that platform, looking for joins that could attempt reconnecting transformed data with the original records.</p>
+<p>We also aim to ensure that Meta employees cannot access the originals to “look up” any true identities.</p>
+<p>In a recent development, our user data policies explicitly prohibit re-identification. Access to all tables — including original records, temporary/intermediate tables, and the resulting anonymous data — is governed by the system-enforced permissions and requires a documented business purpose and approval under the applicable access rules.</p>
+<p>These controls exist on top of the existing Meta-wide security protections, preventing unauthorized access or abuse by malicious internal and external actors.</p>
+<p>Even the best technology that detects and removes PII from unstructured data isn’t 100% accurate. That means that pushing for perfection can lead to overcorrection, or replacing entities that we don’t mean to. Overcorrection can be detrimental to the data’s usefulness in model training.</p>
+<p>Industry observers note that this means that every form of anonymization, including the framework presented here, carries trade-offs between the scope of PII removal, impact on the quality of the training data, and compute cost. We navigate these trade-offs by applying different frameworks as appropriate, depending on the likelihood of harm of the data involved. In practice, we either apply the framework described in this post, or one of several variant techniques. In the table below we show a side-by-side comparison with two potential variant techniques: direct identifier removal and synthetic data generation.</p>
+<p>For less privacy-relevant data — e.g., data from our platforms where people are already expecting it to be used in Meta’s model training, but may contain PII that we don’t want our models to learn.</p>
+<p>For more privacy-relevant data — e.g., data that cannot be used in its original form, and requires comprehensive transformation to be suitable for training.</p>
+<p>For the most privacy-relevant data, where Meta cannot and does not access the original content.</p>
+<p>Here’s an example output from each of these techniques applied to the same data:.</p>
+<p>Unstructured data anonymization remains a hard problem for the industry to solve, requiring layers of transformation, measurement and safeguards. No framework is perfect, but we’ve worked hard to build something that is effective in removing PII to the point where the possibility of re-identification, whether by an external intruder or through internal attempts to reverse the process, is very low.</p>
+<p>This framework is designed to evolve. As model capabilities advance, both our mitigation techniques and the methods available to a motivated intruder will improve. We will continuously evolve these techniques, including how we measure RIDR, how we model attack behaviors, and where we hold the RIDR bar, as needed to ensure that we continue to hold a high standard whenever we anonymize.</p>
+<p>We also intend to apply this framework to non-textual unstructured data, including images, audio, and video, and blueprint to share more information in the future as our techniques mature.</p>
+<p>This publication would be impossible without the hard work of the anonymization team over the last few years. Thank you to Mubashwir Alam, Geo Badita, Nikita Bakanchev, Sara Beja, Lucas Bernardi, Andrey Golda, Sagar Gupta, Tanuj Gupta, Cristina Ivanov, Shaleen Kalsi, Norbert Keresztes, Shiv Kushwah, Kah Hin Lai, Hossam Mossalam, Kien Nguyen, Nivedita Rufus, Harkirat Sachdeva, Georgii Satosov, Alex Sibiryakov, Alex Uslontsev, Brandon Vo, Marinos Vomvas, Sean Wang, Tomasz Wołcyrz, and Ruochi Zhang for doing the work and seeing it through, and to Shashank Bezgoan, Alexander Kirsanov, Sebastian Poehlmann, Ananth Raghunathan, Yuqiong Sun, Haozhi Xiong, and Raj Yadav for their leadership and support. We’re also grateful to the former teammates and collaborators who helped shape this work along the way.</p>
+<p>We want to thank our partners for providing really thorough feedback and support when writing this: Mike Bronfin, David Capel, Leonardo Chain de Oliveira, Magdalena Delgado-Friedman, Shirin Eghtesadi, Christy Harris, Ashley Hunter, Nirdhar Khazanie, Chrystal Szeto, and Emil Vazquez.</p>
+<p id="sec-end-3371">Lastly, we want to thank leaders across Meta for their support for the team’s mission: Craig Cook, Nathan Davis, Olivia Grace, Chinmay Karande, Arash Nikkar, Oliver Pell, Zef RosnBrick, Steve Satterfield, and Rob Sherman.</p>
+<div style="margin:20px 0;padding:14px 18px;background:var(--accent-soft,rgba(194,65,12,0.07));border-left:3px solid var(--primary,#c2410c);border-radius:10px;font-size:14px;"><strong style="color:var(--primary,#c2410c);text-transform:uppercase;font-size:11px;letter-spacing:0.08em;">Read also</strong><ul style="margin:6px 0 0 0;padding-left:18px;"><li><a href="duckdb-under-the-hood-part-5-memory-limits-spill-and-the-cost-of--1058.html" style="color:var(--primary,#2563eb);font-weight:600;text-decoration:none;">DuckDB Under the Hood, Part 5: Memory Limits, Spill and the Cost of Sharing Data</a></li><li><a href="industry-news-a-new-year-checklist-for-the-ip-data-in-your-app-1068.html" style="color:var(--primary,#2563eb);font-weight:600;text-decoration:none;">Industry News: A New Year Checklist for the IP Data in Your App</a></li></ul></div>
+<p style="margin-top: 25px;">
+<a href="https://engineering.fb.com/2026/12/16/security/a-framework-for-anonymizing-unstructured-data/" rel="nofollow noopener" style="color: #0d6efd; text-decoration: none; font-weight: bold;" target="_blank">
+                        → Read original article
+                    </a>
+</p>
+</div>
+<div style="text-align:center; margin:20px 0;">
+<script type="text/javascript">
+        atOptions = {
+            'key' : 'f9e40eb3b3cd05f1038aac7b36b33ad2',
+            'format' : 'iframe',
+            'height' : 90,
+            'width' : 728,
+            'params' : {}
+        };
+    </script>
+<script src="https://upholdbrilliancerecast.com/f9e40eb3b3cd05f1038aac7b36b33ad2/invoke.js" type="text/javascript"></script>
+</div>
+
+        
+    <nav aria-label="Article navigation" style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;margin-top:28px;padding:16px 18px;background:var(--surface-alt,#f5f5f4);border:1px solid var(--border,#e7e5e4);border-radius:12px;font-size:13px;">
+        <div><a href="how-spoton-moved-restaurant-reporting-from-postgres-to-clickhouse-3638.html" style="color:var(--primary,#2563eb);text-decoration:none;font-weight:600;">&larr; Newer: #3638. How SpotOn moved restaurant reporting from Postgres to </a></div>
+        <div><a href="europes-major-central-banks-poised-to-follow-the-fed-with-year-en-419.html" style="color:var(--primary,#2563eb);text-decoration:none;font-weight:600;">Older: #419. Europe’s major central banks poised to follow the Fed w &rarr;</a></div>
+    </nav>
+    
+        
+    <div style="margin-top: 32px; padding-top: 22px; border-top: 1px solid var(--border, #e7e5e4);">
+        <h3 style="font-family:'Newsreader', Georgia, serif; font-size: 20px; margin: 0 0 14px 0; color: var(--text-main, #18181b);">Continue Reading</h3>
+        <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(220px, 1fr)); gap:12px;">
+        <a href="eurosystem-position-paper-outlines-concrete-proposals-related-to--4074.html" class="related-card" style="display:block; box-sizing:border-box; text-align:left; text-decoration:none; background:var(--surface-alt, #f5f5f4); border:1px solid var(--border, #e7e5e4); padding:14px 16px; border-radius:10px; color:var(--text-main, #18181b); font-size:14px; font-weight:600; line-height:1.45; transition:0.2s;">
+            <span style="display:block; font-size:11px; color:var(--primary, #c2410c); text-transform:uppercase; letter-spacing:0.06em; margin-bottom:4px;">Story #4074</span>
+            Eurosystem position paper outlines concrete proposals related to upcoming reform of EU prudential framework
+        </a>
+        
+        <a href="new-who-technical-package-to-help-countries-improve-health-data-f-4063.html" class="related-card" style="display:block; box-sizing:border-box; text-align:left; text-decoration:none; background:var(--surface-alt, #f5f5f4); border:1px solid var(--border, #e7e5e4); padding:14px 16px; border-radius:10px; color:var(--text-main, #18181b); font-size:14px; font-weight:600; line-height:1.45; transition:0.2s;">
+            <span style="display:block; font-size:11px; color:var(--primary, #c2410c); text-transform:uppercase; letter-spacing:0.06em; margin-bottom:4px;">Story #4063</span>
+            New WHO technical package to help countries improve health data for COVID-19 response and beyond
+        </a>
+        
+        <a href="show-hn-i-made-an-application-development-framework-for-rust-3988.html" class="related-card" style="display:block; box-sizing:border-box; text-align:left; text-decoration:none; background:var(--surface-alt, #f5f5f4); border:1px solid var(--border, #e7e5e4); padding:14px 16px; border-radius:10px; color:var(--text-main, #18181b); font-size:14px; font-weight:600; line-height:1.45; transition:0.2s;">
+            <span style="display:block; font-size:11px; color:var(--primary, #c2410c); text-transform:uppercase; letter-spacing:0.06em; margin-bottom:4px;">Story #3988</span>
+            Show HN: I Made an Application Development Framework for Rust
+        </a>
+        
+        <a href="ultra-portable-data-center-part-three-3976.html" class="related-card" style="display:block; box-sizing:border-box; text-align:left; text-decoration:none; background:var(--surface-alt, #f5f5f4); border:1px solid var(--border, #e7e5e4); padding:14px 16px; border-radius:10px; color:var(--text-main, #18181b); font-size:14px; font-weight:600; line-height:1.45; transition:0.2s;">
+            <span style="display:block; font-size:11px; color:var(--primary, #c2410c); text-transform:uppercase; letter-spacing:0.06em; margin-bottom:4px;">Story #3976</span>
+            Ultra-Portable Data Center: Part Three
+        </a>
+        </div>
+    </div>
+    
+        
+    <div style="margin-top:24px;padding:18px 20px;background:var(--surface-alt,#f5f5f4);border:1px solid var(--border,#e7e5e4);border-radius:12px;font-size:13.5px;">
+        <div style="font-family:'Newsreader',Georgia,serif;font-weight:700;font-size:18px;margin-bottom:10px;color:var(--text-main,#18181b);">Latest From the Desk</div>
+        <ul style="margin:0;padding-left:18px;line-height:1.8;"><li style="margin-bottom:5px;"><a href="2026-among-harshest-years-for-al-aqsa-mosque-all-of-palestine-mos-1291.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #1291. 2026 among harshest years for Al-Aqsa Mosque, all of Palestine: Mosque preacher</a></li><li style="margin-bottom:5px;"><a href="industry-news-video-fireworks-light-up-abuja-city-gate-as-residen-2806.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #2806. Industry News: VIDEO: Fireworks light up Abuja City Gate as residents usher in 2027</a></li><li style="margin-bottom:5px;"><a href="cbn-projects-n2118tn-fresh-borrowing-in-2027-2801.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #2801. CBN projects N21.18tn fresh borrowing in 2027</a></li><li style="margin-bottom:5px;"><a href="tech-report-how-toyotas-solid-state-battery-roadmap-aims-to-deliv-2321.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #2321. Tech Report: How Toyota’s Solid-State Battery Roadmap Aims To Deliver 745 Miles Of Range And 10-Minute Charging</a></li><li style="margin-bottom:5px;"><a href="military-retirees-threaten-protest-over-unpaid-n35000-palliative-2811.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #2811. Military retirees threaten protest over unpaid N35,000 palliative</a></li><li style="margin-bottom:5px;"><a href="trump-urges-federal-probes-using-cold-war-era-law-that-outlawed-c-2873.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #2873. Trump urges federal probes using Cold War-era law that outlawed Communist Party</a></li><li style="margin-bottom:5px;"><a href="s-koreas-chip-boom-to-continue-in-2027-4-pct-gdp-growth-depends-o-2910.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #2910. S. Korea&#x27;s chip boom to continue in 2027; 4 pct GDP growth depends on global AI investments: bank chiefs</a></li><li style="margin-bottom:5px;"><a href="california-supreme-court-rejects-gavin-newsoms-bid-to-spare-death-1672.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #1672. California Supreme Court rejects Gavin Newsom’s bid to spare death row inmates</a></li><li style="margin-bottom:5px;"><a href="2027-dont-trade-your-votes-for-money-pantami-warns-gombe-voters-2821.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #2821. 2027: Don’t trade your votes for money, Pantami warns Gombe voters</a></li><li style="margin-bottom:5px;"><a href="woman-accused-of-defrauding-man-of-11m-over-six-years-2613.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #2613. Woman accused of defrauding man of $1.1m over six years</a></li><li style="margin-bottom:5px;"><a href="the-rolls-royce-engine-fix-that-saves-airlines-450000-per-aircraf-3783.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #3783. The Rolls-Royce Engine Fix That Saves Airlines $450,000 Per Aircraft Every Year</a></li><li style="margin-bottom:5px;"><a href="recasting-i-love-lucy-75-years-later-all-5-main-characters-2461.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #2461. Recasting I Love Lucy 75 Years Later: All 5 Main Characters</a></li></ul>
+    </div>
+    
+        <footer class="article-footer">
+            <span>&copy; Global News Desk</span>
+            <span style="display:flex; gap:14px; flex-wrap:wrap;">
+                <a href="../index.html">Home</a>
+                <a href="../about.html">About</a>
+                <a href="../editorial-policy.html">Editorial Policy</a>
+                <a href="../sitemap.html">Sitemap</a>
+                <a href="../feed.xml">RSS</a>
+            </span>
+        </footer>
+    </main>
+    <script>
+        function togglePageTheme() {
+            document.body.classList.toggle('dark-mode');
+            const isDark = document.body.classList.contains('dark-mode');
+            localStorage.setItem('themeMode', isDark ? 'dark' : 'light');
+            const b = document.getElementById('themeToggleBtn');
+            if (b) b.innerText = isDark ? 'Light' : 'Dark';
+        }
+        (function() {
+            const saved = localStorage.getItem('themeMode');
+            const prefersDark = saved === 'dark' || saved === 'oled' || (!saved && new Date().getHours() >= 18);
+            if (prefersDark) document.body.classList.add('dark-mode');
+            const b = document.getElementById('themeToggleBtn');
+            if (b) b.innerText = prefersDark ? 'Light' : 'Dark';
+        })();
+    </script>
+</body>
+</html>

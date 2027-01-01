@@ -1,0 +1,595 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="content-language" content="en">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Anacron backdoor discovered in Debian</title>
+    <meta name="description" content="Charlie Schaezlein reported a backdoor in anacron in Debian packages, affecting versions 2.3-46 through 2.3-53, that was added in December 2025 as a bug fi">
+    <meta name="keywords" content="anacron, backdoor, discovered, debian">
+    <link rel="canonical" href="https://slametalbarkah.github.io/newfresh/artikel/anacron-backdoor-discovered-in-debian-2111.html">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,500;6..72,600;6..72,700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <meta property="og:locale" content="en_US">
+    <meta property="og:title" content="Anacron backdoor discovered in Debian">
+    <meta property="og:description" content="Charlie Schaezlein reported a backdoor in anacron in Debian packages, affecting versions 2.3-46 through 2.3-53, that was added in December 2025 as a bug fi">
+    <meta property="og:image" content="https://via.placeholder.com/640x360/c2410c/faf9f6?text=Global+News+Desk">
+    <meta property="og:url" content="https://slametalbarkah.github.io/newfresh/artikel/anacron-backdoor-discovered-in-debian-2111.html">
+    <meta property="og:type" content="article">
+    <meta property="og:updated_time" content="2027-01-01T10:05:02+07:00">
+    <meta name="pubdate" content="2026-12-26T00:18:31+07:00">
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "NewsArticle", "headline": "Anacron backdoor discovered in Debian", "image": ["https://via.placeholder.com/640x360/c2410c/faf9f6?text=Global+News+Desk"], "datePublished": "2026-12-26T00:18:31+07:00", "dateModified": "2027-01-01T10:05:02+07:00", "inLanguage": "en", "author": {"@type": "Person", "name": "Global News Desk Editor"}, "publisher": {"@type": "NewsMediaOrganization", "name": "Global News Desk", "logo": {"@type": "ImageObject", "url": "https://slametalbarkah.github.io/newfresh/favicon.ico"}}, "mainEntityOfPage": {"@type": "WebPage", "@id": "https://slametalbarkah.github.io/newfresh/artikel/anacron-backdoor-discovered-in-debian-2111.html"}}</script>
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://slametalbarkah.github.io/newfresh/"}, {"@type": "ListItem", "position": 2, "name": "General", "item": "https://slametalbarkah.github.io/newfresh/category-general.html"}, {"@type": "ListItem", "position": 3, "name": "Anacron backdoor discovered in Debian", "item": "https://slametalbarkah.github.io/newfresh/artikel/anacron-backdoor-discovered-in-debian-2111.html"}]}</script>
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is the main update regarding Anacron backdoor discovered in Debian?", "acceptedAnswer": {"@type": "Answer", "text": "Charlie Schaezlein reported\na backdoor in anacron in Debian packages, affecting versions 2.3-46\nthrough 2.3-53, that was added\nin December 2025 as a bug\nfix. His announcement contains details on the backdoor and a Python script\nto check if anacron is vulnerable."}}, {"@type": "Question", "name": "What are the key details about Anacron backdoor discovered in Debian?", "acceptedAnswer": {"@type": "Answer", "text": "There is an updated\npackage for Ubuntu, but no Debian Security Advisory (DSA)\nor updated package for Debian as of yet."}}]}</script>
+    <meta property="article:section" content="General">
+    <meta property="article:published_time" content="2026-12-26T00:18:31+07:00">
+    <meta property="article:modified_time" content="2027-01-01T10:05:02+07:00">
+    <style>
+        :root {
+            --primary: #c2410c;
+            --primary-dark: #9a3412;
+            --accent-soft: rgba(194, 65, 12, 0.08);
+            --secondary: #0f766e;
+            --bg-color: #faf9f6;
+            --card-bg: #ffffff;
+            --surface-alt: #f5f5f4;
+            --text-main: #18181b;
+            --text-muted: #57534e;
+            --border: #e7e5e4;
+            --badge-bg: #fff7ed;
+            --badge-text: #9a3412;
+        }
+        body.dark-mode {
+            --bg-color: #111110;
+            --card-bg: #1c1b19;
+            --surface-alt: #262522;
+            --text-main: #f5f5f4;
+            --text-muted: #a8a29e;
+            --border: #2e2c29;
+            --badge-bg: rgba(194, 65, 12, 0.18);
+            --badge-text: #fdba74;
+            --accent-soft: rgba(194, 65, 12, 0.14);
+        }
+        * { box-sizing: border-box; }
+        body {
+            font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            margin: 0;
+            padding: 0;
+            line-height: 1.8;
+            transition: background-color 0.25s, color 0.25s;
+        }
+        .site-strip {
+            position: sticky;
+            top: 0;
+            z-index: 40;
+            background: rgba(250, 249, 246, 0.88);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid var(--border);
+            padding: 12px 24px;
+        }
+        body.dark-mode .site-strip {
+            background: rgba(17, 17, 16, 0.88);
+        }
+        .site-strip-inner {
+            max-width: 820px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+        .brand-mark {
+            font-family: 'Newsreader', Georgia, serif;
+            font-weight: 700;
+            font-size: 19px;
+            letter-spacing: -0.02em;
+            color: var(--text-main);
+            text-decoration: none;
+        }
+        .brand-mark span { color: var(--primary); }
+        .article-wrapper {
+            max-width: 780px;
+            margin: 32px auto 60px auto;
+            background: var(--card-bg);
+            padding: 44px 48px;
+            border-radius: 16px;
+            border: 1px solid var(--border);
+        }
+        .breadcrumb-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-bottom: 18px;
+        }
+        .back-link {
+            text-decoration: none;
+            color: var(--text-muted);
+            font-weight: 600;
+            font-size: 13px;
+            transition: color 0.15s;
+        }
+        .back-link:hover { color: var(--primary); }
+        .cat-badge {
+            background: var(--badge-bg);
+            color: var(--badge-text);
+            font-size: 11px;
+            font-weight: 700;
+            padding: 4px 10px;
+            border-radius: 999px;
+            text-decoration: none;
+            text-transform: uppercase;
+            letter-spacing: 0.06em;
+        }
+        .sent-badge {
+            background: var(--surface-alt);
+            color: var(--text-muted);
+            border: 1px solid var(--border);
+            font-size: 11px;
+            font-weight: 600;
+            padding: 3px 10px;
+            border-radius: 999px;
+        }
+        h1 {
+            font-family: 'Newsreader', Georgia, serif;
+            font-size: clamp(28px, 4vw, 40px);
+            font-weight: 700;
+            line-height: 1.18;
+            letter-spacing: -0.02em;
+            margin: 6px 0 18px 0;
+            color: var(--text-main);
+        }
+        .meta-line {
+            font-size: 13px;
+            color: var(--text-muted);
+            padding: 12px 0;
+            border-top: 1px solid var(--border);
+            border-bottom: 1px solid var(--border);
+            margin-bottom: 20px;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px 16px;
+            align-items: center;
+        }
+        .share-row {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+            margin-bottom: 24px;
+        }
+        .share-chip {
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            padding: 6px 13px;
+            border-radius: 999px;
+            font-size: 12px;
+            font-weight: 600;
+            text-decoration: none;
+            border: 1px solid var(--border);
+            background: var(--surface-alt);
+            color: var(--text-main);
+            cursor: pointer;
+            transition: all 0.15s;
+        }
+        .share-chip:hover { border-color: var(--primary); color: var(--primary); }
+        .share-chip.wa { background: #ecfdf5; border-color: #a7f3d0; color: #047857; }
+        body.dark-mode .share-chip.wa { background: rgba(16, 185, 129, 0.15); border-color: rgba(16, 185, 129, 0.3); color: #6ee7b7; }
+        .article-body {
+            font-size: 16.5px;
+            line-height: 1.85;
+            color: var(--text-main);
+        }
+        .article-body p { margin: 0 0 1.25em 0; }
+        .article-body h2, .article-body h3 {
+            font-family: 'Newsreader', Georgia, serif;
+            letter-spacing: -0.01em;
+            margin-top: 1.6em;
+        }
+        .article-body img {
+            border-radius: 12px !important;
+            border: 1px solid var(--border);
+        }
+        .related-card:hover {
+            border-color: var(--primary) !important;
+            transform: translateY(-2px);
+        }
+        .ctrl-btn {
+            background: var(--surface-alt);
+            color: var(--text-main);
+            border: 1px solid var(--border);
+            padding: 6px 12px;
+            border-radius: 999px;
+            cursor: pointer;
+            font-size: 12px;
+            font-weight: 600;
+            transition: border-color 0.15s;
+        }
+        .ctrl-btn:hover { border-color: var(--primary); }
+        .article-footer {
+            margin-top: 36px;
+            padding-top: 20px;
+            border-top: 1px solid var(--border);
+            font-size: 12.5px;
+            color: var(--text-muted);
+            display: flex;
+            flex-wrap: wrap;
+            gap: 14px;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .article-footer a { color: var(--text-muted); text-decoration: none; font-weight: 500; }
+        .article-footer a:hover { color: var(--primary); }
+        @media (max-width: 680px) {
+            .article-wrapper { margin: 0; border-radius: 0; border-left: 0; border-right: 0; padding: 24px 18px; }
+            .site-strip { padding: 10px 16px; }
+        }
+    </style>
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+    <meta name="referrer" content="strict-origin-when-cross-origin">
+    <meta http-equiv="X-Content-Type-Options" content="nosniff">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Anacron backdoor discovered in Debian">
+    <meta name="twitter:description" content="Charlie Schaezlein reported a backdoor in anacron in Debian packages, affecting versions 2.3-46 through 2.3-53, that was added in December 2025 as a bug fi">
+    <meta name="twitter:image" content="https://via.placeholder.com/640x360/c2410c/faf9f6?text=Global+News+Desk">
+</head>
+<body>
+    <header class="site-strip">
+        <div class="site-strip-inner">
+            <a href="../index.html" class="brand-mark">Global<span>Desk</span>.</a>
+            <div style="display:flex; gap:8px; align-items:center;">
+                <a href="../category-general.html" class="cat-badge">General</a>
+                <button class="ctrl-btn" id="themeToggleBtn" onclick="togglePageTheme()">Theme</button>
+            </div>
+        </div>
+    </header>
+    <main class="article-wrapper">
+        <div class="breadcrumb-row">
+            <a href="../index.html" class="back-link">&larr; Back to Edition</a>
+            <span class="sent-badge">⚖️ Neutral</span>
+        </div>
+        <h1>Anacron backdoor discovered in Debian</h1>
+        <div class="meta-line">
+            <span>By <strong>Lwn</strong></span>
+            <span><time datetime="2026-12-26T00:18:31+07:00">26 Dec 2026, 00:18 (6 days ago)</time></span>
+            <span>46 min read</span>
+            <span>9114 words</span>
+            <span>📚 Deep Dive</span>
+            <span>🟡 Moderate</span>
+        </div>
+        <div class="share-row">
+            <a href="https://api.whatsapp.com/send?text=Anacron backdoor discovered in Debian%20https://slametalbarkah.github.io/newfresh/artikel/anacron-backdoor-discovered-in-debian-2111.html" target="_blank" rel="noopener" class="share-chip wa">WhatsApp</a>
+            <a href="https://twitter.com/intent/tweet?text=Anacron backdoor discovered in Debian&url=https://slametalbarkah.github.io/newfresh/artikel/anacron-backdoor-discovered-in-debian-2111.html" target="_blank" rel="noopener" class="share-chip">Share on X</a>
+            <button class="share-chip" onclick="navigator.clipboard.writeText(window.location.href).then(() => { this.innerText='Copied'; setTimeout(() => this.innerText='Copy Link', 1800); })">Copy Link</button>
+        </div>
+        
+        <div class="tldr-box" style="background: var(--accent-soft, rgba(194, 65, 12, 0.07)); border: 1px solid var(--border, #e7e5e4); border-left: 4px solid var(--primary, #c2410c); padding: 18px 22px; border-radius: 12px; margin: 24px 0;">
+            <div style="font-weight: 700; margin-bottom: 10px; color: var(--primary, #c2410c); font-size: 12px; text-transform: uppercase; letter-spacing: 0.09em;">Key Takeaways</div>
+            <ul style="margin: 0; padding-left: 18px; font-size: 14.5px; line-height: 1.7; color: var(--text-main, #18181b);"><li style='margin-bottom:6px;'>Charlie Schaezlein reported
+a backdoor in anacron in Debian packages, affecting versions 2.3-46
+through 2.3-53, that was added
+in December 2025 as a bug
+fix.</li><li style='margin-bottom:6px;'>There is an updated
+package for Ubuntu, but no Debian Security Advisory (DSA)
+or updated package for Debian as of yet.</li><li style='margin-bottom:6px;'>Recent findings suggest that the bad guy was "Henri P" using email address "happysquirrel369@gmail.com".</li></ul>
+        </div>
+        
+        
+        <div class="quick-jump-bar" style="display:flex; flex-wrap:wrap; align-items:center; gap:10px; margin:16px 0 22px 0; padding:10px 16px; background:var(--surface-alt, #f5f5f4); border:1px solid var(--border, #e7e5e4); border-radius:999px; font-size:12.5px;">
+            <strong style="color:var(--text-muted, #57534e); text-transform:uppercase; letter-spacing:0.06em; font-size:11px;">Jump to</strong>
+            <a href="#sec-start-2111"  style="color:var(--primary, #c2410c); text-decoration:none; font-weight:600;">01 Overview</a>
+            <span style="color:var(--border, #d6d3d1);">/</span>
+            <a href="#sec-mid-2111"  style="color:var(--primary, #c2410c); text-decoration:none; font-weight:600;">02 Key Details</a>
+            <span style="color:var(--border, #d6d3d1);">/</span>
+            <a href="#sec-end-2111"  style="color:var(--primary, #c2410c); text-decoration:none; font-weight:600;">03 Closing</a>
+        </div>
+        
+<div style="text-align:center; margin-bottom:20px;"><img decoding="async" alt="Anacron backdoor discovered in Debian" loading="lazy" src="https://via.placeholder.com/640x360/c2410c/faf9f6?text=Global+News+Desk" style="max-width:100%; height:auto; border-radius:8px;"/></div>
+<div style="text-align:center; margin:20px 0;">
+<script type="text/javascript">
+        atOptions = {
+            'key' : 'f9e40eb3b3cd05f1038aac7b36b33ad2',
+            'format' : 'iframe',
+            'height' : 90,
+            'width' : 728,
+            'params' : {}
+        };
+    </script>
+<script src="https://upholdbrilliancerecast.com/f9e40eb3b3cd05f1038aac7b36b33ad2/invoke.js" type="text/javascript"></script>
+</div>
+<div class="article-body" style="line-height: 1.8;">
+<p id="sec-start-2111">Charlie Schaezlein reported
+a backdoor in anacron in Debian packages, affecting versions 2.3-46
+through 2.3-53, that was added
+in December 2025 as a bug
+fix. His announcement contains details on the backdoor and a Python script
+to check if anacron is vulnerable.</p>
+<p>There is an updated
+package for Ubuntu, but no Debian Security Advisory (DSA)
+or updated package for Debian as of yet.</p>
+<p>Recent findings suggest that the bad guy was "Henri P" using email address "happysquirrel369@gmail.com". A drive-by contributor using a throwaway email address should have been a flaming red flag after Jia Tan, and this happened A YEAR AND A HALF AFTER THE SSH BACKDOOR WAS DISCOVERED, so SHAME ON DEBIAN. The impact of this will be limited since this is a local privilege escalation only. That, plus the fact that the Mr. P alias acted without having developed a legend of any kind, leads me to believe that this is only a moderately skilled bad actor, probably associated with a ransomware group or other criminal enterprise, not a spy acting on behalf of a nation-state. That's nice, I guess, but it also makes the fact that Debian and Ubuntu were compromised by this amateurish attack even more disturbing.</p>
+<p>The impact of this will be limited since this is a local privilege escalation only. That, plus the fact that the Mr. P alias acted without having developed a legend of any kind, leads me to believe that this is only a moderately skilled bad actor, probably associated with a ransomware group or other criminal enterprise, not a spy acting on behalf of a nation-state. That's nice, I guess, but it also makes the fact that Debian and Ubuntu were compromised by this amateurish attack even more disturbing.</p>
+<p>They are rather LLM slop than malicious, and sometimes point out real issues though.</p>
+<p>A well-balanced approach to dealing with drive-by contributions using GMail accounts: https://berthub.eu/articles/posts/anonymous-help/.</p>
+<p>I think a much redder flag was how much garbage was in that patch. Single, large commit with tons of unrelated changes, two-letters long global variables, re-inventing wheels and/or large copy/paste with no reference, etc... =&gt; how to make code review extremely time-consuming per line. With a lot of lines. Even if there had been no intentional backdoor, why would anyone accept so much technical debt? In C! Please correct me but I think this happened a short time before LLMs, when code review was still a thing and humans were still in control of code? There is also the question of re-implementing anacron in C like it was in some critical path or something, but I digress.</p>
+<p>Even if there had been no intentional backdoor, why would anyone accept so much technical debt? In C! Please correct me but I think this happened a short time before LLMs, when code review was still a thing and humans were still in control of code? There is also the question of re-implementing anacron in C like it was in some critical path or something, but I digress.</p>
+<p>Please correct me but I think this happened a short time before LLMs, when code review was still a thing and humans were still in control of code? There is also the question of re-implementing anacron in C like it was in some critical path or something, but I digress.</p>
+<p>There is also the question of re-implementing anacron in C like it was in some critical path or something, but I digress.</p>
+<p>It sounds like you didn't ever actually maintain widely-used open-source software? Getting patches from random people is completely normal. As others here mentioned, there are some red flags in the patch itself. But throwing shade for accepting a patch from a drive-by contributor is pretty silly.</p>
+<p>In a recent development, as others here mentioned, there are some red flags in the patch itself. But throwing shade for accepting a patch from a drive-by contributor is pretty silly.</p>
+<p>According to recent reports, also: Judging somebody by a previously built up reputation does not actually prevent much ("Jia Tan" did that). And last but not least: How on earth would one build up a reputation, if everybody rejected newcomers? Fresh contributors and one-time contributors are the norm in most Open Source projects. And I mean, it completely makes sense. Most people - including myself - just want that one bug fixed or that one feature added and then they are totally fine with the project without any further changes. There are more than enough red flags in the patch as such. And no, I am not blaming the maintainer either. Let's not forget the xkcd-2347-problem is the norm in many projects and people struggle to keep up with the constant bug report influx. We should all learn from this incident and the red flags the contribution contained, but please let's rather not blame each other. Especially in times of LLM contributions, we must all learn to reject changes that are not structured well for review. I know it's often tempting to just apply something that looks useful. But if we don't have the capacity - for whatever reason - to properly review it, we should push back on it and either delay it or request simplifications or cleanups. Yes, that will result in contributors to loose interest and drop the contribution. Been there, done that. On both sides of the fence. But that's totally fine. If a contributor cannot wait and cannot work together with upstream, it's the correct reaction to reject the contribution. The change can't be that notable then. To come back to anacron, this change looks like one of this category to me. I don't really understand why it was deemed to be so useful to detect changed files with this much added complexity. Reading through the discussion I still don't get it why we would want to detect changed files.</p>
+<p>It has been revealed that latest contributors and one-time contributors are the norm in most Open Source projects. And I mean, it completely makes sense. Most people - including myself - just want that one bug fixed or that one feature added and then they are totally fine with the project without any further changes. There are more than enough red flags in the patch as such. And no, I am not blaming the maintainer either. Let's not forget the xkcd-2347-problem is the norm in many projects and people struggle to keep up with the constant bug report influx. We should all learn from this incident and the red flags the contribution contained, but please let's rather not blame each other. Especially in times of LLM contributions, we must all learn to reject changes that are not structured well for review. I know it's often tempting to just apply something that looks useful. But if we don't have the capacity - for whatever reason - to properly review it, we should push back on it and either delay it or request simplifications or cleanups. Yes, that will result in contributors to loose interest and drop the contribution. Been there, done that. On both sides of the fence. But that's totally fine. If a contributor cannot wait and cannot work together with upstream, it's the correct reaction to reject the contribution. The change can't be that important then. To come back to anacron, this change looks like one of this category to me. I don't really understand why it was deemed to be so useful to detect changed files with this much added complexity. Reading through the discussion I still don't get it why we would want to detect changed files.</p>
+<p>Recent findings suggest that there are more than enough red flags in the patch as such. And no, I am not blaming the maintainer either. Let's not forget the xkcd-2347-problem is the norm in many projects and people struggle to keep up with the constant bug report influx. We should all learn from this incident and the red flags the contribution contained, but please let's rather not blame each other. Especially in times of LLM contributions, we must all learn to reject changes that are not structured well for review. I know it's often tempting to just apply something that looks useful. But if we don't have the capacity - for whatever reason - to properly review it, we should push back on it and either delay it or request simplifications or cleanups. Yes, that will result in contributors to loose interest and drop the contribution. Been there, done that. On both sides of the fence. But that's totally fine. If a contributor cannot wait and cannot work together with upstream, it's the correct reaction to reject the contribution. The change can't be that important then. To come back to anacron, this change looks like one of this category to me. I don't really understand why it was deemed to be so useful to detect changed files with this much added complexity. Reading through the discussion I still don't get it why we would want to detect changed files.</p>
+<p>It has been revealed that especially in times of LLM contributions, we must all learn to reject changes that are not structured well for review. I know it's often tempting to just apply something that looks useful. But if we don't have the capacity - for whatever reason - to properly review it, we should push back on it and either delay it or request simplifications or cleanups. Yes, that will result in contributors to loose interest and drop the contribution. Been there, done that. On both sides of the fence. But that's totally fine. If a contributor cannot wait and cannot work together with upstream, it's the correct reaction to reject the contribution. The change can't be that important then. To come back to anacron, this change looks like one of this category to me. I don't really understand why it was deemed to be so useful to detect changed files with this much added complexity. Reading through the discussion I still don't get it why we would want to detect changed files.</p>
+<p>Industry observers note that the change can't be that crucial then. To come back to anacron, this change looks like one of this category to me. I don't really understand why it was deemed to be so useful to detect changed files with this much added complexity. Reading through the discussion I still don't get it why we would want to detect changed files.</p>
+<p>Accepting this patch could be a naive mistake of a young developer, or could have been intentional. I would not assume one or the other without more investigation.</p>
+<p>However, from my experience, having "cryptic" E-Mail addresses with many numbers in them is pretty common among people with east asian sounding names. I could only guess why this is the case, but it is common and I think it's not a criterion for trustworthiness. To me it just looks like in some cultures it is not too common to come into picture with a "full name". It's also not so clear what a "full name" even is in many countries that don't even have the western world style first-name-surname names. Think about it the other way around: Why would a person suddenly become more trustworthy, if they registered an email-address under a western world style name?</p>
+<p>Sources indicate that to me it just looks like in some cultures it is not too common to come into picture with a "full name". It's also not so clear what a "full name" even is in many countries that don't even have the western world style first-name-surname names. Think about it the other way around: Why would a person suddenly become more trustworthy, if they registered an email-address under a western world style name?</p>
+<p>Think about it the other way around: Why would a person suddenly become more trustworthy, if they registered an email-address under a western world style name?</p>
+<p>Industry observers note that merges a backdoor in a single patch "11 files + 1668 - 183" without discussion. One can merge a backdoor like Jia Tan's and not expect to be merging a backdoor, but this... from a first-time contributor... at least raises doubts.</p>
+<p>Industry observers note that one can merge a backdoor like Jia Tan's and not expect to be merging a backdoor, but this... from a first-time contributor... at least raises doubts.</p>
+<p>It has been revealed that which just proves to me that C is a terrible language for this kind of program. The standard library is so anemic that it doesn't include sha256 or base64. There's a no standard library for formatting or sending emails. You could probably replace anacron with a single python script with fewer lines than the offending patch and not lose any functionality. The number of lines of code C requires to get anything done is the problem. This program is a perfect candidate for a Rust rewrite that reduces the code to that actually required to do the job, using standard library modules for the hard parts. LLM reviews are going to paper over this problem for C but in the end C is just not appropriate anymore for most programs.</p>
+<p>The number of lines of code C requires to get anything done is the problem. This program is a perfect candidate for a Rust rewrite that reduces the code to that actually required to do the job, using standard library modules for the hard parts. LLM reviews are going to paper over this problem for C but in the end C is just not appropriate anymore for most programs.</p>
+<p>Ha! The patch was already longer that the entirety of anacron's C code.</p>
+<p>Now, Debian and other distributions are very energetic in making sure packages use the standard copy of any library and don’t include their own outdated version of zlib or whatever. This is all good, though frustrating to some upstreams. But it could be taken further: “why does this program have its own deflate code instead using zlib?”. This starts to get subjective, political, and applying it to the whole set of packages is an impossible task. But maybe for really important things that should be the standard? To rely as much as possible on a core set of libraries and not reimplement any wheels?</p>
+<p>Industry observers note that additional Information and Analysis
+
+ Posted Dec 28, 2026 18:08 UTC (Mon)
+                               by rgmoore (✭ supporter ✭, #75)
+                              [Link] 
+      
+
+
+As I read it, the goal is to expand the list of functions that are too boring to think about. That would necessarily involve either adding more functions to the standard library or expanding which libraries programmers can expect to be included with a system. Either way, people should be able to call functions like base64 and SHA256 with the same kinds of guarantees they expect when calling qsort. That makes programmers lives easier because there's one less thing to think about, and it makes maintainers lives easier because they don't have to support eleventy different implementations of the same solved problem.</p>
+<p>Posted Dec 28, 2026 18:08 UTC (Mon)
+                               by rgmoore (✭ supporter ✭, #75)
+                              [Link].</p>
+<p>In a recent development, as I read it, the goal is to expand the list of functions that are too boring to think about. That would necessarily involve either adding more functions to the standard library or expanding which libraries programmers can expect to be included with a system. Either way, people should be able to call functions like base64 and SHA256 with the same kinds of guarantees they expect when calling qsort. That makes programmers lives easier because there's one less thing to think about, and it makes maintainers lives easier because they don't have to support eleventy different implementations of the same solved problem.</p>
+<p>Recent findings suggest that in shadow-utils, for example, I removed all the configure checks for ISO C11 and POSIX.1-2008, assuming those are widely implemented. If a user tries to build on a system that doesn't provide those, they'll see compiler errors, but that's fine. If you only need ISO C89, you'll have a hard time finding a system that isn't compatible.</p>
+<p>The design of this patch has probably been driven from the other side: "I want to put a malicious file with specific content somewhere and it shall be recognized". From that point of view sha256 makes much more sense. But apart from that, I do not think a configure step is needed for base64 and sha. These are pure functions without dependencies that can be implemented with minimal assumptions about the compiler and no assumptions at all about the hosting environment.</p>
+<p>Recent findings suggest that but apart from that, I do not think a configure step is needed for base64 and sha. These are pure functions without dependencies that can be implemented with minimal assumptions about the compiler and no assumptions at all about the hosting environment.</p>
+<p>Posted Dec 28, 2026 13:11 UTC (Mon)
+                               by kreijack (guest, #43513)
+                              [Link] (5 responses).</p>
+<p>This doesn't necessarily mean that the patch is bad, but it should have sparked a discussion about the patch itself. Moreover, the number of lines added is comparable to the size of the project itself (~1,000 lines added to a project of about 2,000 lines)! Finally, looking at the Salsa repository, I can still see the base64.c file introduced by the problematic patch. It is no longer referenced anywhere, yet it is still compiled and linked.</p>
+<p>Finally, looking at the Salsa repository, I can still see the base64.c file introduced by the problematic patch. It is no longer referenced anywhere, yet it is still compiled and linked.</p>
+<p>Posted Dec 28, 2026 16:16 UTC (Mon)
+                               by kreijack (guest, #43513)
+                              [Link] (3 responses).</p>
+<p>It is marked as optional both in sid and trixie:.</p>
+<p>Posted Dec 28, 2026 17:24 UTC (Mon)
+                               by kreijack (guest, #43513)
+                              [Link] (1 responses).</p>
+<p>FWIW, RPM added weak deps years ago with similar defaulting behavior (Recommends: versus Suggests:).</p>
+<p>It has been revealed that the base64 is there because some dnssec records are in base64 and the DNS resolver needs to be able to decode them. SHA-256 is there because crypt uses it for password hashing. These are standard POSIX features so all POSIX had to do was document some standard names for them and everyone could just use them. No configure scripts required. The batteries-included nature of python means that you can get an awful lot done without any external modules. POSIX went some way (it has a regex module (regex.h), a database (ndbm.h), hash tables (search.h), expression evaluation (wordexp.h)) but then punts on base64 encoding. 20 years ago maybe excusable, but 10 years ago? And now it's too late, Rust is going to eat its lunch.</p>
+<p>SHA-256 is there because crypt uses it for password hashing. These are standard POSIX features so all POSIX had to do was document some standard names for them and everyone could just use them. No configure scripts required. The batteries-included nature of python means that you can get an awful lot done without any external modules. POSIX went some way (it has a regex module (regex.h), a database (ndbm.h), hash tables (search.h), expression evaluation (wordexp.h)) but then punts on base64 encoding. 20 years ago maybe excusable, but 10 years ago? And now it's too late, Rust is going to eat its lunch.</p>
+<p>These are standard POSIX features so all POSIX had to do was document some standard names for them and everyone could just use them. No configure scripts required. The batteries-included nature of python means that you can get an awful lot done without any external modules. POSIX went some way (it has a regex module (regex.h), a database (ndbm.h), hash tables (search.h), expression evaluation (wordexp.h)) but then punts on base64 encoding. 20 years ago maybe excusable, but 10 years ago? And now it's too late, Rust is going to eat its lunch.</p>
+<p>Sources indicate that the batteries-included nature of python means that you can get an awful lot done without any external modules. POSIX went some way (it has a regex module (regex.h), a database (ndbm.h), hash tables (search.h), expression evaluation (wordexp.h)) but then punts on base64 encoding. 20 years ago maybe excusable, but 10 years ago? And now it's too late, Rust is going to eat its lunch.</p>
+<p>20 years ago maybe excusable, but 10 years ago? And now it's too late, Rust is going to eat its lunch.</p>
+<p>In a recent development, for example, we had a lot of re-implementations of common libc functions in shadow-utils (because the project dates from the 80s, when those functions weren't that common, or didn't exist at all), and I've been cleaning up the code, removing them. That fixed several bugs, as our implementation was imperfect. Also, many programs can live just well with glibc&amp;musl. And with time, I expect other libc implementations will catch up. About rewriting in Rust from scratch, and especially with an AI, that's likely going to introduce logic bugs in the process, so I wouldn't do it.</p>
+<p>Also, many programs can live just well with glibc&amp;musl. And with time, I expect other libc implementations will catch up. About rewriting in Rust from scratch, and especially with an AI, that's likely going to introduce logic bugs in the process, so I wouldn't do it.</p>
+<p>About rewriting in Rust from scratch, and especially with an AI, that's likely going to introduce logic bugs in the process, so I wouldn't do it.</p>
+<p>Industry observers note that AFAICS, musl doesn't have base64. GNU libc has removed their SHA-256 in v2.39. &gt; Rust is going to eat its lunch. Does Rust have base64 and SHA-256 in the standard library?</p>
+<p>GNU libc has removed their SHA-256 in v2.39. &gt; Rust is going to eat its lunch. Does Rust have base64 and SHA-256 in the standard library?</p>
+<p>Industry observers note that &gt; Rust is going to eat its lunch. Does Rust have base64 and SHA-256 in the standard library?</p>
+<p>Does Rust have base64 and SHA-256 in the standard library?</p>
+<p>Recent findings suggest that no, but it doesn't need to. Adding a sha256 library to a Rust program is trivial. List it as a dependency and off you go. The barrier to using external libraries in C is so high. There's no standard place to lookup a C library that does X. So you document it and then test (using configure or some such) to see if it's actually present. Or I suppose you could just add -lsha256 to the Makefile and hope people understand the error message. Assuming the header files are somewhere the compiler can find them. It's not like you can download a libsha256 tarball from somewhere, unpack it and your compiler/linker magically finds it. C simply never embraced the idea of making it easy to share and reuse code. Which is fine, at the time the internet didn't exist. Neither C nor C++ has a standard build description which makes everything just really really hard. Hence the suggestions to build this stuff into libc, because that is the only thing that is installed everywhere and just works.</p>
+<p>The barrier to using external libraries in C is so high. There's no standard place to lookup a C library that does X. So you document it and then test (using configure or some such) to see if it's actually present. Or I suppose you could just add -lsha256 to the Makefile and hope people understand the error message. Assuming the header files are somewhere the compiler can find them. It's not like you can download a libsha256 tarball from somewhere, unpack it and your compiler/linker magically finds it. C simply never embraced the idea of making it easy to share and reuse code. Which is fine, at the time the internet didn't exist. Neither C nor C++ has a standard build description which makes everything just really really hard. Hence the suggestions to build this stuff into libc, because that is the only thing that is installed everywhere and just works.</p>
+<p>C simply never embraced the idea of making it easy to share and reuse code. Which is fine, at the time the internet didn't exist. Neither C nor C++ has a standard build description which makes everything just really really hard. Hence the suggestions to build this stuff into libc, because that is the only thing that is installed everywhere and just works.</p>
+<p>Hence the suggestions to build this stuff into libc, because that is the only thing that is installed everywhere and just works.</p>
+<p>It seems  provides a public base64 API since glibc 2.0, according to https://sourceware.org/bugzilla/show_bug.cgi?id=14118#c4.</p>
+<p>...and off you go get pwned by malware from crates.io, which is so abundant and ubiquitous they stopped reporting about it.</p>
+<p>which is so abundant and ubiquitous they stopped reporting about it.</p>
+<p>Industry observers note that this is incorrect. Rustsec advisories are posted for the takedown of malicious crates (for example RUSTSEC-2026-0695). We simply no longer publish a post to the official blog for every instance as spamming a large fraction of the community every time a crate with no dependents is available for a few hours isn't sustainable.</p>
+<p>From the original announcement of this change in approach:.</p>
+<p>Crates that contain malware and are seeing real usage or exploitation will still get both a blog post and a RustSec advisory.</p>
+<p>It has been revealed that you often argue against the kernel CVE policy and how it spams the CVE pipeline with every single fix regardless of known impact, yet you seem to expect that crates.io has a responsibility to post every takedown to the official blog site (in addition to the rustsec advisory database) regardless of an assessment of the expected impact. The main blog is simply not the right venue for that, unless the team has reason to believe that a particular event rises to the level such that the community would benefit from the extra visibility.</p>
+<p>It has been revealed that no, what I am saying is that the fact that it isn't even newsworthy anymore that crates.io is filled to the brim with malware and everyone using it is always and constantly one typo at the wrong time away from complete and total disaster, but it's simply accepted as a normal daily occurrence, is a gigantic red flag. There's a difference between shipping bugs, and shipping malware. One is normal, the other is not.</p>
+<p>filled to the brim with malware.</p>
+<p>If you have current examples of this, I'm sure the team would love to take action on such crates.</p>
+<p>In a recent development, but fundamentally, this is just the inherent nature of every packaging ecosystem that hosts user submitted code, including Debian in this case even though they have a far more restrictive process. Yes, someone could publish a sha265 crate with malicious code and someone else could make that typo and accidentally depend on it. Or someone could compromise the author of the real sha256 crate and publish a malicious patch. In the former case, an advisory alone should suffice especially if the publish was caught and taken down swiftly. In the latter case, for a popular crate with lots of downloads and dependents I expect such an event would be treated as very newsworthy (as was done for the supply chain attack on arrayref which was posted to the blog even after the change in approach).</p>
+<p>I don't see either of these scenarios as reasons to completely avoid crates.io and every other package ecosystem. Developers should absolutely consider the benefits relative to the risks when adding a new dependency to a project. In this example, I would personally rather depend on the sha256 crate than reimplement it myself, but it is fine if other developers and projects choose to make other tradeoffs that are appropriate for them.</p>
+<p>Recent findings suggest that I'm sure I'm biased, but overall, I think the team has found a reasonable balance in 2026 of documenting the takedowns as vulnerability advisories and publicizing the truly noteworthy events. We aren't yet at the point where these takedowns are a daily occurrence, but who knows what 2027 will bring.</p>
+<p>Sources indicate that gatekeeping is good, and we need more of it. And that's why when we added rust to systemd, any use of crates.io was explicitly forbidden.</p>
+<p>And that's why when we added rust to systemd, any use of crates.io was explicitly forbidden.</p>
+<p>In reality it actually is significant news, if a used crate has malware in it, contrary to what you are saying.</p>
+<p>Gatekeeping is good, and we need more of it.</p>
+<p id="sec-mid-2111">It has been revealed that so you will volunteer as a gatekeeper? No? Ok. Tempest in a tea cup.</p>
+<p>And that's why when we added rust to systemd.</p>
+<p>In a recent development, your project, your choice. Not your project, not your choice. Simple, right?</p>
+<p>It has been revealed that is it? There were 16 just this month according to their advisories, where in the news was that? &gt; So you will volunteer as a gatekeeper? No? Ok. Tempest in a tea cup. Sure
+
+&gt; Your project, your choice. Not your project, not your choice. Simple, right? Never said it is.</p>
+<p>Recent findings suggest that &gt; So you will volunteer as a gatekeeper? No? Ok. Tempest in a tea cup. Sure
+
+&gt; Your project, your choice. Not your project, not your choice. Simple, right? Never remarked it is.</p>
+<p>It has been revealed that sure
+
+&gt; Your project, your choice. Not your project, not your choice. Simple, right? Never said it is.</p>
+<p>&gt; Your project, your choice. Not your project, not your choice. Simple, right? Never stated it is.</p>
+<p>Sources indicate that none of these were pulled in by any automated mechanism, like apt in case of this article. You imply that publishing on crates.io causes immediate integration into projects. This is completely false.</p>
+<p>You imply that publishing on crates.io causes immediate integration into projects. This is completely false.</p>
+<p>Industry observers note that it is obvious that cargo and crates.io were never designed for security, and security is not an aspect that really matters. It's all sacrificed on the altar of convenience for a handful of developers who can't be bothered about being sensible about dependencies management, consequences be damned.</p>
+<p>Maybe I'm confused, but you seem to be suggesting that people might have actually downloaded those crates because the CDN HTTP logs might actually be broken and missing entries? Despite request counts and volume being the primary metric for billing? For stuff like xz, the code was mirrored in a million places so obviously you can't easily tell where it ended up. But these Rust crates were hosted on a single domain, so tracking that is easy. Unless I'm missing something? Of course, developers could have setup their system to pull newly introduced projects directly from GitHub, but then they get exactly what they deserve.</p>
+<p>Recent findings suggest that for stuff like xz, the code was mirrored in a million places so obviously you can't easily tell where it ended up. But these Rust crates were hosted on a single domain, so tracking that is easy. Unless I'm missing something? Of course, developers could have setup their system to pull upcoming projects directly from GitHub, but then they get exactly what they deserve.</p>
+<p>Unless I'm missing something? Of course, developers could have setup their system to pull latest projects directly from GitHub, but then they get exactly what they deserve.</p>
+<p>Of course, developers could have setup their system to pull newly introduced projects directly from GitHub, but then they get exactly what they deserve.</p>
+<p>&gt; Is it? There were 16 just this month according to their advisories, where in the news was that? The claim is that the newsworthiness of an event like this is proportional to the impact of the event. Given that there is no evidence that anyone was impacted by these 16 crates then the only news you're likely to see on this is the advisories themselves, or possibly a meta-analysis of the advisories. The advisory database is the most direct communication channel available for reaching the people, assuming they exist, that were actually affected by these specific incidents. Up-thread I linked to the arrayref blog post, where in addition to the advisory the security response team deemed it prudent to publicize the incident more broadly, proportionate with the assessed impact. I originally commented on this thread to push back on the claim that the crates.io team no longer reported on these incidents. Now that the existence of these advisories is acknowledged and the quantity alone, without regard for expected impact, has shifted the discussion to general statements about relative newsworthiness I don't expect that I'll have much else to contribute to this sub-thread that I haven't already stated. If anyone discovers malicious code hosted on crates.io or has reason to believe that a previous incident has broader reach than initially assessed, please reach out to the team with your concerns. For more information, please see https://crates.io/policies/security.</p>
+<p>According to recent reports, the claim is that the newsworthiness of an event like this is proportional to the impact of the event. Given that there is no evidence that anyone was impacted by these 16 crates then the only news you're likely to see on this is the advisories themselves, or possibly a meta-analysis of the advisories. The advisory database is the most direct communication channel available for reaching the people, assuming they exist, that were actually affected by these specific incidents. Up-thread I linked to the arrayref blog post, where in addition to the advisory the security response team deemed it prudent to publicize the incident more broadly, proportionate with the assessed impact. I originally commented on this thread to push back on the claim that the crates.io team no longer reported on these incidents. Now that the existence of these advisories is acknowledged and the quantity alone, without regard for expected impact, has shifted the discussion to general statements about relative newsworthiness I don't expect that I'll have much else to contribute to this sub-thread that I haven't already remarked. If anyone discovers malicious code hosted on crates.io or has reason to believe that a previous incident has broader reach than initially assessed, please reach out to the team with your concerns. For more information, please see https://crates.io/policies/security.</p>
+<p>I originally commented on this thread to push back on the claim that the crates.io team no longer reported on these incidents. Now that the existence of these advisories is acknowledged and the quantity alone, without regard for expected impact, has shifted the discussion to general statements about relative newsworthiness I don't expect that I'll have much else to contribute to this sub-thread that I haven't already remarked. If anyone discovers malicious code hosted on crates.io or has reason to believe that a previous incident has broader reach than initially assessed, please reach out to the team with your concerns. For more information, please see https://crates.io/policies/security.</p>
+<p>According to recent reports, if anyone discovers malicious code hosted on crates.io or has reason to believe that a previous incident has broader reach than initially assessed, please reach out to the team with your concerns. For more information, please see https://crates.io/policies/security.</p>
+<p>For projects that are concerned about supply chain attacks, crates can be vendored and tools like cargo-vet allow developers to document their own audits or decide which 3rd-party audits they want to trust. Cargo also recently added a dependency cooldown setting which I highly recommend people use. I expect the systemd approach is the right fit for that project. That seems reasonable to me in that context. I don't think that is a particularly viable approach for most developers on most projects though. It's fine if we disagree on that, but I don't think it is a fair assessment that the average crates.io user is perpetually 1 typo away from complete disaster or that the ecosystem is so overrun with malware that the project has given up on reporting about incidents when they do occur.</p>
+<p>Recent findings suggest that I expect the systemd approach is the right fit for that project. That seems reasonable to me in that context. I don't think that is a particularly viable approach for most developers on most projects though. It's fine if we disagree on that, but I don't think it is a fair assessment that the average crates.io user is perpetually 1 typo away from complete disaster or that the ecosystem is so overrun with malware that the project has given up on reporting about incidents when they do occur.</p>
+<p>In a recent development, nobody said it's impossible. What I said, and I will repeat, is that it's so rare it makes the news, because it's a gigantic pain to include anything in distributions, so it's rare anyone bothers to try. You have to find something that already exists, and you have to target its maintainers, and social engineer your way in. Time consuming, complicated, involves multiple people so risk of discovery is high. While I could go upload malware to crates.io right now and there's absolutely nothing to stop me. &gt; For projects that are concerned about supply chain attacks, crates can be vendored and tools like cargo-vet allow developers to document their own audits or decide which 3rd-party audits they want to trust. Cargo also recently added a dependency cooldown setting which I highly recommend people use. You mean cargo trust-me-bro? I've seen it in use, it's all pointless theater, nobody checks anything, it's a box-ticking exercise.</p>
+<p>It has been revealed that &gt; For projects that are concerned about supply chain attacks, crates can be vendored and tools like cargo-vet allow developers to document their own audits or decide which 3rd-party audits they want to trust. Cargo also recently added a dependency cooldown setting which I highly recommend people use. You mean cargo trust-me-bro? I've seen it in use, it's all pointless theater, nobody checks anything, it's a box-ticking exercise.</p>
+<p>You mean cargo trust-me-bro? I've seen it in use, it's all pointless theater, nobody checks anything, it's a box-ticking exercise.</p>
+<p>&gt; No, what I am saying is that the fact that it isn't even newsworthy anymore that crates.io is filled to the brim with malware and everyone using it is always and constantly one typo at the wrong time away from complete and total disaster,
+
+Was this entire back and forth completely void of any data/statistics? Despite that data being apparently available somewhere? Apologies if I missed it, drowned in the walls of texts talking across each other.</p>
+<p>Was this entire back and forth completely void of any data/statistics? Despite that data being apparently available somewhere? Apologies if I missed it, drowned in the walls of texts talking across each other.</p>
+<p>Recent findings suggest that A link was posted to the Rust Security Advisories database, at https://rustsec.org/advisories/ - looking through the list it seems they have a category for advisories regarding package containing malicious code, which can be browsed via https://rustsec.org/categories/malicious.html. Not stats (unless I'm just missing a link to a statistical overview), but a pretty good source of raw data.</p>
+<p>An example advisory, titled "warm-cache was removed from crates.io for malicious code", has this description:.</p>
+<p>warm-cache attempted to execute a payload in the background when a specific key was provided to its API.</p>
+<p>The malicious crate had 1 version published on 2026-12-14, approximately 1 day before removal, and had no evidence of actual usage. This crate had no dependencies on crates.io.</p>
+<p>This malware was found by the Rust Foundation's crate scanning project.</p>
+<p>Recent findings suggest that which tells us a number of things: first, they're actively scanning crates uploaded to crates.io for this kind of thing; second, they're picking things up reasonably swiftly (about a day in this case, others had detection times on the order of hours, though some were up for much longer, e.g. https://rustsec.org/advisories/RUSTSEC-2026-0464.html which wasn't detected until 9 months after being first posted); third, they have a very good idea about both dependencies and usage of the affected crates (presumably based on downloads and metadata analysis).</p>
+<p>They're also actively removing such malicious crates (or pulling the affected versions for hijacked crates) - which is the only sane thing to do, of course, but it also means that anyone arguing that crates.io is full of malicious code is postulating that there are large numbers of crates with malicious code that are evading active automated scans as well as the usual human eyeballs.</p>
+<p>Recent findings suggest that so, yeah, automated screening is *valuable*, and extremely so. But it is a cat-and-mouse zombie-army-attack game, and unless you shore up and restrict the attack surface as much as possible (a *hard* problem), the chances are on the attacker's side long-term.</p>
+<p>Industry observers note that who would've thought that there aren't all that many permutations of 3-syllable names… Anyway, cryptic email addresses also occurred and continue to occur for Westerners. Back in the days, there were fewer Internet users, but also fewer email providers, so all the Joe Sixpacks unwillingly still clustered and needed disambiguation. Numeric suffixes seems to be what many free services settled on. Many users also do not care much about the address as long as it is not shameful. After all, most everything else in life was also determined by effectively dice roll, such as the number of your house you live in, your telephone number, vehicle license plates, etc. And most people did not need/want extra branding in the sense of e.g. spending money just to own a custom domain.</p>
+<p>Posted Dec 27, 2026 5:31 UTC (Sun)
+                               by daniel15 (guest, #136921)
+                              [Link] (3 responses).</p>
+<p>In a recent development, this does require the forge to support stacked PRs, but has a bunch of advantages. You can review each part separately, and approve some while rejecting others. PRs that simply add a library for SHA256 or base64 or whatever can likely be merged with minimal review (assuming the algorithm is correct), whereas business logic in the app itself can be more thoroughly reviewed. It's also significantly easier for a human to review changes if they're split into multiple smaller pieces. At work I try to keep each PR below 500 lines, ideally below 300. Github finally added support for stacked PRs recently, but just for PRs from the same repo (forks aren't supported yet, which is frustrating).</p>
+<p>Github finally added support for stacked PRs recently, but just for PRs from the same repo (forks aren't supported yet, which is frustrating).</p>
+<p>Recent findings suggest that unfortunately opinions vary, and while I always prefer to see several small pull requests (as long as each is coherent in itself), others may see this as a waste of time, considering it more efficient to review everything at once. I don’t agree, but it is the reviewer’s choice.</p>
+<p>Industry observers note that last time I tried to do a commit-focused review at work, I found out that reviewing commit by commit within a MR didn't work well: when a review comment was added to a commit on a MR, it appeared on the MR but couldn't be marked as resolved, while a review comment added to the same line when viewing the whole MR diff could be marked as resolved. That means you have open review comments on the MR which can't be cleared, and makes it harder to know when all comments were addressed. Since then, I take care to always write review comments through the full diff view, even if I'm reviewing a single commit separately, to avoid having uncloseable review comments. And since that's more work, it's natural to just do the whole review while looking at the full diff.</p>
+<p>Since then, I take care to always write review comments through the full diff view, even if I'm reviewing a single commit separately, to avoid having uncloseable review comments. And since that's more work, it's natural to just do the whole review while looking at the full diff.</p>
+<p>Sources indicate that yes, GitHub's comment resolution system is terrible (we use GitLab and that process works out well for us, but GitLab also doesn't lose commits/discussions after force pushes…). The fresh GitHub "preview" interface seems to track force-pushes better at least.</p>
+<p>Local review is good anyways because sometimes review is trivial under --word-diff (e.g., adapting to a branding rename in a dependency) and forges just don't provide that.</p>
+<p>"Running a successful open source project is just Good Will Hunting in reverse, where you start out as a respected genius and end up being a janitor who gets into fights." -- Byrne Hobart, Working in Public and the Economics of Free, August 7, 2020, https://diff.substack.com/p/working-in-public-and-the-economics.</p>
+<p>Industry observers note that people don't like confrontation, which makes saying, "No", taxing. I don't think it's a coincidence some of the best maintainers can be gruff. A handful of others are endlessly gracious. For the rest of us, it's either it's accepting too much, avoiding communication, or burning out.</p>
+<p>In a recent development, no stable release is affected, so there won't be any DSA. &gt; or updated package for Debian as of yet
+
+The fixed package landed in unstable in about an hour after the advisory was sent:
+https://tracker.debian.org/news/1842524/accepted-anacron-... (And AFAICS the advisory was actually published only many hours later.).</p>
+<p>&gt; or updated package for Debian as of yet
+
+The fixed package landed in unstable in about an hour after the advisory was sent:
+https://tracker.debian.org/news/1842524/accepted-anacron-... (And AFAICS the advisory was actually published only many hours later.).</p>
+<p>It has been revealed that the fixed package landed in unstable in about an hour after the advisory was sent:
+https://tracker.debian.org/news/1842524/accepted-anacron-... (And AFAICS the advisory was actually published only many hours later.).</p>
+<p>According to recent reports, I recommend just removing anacron, and cron. I haven't had them installed in ~3.5 years. You don't need them on a current Debian system. To the extent maintenance tasks need timers at all, they often have systemd timers, and you can run your own periodic tasks that way too. There's nothing essential hooked to either cron or anacron anymore.</p>
+<p>Sources indicate that thanks, but no. Cron is simple, easy to config and just works.</p>
+<p>It has been revealed that systemd is maintained, crons (ALL versions) are more-or-less unmaintained. If anything warrants dropping out then it's cron… instead we have deluge of GUI updates which breaks all kinds of functionality, yet cron (that nobody wants to maintain even if some people want to use!) stays around… why?</p>
+<p>If anything warrants dropping out then it's cron… instead we have deluge of GUI updates which breaks all kinds of functionality, yet cron (that nobody wants to maintain even if some people want to use!) stays around… why?</p>
+<p>Recent findings suggest that I don't know…the work to do "at least X time after last completion" wasn't fun. A .timer just says OnUnitInactiveSec= and you're golden. It also handles overlapping executions well.</p>
+<p>Posted Dec 26, 2026 11:08 UTC (Sat)
+                               by kazer (guest, #134462)
+                              [Link].</p>
+<p>You can easily remove anacron but cron can be required by dependencies.</p>
+<p>To the extent maintenance tasks need timers at all, they often have systemd timers.</p>
+<p>systemd timers are awesome and I use them for all kinds of things.</p>
+<p>Industry observers note that but for some things I just want to throw a shell script into something similar like /etc/cron.daily/ and be done with it. If systemd timers support this out of the box, I'll immediately drop anacron.</p>
+<p>Recent findings suggest that yes, I can probably build this by myself and set up a timer and make it search a directory for shell scripts and execute them. But if systemd timers want to completely replace anacron, this needs to be supported out of the box.</p>
+<p>It's the default cron on Slackware, and Slackware's root user's crontab is set up to do hourly, daily, weekly, and monthly jobs from /etc/cron.{hourly,daily,weekly,monthly}.</p>
+<p>Of course, the whole deal with Anacron is that it works even if the computer is likely to be off at any particular time. If you need that functionality, dcron's not a good replacement, but, if you're like me, you sleep your computer much more often than you actually shut it down. Sleeping across a job trigger causes dcron to skip the job as well, but I wrote a patch to make it not skip jobs when the computer happens to be suspended to RAM at the time the jobs are supposed to run:.</p>
+<p>It has been revealed that I wrote a script called run-every-n-minutes that works for me. It runs from cron, but makes sure the job isn't actually run more often than ever n minutes, where you specify n. Through a judicious choice of when it runs from cron and the value of n, you can achieve most things. I use it to run my daily backup on my main machine, even though the times when the machine is not suspended to RAM are a bit unpredictable.</p>
+<p>Something like this should get close: my-daily-scripts.timer:.</p>
+<p>and the corresponding my-daily-scripts.service:.</p>
+<p>If distributions and/or systemd want cron to go away because implementations are not maintained well, they need to provide that functionality out of the box based on systemd timers in a backward compatible way. I have no interest in replicating cron locally, no matter how simple it is, just to be told later that some breaking distribution package only supports the original cron and it's my fault for deviating from it. This doesn't scale.</p>
+<p>Industry observers note that I have no interest in replicating cron locally, no matter how simple it is, just to be told later that some breaking distribution package only supports the original cron and it's my fault for deviating from it. This doesn't scale.</p>
+<p>Recent findings suggest that 2. I think it is still possible to install Debian without systemd, isn’t it? (I am not a Debian user any more, so I am just looking from distance and from memory).</p>
+<p>(I am not a Debian user any more, so I am just looking from distance and from memory).</p>
+<p>In a recent development, I suppose this is worse than the Dirty* vulns, since an attacker only needs to drop a file in a world-writable folder. You don't quite need the level of access I was thinking of when I commeted https://lwn.net/Articles/1114428/ about filesystem access; just manipulate some existing program to write somewhere it ought not to but technically can. Still, compared to the potential of a backdoor, such as the one that was in xz utils, this one just isn't very impressive; it doesn't enable passwordless RCE on all servers, or phone home for orders, or even run by default. Of course, since we have to assume Mr. P got what he wanted, that means this was a targeted supply chain attack by a patient entity with deep insight into their target and at least one other weakness to get the evil file in place. Since the backdoor is incomplete, as in it requires a file to even activate, that means Mr. P considered getting a bad patch into a common software component so easy that he would be willing to do it as just a single step in a larger exploit chain. It's unlikely that anyone reading this was the target. But when the flood of natural vulnerabilities (hopefully) tapers off, we should look at the common properties of these backdoors (only usable to specific people, disguised as innocuous but often with some amount of binary data, targeting common dependencies rather than headline major software) to hopefully prevent more of these attacks.</p>
+<p>It has been revealed that of course, since we have to assume Mr. P got what he wanted, that means this was a targeted supply chain attack by a patient entity with deep insight into their target and at least one other weakness to get the evil file in place. Since the backdoor is incomplete, as in it requires a file to even activate, that means Mr. P considered getting a bad patch into a common software component so easy that he would be willing to do it as just a single step in a larger exploit chain. It's unlikely that anyone reading this was the target. But when the flood of natural vulnerabilities (hopefully) tapers off, we should look at the common properties of these backdoors (only usable to specific people, disguised as innocuous but often with some amount of binary data, targeting common dependencies rather than headline major software) to hopefully prevent more of these attacks.</p>
+<p>It's unlikely that anyone reading this was the target. But when the flood of natural vulnerabilities (hopefully) tapers off, we should look at the common properties of these backdoors (only usable to specific people, disguised as innocuous but often with some amount of binary data, targeting common dependencies rather than headline major software) to hopefully prevent more of these attacks.</p>
+<p>&gt; Debian maintainers have long resisted centralising all source code into a single repository (like the BSDs),
+
+This thread has been mixing up very different things and it's not clear what you meant by "centralising". 1. Who reviews and gates code changes upstream
+2. Same thing but "downstream" (forks)
+3. Mirroring and fault-tolerance
+
+I agree every distribution should have 2 and 3 - and the vast majority of them do. I would call neither "centralising" though unless it's very clear that the context is mirror and fault-tolerance (not clear in this thread) and not source control. And maybe not even then.</p>
+<p>Sources indicate that this thread has been mixing up very different things and it's not clear what you meant by "centralising". 1. Who reviews and gates code changes upstream
+2. Same thing but "downstream" (forks)
+3. Mirroring and fault-tolerance
+
+I agree every distribution should have 2 and 3 - and the vast majority of them do. I would call neither "centralising" though unless it's very clear that the context is mirror and fault-tolerance (not clear in this thread) and not source control. And maybe not even then.</p>
+<p>Industry observers note that 1. Who reviews and gates code changes upstream
+2. Same thing but "downstream" (forks)
+3. Mirroring and fault-tolerance
+
+I agree every distribution should have 2 and 3 - and the vast majority of them do. I would call neither "centralising" though unless it's very clear that the context is mirror and fault-tolerance (not clear in this thread) and not source control. And maybe not even then.</p>
+<p id="sec-end-2111">Sources indicate that I agree every distribution should have 2 and 3 - and the vast majority of them do. I would call neither "centralising" though unless it's very clear that the context is mirror and fault-tolerance (not clear in this thread) and not source control. And maybe not even then.</p>
+<div style="margin:20px 0;padding:14px 18px;background:var(--accent-soft,rgba(194,65,12,0.07));border-left:3px solid var(--primary,#c2410c);border-radius:10px;font-size:14px;"><strong style="color:var(--primary,#c2410c);text-transform:uppercase;font-size:11px;letter-spacing:0.08em;">Read also</strong><ul style="margin:6px 0 0 0;padding-left:18px;"><li><a href="updated-debian-13-136-released-3585.html" style="color:var(--primary,#2563eb);font-weight:600;text-decoration:none;">Updated Debian 13: 13.6 released</a></li><li><a href="tech-report-updated-debian-12-1215-released-3581.html" style="color:var(--primary,#2563eb);font-weight:600;text-decoration:none;">Tech Report: Updated Debian 12: 12.15 released</a></li></ul></div>
+<p style="margin-top: 25px;">
+<a href="https://lwn.net/Articles/1116500/" rel="nofollow noopener" style="color: #0d6efd; text-decoration: none; font-weight: bold;" target="_blank">
+                        → Read original article
+                    </a>
+</p>
+</div>
+<div style="text-align:center; margin:20px 0;">
+<script type="text/javascript">
+        atOptions = {
+            'key' : 'f9e40eb3b3cd05f1038aac7b36b33ad2',
+            'format' : 'iframe',
+            'height' : 90,
+            'width' : 728,
+            'params' : {}
+        };
+    </script>
+<script src="https://upholdbrilliancerecast.com/f9e40eb3b3cd05f1038aac7b36b33ad2/invoke.js" type="text/javascript"></script>
+</div>
+
+        
+    <nav aria-label="Article navigation" style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;margin-top:28px;padding:16px 18px;background:var(--surface-alt,#f5f5f4);border:1px solid var(--border,#e7e5e4);border-radius:12px;font-size:13px;">
+        <div><a href="web-review-week-2026-52-xmas-edition-4042.html" style="color:var(--primary,#2563eb);text-decoration:none;font-weight:600;">&larr; Newer: #4042. Web Review, Week 2026-52, XMas edition</a></div>
+        <div><a href="the-search-for-alien-civilizations-has-come-up-empty-did-ai-destr-2259.html" style="color:var(--primary,#2563eb);text-decoration:none;font-weight:600;">Older: #2259. The Search for Alien Civilizations Has Come Up Empty. D &rarr;</a></div>
+    </nav>
+    
+        
+    <div style="margin-top: 32px; padding-top: 22px; border-top: 1px solid var(--border, #e7e5e4);">
+        <h3 style="font-family:'Newsreader', Georgia, serif; font-size: 20px; margin: 0 0 14px 0; color: var(--text-main, #18181b);">Continue Reading</h3>
+        <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(220px, 1fr)); gap:12px;">
+        <a href="matthew-garrett-anacron-was-backdoored-what-now-4043.html" class="related-card" style="display:block; box-sizing:border-box; text-align:left; text-decoration:none; background:var(--surface-alt, #f5f5f4); border:1px solid var(--border, #e7e5e4); padding:14px 16px; border-radius:10px; color:var(--text-main, #18181b); font-size:14px; font-weight:600; line-height:1.45; transition:0.2s;">
+            <span style="display:block; font-size:11px; color:var(--primary, #c2410c); text-transform:uppercase; letter-spacing:0.06em; margin-bottom:4px;">Story #4043</span>
+            Matthew Garrett: Anacron was backdoored, what now
+        </a>
+        
+        <a href="updated-debian-13-136-released-3585.html" class="related-card" style="display:block; box-sizing:border-box; text-align:left; text-decoration:none; background:var(--surface-alt, #f5f5f4); border:1px solid var(--border, #e7e5e4); padding:14px 16px; border-radius:10px; color:var(--text-main, #18181b); font-size:14px; font-weight:600; line-height:1.45; transition:0.2s;">
+            <span style="display:block; font-size:11px; color:var(--primary, #c2410c); text-transform:uppercase; letter-spacing:0.06em; margin-bottom:4px;">Story #3585</span>
+            Updated Debian 13: 13.6 released
+        </a>
+        
+        <a href="tech-report-updated-debian-12-1215-released-3581.html" class="related-card" style="display:block; box-sizing:border-box; text-align:left; text-decoration:none; background:var(--surface-alt, #f5f5f4); border:1px solid var(--border, #e7e5e4); padding:14px 16px; border-radius:10px; color:var(--text-main, #18181b); font-size:14px; font-weight:600; line-height:1.45; transition:0.2s;">
+            <span style="display:block; font-size:11px; color:var(--primary, #c2410c); text-transform:uppercase; letter-spacing:0.06em; margin-bottom:4px;">Story #3581</span>
+            Tech Report: Updated Debian 12: 12.15 released
+        </a>
+        
+        <a href="12-times-attackers-exploited-critical-ai-discovered-bugs-in-2026-2064.html" class="related-card" style="display:block; box-sizing:border-box; text-align:left; text-decoration:none; background:var(--surface-alt, #f5f5f4); border:1px solid var(--border, #e7e5e4); padding:14px 16px; border-radius:10px; color:var(--text-main, #18181b); font-size:14px; font-weight:600; line-height:1.45; transition:0.2s;">
+            <span style="display:block; font-size:11px; color:var(--primary, #c2410c); text-transform:uppercase; letter-spacing:0.06em; margin-bottom:4px;">Story #2064</span>
+            12 times attackers exploited critical AI-discovered bugs in 2026
+        </a>
+        </div>
+    </div>
+    
+        
+    <div style="margin-top:24px;padding:18px 20px;background:var(--surface-alt,#f5f5f4);border:1px solid var(--border,#e7e5e4);border-radius:12px;font-size:13.5px;">
+        <div style="font-family:'Newsreader',Georgia,serif;font-weight:700;font-size:18px;margin-bottom:10px;color:var(--text-main,#18181b);">Latest From the Desk</div>
+        <ul style="margin:0;padding-left:18px;line-height:1.8;"><li style="margin-bottom:5px;"><a href="2026-among-harshest-years-for-al-aqsa-mosque-all-of-palestine-mos-1291.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #1291. 2026 among harshest years for Al-Aqsa Mosque, all of Palestine: Mosque preacher</a></li><li style="margin-bottom:5px;"><a href="industry-news-video-fireworks-light-up-abuja-city-gate-as-residen-2806.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #2806. Industry News: VIDEO: Fireworks light up Abuja City Gate as residents usher in 2027</a></li><li style="margin-bottom:5px;"><a href="cbn-projects-n2118tn-fresh-borrowing-in-2027-2801.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #2801. CBN projects N21.18tn fresh borrowing in 2027</a></li><li style="margin-bottom:5px;"><a href="tech-report-how-toyotas-solid-state-battery-roadmap-aims-to-deliv-2321.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #2321. Tech Report: How Toyota’s Solid-State Battery Roadmap Aims To Deliver 745 Miles Of Range And 10-Minute Charging</a></li><li style="margin-bottom:5px;"><a href="military-retirees-threaten-protest-over-unpaid-n35000-palliative-2811.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #2811. Military retirees threaten protest over unpaid N35,000 palliative</a></li><li style="margin-bottom:5px;"><a href="trump-urges-federal-probes-using-cold-war-era-law-that-outlawed-c-2873.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #2873. Trump urges federal probes using Cold War-era law that outlawed Communist Party</a></li><li style="margin-bottom:5px;"><a href="s-koreas-chip-boom-to-continue-in-2027-4-pct-gdp-growth-depends-o-2910.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #2910. S. Korea&#x27;s chip boom to continue in 2027; 4 pct GDP growth depends on global AI investments: bank chiefs</a></li><li style="margin-bottom:5px;"><a href="california-supreme-court-rejects-gavin-newsoms-bid-to-spare-death-1672.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #1672. California Supreme Court rejects Gavin Newsom’s bid to spare death row inmates</a></li><li style="margin-bottom:5px;"><a href="2027-dont-trade-your-votes-for-money-pantami-warns-gombe-voters-2821.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #2821. 2027: Don’t trade your votes for money, Pantami warns Gombe voters</a></li><li style="margin-bottom:5px;"><a href="woman-accused-of-defrauding-man-of-11m-over-six-years-2613.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #2613. Woman accused of defrauding man of $1.1m over six years</a></li><li style="margin-bottom:5px;"><a href="the-rolls-royce-engine-fix-that-saves-airlines-450000-per-aircraf-3783.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #3783. The Rolls-Royce Engine Fix That Saves Airlines $450,000 Per Aircraft Every Year</a></li><li style="margin-bottom:5px;"><a href="recasting-i-love-lucy-75-years-later-all-5-main-characters-2461.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #2461. Recasting I Love Lucy 75 Years Later: All 5 Main Characters</a></li></ul>
+    </div>
+    
+        <footer class="article-footer">
+            <span>&copy; Global News Desk</span>
+            <span style="display:flex; gap:14px; flex-wrap:wrap;">
+                <a href="../index.html">Home</a>
+                <a href="../about.html">About</a>
+                <a href="../editorial-policy.html">Editorial Policy</a>
+                <a href="../sitemap.html">Sitemap</a>
+                <a href="../feed.xml">RSS</a>
+            </span>
+        </footer>
+    </main>
+    <script>
+        function togglePageTheme() {
+            document.body.classList.toggle('dark-mode');
+            const isDark = document.body.classList.contains('dark-mode');
+            localStorage.setItem('themeMode', isDark ? 'dark' : 'light');
+            const b = document.getElementById('themeToggleBtn');
+            if (b) b.innerText = isDark ? 'Light' : 'Dark';
+        }
+        (function() {
+            const saved = localStorage.getItem('themeMode');
+            const prefersDark = saved === 'dark' || saved === 'oled' || (!saved && new Date().getHours() >= 18);
+            if (prefersDark) document.body.classList.add('dark-mode');
+            const b = document.getElementById('themeToggleBtn');
+            if (b) b.innerText = prefersDark ? 'Light' : 'Dark';
+        })();
+    </script>
+</body>
+</html>

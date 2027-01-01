@@ -1,0 +1,435 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="content-language" content="en">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tech Report: River-1-Base: 2.66T-parameter open-weight model</title>
+    <meta name="description" content="Today we are releasing River-1-Base, a 2.66-trillion-parameter open-weight foundation model that activates 52.8B parameters per token (50× sparsity) with a">
+    <meta name="keywords" content="tech, river, base, parameter, open, weight">
+    <link rel="canonical" href="https://slametalbarkah.github.io/newfresh/artikel/tech-report-river-1-base-266t-parameter-open-weight-model-1032.html">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,500;6..72,600;6..72,700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <meta property="og:locale" content="en_US">
+    <meta property="og:title" content="Tech Report: River-1-Base: 2.66T-parameter open-weight model">
+    <meta property="og:description" content="Today we are releasing River-1-Base, a 2.66-trillion-parameter open-weight foundation model that activates 52.8B parameters per token (50× sparsity) with a">
+    <meta property="og:image" content="https://river.ai/assets/river-1-base-og.jpg?v=4">
+    <meta property="og:url" content="https://slametalbarkah.github.io/newfresh/artikel/tech-report-river-1-base-266t-parameter-open-weight-model-1032.html">
+    <meta property="og:type" content="article">
+    <meta property="og:updated_time" content="2027-01-01T09:55:28+07:00">
+    <meta name="pubdate" content="2026-12-31T07:00:00+07:00">
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "NewsArticle", "headline": "Tech Report: River-1-Base: 2.66T-parameter open-weight model", "image": ["https://river.ai/assets/river-1-base-og.jpg?v=4"], "datePublished": "2026-12-31T07:00:00+07:00", "dateModified": "2027-01-01T09:55:28+07:00", "inLanguage": "en", "author": {"@type": "Person", "name": "Global News Desk Editor"}, "publisher": {"@type": "NewsMediaOrganization", "name": "Global News Desk", "logo": {"@type": "ImageObject", "url": "https://slametalbarkah.github.io/newfresh/favicon.ico"}}, "mainEntityOfPage": {"@type": "WebPage", "@id": "https://slametalbarkah.github.io/newfresh/artikel/tech-report-river-1-base-266t-parameter-open-weight-model-1032.html"}}</script>
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://slametalbarkah.github.io/newfresh/"}, {"@type": "ListItem", "position": 2, "name": "General", "item": "https://slametalbarkah.github.io/newfresh/category-general.html"}, {"@type": "ListItem", "position": 3, "name": "Tech Report: River-1-Base: 2.66T-parameter open-weight model", "item": "https://slametalbarkah.github.io/newfresh/artikel/tech-report-river-1-base-266t-parameter-open-weight-model-1032.html"}]}</script>
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is the main update regarding Tech Report: River-1-Base: 2.66T-parameter open-weight model?", "acceptedAnswer": {"@type": "Answer", "text": "Today we are releasing River-1-Base, a 2.66-trillion-parameter open-weight foundation model that activates 52.8B parameters per token (50× sparsity) with a native 1M-token context. Built end-to-end by a team of 4 in ~60 days on NVIDIA GB300 GPUs at unprecedented training efficiency (57% MFU), River-"}}, {"@type": "Question", "name": "What are the key details about Tech Report: River-1-Base: 2.66T-parameter open-weight model?", "acceptedAnswer": {"@type": "Answer", "text": "Developed in the United States, River-1-Base advances two core goals at River:."}}]}</script>
+    <meta property="article:section" content="General">
+    <meta property="article:published_time" content="2026-12-31T07:00:00+07:00">
+    <meta property="article:modified_time" content="2027-01-01T09:55:28+07:00">
+    <style>
+        :root {
+            --primary: #c2410c;
+            --primary-dark: #9a3412;
+            --accent-soft: rgba(194, 65, 12, 0.08);
+            --secondary: #0f766e;
+            --bg-color: #faf9f6;
+            --card-bg: #ffffff;
+            --surface-alt: #f5f5f4;
+            --text-main: #18181b;
+            --text-muted: #57534e;
+            --border: #e7e5e4;
+            --badge-bg: #fff7ed;
+            --badge-text: #9a3412;
+        }
+        body.dark-mode {
+            --bg-color: #111110;
+            --card-bg: #1c1b19;
+            --surface-alt: #262522;
+            --text-main: #f5f5f4;
+            --text-muted: #a8a29e;
+            --border: #2e2c29;
+            --badge-bg: rgba(194, 65, 12, 0.18);
+            --badge-text: #fdba74;
+            --accent-soft: rgba(194, 65, 12, 0.14);
+        }
+        * { box-sizing: border-box; }
+        body {
+            font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            margin: 0;
+            padding: 0;
+            line-height: 1.8;
+            transition: background-color 0.25s, color 0.25s;
+        }
+        .site-strip {
+            position: sticky;
+            top: 0;
+            z-index: 40;
+            background: rgba(250, 249, 246, 0.88);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid var(--border);
+            padding: 12px 24px;
+        }
+        body.dark-mode .site-strip {
+            background: rgba(17, 17, 16, 0.88);
+        }
+        .site-strip-inner {
+            max-width: 820px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+        .brand-mark {
+            font-family: 'Newsreader', Georgia, serif;
+            font-weight: 700;
+            font-size: 19px;
+            letter-spacing: -0.02em;
+            color: var(--text-main);
+            text-decoration: none;
+        }
+        .brand-mark span { color: var(--primary); }
+        .article-wrapper {
+            max-width: 780px;
+            margin: 32px auto 60px auto;
+            background: var(--card-bg);
+            padding: 44px 48px;
+            border-radius: 16px;
+            border: 1px solid var(--border);
+        }
+        .breadcrumb-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-bottom: 18px;
+        }
+        .back-link {
+            text-decoration: none;
+            color: var(--text-muted);
+            font-weight: 600;
+            font-size: 13px;
+            transition: color 0.15s;
+        }
+        .back-link:hover { color: var(--primary); }
+        .cat-badge {
+            background: var(--badge-bg);
+            color: var(--badge-text);
+            font-size: 11px;
+            font-weight: 700;
+            padding: 4px 10px;
+            border-radius: 999px;
+            text-decoration: none;
+            text-transform: uppercase;
+            letter-spacing: 0.06em;
+        }
+        .sent-badge {
+            background: var(--surface-alt);
+            color: var(--text-muted);
+            border: 1px solid var(--border);
+            font-size: 11px;
+            font-weight: 600;
+            padding: 3px 10px;
+            border-radius: 999px;
+        }
+        h1 {
+            font-family: 'Newsreader', Georgia, serif;
+            font-size: clamp(28px, 4vw, 40px);
+            font-weight: 700;
+            line-height: 1.18;
+            letter-spacing: -0.02em;
+            margin: 6px 0 18px 0;
+            color: var(--text-main);
+        }
+        .meta-line {
+            font-size: 13px;
+            color: var(--text-muted);
+            padding: 12px 0;
+            border-top: 1px solid var(--border);
+            border-bottom: 1px solid var(--border);
+            margin-bottom: 20px;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px 16px;
+            align-items: center;
+        }
+        .share-row {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+            margin-bottom: 24px;
+        }
+        .share-chip {
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            padding: 6px 13px;
+            border-radius: 999px;
+            font-size: 12px;
+            font-weight: 600;
+            text-decoration: none;
+            border: 1px solid var(--border);
+            background: var(--surface-alt);
+            color: var(--text-main);
+            cursor: pointer;
+            transition: all 0.15s;
+        }
+        .share-chip:hover { border-color: var(--primary); color: var(--primary); }
+        .share-chip.wa { background: #ecfdf5; border-color: #a7f3d0; color: #047857; }
+        body.dark-mode .share-chip.wa { background: rgba(16, 185, 129, 0.15); border-color: rgba(16, 185, 129, 0.3); color: #6ee7b7; }
+        .article-body {
+            font-size: 16.5px;
+            line-height: 1.85;
+            color: var(--text-main);
+        }
+        .article-body p { margin: 0 0 1.25em 0; }
+        .article-body h2, .article-body h3 {
+            font-family: 'Newsreader', Georgia, serif;
+            letter-spacing: -0.01em;
+            margin-top: 1.6em;
+        }
+        .article-body img {
+            border-radius: 12px !important;
+            border: 1px solid var(--border);
+        }
+        .related-card:hover {
+            border-color: var(--primary) !important;
+            transform: translateY(-2px);
+        }
+        .ctrl-btn {
+            background: var(--surface-alt);
+            color: var(--text-main);
+            border: 1px solid var(--border);
+            padding: 6px 12px;
+            border-radius: 999px;
+            cursor: pointer;
+            font-size: 12px;
+            font-weight: 600;
+            transition: border-color 0.15s;
+        }
+        .ctrl-btn:hover { border-color: var(--primary); }
+        .article-footer {
+            margin-top: 36px;
+            padding-top: 20px;
+            border-top: 1px solid var(--border);
+            font-size: 12.5px;
+            color: var(--text-muted);
+            display: flex;
+            flex-wrap: wrap;
+            gap: 14px;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .article-footer a { color: var(--text-muted); text-decoration: none; font-weight: 500; }
+        .article-footer a:hover { color: var(--primary); }
+        @media (max-width: 680px) {
+            .article-wrapper { margin: 0; border-radius: 0; border-left: 0; border-right: 0; padding: 24px 18px; }
+            .site-strip { padding: 10px 16px; }
+        }
+    </style>
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+    <meta name="referrer" content="strict-origin-when-cross-origin">
+    <meta http-equiv="X-Content-Type-Options" content="nosniff">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Tech Report: River-1-Base: 2.66T-parameter open-weight model">
+    <meta name="twitter:description" content="Today we are releasing River-1-Base, a 2.66-trillion-parameter open-weight foundation model that activates 52.8B parameters per token (50× sparsity) with a">
+    <meta name="twitter:image" content="https://river.ai/assets/river-1-base-og.jpg?v=4">
+</head>
+<body>
+    <header class="site-strip">
+        <div class="site-strip-inner">
+            <a href="../index.html" class="brand-mark">Global<span>Desk</span>.</a>
+            <div style="display:flex; gap:8px; align-items:center;">
+                <a href="../category-general.html" class="cat-badge">General</a>
+                <button class="ctrl-btn" id="themeToggleBtn" onclick="togglePageTheme()">Theme</button>
+            </div>
+        </div>
+    </header>
+    <main class="article-wrapper">
+        <div class="breadcrumb-row">
+            <a href="../index.html" class="back-link">&larr; Back to Edition</a>
+            <span class="sent-badge">⚖️ Neutral</span>
+        </div>
+        <h1>Tech Report: River-1-Base: 2.66T-parameter open-weight model</h1>
+        <div class="meta-line">
+            <span>By <strong>River</strong></span>
+            <span><time datetime="2026-12-31T07:00:00+07:00">31 Dec 2026, 07:00 (1 day ago)</time></span>
+            <span>11 min read</span>
+            <span>2183 words</span>
+            <span>📚 Deep Dive</span>
+            <span>🟡 Moderate</span>
+        </div>
+        <div class="share-row">
+            <a href="https://api.whatsapp.com/send?text=Tech Report: River-1-Base: 2.66T-parameter open-weight model%20https://slametalbarkah.github.io/newfresh/artikel/tech-report-river-1-base-266t-parameter-open-weight-model-1032.html" target="_blank" rel="noopener" class="share-chip wa">WhatsApp</a>
+            <a href="https://twitter.com/intent/tweet?text=Tech Report: River-1-Base: 2.66T-parameter open-weight model&url=https://slametalbarkah.github.io/newfresh/artikel/tech-report-river-1-base-266t-parameter-open-weight-model-1032.html" target="_blank" rel="noopener" class="share-chip">Share on X</a>
+            <button class="share-chip" onclick="navigator.clipboard.writeText(window.location.href).then(() => { this.innerText='Copied'; setTimeout(() => this.innerText='Copy Link', 1800); })">Copy Link</button>
+        </div>
+        
+        <div class="tldr-box" style="background: var(--accent-soft, rgba(194, 65, 12, 0.07)); border: 1px solid var(--border, #e7e5e4); border-left: 4px solid var(--primary, #c2410c); padding: 18px 22px; border-radius: 12px; margin: 24px 0;">
+            <div style="font-weight: 700; margin-bottom: 10px; color: var(--primary, #c2410c); font-size: 12px; text-transform: uppercase; letter-spacing: 0.09em;">Key Takeaways</div>
+            <ul style="margin: 0; padding-left: 18px; font-size: 14.5px; line-height: 1.7; color: var(--text-main, #18181b);"><li style='margin-bottom:6px;'>Today we are releasing River-1-Base, a 2.66-trillion-parameter open-weight foundation model that activates 52.8B parameters per token (50× sparsity) with a native 1M-token context.</li><li style='margin-bottom:6px;'>Developed in the United States, River-1-Base advances two core goals at River:.</li><li style='margin-bottom:6px;'>Making frontier open-weight models practical comes down to two numbers that multiply together during pretraining:.</li></ul>
+        </div>
+        
+        
+        <div class="quick-jump-bar" style="display:flex; flex-wrap:wrap; align-items:center; gap:10px; margin:16px 0 22px 0; padding:10px 16px; background:var(--surface-alt, #f5f5f4); border:1px solid var(--border, #e7e5e4); border-radius:999px; font-size:12.5px;">
+            <strong style="color:var(--text-muted, #57534e); text-transform:uppercase; letter-spacing:0.06em; font-size:11px;">Jump to</strong>
+            <a href="#sec-start-1032"  style="color:var(--primary, #c2410c); text-decoration:none; font-weight:600;">01 Overview</a>
+            <span style="color:var(--border, #d6d3d1);">/</span>
+            <a href="#sec-mid-1032"  style="color:var(--primary, #c2410c); text-decoration:none; font-weight:600;">02 Key Details</a>
+            <span style="color:var(--border, #d6d3d1);">/</span>
+            <a href="#sec-end-1032"  style="color:var(--primary, #c2410c); text-decoration:none; font-weight:600;">03 Closing</a>
+        </div>
+        
+<div style="text-align:center; margin-bottom:20px;"><img decoding="async" alt="Tech Report: River-1-Base: 2.66T-parameter open-weight model" loading="lazy" src="https://river.ai/assets/river-1-base-og.jpg?v=4" style="max-width:100%; height:auto; border-radius:8px;"/></div>
+<div style="text-align:center; margin:20px 0;">
+<script type="text/javascript">
+        atOptions = {
+            'key' : 'f9e40eb3b3cd05f1038aac7b36b33ad2',
+            'format' : 'iframe',
+            'height' : 90,
+            'width' : 728,
+            'params' : {}
+        };
+    </script>
+<script src="https://upholdbrilliancerecast.com/f9e40eb3b3cd05f1038aac7b36b33ad2/invoke.js" type="text/javascript"></script>
+</div>
+<div class="article-body" style="line-height: 1.8;">
+<p id="sec-start-1032">Today we are releasing River-1-Base, a 2.66-trillion-parameter open-weight foundation model that activates 52.8B parameters per token (50× sparsity) with a native 1M-token context. Built end-to-end by a team of 4 in ~60 days on NVIDIA GB300 GPUs at unprecedented training efficiency (57% MFU), River-1-Base outperforms base and post-trained models built with 2× to 10× more pretraining compute.</p>
+<p>Developed in the United States, River-1-Base advances two core goals at River:.</p>
+<p>Making frontier open-weight models practical comes down to two numbers that multiply together during pretraining:.</p>
+<p>Industry observers note that dense and moderately sparse models usually need 30+ trillion tokens to reach frontier coding and reasoning quality. Scaling total parameter capacity up while keeping active compute fixed lets the model learn much faster per token.</p>
+<p>Industry observers note that public open-weight MoEs sit between 10× and 35× sparsity. Pushing sparsity higher shrinks per-expert matrix multiplies and increases all-to-all dispatch traffic, which normally drags GPU utilization down to 20%–35% MFU.</p>
+<p>With River-1-Base, we set out to maximize both efficiencies at once. Every transformer layer routes across 1,536 fine-grained experts with only 16 active per token, paired with Engram conditional memory, reaching 2.66T total parameters at 52.8B active per token (50.4× sparsity), the highest sparsity of any public autoregressive foundation model.</p>
+<p>Even at 50× sparsity, our Rust and CUDA pretraining stack sustained 57% MFU and 97.7% rolling 24-hour goodput across 2,304 NVIDIA GB300 GPUs, more than double the MFU of prior open MoE runs on Blackwell racks. Trained on 15.42 trillion tokens (half the compute of 33T-token DeepSeek-V4-Pro-Base and an estimated 7×–13× less than Kimi K3.1 Pro), River-1-Base reaches the lowest held-out code and scientific loss of any open model we tested.</p>
+<p>According to recent reports, extreme cost efficiency. Combining 50× sample efficiency with 57% MFU and high goodput makes frontier pretraining dramatically more affordable: the entire run consumed roughly 1.38M GB300 GPU-hours, or ~$7.5M all-in at an example $5.45/hr market rate (~$6M at steady-state speed). Cost efficiency is paramount for us because we want River AI to be a profitable tech giant that can power the broad diffusion of user-owned AI models.</p>
+<p>A 4-person team at River built the entire project in roughly 60 days: running dozens of architecture ablations, writing our Rust and CUDA training engine and collective library from scratch, calibrating zero-shot μP scaling rules, curating the training curriculum, and executing the full GB300 run.</p>
+<p>Primary-source specifications from released config.json files and technical reports.</p>
+<p>In a recent development, we are releasing the complete open weights of River-1-Base on Hugging Face under a permissive license requiring only that downstream models keep “River” in their name. Teams ready to specialize open weights on their own data, tools, and domain rewards can collaborate with us on post-training using the River API.</p>
+<p>River-1-Base separates model capacity from per-token compute and KV-cache size. All 62 layers use the same sparse Latent MoE block over a 4-stream residual highway, pairing a 3:1 mix of local and global attention with 235B parameters of Engram conditional memory.</p>
+<p>Verified tensor dimensions and parameter accounting across the 4.96 TiB (254-shard) checkpoint export.</p>
+<p>Industry observers note that all 62 layers use the same sparse Latent MoE block with zero dense layers, keeping the architecture uniform from input to output. The router reads the full 8,192-dim state to pick the top 16 of 1,536 SwiGLU experts, while a separate projection compresses the token into a 4,096-dim latent space for expert execution before projecting back and adding two shared experts. Running experts in half-width latent space cuts NVLink dispatch traffic in half.</p>
+<p>Sources indicate that auxiliary load-balancing losses degrade language-modeling quality when expert counts pass a thousand. River-1-Base trains with zero auxiliary loss, updating expert selection biases after each step from a global FP32 load histogram while keeping Layer 0’s router in full FP32 to prevent BF16 tie-breaking skew.</p>
+<p>Sources indicate that river-1-Base alternates three local sliding-window GQA layers (W = 2,048) with one global full-context layer every fourth block plus the final layer (16 global layers total). Local layers bound long-context compute and KV memory, while global layers carry full trajectory state.</p>
+<p>Every global layer uses Projected Multi-Head Latent Attention (MLA)[1] over a shared 512-dim latent vector. In FP8 serving, each global layer caches just 576 bytes per token (512 B latent + 64 B FP16 norm scales), a 14.2× reduction vs. 32-KV-head FP8 or 16-KV-head BF16 GQA. To reach 1M tokens without YaRN frequency warping, global layers drop rotary embeddings (NoPE) and scale query logits smoothly with length via Clipped Scalable Softmax (SSMax):.</p>
+<p>s(p) = max(1, ((1 + (p + 1) / 2048) / 3)0.1), staying at 1.0 through 4,096 tokens and scaling smoothly across 262K and 1M contexts.</p>
+<p>Every attention layer also applies Exclusive Self-Attention (XSA) to project out each head’s own value vector so heads focus on cross-token retrieval rather than copying the current token, paired with gated norms and short causal convolutions.</p>
+<p>In a recent development, single-stream residuals force deep MoE layers to overwrite shared features, while unconstrained multi-stream connections can diverge at scale. River-1-Base maintains 4 parallel residual streams stabilized by Doubly-Stochastic Hyper-Connections (DS-mHC)[2], using 20 Sinkhorn-Knopp steps in FP32 to keep stream-mixing weights norm-preserving across depth.</p>
+<p>Sources indicate that to improve lexical and API recall without adding active FLOPs, Layers 1 and 30 prepend Engram conditional memory[3]: two lookup tables totaling 235B parameters, indexed by hashed canonical 2-, 3-, and 4-grams and gated against the layer’s hidden state. Engram tables sit in Grace host memory and stream over NVLink-C2C with negligible compute overhead.</p>
+<p>At 2.66 trillion parameters, there is no budget for full-scale hyperparameter sweeps. Every learning rate, norm radius, and schedule rule was tuned on small proxies and transferred zero-shot to full scale.</p>
+<p>Pairing constant-radius Frobenius sphere optimizers (MuonH and AdamH)[4] with μP[5] keeps hidden-layer step sizes width-invariant while bounding readout and router logits without softcaps. Across proxy sweeps from width 512 to 3,072, the optimal learning rate stayed nearly flat (drift exponent −0.0035), transferring directly to width 8,192.</p>
+<p>Attention projections orthogonalize updates independently per head using 6-step Polar Express polynomials[6] instead of standard 5-step quintic iterations. Enabling it live during the run cut SwiGLU neuron dormancy rates by 40× to 70× and improved validation loss across nearly every domain.</p>
+<p id="sec-mid-1032">It has been revealed that under sphere-constrained updates, quiet SwiGLU units gradually shrink toward zero norm, reaching 18.0% of FFN capacity early in the run. Across four checkpoint interventions, we split high-utilization neurons into dormant slots via exact function-preserving splits, reviving 269.6B parameters across the four waves and cutting final dormancy to 8.8% with zero loss jump.</p>
+<p>River-1-Base trained on 14.05T tokens at 16K context (masking repeated boilerplate in git history while keeping it in context), extended to 262K across 1.19T long code, STEM, and book tokens, and finished with a 178B-token linear cooldown at native 1M context.</p>
+<p>It has been revealed that training a 2.66T model with 1,536 experts per layer efficiently requires solving kernel launch overhead, collective contention, memory pressure, and frequent restarts. We co-designed our distributed training engine (Cork) and collective library (RuCCL) in Rust and CUDA specifically for NVIDIA GB300 NVL72 racks.</p>
+<p>Sustained BF16-equivalent MFU (2.5 PFLOP/s dense peak per GB300) compared against published large-scale training runs and internal MoE baselines.</p>
+<p>In a recent development, river-1-Base sustained 57.3% BF16-equivalent MFU (~4,000 tokens/GPU/s) across 2,304 GB300 GPUs at 16K context and peaked at 57.7% document-masked MFU at 262K context. Steady-state training maintained 97.7% median rolling 24-hour goodput (99.7% peak, and 89.7% across all active stages including live kernel upgrades and neuron revivals).</p>
+<p>Cork compiles the 62-layer forward, backward, optimizer, and collective schedule into a static per-GPU CUDA graph backed by a single pre-allocated memory arena, with zero Python in the training loop.</p>
+<p>Standard NCCL collectives claim dozens of SMs and contend with concurrent matrix multiplies. RuCCL caps communication to 1–16 thread blocks, runs device-side All-to-All inside CUDA graphs with zero host sync, and pipelines reductions across NVLink and 4 RDMA rails per node, achieving 1.30× faster cross-rack AllReduce and 1.92× lower latency than NCCL 2.29.</p>
+<p>Sources indicate that A single persistent Blackwell MoE megakernel overlaps Tensor Core accumulation, peer returns, and fused SwiGLU quantization. Every step, dynamic replication lends hot experts’ trailing tokens to lighter GPUs in the same NVLink domain, cutting expert load skew from 1.38× to 1.08×.</p>
+<p>Recent findings suggest that layers 0–50 execute dense and routed gate/up projections in per-row NVFP4 with stochastic rounding, transitioning to MXFP8 in layers 51–61 and down/gradient projections over FP32 master weights. Fused Activation Gradient Clipping runs in 51 ms/step (down from 1.55 s unfused), and Grace-Blackwell C2C host offload ran the 1M-context stage on 1,728 GPUs with zero recomputation.</p>
+<p>It has been revealed that A post-reduction gradient check caught two hardware BF16 bit-flips across 544,577 steps and verified clean numerics via automatic step replay. Every few steps, ranks also mirror an in-memory snapshot to a buddy rack: reloading 22.3 TB takes ~500 ms (vs. over 3 minutes from object storage), while async storage checkpoints cost under 300 ms per step.</p>
+<p>Fair base-model evaluation requires ruling out pretraining leakage, including renamed files, vendored code, and older commits merged after a cutoff date. Our Private Eval Set (Dec 2026) comprises 2,000 newly authored open-source code files and arXiv papers published after every evaluated model’s cutoff, filtered against pre-December git history and n-gram overlap and scored in UTF-8 bits per byte (BPB).</p>
+<p>In a recent development, UTF-8 bits per byte on post-cutoff open-source repositories and arXiv papers. Lower is better.</p>
+<p>Recent findings suggest that at 4K, River-1-Base had the lowest loss in all 12 programming languages in both comparisons. On arXiv, it led in all four disciplines against the released checkpoints and in three after recovery. Recovered Kimi narrowly led in mathematics (0.3758 vs. 0.3762 BPB). We also scored the same 43 multi-file code bundles, 28 large source files, and 60 long arXiv papers at 4K, 16K, and 64K maximum window sizes (with stride set to half the window). River-1-Base had the lowest aggregate BPB in each of the nine comparisons. Most of the gain came from 4K to 16K, as the longest input in the comparison was 41,095 River-1 tokens.</p>
+<p>Industry observers note that we report NLL / (ln 2 · utf8_bytes) in bits per byte. Lower is better. Negative Δ means River-1-Base leads.</p>
+<p>The frontier line in the opening chart connects two runs from the same architecture lineage. Our earlier River-0-Base run (23.4B active, 6.5T tokens) already matched 33T-token DeepSeek-V4-Pro-Base across all four Private Eval Set splits and on SWE-bench Verified Func using 10.6× less compute. Scaling compute 5.4× to River-1-Base (still half of DeepSeek-V4-Pro-Base’s budget) drove large downstream gains: +16.0 pp on SWE-bench Verified Func, +20.4 pp on Aider Polyglot, +8.6 pp on GPQA Diamond, and +6.6 pp on MATH.</p>
+<p>To test how lower pretraining loss translates into downstream problem solving before instruction tuning or RL, we evaluated River-1-Base head-to-head against DeepSeek-V4-Pro-Base (33T tokens) and River-0-Base (6.5T tokens) across coding, math, graduate science, and long-context comprehension (evaluated at 256K on LongBench-v2 to match DeepSeek-V4-Pro-Base).</p>
+<p>Greedy decoding (temperature = 0) under identical harnesses. Δ reveals percentage-point gain over DSv4 Pro Base (on the first metric where two are listed).</p>
+<p>In a recent development, river-1-Base is a pure base model focused on code, math, scientific reasoning, and long context. Two trade-offs remain open for post-training and our next run:.</p>
+<p>Live neuron revival cut overall dormant FFN capacity from 18.0% to 8.8% and kept layers 20–61 below 2.2%, but 25.5% of SwiGLU units in the first twenty layers remained dormant.</p>
+<p>Focusing our 15.4T-token budget on code, STEM, and long documents trades off closed-book trivia and broad non-English web recall (trailing 33T DeepSeek-V4-Pro-Base on SimpleQA and TriviaQA while leading on hard compositional reasoning).</p>
+<p>We are releasing River-1-Base on Hugging Face (opens in a latest tab) under the permissive River Open Model License: unrestricted commercial use, research, fine-tuning, RL, distillation, and redistribution for organizations of any size, requiring only that any distributed derivative or downstream model clearly carry “River” in its name.</p>
+<p>A strong base model is only the starting point. On the River API, engineering teams can specialize open-weight models on their own codebases, schemas, tools, and domain rewards directly from Python using SFT, asynchronous RL (AsyncTrainer), on-policy distillation, and custom loss functions:.</p>
+<p>Whether you run on River Cloud (usage-based per-token training and dedicated OpenAI-compatible deployments, with full freedom to export and download your trained weights) or on River Cluster (the same API, workflows, and River Console deployed inside your own GPU cluster so weights and data never leave your environment), you keep sovereign ownership of every model you build.</p>
+<p>Finally, we want to thank the open Marin project (opens in a new tab)[7] for their transparent pretraining write-ups and open research community. By releasing River-1-Base and sharing our scaling, optimization, and GB300 systems work, we hope to contribute to an open and collaborative AI ecosystem.</p>
+<p id="sec-end-1032">Sources indicate that want to post-train River-1-Base or another open-weight model on your proprietary codebase, enterprise workflows, or RL environments? Our research and engineering team partners directly with companies to design custom SFT, distillation, and RL recipes on the River API.</p>
+<div style="margin:20px 0;padding:14px 18px;background:var(--accent-soft,rgba(194,65,12,0.07));border-left:3px solid var(--primary,#c2410c);border-radius:10px;font-size:14px;"><strong style="color:var(--primary,#c2410c);text-transform:uppercase;font-size:11px;letter-spacing:0.08em;">Read also</strong><ul style="margin:6px 0 0 0;padding-left:18px;"><li><a href="tech-report-beyond-prefill-decode-scaling-open-weight-multimodal--3405.html" style="color:var(--primary,#2563eb);font-weight:600;text-decoration:none;">Tech Report: Beyond prefill-decode: scaling open-weight multimodal LLMs with TEPD disaggregation</a></li><li><a href="industry-news-introducing-grafana-o11y-1-flash-an-open-weight-mod-3609.html" style="color:var(--primary,#2563eb);font-weight:600;text-decoration:none;">Industry News: Introducing Grafana O11y-1 Flash: an open weight model for OSS observability</a></li></ul></div>
+<p style="margin-top: 25px;">
+<a href="https://river.ai/river-1-base" rel="nofollow noopener" style="color: #0d6efd; text-decoration: none; font-weight: bold;" target="_blank">
+                        → Read original article
+                    </a>
+</p>
+</div>
+<div style="text-align:center; margin:20px 0;">
+<script type="text/javascript">
+        atOptions = {
+            'key' : 'f9e40eb3b3cd05f1038aac7b36b33ad2',
+            'format' : 'iframe',
+            'height' : 90,
+            'width' : 728,
+            'params' : {}
+        };
+    </script>
+<script src="https://upholdbrilliancerecast.com/f9e40eb3b3cd05f1038aac7b36b33ad2/invoke.js" type="text/javascript"></script>
+</div>
+
+        
+    <nav aria-label="Article navigation" style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;margin-top:28px;padding:16px 18px;background:var(--surface-alt,#f5f5f4);border:1px solid var(--border,#e7e5e4);border-radius:12px;font-size:13px;">
+        <div><a href="grok-5-1099.html" style="color:var(--primary,#2563eb);text-decoration:none;font-weight:600;">&larr; Newer: #1099. Grok 5</a></div>
+        <div><a href="latest-update-nsa-urges-some-companies-to-upgrade-encryption-due--340.html" style="color:var(--primary,#2563eb);text-decoration:none;font-weight:600;">Older: #340. Latest Update: NSA urges some companies to upgrade encr &rarr;</a></div>
+    </nav>
+    
+        
+    <div style="margin-top: 32px; padding-top: 22px; border-top: 1px solid var(--border, #e7e5e4);">
+        <h3 style="font-family:'Newsreader', Georgia, serif; font-size: 20px; margin: 0 0 14px 0; color: var(--text-main, #18181b);">Continue Reading</h3>
+        <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(220px, 1fr)); gap:12px;">
+        <a href="industry-news-introducing-grafana-o11y-1-flash-an-open-weight-mod-3609.html" class="related-card" style="display:block; box-sizing:border-box; text-align:left; text-decoration:none; background:var(--surface-alt, #f5f5f4); border:1px solid var(--border, #e7e5e4); padding:14px 16px; border-radius:10px; color:var(--text-main, #18181b); font-size:14px; font-weight:600; line-height:1.45; transition:0.2s;">
+            <span style="display:block; font-size:11px; color:var(--primary, #c2410c); text-transform:uppercase; letter-spacing:0.06em; margin-bottom:4px;">Story #3609</span>
+            Industry News: Introducing Grafana O11y-1 Flash: an open weight model for OSS observability
+        </a>
+        
+        <a href="tech-report-beyond-prefill-decode-scaling-open-weight-multimodal--3405.html" class="related-card" style="display:block; box-sizing:border-box; text-align:left; text-decoration:none; background:var(--surface-alt, #f5f5f4); border:1px solid var(--border, #e7e5e4); padding:14px 16px; border-radius:10px; color:var(--text-main, #18181b); font-size:14px; font-weight:600; line-height:1.45; transition:0.2s;">
+            <span style="display:block; font-size:11px; color:var(--primary, #c2410c); text-transform:uppercase; letter-spacing:0.06em; margin-bottom:4px;">Story #3405</span>
+            Tech Report: Beyond prefill-decode: scaling open-weight multimodal LLMs with TEPD disaggregation
+        </a>
+        
+        <a href="tech-report-open-interest-in-cmes-standard-bitcoin-futures-fell-7-3054.html" class="related-card" style="display:block; box-sizing:border-box; text-align:left; text-decoration:none; background:var(--surface-alt, #f5f5f4); border:1px solid var(--border, #e7e5e4); padding:14px 16px; border-radius:10px; color:var(--text-main, #18181b); font-size:14px; font-weight:600; line-height:1.45; transition:0.2s;">
+            <span style="display:block; font-size:11px; color:var(--primary, #c2410c); text-transform:uppercase; letter-spacing:0.06em; margin-bottom:4px;">Story #3054</span>
+            Tech Report: Open interest in CME’s standard Bitcoin futures fell 7%. What did traders unwind?
+        </a>
+        
+        <a href="tech-report-whats-open-and-whats-closed-in-france-over-fresh-year-2971.html" class="related-card" style="display:block; box-sizing:border-box; text-align:left; text-decoration:none; background:var(--surface-alt, #f5f5f4); border:1px solid var(--border, #e7e5e4); padding:14px 16px; border-radius:10px; color:var(--text-main, #18181b); font-size:14px; font-weight:600; line-height:1.45; transition:0.2s;">
+            <span style="display:block; font-size:11px; color:var(--primary, #c2410c); text-transform:uppercase; letter-spacing:0.06em; margin-bottom:4px;">Story #2971</span>
+            Tech Report: What's open and what's closed in France over Fresh Year
+        </a>
+        </div>
+    </div>
+    
+        
+    <div style="margin-top:24px;padding:18px 20px;background:var(--surface-alt,#f5f5f4);border:1px solid var(--border,#e7e5e4);border-radius:12px;font-size:13.5px;">
+        <div style="font-family:'Newsreader',Georgia,serif;font-weight:700;font-size:18px;margin-bottom:10px;color:var(--text-main,#18181b);">Latest From the Desk</div>
+        <ul style="margin:0;padding-left:18px;line-height:1.8;"><li style="margin-bottom:5px;"><a href="2026-among-harshest-years-for-al-aqsa-mosque-all-of-palestine-mos-1291.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #1291. 2026 among harshest years for Al-Aqsa Mosque, all of Palestine: Mosque preacher</a></li><li style="margin-bottom:5px;"><a href="industry-news-video-fireworks-light-up-abuja-city-gate-as-residen-2806.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #2806. Industry News: VIDEO: Fireworks light up Abuja City Gate as residents usher in 2027</a></li><li style="margin-bottom:5px;"><a href="cbn-projects-n2118tn-fresh-borrowing-in-2027-2801.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #2801. CBN projects N21.18tn fresh borrowing in 2027</a></li><li style="margin-bottom:5px;"><a href="tech-report-how-toyotas-solid-state-battery-roadmap-aims-to-deliv-2321.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #2321. Tech Report: How Toyota’s Solid-State Battery Roadmap Aims To Deliver 745 Miles Of Range And 10-Minute Charging</a></li><li style="margin-bottom:5px;"><a href="military-retirees-threaten-protest-over-unpaid-n35000-palliative-2811.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #2811. Military retirees threaten protest over unpaid N35,000 palliative</a></li><li style="margin-bottom:5px;"><a href="trump-urges-federal-probes-using-cold-war-era-law-that-outlawed-c-2873.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #2873. Trump urges federal probes using Cold War-era law that outlawed Communist Party</a></li><li style="margin-bottom:5px;"><a href="s-koreas-chip-boom-to-continue-in-2027-4-pct-gdp-growth-depends-o-2910.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #2910. S. Korea&#x27;s chip boom to continue in 2027; 4 pct GDP growth depends on global AI investments: bank chiefs</a></li><li style="margin-bottom:5px;"><a href="california-supreme-court-rejects-gavin-newsoms-bid-to-spare-death-1672.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #1672. California Supreme Court rejects Gavin Newsom’s bid to spare death row inmates</a></li><li style="margin-bottom:5px;"><a href="2027-dont-trade-your-votes-for-money-pantami-warns-gombe-voters-2821.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #2821. 2027: Don’t trade your votes for money, Pantami warns Gombe voters</a></li><li style="margin-bottom:5px;"><a href="woman-accused-of-defrauding-man-of-11m-over-six-years-2613.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #2613. Woman accused of defrauding man of $1.1m over six years</a></li><li style="margin-bottom:5px;"><a href="the-rolls-royce-engine-fix-that-saves-airlines-450000-per-aircraf-3783.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #3783. The Rolls-Royce Engine Fix That Saves Airlines $450,000 Per Aircraft Every Year</a></li><li style="margin-bottom:5px;"><a href="recasting-i-love-lucy-75-years-later-all-5-main-characters-2461.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #2461. Recasting I Love Lucy 75 Years Later: All 5 Main Characters</a></li></ul>
+    </div>
+    
+        <footer class="article-footer">
+            <span>&copy; Global News Desk</span>
+            <span style="display:flex; gap:14px; flex-wrap:wrap;">
+                <a href="../index.html">Home</a>
+                <a href="../about.html">About</a>
+                <a href="../editorial-policy.html">Editorial Policy</a>
+                <a href="../sitemap.html">Sitemap</a>
+                <a href="../feed.xml">RSS</a>
+            </span>
+        </footer>
+    </main>
+    <script>
+        function togglePageTheme() {
+            document.body.classList.toggle('dark-mode');
+            const isDark = document.body.classList.contains('dark-mode');
+            localStorage.setItem('themeMode', isDark ? 'dark' : 'light');
+            const b = document.getElementById('themeToggleBtn');
+            if (b) b.innerText = isDark ? 'Light' : 'Dark';
+        }
+        (function() {
+            const saved = localStorage.getItem('themeMode');
+            const prefersDark = saved === 'dark' || saved === 'oled' || (!saved && new Date().getHours() >= 18);
+            if (prefersDark) document.body.classList.add('dark-mode');
+            const b = document.getElementById('themeToggleBtn');
+            if (b) b.innerText = prefersDark ? 'Light' : 'Dark';
+        })();
+    </script>
+</body>
+</html>

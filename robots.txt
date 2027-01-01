@@ -1,0 +1,7 @@
+User-agent: *
+Allow: /
+Sitemap: https://slametalbarkah.github.io/newfresh/sitemapindex.xml
+Sitemap: https://slametalbarkah.github.io/newfresh/sitemap.xml
+Sitemap: https://slametalbarkah.github.io/newfresh/news-sitemap.xml
+Sitemap: https://slametalbarkah.github.io/newfresh/image-sitemap.xml
+Sitemap: https://slametalbarkah.github.io/newfresh/feed.xml

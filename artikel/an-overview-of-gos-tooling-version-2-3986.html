@@ -1,0 +1,998 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="content-language" content="en">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>An Overview of Go's Tooling: Version 2</title>
+    <meta name="description" content="My upcoming book guides you through the start-to-finish build of a real world web application in Go — covering topics like how to structure your code, mana">
+    <meta name="keywords" content="overview, tooling, version">
+    <link rel="canonical" href="https://slametalbarkah.github.io/newfresh/artikel/an-overview-of-gos-tooling-version-2-3986.html">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,500;6..72,600;6..72,700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <meta property="og:locale" content="en_US">
+    <meta property="og:title" content="An Overview of Go's Tooling: Version 2">
+    <meta property="og:description" content="My upcoming book guides you through the start-to-finish build of a real world web application in Go — covering topics like how to structure your code, mana">
+    <meta property="og:image" content="https://via.placeholder.com/640x360/c2410c/faf9f6?text=Global+News+Desk">
+    <meta property="og:url" content="https://slametalbarkah.github.io/newfresh/artikel/an-overview-of-gos-tooling-version-2-3986.html">
+    <meta property="og:type" content="article">
+    <meta property="og:updated_time" content="2027-01-01T10:45:42+07:00">
+    <meta name="pubdate" content="2026-11-27T19:22:52+07:00">
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "NewsArticle", "headline": "An Overview of Go's Tooling: Version 2", "image": ["https://via.placeholder.com/640x360/c2410c/faf9f6?text=Global+News+Desk"], "datePublished": "2026-11-27T19:22:52+07:00", "dateModified": "2027-01-01T10:45:42+07:00", "inLanguage": "en", "author": {"@type": "Person", "name": "Global News Desk Editor"}, "publisher": {"@type": "NewsMediaOrganization", "name": "Global News Desk", "logo": {"@type": "ImageObject", "url": "https://slametalbarkah.github.io/newfresh/favicon.ico"}}, "mainEntityOfPage": {"@type": "WebPage", "@id": "https://slametalbarkah.github.io/newfresh/artikel/an-overview-of-gos-tooling-version-2-3986.html"}}</script>
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://slametalbarkah.github.io/newfresh/"}, {"@type": "ListItem", "position": 2, "name": "General", "item": "https://slametalbarkah.github.io/newfresh/category-general.html"}, {"@type": "ListItem", "position": 3, "name": "An Overview of Go's Tooling: Version 2", "item": "https://slametalbarkah.github.io/newfresh/artikel/an-overview-of-gos-tooling-version-2-3986.html"}]}</script>
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is the main update regarding An Overview of Go's Tooling: Version 2?", "acceptedAnswer": {"@type": "Answer", "text": "My upcoming book guides you through the start-to-finish build of a real world web application in Go — covering topics like how to structure your code, manage dependencies, create\n                    dynamic database-driven pages, and how to authenticate and authorize users securely."}}, {"@type": "Question", "name": "What are the key details about An Overview of Go's Tooling: Version 2?", "acceptedAnswer": {"@type": "Answer", "text": "Sources indicate that way back in 2019, I wrote the blog post\n  An Overview of Go's Tooling. It was a popular article and IIRC, ended up being one of the most-read items in the\n  Go Weekly newsletter that year. It's also one that I personally still come\n  back to\n  fairly\n  often, when I want to rem"}}]}</script>
+    <meta property="article:section" content="General">
+    <meta property="article:published_time" content="2026-11-27T19:22:52+07:00">
+    <meta property="article:modified_time" content="2027-01-01T10:45:42+07:00">
+    <style>
+        :root {
+            --primary: #c2410c;
+            --primary-dark: #9a3412;
+            --accent-soft: rgba(194, 65, 12, 0.08);
+            --secondary: #0f766e;
+            --bg-color: #faf9f6;
+            --card-bg: #ffffff;
+            --surface-alt: #f5f5f4;
+            --text-main: #18181b;
+            --text-muted: #57534e;
+            --border: #e7e5e4;
+            --badge-bg: #fff7ed;
+            --badge-text: #9a3412;
+        }
+        body.dark-mode {
+            --bg-color: #111110;
+            --card-bg: #1c1b19;
+            --surface-alt: #262522;
+            --text-main: #f5f5f4;
+            --text-muted: #a8a29e;
+            --border: #2e2c29;
+            --badge-bg: rgba(194, 65, 12, 0.18);
+            --badge-text: #fdba74;
+            --accent-soft: rgba(194, 65, 12, 0.14);
+        }
+        * { box-sizing: border-box; }
+        body {
+            font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            margin: 0;
+            padding: 0;
+            line-height: 1.8;
+            transition: background-color 0.25s, color 0.25s;
+        }
+        .site-strip {
+            position: sticky;
+            top: 0;
+            z-index: 40;
+            background: rgba(250, 249, 246, 0.88);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid var(--border);
+            padding: 12px 24px;
+        }
+        body.dark-mode .site-strip {
+            background: rgba(17, 17, 16, 0.88);
+        }
+        .site-strip-inner {
+            max-width: 820px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+        .brand-mark {
+            font-family: 'Newsreader', Georgia, serif;
+            font-weight: 700;
+            font-size: 19px;
+            letter-spacing: -0.02em;
+            color: var(--text-main);
+            text-decoration: none;
+        }
+        .brand-mark span { color: var(--primary); }
+        .article-wrapper {
+            max-width: 780px;
+            margin: 32px auto 60px auto;
+            background: var(--card-bg);
+            padding: 44px 48px;
+            border-radius: 16px;
+            border: 1px solid var(--border);
+        }
+        .breadcrumb-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-bottom: 18px;
+        }
+        .back-link {
+            text-decoration: none;
+            color: var(--text-muted);
+            font-weight: 600;
+            font-size: 13px;
+            transition: color 0.15s;
+        }
+        .back-link:hover { color: var(--primary); }
+        .cat-badge {
+            background: var(--badge-bg);
+            color: var(--badge-text);
+            font-size: 11px;
+            font-weight: 700;
+            padding: 4px 10px;
+            border-radius: 999px;
+            text-decoration: none;
+            text-transform: uppercase;
+            letter-spacing: 0.06em;
+        }
+        .sent-badge {
+            background: var(--surface-alt);
+            color: var(--text-muted);
+            border: 1px solid var(--border);
+            font-size: 11px;
+            font-weight: 600;
+            padding: 3px 10px;
+            border-radius: 999px;
+        }
+        h1 {
+            font-family: 'Newsreader', Georgia, serif;
+            font-size: clamp(28px, 4vw, 40px);
+            font-weight: 700;
+            line-height: 1.18;
+            letter-spacing: -0.02em;
+            margin: 6px 0 18px 0;
+            color: var(--text-main);
+        }
+        .meta-line {
+            font-size: 13px;
+            color: var(--text-muted);
+            padding: 12px 0;
+            border-top: 1px solid var(--border);
+            border-bottom: 1px solid var(--border);
+            margin-bottom: 20px;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px 16px;
+            align-items: center;
+        }
+        .share-row {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+            margin-bottom: 24px;
+        }
+        .share-chip {
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            padding: 6px 13px;
+            border-radius: 999px;
+            font-size: 12px;
+            font-weight: 600;
+            text-decoration: none;
+            border: 1px solid var(--border);
+            background: var(--surface-alt);
+            color: var(--text-main);
+            cursor: pointer;
+            transition: all 0.15s;
+        }
+        .share-chip:hover { border-color: var(--primary); color: var(--primary); }
+        .share-chip.wa { background: #ecfdf5; border-color: #a7f3d0; color: #047857; }
+        body.dark-mode .share-chip.wa { background: rgba(16, 185, 129, 0.15); border-color: rgba(16, 185, 129, 0.3); color: #6ee7b7; }
+        .article-body {
+            font-size: 16.5px;
+            line-height: 1.85;
+            color: var(--text-main);
+        }
+        .article-body p { margin: 0 0 1.25em 0; }
+        .article-body h2, .article-body h3 {
+            font-family: 'Newsreader', Georgia, serif;
+            letter-spacing: -0.01em;
+            margin-top: 1.6em;
+        }
+        .article-body img {
+            border-radius: 12px !important;
+            border: 1px solid var(--border);
+        }
+        .related-card:hover {
+            border-color: var(--primary) !important;
+            transform: translateY(-2px);
+        }
+        .ctrl-btn {
+            background: var(--surface-alt);
+            color: var(--text-main);
+            border: 1px solid var(--border);
+            padding: 6px 12px;
+            border-radius: 999px;
+            cursor: pointer;
+            font-size: 12px;
+            font-weight: 600;
+            transition: border-color 0.15s;
+        }
+        .ctrl-btn:hover { border-color: var(--primary); }
+        .article-footer {
+            margin-top: 36px;
+            padding-top: 20px;
+            border-top: 1px solid var(--border);
+            font-size: 12.5px;
+            color: var(--text-muted);
+            display: flex;
+            flex-wrap: wrap;
+            gap: 14px;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .article-footer a { color: var(--text-muted); text-decoration: none; font-weight: 500; }
+        .article-footer a:hover { color: var(--primary); }
+        @media (max-width: 680px) {
+            .article-wrapper { margin: 0; border-radius: 0; border-left: 0; border-right: 0; padding: 24px 18px; }
+            .site-strip { padding: 10px 16px; }
+        }
+    </style>
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+    <meta name="referrer" content="strict-origin-when-cross-origin">
+    <meta http-equiv="X-Content-Type-Options" content="nosniff">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="An Overview of Go's Tooling: Version 2">
+    <meta name="twitter:description" content="My upcoming book guides you through the start-to-finish build of a real world web application in Go — covering topics like how to structure your code, mana">
+    <meta name="twitter:image" content="https://via.placeholder.com/640x360/c2410c/faf9f6?text=Global+News+Desk">
+</head>
+<body>
+    <header class="site-strip">
+        <div class="site-strip-inner">
+            <a href="../index.html" class="brand-mark">Global<span>Desk</span>.</a>
+            <div style="display:flex; gap:8px; align-items:center;">
+                <a href="../category-general.html" class="cat-badge">General</a>
+                <button class="ctrl-btn" id="themeToggleBtn" onclick="togglePageTheme()">Theme</button>
+            </div>
+        </div>
+    </header>
+    <main class="article-wrapper">
+        <div class="breadcrumb-row">
+            <a href="../index.html" class="back-link">&larr; Back to Edition</a>
+            <span class="sent-badge">⚖️ Neutral</span>
+        </div>
+        <h1>An Overview of Go's Tooling: Version 2</h1>
+        <div class="meta-line">
+            <span>By <strong>Alexedwards</strong></span>
+            <span><time datetime="2026-11-27T19:22:52+07:00">27 Nov 2026, 19:22 (34 days ago)</time></span>
+            <span>40 min read</span>
+            <span>8047 words</span>
+            <span>📚 Deep Dive</span>
+            <span>🟡 Moderate</span>
+        </div>
+        <div class="share-row">
+            <a href="https://api.whatsapp.com/send?text=An Overview of Go's Tooling: Version 2%20https://slametalbarkah.github.io/newfresh/artikel/an-overview-of-gos-tooling-version-2-3986.html" target="_blank" rel="noopener" class="share-chip wa">WhatsApp</a>
+            <a href="https://twitter.com/intent/tweet?text=An Overview of Go's Tooling: Version 2&url=https://slametalbarkah.github.io/newfresh/artikel/an-overview-of-gos-tooling-version-2-3986.html" target="_blank" rel="noopener" class="share-chip">Share on X</a>
+            <button class="share-chip" onclick="navigator.clipboard.writeText(window.location.href).then(() => { this.innerText='Copied'; setTimeout(() => this.innerText='Copy Link', 1800); })">Copy Link</button>
+        </div>
+        
+        <div class="tldr-box" style="background: var(--accent-soft, rgba(194, 65, 12, 0.07)); border: 1px solid var(--border, #e7e5e4); border-left: 4px solid var(--primary, #c2410c); padding: 18px 22px; border-radius: 12px; margin: 24px 0;">
+            <div style="font-weight: 700; margin-bottom: 10px; color: var(--primary, #c2410c); font-size: 12px; text-transform: uppercase; letter-spacing: 0.09em;">Key Takeaways</div>
+            <ul style="margin: 0; padding-left: 18px; font-size: 14.5px; line-height: 1.7; color: var(--text-main, #18181b);"><li style='margin-bottom:6px;'>My upcoming book guides you through the start-to-finish build of a real world web application in Go — covering topics like how to structure your code, manage dependencies, create
+                    dynamic database-driven pages, and how to authenticate and authorize users securely.</li><li style='margin-bottom:6px;'>Sources indicate that way back in 2019, I wrote the blog post
+  An Overview of Go's Tooling.</li><li style='margin-bottom:6px;'>But a lot has changed in the past 7 years, and some of the information in that original post is now
+  painfully out-of-date.</li></ul>
+        </div>
+        
+        
+        <div class="quick-jump-bar" style="display:flex; flex-wrap:wrap; align-items:center; gap:10px; margin:16px 0 22px 0; padding:10px 16px; background:var(--surface-alt, #f5f5f4); border:1px solid var(--border, #e7e5e4); border-radius:999px; font-size:12.5px;">
+            <strong style="color:var(--text-muted, #57534e); text-transform:uppercase; letter-spacing:0.06em; font-size:11px;">Jump to</strong>
+            <a href="#sec-start-3986"  style="color:var(--primary, #c2410c); text-decoration:none; font-weight:600;">01 Overview</a>
+            <span style="color:var(--border, #d6d3d1);">/</span>
+            <a href="#sec-mid-3986"  style="color:var(--primary, #c2410c); text-decoration:none; font-weight:600;">02 Key Details</a>
+            <span style="color:var(--border, #d6d3d1);">/</span>
+            <a href="#sec-end-3986"  style="color:var(--primary, #c2410c); text-decoration:none; font-weight:600;">03 Closing</a>
+        </div>
+        
+<div style="text-align:center; margin-bottom:20px;"><img decoding="async" alt="An Overview of Go's Tooling: Version 2" loading="lazy" src="https://via.placeholder.com/640x360/c2410c/faf9f6?text=Global+News+Desk" style="max-width:100%; height:auto; border-radius:8px;"/></div>
+<div style="text-align:center; margin:20px 0;">
+<script type="text/javascript">
+        atOptions = {
+            'key' : 'f9e40eb3b3cd05f1038aac7b36b33ad2',
+            'format' : 'iframe',
+            'height' : 90,
+            'width' : 728,
+            'params' : {}
+        };
+    </script>
+<script src="https://upholdbrilliancerecast.com/f9e40eb3b3cd05f1038aac7b36b33ad2/invoke.js" type="text/javascript"></script>
+</div>
+<div class="article-body" style="line-height: 1.8;">
+<p id="sec-start-3986">My upcoming book guides you through the start-to-finish build of a real world web application in Go — covering topics like how to structure your code, manage dependencies, create
+                    dynamic database-driven pages, and how to authenticate and authorize users securely.</p>
+<p>Sources indicate that way back in 2019, I wrote the blog post
+  An Overview of Go's Tooling. It was a popular article and IIRC, ended up being one of the most-read items in the
+  Go Weekly newsletter that year. It's also one that I personally still come
+  back to
+  fairly
+  often, when I want to remind myself of a specific command that I can't remember.</p>
+<p>But a lot has changed in the past 7 years, and some of the information in that original post is now
+  painfully out-of-date. So this is a version 2 of that post... fully updated for the module-enabled, gopls-integrated,
+  token-fuelled
+  world that we now live in 😊.</p>
+<p>Sources indicate that one of the biggest improvements to Go's tooling has been the introduction of latest ways to run third-party tools. We
+  now have three options — go install, go run, and go tool — each
+  suited to slightly different use cases.</p>
+<p>Sources indicate that the first option is to install the tool on your local machine using the go install command. You can run
+  this command from anywhere on your machine, and it will download the necessary source code for the tool and create an
+  executable binary in your GOBIN directory. So long as your GOBIN directory is on your
+  system path, you can then run the tool whenever you need it.</p>
+<p>For example, to install the latest version of govulncheck, check its install location, and run it, you
+  can do this:.</p>
+<p>Using go install tends to be a good option for general-purpose tools that happen to be written in Go,
+  where you don't need to pin a specific version for use within a project or necessarily keep up with the latest
+  release. Personally, I tend to use it for installing tools like
+  hey, which I often use for things
+  outside of Go development.</p>
+<p>The second option is to use go run to execute a specific version of a tool without installing it. For
+  example, to run the latest version of govulncheck you can use the following command:.</p>
+<p>I've written in detail about using go run to execute tools previously in
+  this post, but this option
+  is really useful when there is a tool you want to swiftly run on an ad hoc basis.</p>
+<p>Personally, I often use go run in this way during code reviews, when I want to do a one-time run of a
+  specific
+  static analysis tool using the latest version.</p>
+<p>I also find this approach useful in small solo projects where I don't have to worry about tool version differences
+  with other developers. I'll often create a Makefile which uses go run to execute the latest
+  version of code-quality tools —
+  similar to this.</p>
+<p>Lastly, there is now the option to add a tool as a module tool dependency to your go.mod file. At a very high level, you can use the go get -tool command to add the tool as a module dependency, and
+  the necessary version information and checksums will be added to the go.mod and go.sum
+  files. For example:.</p>
+<p>And then you can run the specific version of the tool listed in the go.mod file with the
+  go tool command, like so:.</p>
+<p>This is a great option when you are working with a team of people, where for consistency and reproducibility you want
+  to make sure that everyone is using exactly the same version of a tool.</p>
+<p>I've previously written a much more detailed tutorial about how to use the go tool functionality, and I
+  recommend
+  checking that out
+  for more information.</p>
+<p>Sources indicate that another major development in recent years has been gopls. This is the official
+  language server for Go, which you can use with any text editor or IDE that supports the
+  Language Server Protocol (LSP).</p>
+<p>If you're not already familiar with LSP, it's essentially a protocol that allows text editors to communicate with
+  external programs called language servers, which act as the "brain" behind smart editor features.</p>
+<p>The Go language server supports a wide range of smart editor features,
+  including:.</p>
+<p>To use gopls, the first thing you need to do is install it on your computer using the
+  go install command, like so:.</p>
+<p>Once gopls is installed, you then need to configure your editor to use it.</p>
+<p>If you're using Zed or Helix, they should automatically detect
+      gopls on your machine and start using it without any additional setup.</p>
+<p>If you're using VS Code, you'll need to install the official Go extension. To do this, open the
+      Extensions Panel, search for golang.go, and install this extension. After you restart and open a
+      .go file, you should see a lightning bolt next to the Go version in the status bar at the bottom of
+      your editor. This indicates that the language server is running.</p>
+<p>It has been revealed that for other editors, the steps are a little more complicated. Please see the official setup steps for
+      Vim and Neovim,
+      Emacs and
+      Sublime Text.</p>
+<p>Once your editor is configured, you should see smart editor features become available. For example, here's a
+  screenshot of documentation when hovering over the http.Error() function in VS Code.</p>
+<p>The go doc tool remains the de facto way to view the documentation for standard library packages in your
+  terminal. You can use it to view the documentation for an entire package, or for a specific type, function or method. For example:.</p>
+<p>You can also use the -src flag to view the relevant source code:.</p>
+<p>Since Go 1.25, you can also use the -http flag to start a documentation server and browse the
+  documentation locally in your web browser. For example, to view documentation for the bytes package in
+  your browser you can run the following command:.</p>
+<p>Industry observers note that to display information about your current Go operating environment, you can use the go env command. This
+  can be particularly useful if you're working on an unfamiliar machine.</p>
+<p>If there are specific values that you're interested in, you can pass them as arguments to go env. For
+  example:.</p>
+<p>To show documentation for all go env variables and values you can run:.</p>
+<p>If you have your text editor setup to use gopls, there is a good chance that your .go files
+  will automatically be formatted according to the Go conventions each time they are saved, as well as having their
+  import lines automatically added, removed and sorted as necessary.</p>
+<p>If you're not using gopls, or you want to format files outside of your text editor (for example, as part
+  of a pre-commit hook or CI pipeline), you can use the gofmt tool to format them. For example:.</p>
+<p>In these commands, the -w flag instructs the tool to rewrite files in place, the -s
+  instructs the tool to apply certain
+  simplifications  to the code, and the
+  -d flag instructs the tool to output diffs of the changes. If you want to only display the names of
+  changed files, instead of diffs, you can swap this for the -l flag instead. Note that
+  gofmt works recursively, so if you pass it a directory like . or ./cmd/foo
+  it'll format all .go files within that directory tree.</p>
+<p>Alternatively, you can run the go fmt command — which is essentially a wrapper around
+  gofmt -l -w — like so:.</p>
+<p>Often, as part of a quality audit check in a CI pipeline, I want to check that .go files are formatted
+  correctly, without actually changing anything. To do this, I usually run gofmt -l . and check that the
+  output from this command is empty. There's an example of this in the audit check in
+  this Makefile.</p>
+<p>It's also worth mentioning the
+  goimports tool, which formats your
+  .go files in the same way as gofmt, but also updates your import lines —
+  adding, removing and sorting the lines as necessary. You can run it like so:.</p>
+<p>You can use the go mod tidy command to automatically add missing dependencies to, and prune unused
+  dependencies from, your go.mod and go.sum modfiles based on the imports in your
+  .go files.</p>
+<p>In a recent development, it's a good idea to run this periodically to keep your modfiles synchronized with your code. Personally, I try to run
+  this before each commit to make it easier to see exactly which code changes were responsible for adding or removing a
+  dependency when looking through the version control history.</p>
+<p>If you want to check if the modfiles are synchronized without actually changing them, you can use the
+  -diff flag like so:.</p>
+<p>It has been revealed that this is a really useful command to use in audit checks and CI pipelines, because when you run it with
+  -diff it will print out any changes and then exit with a non-zero code. If no changes are
+  needed, it will exit with code 0.</p>
+<p>It has been revealed that it's also worth mentioning that running go mod tidy ensures your modfiles include the dependencies
+  needed across all possible build tag, OS and architecture combinations. Commands like go run,
+  go test and go build are more selective, and only require dependencies for the current build
+  configuration. This is why you might sometimes see additional lines appear in your modfiles unexpectedly when running
+  go mod tidy.</p>
+<p>According to recent reports, for debugging Go applications, the standard tool to use is Delve. It
+  allows you to set breakpoints, step through your code line by line, and do things like inspecting the values of
+  variables and viewing the current call stack.</p>
+<p>You can install Delve by running:.</p>
+<p>Recent findings suggest that nowadays, the easiest way to use Delve is generally via the debugger integration in your text editor. For example, in
+  VS Code you set breakpoints by clicking in the gutter next to a line of code, start a debugging session by opening
+  the 'Run and Debug' panel, and use the debugging toolbar to step through your application and inspect what's
+  happening as it runs.</p>
+<p>It's also possible to use Delve outside of a text editor and start an interactive debugging session in your terminal. For example, assuming you installed Delve using the go install command above, you could start debugging
+  an application in the ./cmd/web directory by running:.</p>
+<p>You can then use Delve's commands to set breakpoints, continue execution, step through your code, and inspect
+  variables, in much the same way as in a text editor.</p>
+<p>There is a nice introduction on how to use the terminal-based debugger
+  in this post,
+  and more information about debugging with Delve can be found in the
+  official Delve documentation.</p>
+<p>Sources indicate that go 1.26 made major changes to the go fix command, updating it so that it now automatically 'modernizes'
+  your code to use the latest Go idioms and standard library APIs. When you run it, it will do things like replacing
+  interface{} with any, and rewrite code to use functions like
+  slices.Contains() rather than manual loops.</p>
+<p>You can see a complete list of the analyzers that go fix supports, and what they do, by running
+  go tool fix help:.</p>
+<p>At its most basic, you can use go fix like this:.</p>
+<p>However, it's crucial to be aware that go fix will silently rewrite your .go files in
+  place. If you want to know in advance what changes it will make without actually applying them you can use
+  the -diff flag like so:.</p>
+<p>Sometimes, when looking at the diff, you might decide that you want to make some, but not all, of the changes. For
+  example, there have been times when I've decided that my original code was clearer without the modernizations applied
+  by the embedlit and mapsloop analyzers. You can disable specific analyzers individually like
+  so:.</p>
+<p>Since the release of gopls, the simplest, safest and most flexible way to refactor your code is by using
+  its code transformation features in your text editor. For example, you can inline function calls, extract
+  code into a function, rename identifiers, and move or remove parameters across your codebase, all in a few clicks.</p>
+<p>For example, in VS Code you can use the 'Rename' and 'Refactor' options in the right-click menu to refactor code like
+  so:.</p>
+<p>More information, including a description of all supported refactoring features, can be found in the official
+  gopls documentation.</p>
+<p>In a recent development, however, if you don't want to use gopls, or are using a text editor that doesn't support it, you can
+  still use gofmt with the -r flag to implement a rewrite rule that can assist with
+  certain refactoring tasks. I've written more about this in my 2019 blog post on Go tooling
+  here.</p>
+<p>Sources indicate that there are a few live reloading tools available for Go, which
+  you can use to automatically rebuild and restart an application whenever certain files change. These are especially
+  useful when developing web services, because they let you make changes to your code or template markup and then check
+  the results in a browser without having to manually restart the application each time.</p>
+<p>It has been revealed that the most mature and popular live reloading tool for Go is
+  air-verse/air. You can run it using settings in a TOML
+  configuration file , like so:.</p>
+<p>Or you can configure it using command-line flags. For example, to watch all directories and rebuild the
+  ./cmd/web application whenever a file with an extension in the set .go,
+  .tmpl, .css, .js or .sql changes, you could use the following
+  command:.</p>
+<p>Here's a video illustrating the air live reloading functionality when developing a web application:.</p>
+<p>Go's language server, gopls, includes an experimental MCP (Model Context Protocol) server that exposes
+  some of its functionality to AI coding assistants (such as Claude Code or OpenAI Codex). This effectively allows the
+  assistants to leverage the same "smart features" that your text editor has access to, rather than just relying on
+  reading your files.</p>
+<p>Assuming that you have gopls installed, you can configure your AI coding assistant to use the
+  gopls MCP server by following the instructions in the
+  official Go MCP documentation.</p>
+<p>Industry observers note that you can also run the gopls mcp -instructions command to get guidance for using the MCP server, which you
+  can then provide to your coding assistant. For example:.</p>
+<p>Another MCP server worth mentioning is
+  mrjoshuak/godoc-mcp. This allows AI coding
+  assistants to look up Go package documentation directly, which can be more token-efficient than reading through
+  source files. You may wish to try this if you're using AI assistants heavily and want to reduce token usage.</p>
+<p>In late 2022 the Go team released
+  govulncheck, which checks your
+  codebase against the Go vulnerability database to find known vulnerabilities in
+  any standard library packages or third-party dependencies that you're using.</p>
+<p>Unlike many other vulnerability scanners, it only flags vulnerabilities that actually affect you... meaning that a
+  vulnerability in a part of a package that your code doesn't use won't be flagged.</p>
+<p>It's an excellent tool, and I recommend running it routinely before you deploy a upcoming version of your application to
+  production.</p>
+<p>Long term, the proposal is for govulncheck to become part of the main go command, but for now
+  you can run it like so:.</p>
+<p>Another really helpful tool is gosec, a static analyzer
+  that looks for potential security problems in your code. You can run it like so:.</p>
+<p>In my experience it's not uncommon for gosec to flag complications which on further inspection are false
+  positives in the context of your specific codebase, or where you are deliberately using something insecure. When this
+  happens, you can annotate the specific code with a #nosec comment to instruct gosec to omit
+  it from future reports. For example:.</p>
+<p>In a recent development, the venerable go vet command should still be your first port of call when it comes to static code
+  analysis. It runs a relatively small set of checks, but the checks have a high signal-to-noise ratio and if
+  go vet reports an concern, then it's very likely to be a problem you should address.</p>
+<p>It's normally best to run go vet with its default settings, like so:.</p>
+<p>You can see a complete list of the checks that go vet runs in the 'Registered analyzers' section of the
+  help documentation:.</p>
+<p>It has been revealed that and you can also disable specific analyzers if you don't want their checks to run. For example, to disable the
+  composites analyzer, which checks for unkeyed composite literals, you can run go vet like
+  so:.</p>
+<p>Recent findings suggest that the staticcheck tool is kind of like go vet on
+  steroids. It carries out around 160 different checks on your code — the vast majority of which are related to
+  code correctness and performance, although it also includes a handful of checks for for 'stylistic' issues like comment
+  formatting too.</p>
+<p>The complete list of checks, along with their respective ID codes and descriptions, can be
+  found here.</p>
+<p>It has been revealed that it's important to note that staticcheck does not run all checks by default — only a
+  subset of them. But you can configure exactly which checks are run using either the -checks
+  command-line flag or a config file. For example:.</p>
+<p>The nilaway tool is really useful for finding
+  potential nil-pointer panics in your code. It's similar to the older
+  nilness tool in what it aims to do,
+  but is more comprehensive in its checks.</p>
+<p>If you're not worried about nil-pointer panics in your test code, and only want to check your production
+  code, you can also run it with the -exclude-test-files flag enabled. Like so:.</p>
+<p>The errcheck tool has been around for a long time (14
+  years!), and it remains a great way to check for unhandled errors in your code.</p>
+<p>You can run it with its default settings like so:.</p>
+<p>Sources indicate that it's worth mentioning that, by default, errcheck only reports errors which are
+  completely unhandled. It doesn't report errors that are handled by ignoring them and assigning them to the
+  blank identifier _.</p>
+<p>To include these errors in the report, you can run it with the -blank flag enabled, like so:.</p>
+<p>Industry observers note that it's worth noting that not every error always needs to be handled. For example, it's conventional to ignore
+  errors returned by http.ResponseWriter.Write(), or errors from fmt.Fprint() when writing to
+  standard streams. Or you might deliberately choose to ignore errors from nice-to-have non-critical cleanup
+  operations, where you decide that handling errors would add more complexity to your codebase than it's worth.</p>
+<p>So it's possible to exclude specific functions from the errcheck report by creating an
+  exclude file and passing it via the
+  -exclude flag like so:.</p>
+<p>It's also worth mentioning the
+  shadow tool, which
+  identifies instances of variable shadowing in your code.</p>
+<p>This tool was also built by the Go team and has been around for a very long time, but has never been included in the
+  default go vet analyzers or the go command because it is
+  notoriously noisy and reports a lot of instances of variable
+  shadowing that aren't actually problematic.</p>
+<p>Nonetheless, it's still worth knowing that it exists. Personally, I do use shadow occasionally when I'm
+  doing a code review of a large codebase, and skim through the results to see if anything jumps out as looking
+  unexpected or out of place.</p>
+<p>The revive tool is a code linter, and is kind of the spiritual successor to the now frozen and
+  deprecated golang/lint package.</p>
+<p>There is some overlap between revive and the staticcheck tool that we talked about earlier,
+  but revive focuses more on checking code style and conventions, whereas
+  staticcheck focuses more on finding bugs and performance issues.</p>
+<p>Generally, revive is good to use on projects where you have multiple contributors and you want to
+  maintain common standards in terms of code and comment style.</p>
+<p>You can run it with its default settings like so:.</p>
+<p>Normally though, I prefer to run it using the -formatter=stylish flag, which groups failures by file and
+  includes links to the specific documentation for each failure.</p>
+<p>You can also disable and customize specific checks by creating a TOML
+  configuration file and passing it via the
+  -config flag, like so:.</p>
+<p>According to recent reports, deadcode is an excellent tool for finding functions in your
+  code that aren't being used, which you can potentially delete or comment out. Similar to
+  govulncheck, the deadcode tool is officially maintained by the Go team, but isn't
+  right now part of the go command.</p>
+<p>You can run deadcode with the default settings like this:.</p>
+<p>But it's vital to note that by default, deadcode does not consider code in _test.go
+  files when checking if something is used or not. This means that functions which are only used by your tests can
+  incorrectly be reported as dead code. So to make sure test files are included in the check, I almost always run
+  deadcode with the -test flag enabled, like so:.</p>
+<p>Another neat way to use deadcode is when you are looking at a function and can't figure out why it
+  exists, or you're struggling to fully trace where it is being called from.</p>
+<p>If you run deadcode with the -whylive flag, you'll get a report showing the shortest path
+  from a main() function in your program to the code in question. For example, let's say you have the
+  module example.com, and you wanted to trace where the
+  internal/response.HTMLRenderer.Render() method is being called from, you can run a command like this:.</p>
+<p>If you've made the decision in your codebase to wrap errors before returning them to the caller (which is generally a
+  good idea to help with debugging), the wrapcheck tool helps you find any instances where you've
+  forgotten to do this.</p>
+<p>Sources indicate that if you are running a lot of tools as part of your code quality checks, you might want to consider
+  Golangci-lint to help with this. It acts as a wrapper around
+  many of the tools we've talked about above, running them in parallel and outputting the results in a single
+  consistent format.</p>
+<p>Alternatively, and slightly more simply, I often use a Makefile with a single audit task that runs the
+  tools I want, similar
+  to this.</p>
+<p>Personally, when I want to upgrade to a new version of Go on my primary development machine, I have a simple Bash
+  script that I run to download and install the new version. The script and instructions are
+  available here if you'd like to take a similar
+  approach. I then run it like:.</p>
+<p>Sometimes it's useful to have multiple versions of Go installed on your machine. For example, you might want to test
+  your code against different Go releases, or try out a new version without replacing your existing one.</p>
+<p>You can do this using the go install golang.org/dl/... command. For example, to install Go 1.26.0
+  alongside your existing Go installation, you can run:.</p>
+<p>You can then use this alternative version by running the versioned executable instead of go. For
+  example:.</p>
+<p>In a recent development, it's notable to note, though, that Go 1.21 and newer support automatic toolchain switching. So running a versioned
+  Go command inside a module that requires a newer toolchain may cause Go to
+  automatically download and use that newer version instead. If you want
+  to disable this, you can set the GOTOOLCHAIN environment variable to local, like so:.</p>
+<p>According to recent reports, to check for dependency updates, the best tool around is probably
+  oligot/go-mod-upgrade. You can run it like so:.</p>
+<p>In a recent development, this launches an interactive tool which lists all dependencies that have upgrades available. You can then select the ones
+  you want, and they'll be upgraded to the latest available version.</p>
+<p>In the past, if you want to use a modified version of a dependency (for example, you temporarily want to use a local
+  fork until a patch is merged upstream), you would use the go mod edit command to add a
+  replace rule to your go.mod file pointing to the modified version, as
+  described here.</p>
+<p>Although this approach does still work, an alternative option is to create a
+  Go workspace and a go.work file in your module
+  root.</p>
+<p id="sec-mid-3986">For example, assuming that you are in the root of your module, and the modified dependency you want to use is located
+  in the directory /local/code/mydep, you can create a workspace and a go.work file that
+  references the current module and modified dependency like so:.</p>
+<p>The go.work file that is created should then look like this:.</p>
+<p>Sources indicate that and when you run the code in your module, the modified dependency should be picked up and used, rather than
+  resolving the dependency from the module cache in the normal way. Note that the dependency still needs its own
+  go.mod file, and that the dependency's module path must match the import path your code uses.</p>
+<p>Go workspaces are also really useful in the scenario where you are developing two modules at the same time which rely
+  on each other. When you want to do this, you can create a go.work file in the parent directory
+  of the two modules, which points to the two module directories. For example, if you have two modules located at
+  /local/code/a and /local/code/b, you could create a go.work file in
+  /local/code that references them both like so:.</p>
+<p>For more information about Go workspaces and go.work files, please see the
+  official tutorial.</p>
+<p>According to recent reports, if you ever look at your go.mod or go.sum files and wonder "why is that listed as
+  a dependency?", you can find out by running the go mod why command. This will show you the shortest path
+  from a package in your main module to a given dependency. For example, to see why golang.org/x/sys is
+  listed as a dependency you can run:.</p>
+<p>It's also worth knowing about the go mod graph command, which prints a plain-text module requirement
+  graph.</p>
+<p>The output from this tool is just a plain text listing, not a visual graph, but I've had some success with dumping
+  the output from go mod graph into AI tools and asking them to generate a visualization. Alternatively, if
+  you want something more reliable and reproducible, you might want to consider trying the
+  samber/go-mod-graph and
+  bayraktugrul/modview tools, which will generate
+  visualizations for you.</p>
+<p>Industry observers note that downloaded dependencies are stored in the module cache on your computer. If you're not sure where your
+  module cache is located, you can check by running the go env GOMODCACHE command.</p>
+<p>If you ever want to clear the module cache — which can be useful if your cache has become corrupted or want to
+  rule it out as the source of a bug — you can use the go clean tool like so:.</p>
+<p>But be aware that this is a blunt instrument — it will remove the downloaded dependencies for
+  all projects on your machine.</p>
+<p>You can use the go test tool to run the tests in your project like so:.</p>
+<p>Sources indicate that if the code you’re testing leverages concurrency, or you’re running
+  tests in parallel, then you may want to
+  use the -race flag to enable Go's race detector
+  during the tests. This will increase the running time of the tests, but it's an easy tweak that can help find data
+  races that occur while the tests are running.</p>
+<p>If any of your tests need access to VCS information in debug.BuildInfo, you should also make sure to use
+  the -buildvcs flag when running tests, like so:.</p>
+<p>If you want to only run some specific tests, rather than all the tests in a package, there are a few ways to do this.</p>
+<p>If you're using VS Code or GoLand as your text editor, the simplest way is via the testing functionality built into
+  your editor. For example:.</p>
+<p>If you're not using an editor that supports this kind of functionality, you can also use go test with
+  the -run flag to run specific tests. This accepts a regular expression, and only tests which have names
+  that match the regular expression will be run. When using this, I normally also use the -v flag to
+  enable verbose output, so I can make sure that the tests I expect are actually being run 🙂.</p>
+<p>It's also worth mentioning that Go caches test results at the package-level. If a package hasn't changed between test
+  runs, then the cached test result will be displayed with a "(cached)" annotation next to it. If you want
+  to force your tests to run in full, you can use the -count=1 flag, or mark cached test results as
+  expired by using the go clean tool.</p>
+<p>A final flag that I sometimes use is -failfast, which will stop further tests
+  in a package from running after the first failure.</p>
+<p>It has been revealed that note that if you're running tests in multiple packages (for example by using go test ./... ), then the
+  tests in the other packages which didn't have the failure will continue to run.</p>
+<p>As an alternative to go test, you may also want to consider using the
+  gotestyourself/gotestsum tool. This is
+  effectively a wrapper around go test which prints the test output in a nice way, similar to this:.</p>
+<p>Industry observers note that it's also possible to enable test coverage analysis when running tests by using the -cover flag. This
+  will display the percentage of code covered by the tests in the output for each package, similar to this:.</p>
+<p>Alternatively, you can use the -coverprofile flag to generate a coverage profile and view it in
+  your browser by using the go tool cover -html command like so:.</p>
+<p>This will give you a navigable listing of all the test files, with code covered by the tests displayed in green, and
+  uncovered code in red.</p>
+<p>If you want you can go a step further and set the -covermode=atomic flag to make the coverage profile
+  record the exact number of times that each statement is executed during the tests.</p>
+<p>When viewed in the browser, statements which are executed more frequently are shown in a more saturated shade of
+  green, similar to this:.</p>
+<p>If you don't have a web browser available to view a coverage profile, you can see a breakdown of test coverage by
+  function/method in your terminal with the command:.</p>
+<p>In a recent development, for quick and simple load testing of a web application or API, one of the best tools around is
+  rakyll/hey. For example, if you want to load test the
+  http://localhost:5051 endpoint by sending 10,000 requests with up to 100 concurrently, you can do so
+  like this:.</p>
+<p>The output includes useful information such as the number of requests per second, response-time distributions, and
+  summary counts of HTTP response status codes.</p>
+<p>hey supports a bunch of configuration options, which you can find by running:.</p>
+<p>Alternatively, if you want a more sophisticated general-purpose load testing tool, you may want to consider
+  tsenart/vegeta or
+  grafana/k6, both of which are written in Go (although k6
+  test scenarios are typically written in JavaScript).</p>
+<p>Industry observers note that occasionally you might want to stress test something in your application by running a test multiple times in
+  succession. This can be useful for checking for sporadic or intermittent failures, or when you're trying to reproduce
+  an intermittent bug that you've been seeing.</p>
+<p>There are a couple of ways to do this, but the simplest is by using the go test flag
+  -count. For example, to run the TestFooBar test 500 times, you could run:.</p>
+<p>In a recent development, it's important to note that -count repeats test executions in serial. Tests containing a
+  t.Parallel() instruction can still run concurrently with other parallel tests within each execution, but
+  the repeated executions themselves won't overlap.</p>
+<p>If you want to repeat the same test multiple times in parallel, you can use the
+  stress tool.</p>
+<p>To use the stress tool, you'll first need to compile a test binary for the specific package you want to
+  test. You can do this using the go test -c command. For example, to create a test binary for the
+  package in your current directory:.</p>
+<p>Sources indicate that in this example, the test binary will be output to /tmp/foo.test. You can then use the
+  stress tool to execute a specific test in the test binary like so:.</p>
+<p>According to recent reports, note: In the example above I've used the -p flag to restrict the number of parallel processes used by
+  stress to 4. Without this flag, the tool defaults to using a number of processes equal to
+  runtime.NumCPU().</p>
+<p>Go 1.18 introduced support for fuzz testing, which makes it possible to run tests with randomly generated inputs in
+  an attempt to find bugs and unhandled edge cases.</p>
+<p>For example, let's say that you have a Slugify() function which takes input text like
+  "An example string" and turns it into a slug like "an-example-string".</p>
+<p>You could create a FuzzSlugify fuzz test for it like so:.</p>
+<p>In a recent development, in this example, the calls to f.Add() provide some seed corpus values for the fuzz test, which
+  give Go a starting point for generating additional inputs. You don't need to provide seed values, but it's
+  generally a good idea to include a few representative examples.</p>
+<p>It has been revealed that when you run go test ./... in the normal way, the FuzzSlugify test will be run, but only
+  using the seed corpus values.</p>
+<p>According to recent reports, to actually trigger fuzzing, you need to run it with the -fuzz flag. This takes a regular expression
+  matching the name of the specific fuzz test you want to run. It's only possible to run one fuzz test at a time, and
+  if multiple fuzz tests match the regular expression you'll get an error saying
+  -fuzz matches more than one fuzz test.</p>
+<p>You also need to pass in the path to the package that contains the fuzz test — you cannot use
+  ./....</p>
+<p>So, for example, to execute the FuzzSlugify fuzz test in the ./cmd/web package, you would
+  run the following command:.</p>
+<p>In this example, the fuzz test found a problem with the Slugify() function — specifically, when the
+  input text is
+  "0\t0", the whitespace \t character is not removed. It's also key to note that, in
+  this example,
+  a file has been created at
+  testdata/fuzz/FuzzSlugify/dde7a120ccdf11af containing the failing input. This input will be included in
+  the seed corpus every time you run go test in the future (even when not using the -fuzz
+  flag), so that the bug doesn't accidentally get reintroduced.</p>
+<p>Fuzzing will continue indefinitely until either a failure is found or you terminate the run manually (e.g. with
+  Ctrl+C). If there are no problems found, you'll see output which looks similar to this:.</p>
+<p>The "latest interesting" count is the number of inputs discovered that increase the code coverage observed by
+  the fuzzer. When the number of "new
+  interesting" inputs starts to plateau, it can be a sign that you're not getting much additional coverage from
+  continuing the test and you may want to terminate it.</p>
+<p>Recent findings suggest that alternatively, you can set a fixed runtime for the fuzz test using the -fuzztime flag. For example, to
+  run it for 30 seconds:.</p>
+<p>For more information, I'd recommend checking out the official
+  Go fuzzing documentation and the
+  getting started tutorial.</p>
+<p>Before compiling your application, it's sensible to run go mod verify to check that the dependencies in
+  your module cache haven't been modified since they were downloaded.</p>
+<p>Recent findings suggest that I normally run go mod verify immediately before running go build, as part of an automated
+  build process in a CI workflow or Makefile task. This helps to make sure that builds are reproducible, and you're not
+  using an accidentally modified dependency during compilation.</p>
+<p>According to recent reports, to compile a main package and create an executable binary you can use the go build tool. Typically I use it in conjunction with the -o flag, which lets you explicitly set the output directory
+  and name of the binary like so:.</p>
+<p>In these examples, go build will compile the specified package (and any dependent packages), then
+  invoke the linker to generate an executable binary, then output this to /tmp/foo.</p>
+<p>It's important to note that the go build tool caches build output in the
+  build cache. This cached output will be reused
+  again in future builds where appropriate, which can significantly speed up the overall build time.</p>
+<p>Using the build cache comes with one crucial caveat — it does not detect changes to C libraries imported
+  with cgo. So if your code imports a C library via cgo and you've made changes to it since
+  the last build, you'll need to use the -a flag which forces all packages to be rebuilt. Alternatively,
+  you could use go clean to purge the cache:.</p>
+<p>If you ever want detailed output explaining precisely what go build is doing behind the scenes, you can
+  use the -v flag to print package names as they are being compiled, or the -x flag to print
+  the detailed commands that are being run. You'll probably want to use these in conjunction with the -a
+  flag, because otherwise you might not see much output as Go reuses packages from the build cache rather than
+  recompiling them.</p>
+<p>Sources indicate that finally, if you run go build on a non-main package, it will be compiled in a temporary
+  location and again, the result will be stored in the build cache. No executable binary will be produced.</p>
+<p>By default, go build will output a binary suitable for use on your current operating system and
+  architecture. But it also supports cross-compilation, so you can generate a binary suitable for use on a different
+  machine. This is particularly useful if you're developing on one operating system and deploying on another.</p>
+<p>Recent findings suggest that you can specify the operating system and architecture that you want to create the binary for by setting the
+  GOOS and GOARCH environment variables respectively. For example:.</p>
+<p>To see a list of all supported OS/architecture combinations you can run go tool dist list:.</p>
+<p>For more information about cross compilation, I recommend reading
+  this post.</p>
+<p>When building your executable, you can use the -gcflags and -ldflags flags to change the
+  behavior of the compiler and linker and see more information about what it's doing. You can see a complete list of
+  available compiler and linker flags by running:.</p>
+<p>Industry observers note that probably the most well-known and commonly-used of these is the linker -X flag, which allows you to
+  "burn in" a (string) value to a specific variable in your application. For example, to burn in the value "bar" into
+  the main package's global foo variable you can use it like so:.</p>
+<p>For more information about the -X flag and some sample code see this Stack Overflow
+    question.</p>
+<p>It's possible to reduce the binary size — typically by around 25% — by instructing the linker to strip
+  symbol
+    tables and DWARF debugging information from the binary. We
+  can do this by using the -s linker flag, like so:.</p>
+<p>According to recent reports, it's not a Go-specific tool, but you can also use a tool like upx
+  to compress the binary size further if you want. Please see
+  this post for more
+  information.</p>
+<p>Recent findings suggest that once you have generated a binary, you can use the go tool buildid command to inspect its build
+    ID. This
+  is an identifier embedded in the binary by Go, representing the inputs to the build (code, compiler
+  version, flags, etc.) and the resulting output. It acts as a "fingerprint" for the build, and is also used
+  internally by Go's build cache.</p>
+<p>For example, to check the build ID for the binary at /tmp/foo, you can run:.</p>
+<p>Looking at the build ID can be useful when checking for reproducible builds, as identical builds should produce the
+  same ID. If two builds produce different IDs, it suggests that something about them is different.</p>
+<p>For more information about Go build IDs and reproducibility, please see
+  this post.</p>
+<p>Another useful tool is the go version -m command, which lets you inspect a binary's build information —
+  including the Go version, the module it was built from, its dependencies and VCS information. To inspect the binary
+  at /tmp/foo, you can use it like so:.</p>
+<p>Recent findings suggest that A nice feature of Go is that it makes it easy to benchmark your code. If you're not familiar with the general process
+  for writing benchmarks there's a good guide
+  here.</p>
+<p>According to recent reports, to run benchmarks you need to use the go test tool, with the -bench flag set to a regular
+  expression that matches the benchmarks you want to execute. If you don't want to run regular non-benchmark tests,
+  you should omit them by using the -run=^$ flag. For example:.</p>
+<p>I almost always run benchmarks using the -benchmem flag, which includes memory allocation statistics in
+  the output.</p>
+<p>By default, each benchmark test will be run for a minimum of 1 second, once only. You can control this with the
+  -benchtime and -count flags:.</p>
+<p>In a recent development, if the code that you're benchmarking uses concurrency, you can use the -cpu flag to see the performance
+  impact of changing your GOMAXPROCS value (essentially, the number of OS threads that can execute your Go
+  code simultaneously). For example, to run benchmarks with GOMAXPROCS set to 1, 4 and 8:.</p>
+<p>Sources indicate that to help analyze the results of the benchmarks, you can use the
+  benchstat tool. This replaces the
+  older benchcmp tool, which is now
+  deprecated.</p>
+<p>When you are using the -count flag to run benchmarks multiple times, you can use
+  benchstat to easily see the median value and confidence interval across all the runs. For
+  example:.</p>
+<p>In a recent development, you can also use it to compare benchmarks before and after a specific change. For example:.</p>
+<p>According to recent reports, go makes it possible to create diagnostic profiles for CPU use, memory use, goroutine blocking and mutex contention. You can use these to dig a bit deeper and see exactly how your application is using (or waiting on) resources.</p>
+<p>There are three ways to generate profiles:.</p>
+<p>Industry observers note that using the -***profile flags when running benchmarks or tests will result in a test binary being
+  outputted to your current directory. If you want to output this to an alternative location you should use the
+  -o flag like so:.</p>
+<p>My favourite way to inspect a profile is to use the go tool pprof -http command to open it in a web
+  browser. For example:.</p>
+<p>This will default to displaying a flame graph visually showing where your application is spending its resources, with
+  wide boxes being the 'hot spots'.</p>
+<p>You can also navigate to other views of the profile including top usage by function and source code:.</p>
+<p>And also a graph showing the execution tree for your application, like this:.</p>
+<p>If the amount of information is overwhelming, for CPU profiles you might want to use the
+  -nodefraction flag to ignore nodes that account for less than a certain percentage of samples. For
+  example, to ignore nodes that appear in less than 10% of samples you can run pprof like so:.</p>
+<p>It has been revealed that and finally, if you're analyzing profiles for a web application created via net/http/pprof, you can also
+  fetch the
+  profile from the application and open the visualization in one step. For example, if your web application is running
+  on http://localhost:4000 you could generate a 30-second CPU profile and view it like so:.</p>
+<p>For more information about profiling and pprof, please see the official
+  README.</p>
+<p>Go also supports profile-guided optimization (PGO), which allows the compiler to use information gathered from
+  profiling your application to make better decisions when compiling your code.</p>
+<p>Normally, when compiling your code, the compiler has to make educated guesses about which functions are likely to be
+  called frequently, which code paths are more common, and where it should make optimizations. PGO allows
+  you to provide a CPU profile from a representative run of your application so that the compiler can make
+  better-informed decisions.</p>
+<p>For example, it may use this information to more aggressively inline frequently called functions, or optimize common
+  code paths.</p>
+<p>The good news is that using PGO is relatively straightforward. First you need to generate a CPU profile using one of
+  the
+  techniques described in the previous section. Then you need to pass it to go build via the
+  -pgo flag when building your application. For example, if your CPU profile is saved as
+  /tmp/cpuprofile.out, you can use it like so:.</p>
+<p>Recent findings suggest that alternatively, you can rename your profile to default.pgo and place it in the directory containing your
+  main package. Go will automatically detect this file and use it when building your application, so you
+  don't need to specify the -pgo flag explicitly.</p>
+<p>In practice, the recommended workflow is to collect a representative profile from your production application, use
+  that profile when building your next release, and periodically collect new profiles as your application evolves.</p>
+<p>For more information, see the official PGO
+    documentation and the Go blog post introducing PGO.</p>
+<p>It has been revealed that sometimes profiling isn't enough to understand what's happening in your application. For example, a CPU profile can
+  show you which functions are consuming the most CPU time, but it won't necessarily help you understand why a goroutine
+  is
+  blocked, why your application isn't making progress, or why a request is taking so long.</p>
+<p>For these situations, Go has a built-in execution tracer, which has been improved significantly in recent Go
+  versions. It records runtime events such as goroutine scheduling, system calls, garbage collection, and other
+  activity over a period of time. You can then use the go tool trace command to visualize and explore what
+  happened.</p>
+<p>In a recent development, you can generate a trace from your tests or benchmarks, use net/http/pprof to create and download a
+  trace for your web application, or use the runtime/trace package to generate traces from a running
+  application. You can then use go tool trace to view the output in your web browser. For example:.</p>
+<p>This will open an interactive visualization that lets you explore what was happening during the trace.</p>
+<p>For more information, please see the Go blog post on tracing,
+  the runtime/trace documentation, as well as this
+  dotGo conference talk by Rhys Hiltner.</p>
+<p>I talked earlier about enabling Go's race detector during tests by using go test -race. But you can
+  also enable it for running programs when building an executable, like so:.</p>
+<p>It's critical to note that race-detector-enabled binaries will use more CPU and memory than normal, so you shouldn't
+  use the -race flag when building binaries for production under normal circumstances.</p>
+<p>In a recent development, but you may want to deploy a race-detector-enabled binary on one server within a pool of many. Or use it to help
+  track down a suspected race condition by using a load-test tool to throw traffic concurrently at a
+  race-detector-enabled binary.</p>
+<p>Industry observers note that by default, if any races are detected while the binary is running, a report will be written to os.Stderr. You can
+  change this by using the GORACE
+  environment variable if necessary. For example, to run the binary located at /tmp/foo and output any race
+  reports to
+  /tmp/race. you can use:.</p>
+<p>Recent findings suggest that another complementary tool for helping to track down race conditions is
+  amit-davidson/Chronos. This uses static analysis
+  of your code to try to identify race conditions, rather than using real-time detection like Go's race detector. This
+  means it can be a good option to try if there is a suspected race condition that you are struggling to
+  replicate.</p>
+<p>If you're confident that you've found an unreported issue with Go's standard library, tooling or documentation, you
+  can use the go bug command to create a new GitHub issue.</p>
+<p>This will open a browser window containing a GitHub issue pre-filled with your system information and reporting
+  template.</p>
+<p id="sec-end-3986">You might like to check out my other Go tutorials on this site, or if you're after
+            something more structured, my books Let's Go and Let's Go Further cover how to build complete,
+            production-ready, web apps and APIS with Go.</p>
+<div style="margin:20px 0;padding:14px 18px;background:var(--accent-soft,rgba(194,65,12,0.07));border-left:3px solid var(--primary,#c2410c);border-radius:10px;font-size:14px;"><strong style="color:var(--primary,#c2410c);text-transform:uppercase;font-size:11px;letter-spacing:0.08em;">Read also</strong><ul style="margin:6px 0 0 0;padding-left:18px;"><li><a href="when-a-google-ai-overview-sends-you-to-baidu-urls-and-theres-some-3997.html" style="color:var(--primary,#2563eb);font-weight:600;text-decoration:none;">When a Google AI Overview sends you to Baidu URLs and… there&#x27;s something “strange”</a></li><li><a href="genesis-gv90-draws-1500-orders-in-20-days-half-want-the-140k-coac-1246.html" style="color:var(--primary,#2563eb);font-weight:600;text-decoration:none;">Genesis GV90 draws 1,500 orders in 20 days, half want the $140K coach door version</a></li></ul></div>
+<p style="margin-top: 25px;">
+<a href="https://www.alexedwards.net/blog/an-overview-of-go-tooling-v2" rel="nofollow noopener" style="color: #0d6efd; text-decoration: none; font-weight: bold;" target="_blank">
+                        → Read original article
+                    </a>
+</p>
+</div>
+<div style="text-align:center; margin:20px 0;">
+<script type="text/javascript">
+        atOptions = {
+            'key' : 'f9e40eb3b3cd05f1038aac7b36b33ad2',
+            'format' : 'iframe',
+            'height' : 90,
+            'width' : 728,
+            'params' : {}
+        };
+    </script>
+<script src="https://upholdbrilliancerecast.com/f9e40eb3b3cd05f1038aac7b36b33ad2/invoke.js" type="text/javascript"></script>
+</div>
+
+        
+    <nav aria-label="Article navigation" style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;margin-top:28px;padding:16px 18px;background:var(--surface-alt,#f5f5f4);border:1px solid var(--border,#e7e5e4);border-radius:12px;font-size:13px;">
+        <div><a href="using-light-dark-without-getting-caught-out-2194.html" style="color:var(--primary,#2563eb);text-decoration:none;font-weight:600;">&larr; Newer: #2194. Using light-dark() without getting caught out</a></div>
+        <div><a href="apple-offers-a-200-gift-card-with-the-m5-macbook-air-amazons-deal-2034.html" style="color:var(--primary,#2563eb);text-decoration:none;font-weight:600;">Older: #2034. Apple offers a $200 gift card with the M5 MacBook Air — &rarr;</a></div>
+    </nav>
+    
+        
+    <div style="margin-top: 32px; padding-top: 22px; border-top: 1px solid var(--border, #e7e5e4);">
+        <h3 style="font-family:'Newsreader', Georgia, serif; font-size: 20px; margin: 0 0 14px 0; color: var(--text-main, #18181b);">Continue Reading</h3>
+        <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(220px, 1fr)); gap:12px;">
+        <a href="when-a-google-ai-overview-sends-you-to-baidu-urls-and-theres-some-3997.html" class="related-card" style="display:block; box-sizing:border-box; text-align:left; text-decoration:none; background:var(--surface-alt, #f5f5f4); border:1px solid var(--border, #e7e5e4); padding:14px 16px; border-radius:10px; color:var(--text-main, #18181b); font-size:14px; font-weight:600; line-height:1.45; transition:0.2s;">
+            <span style="display:block; font-size:11px; color:var(--primary, #c2410c); text-transform:uppercase; letter-spacing:0.06em; margin-bottom:4px;">Story #3997</span>
+            When a Google AI Overview sends you to Baidu URLs and… there's something “strange”
+        </a>
+        
+        <a href="twitter-whistleblower-complaint-the-tldr-version-3435.html" class="related-card" style="display:block; box-sizing:border-box; text-align:left; text-decoration:none; background:var(--surface-alt, #f5f5f4); border:1px solid var(--border, #e7e5e4); padding:14px 16px; border-radius:10px; color:var(--text-main, #18181b); font-size:14px; font-weight:600; line-height:1.45; transition:0.2s;">
+            <span style="display:block; font-size:11px; color:var(--primary, #c2410c); text-transform:uppercase; letter-spacing:0.06em; margin-bottom:4px;">Story #3435</span>
+            Twitter Whistleblower Complaint: The TL;DR Version
+        </a>
+        
+        <a href="new-holland-tried-selling-a-modern-version-of-an-iconic-ford-trac-2383.html" class="related-card" style="display:block; box-sizing:border-box; text-align:left; text-decoration:none; background:var(--surface-alt, #f5f5f4); border:1px solid var(--border, #e7e5e4); padding:14px 16px; border-radius:10px; color:var(--text-main, #18181b); font-size:14px; font-weight:600; line-height:1.45; transition:0.2s;">
+            <span style="display:block; font-size:11px; color:var(--primary, #c2410c); text-transform:uppercase; letter-spacing:0.06em; margin-bottom:4px;">Story #2383</span>
+            New Holland Tried Selling a Modern Version of an Iconic Ford Tractor Once. It Flopped
+        </a>
+        
+        <a href="latest-update-microsoft-finally-ditches-scsi-for-native-nvme-supp-2086.html" class="related-card" style="display:block; box-sizing:border-box; text-align:left; text-decoration:none; background:var(--surface-alt, #f5f5f4); border:1px solid var(--border, #e7e5e4); padding:14px 16px; border-radius:10px; color:var(--text-main, #18181b); font-size:14px; font-weight:600; line-height:1.45; transition:0.2s;">
+            <span style="display:block; font-size:11px; color:var(--primary, #c2410c); text-transform:uppercase; letter-spacing:0.06em; margin-bottom:4px;">Story #2086</span>
+            Latest Update: Microsoft finally ditches SCSI for native NVME support with next version of Windows
+        </a>
+        </div>
+    </div>
+    
+        
+    <div style="margin-top:24px;padding:18px 20px;background:var(--surface-alt,#f5f5f4);border:1px solid var(--border,#e7e5e4);border-radius:12px;font-size:13.5px;">
+        <div style="font-family:'Newsreader',Georgia,serif;font-weight:700;font-size:18px;margin-bottom:10px;color:var(--text-main,#18181b);">Latest From the Desk</div>
+        <ul style="margin:0;padding-left:18px;line-height:1.8;"><li style="margin-bottom:5px;"><a href="2026-among-harshest-years-for-al-aqsa-mosque-all-of-palestine-mos-1291.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #1291. 2026 among harshest years for Al-Aqsa Mosque, all of Palestine: Mosque preacher</a></li><li style="margin-bottom:5px;"><a href="industry-news-video-fireworks-light-up-abuja-city-gate-as-residen-2806.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #2806. Industry News: VIDEO: Fireworks light up Abuja City Gate as residents usher in 2027</a></li><li style="margin-bottom:5px;"><a href="cbn-projects-n2118tn-fresh-borrowing-in-2027-2801.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #2801. CBN projects N21.18tn fresh borrowing in 2027</a></li><li style="margin-bottom:5px;"><a href="tech-report-how-toyotas-solid-state-battery-roadmap-aims-to-deliv-2321.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #2321. Tech Report: How Toyota’s Solid-State Battery Roadmap Aims To Deliver 745 Miles Of Range And 10-Minute Charging</a></li><li style="margin-bottom:5px;"><a href="military-retirees-threaten-protest-over-unpaid-n35000-palliative-2811.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #2811. Military retirees threaten protest over unpaid N35,000 palliative</a></li><li style="margin-bottom:5px;"><a href="trump-urges-federal-probes-using-cold-war-era-law-that-outlawed-c-2873.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #2873. Trump urges federal probes using Cold War-era law that outlawed Communist Party</a></li><li style="margin-bottom:5px;"><a href="s-koreas-chip-boom-to-continue-in-2027-4-pct-gdp-growth-depends-o-2910.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #2910. S. Korea&#x27;s chip boom to continue in 2027; 4 pct GDP growth depends on global AI investments: bank chiefs</a></li><li style="margin-bottom:5px;"><a href="california-supreme-court-rejects-gavin-newsoms-bid-to-spare-death-1672.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #1672. California Supreme Court rejects Gavin Newsom’s bid to spare death row inmates</a></li><li style="margin-bottom:5px;"><a href="2027-dont-trade-your-votes-for-money-pantami-warns-gombe-voters-2821.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #2821. 2027: Don’t trade your votes for money, Pantami warns Gombe voters</a></li><li style="margin-bottom:5px;"><a href="woman-accused-of-defrauding-man-of-11m-over-six-years-2613.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #2613. Woman accused of defrauding man of $1.1m over six years</a></li><li style="margin-bottom:5px;"><a href="the-rolls-royce-engine-fix-that-saves-airlines-450000-per-aircraf-3783.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #3783. The Rolls-Royce Engine Fix That Saves Airlines $450,000 Per Aircraft Every Year</a></li><li style="margin-bottom:5px;"><a href="recasting-i-love-lucy-75-years-later-all-5-main-characters-2461.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #2461. Recasting I Love Lucy 75 Years Later: All 5 Main Characters</a></li></ul>
+    </div>
+    
+        <footer class="article-footer">
+            <span>&copy; Global News Desk</span>
+            <span style="display:flex; gap:14px; flex-wrap:wrap;">
+                <a href="../index.html">Home</a>
+                <a href="../about.html">About</a>
+                <a href="../editorial-policy.html">Editorial Policy</a>
+                <a href="../sitemap.html">Sitemap</a>
+                <a href="../feed.xml">RSS</a>
+            </span>
+        </footer>
+    </main>
+    <script>
+        function togglePageTheme() {
+            document.body.classList.toggle('dark-mode');
+            const isDark = document.body.classList.contains('dark-mode');
+            localStorage.setItem('themeMode', isDark ? 'dark' : 'light');
+            const b = document.getElementById('themeToggleBtn');
+            if (b) b.innerText = isDark ? 'Light' : 'Dark';
+        }
+        (function() {
+            const saved = localStorage.getItem('themeMode');
+            const prefersDark = saved === 'dark' || saved === 'oled' || (!saved && new Date().getHours() >= 18);
+            if (prefersDark) document.body.classList.add('dark-mode');
+            const b = document.getElementById('themeToggleBtn');
+            if (b) b.innerText = prefersDark ? 'Light' : 'Dark';
+        })();
+    </script>
+</body>
+</html>

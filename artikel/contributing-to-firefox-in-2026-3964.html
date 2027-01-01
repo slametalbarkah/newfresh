@@ -1,0 +1,459 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="content-language" content="en">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contributing to Firefox in 2026</title>
+    <meta name="description" content="This year, I've enjoyed contributing code to Firefox as a volunteer so much that I felt compelled to write my first blog post in 15 years about it. Industr">
+    <meta name="keywords" content="contributing, firefox">
+    <link rel="canonical" href="https://slametalbarkah.github.io/newfresh/artikel/contributing-to-firefox-in-2026-3964.html">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,500;6..72,600;6..72,700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <meta property="og:locale" content="en_US">
+    <meta property="og:title" content="Contributing to Firefox in 2026">
+    <meta property="og:description" content="This year, I've enjoyed contributing code to Firefox as a volunteer so much that I felt compelled to write my first blog post in 15 years about it. Industr">
+    <meta property="og:image" content="https://sajidanwar.com/blog/2026/contributing-to-firefox/og.png">
+    <meta property="og:url" content="https://slametalbarkah.github.io/newfresh/artikel/contributing-to-firefox-in-2026-3964.html">
+    <meta property="og:type" content="article">
+    <meta property="og:updated_time" content="2027-01-01T10:45:40+07:00">
+    <meta name="pubdate" content="2026-12-30T07:00:00+07:00">
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "NewsArticle", "headline": "Contributing to Firefox in 2026", "image": ["https://sajidanwar.com/blog/2026/contributing-to-firefox/og.png"], "datePublished": "2026-12-30T07:00:00+07:00", "dateModified": "2027-01-01T10:45:40+07:00", "inLanguage": "en", "author": {"@type": "Person", "name": "Global News Desk Editor"}, "publisher": {"@type": "NewsMediaOrganization", "name": "Global News Desk", "logo": {"@type": "ImageObject", "url": "https://slametalbarkah.github.io/newfresh/favicon.ico"}}, "mainEntityOfPage": {"@type": "WebPage", "@id": "https://slametalbarkah.github.io/newfresh/artikel/contributing-to-firefox-in-2026-3964.html"}}</script>
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://slametalbarkah.github.io/newfresh/"}, {"@type": "ListItem", "position": 2, "name": "General", "item": "https://slametalbarkah.github.io/newfresh/category-general.html"}, {"@type": "ListItem", "position": 3, "name": "Contributing to Firefox in 2026", "item": "https://slametalbarkah.github.io/newfresh/artikel/contributing-to-firefox-in-2026-3964.html"}]}</script>
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is the main update regarding Contributing to Firefox in 2026?", "acceptedAnswer": {"@type": "Answer", "text": "This year, I've enjoyed contributing code to Firefox as a volunteer so much that I felt compelled to write my first blog post in 15 years about it."}}, {"@type": "Question", "name": "What are the key details about Contributing to Firefox in 2026?", "acceptedAnswer": {"@type": "Answer", "text": "Industry observers note that since January 1st, I've landed 113 patches to Firefox's layout and style systems and shipped a number of web platform features that developers have been looking forward to. I thought one nice way to celebrate that would be to create the playing cards demo above to show o"}}]}</script>
+    <meta property="article:section" content="General">
+    <meta property="article:published_time" content="2026-12-30T07:00:00+07:00">
+    <meta property="article:modified_time" content="2027-01-01T10:45:40+07:00">
+    <style>
+        :root {
+            --primary: #c2410c;
+            --primary-dark: #9a3412;
+            --accent-soft: rgba(194, 65, 12, 0.08);
+            --secondary: #0f766e;
+            --bg-color: #faf9f6;
+            --card-bg: #ffffff;
+            --surface-alt: #f5f5f4;
+            --text-main: #18181b;
+            --text-muted: #57534e;
+            --border: #e7e5e4;
+            --badge-bg: #fff7ed;
+            --badge-text: #9a3412;
+        }
+        body.dark-mode {
+            --bg-color: #111110;
+            --card-bg: #1c1b19;
+            --surface-alt: #262522;
+            --text-main: #f5f5f4;
+            --text-muted: #a8a29e;
+            --border: #2e2c29;
+            --badge-bg: rgba(194, 65, 12, 0.18);
+            --badge-text: #fdba74;
+            --accent-soft: rgba(194, 65, 12, 0.14);
+        }
+        * { box-sizing: border-box; }
+        body {
+            font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            margin: 0;
+            padding: 0;
+            line-height: 1.8;
+            transition: background-color 0.25s, color 0.25s;
+        }
+        .site-strip {
+            position: sticky;
+            top: 0;
+            z-index: 40;
+            background: rgba(250, 249, 246, 0.88);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid var(--border);
+            padding: 12px 24px;
+        }
+        body.dark-mode .site-strip {
+            background: rgba(17, 17, 16, 0.88);
+        }
+        .site-strip-inner {
+            max-width: 820px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+        .brand-mark {
+            font-family: 'Newsreader', Georgia, serif;
+            font-weight: 700;
+            font-size: 19px;
+            letter-spacing: -0.02em;
+            color: var(--text-main);
+            text-decoration: none;
+        }
+        .brand-mark span { color: var(--primary); }
+        .article-wrapper {
+            max-width: 780px;
+            margin: 32px auto 60px auto;
+            background: var(--card-bg);
+            padding: 44px 48px;
+            border-radius: 16px;
+            border: 1px solid var(--border);
+        }
+        .breadcrumb-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-bottom: 18px;
+        }
+        .back-link {
+            text-decoration: none;
+            color: var(--text-muted);
+            font-weight: 600;
+            font-size: 13px;
+            transition: color 0.15s;
+        }
+        .back-link:hover { color: var(--primary); }
+        .cat-badge {
+            background: var(--badge-bg);
+            color: var(--badge-text);
+            font-size: 11px;
+            font-weight: 700;
+            padding: 4px 10px;
+            border-radius: 999px;
+            text-decoration: none;
+            text-transform: uppercase;
+            letter-spacing: 0.06em;
+        }
+        .sent-badge {
+            background: var(--surface-alt);
+            color: var(--text-muted);
+            border: 1px solid var(--border);
+            font-size: 11px;
+            font-weight: 600;
+            padding: 3px 10px;
+            border-radius: 999px;
+        }
+        h1 {
+            font-family: 'Newsreader', Georgia, serif;
+            font-size: clamp(28px, 4vw, 40px);
+            font-weight: 700;
+            line-height: 1.18;
+            letter-spacing: -0.02em;
+            margin: 6px 0 18px 0;
+            color: var(--text-main);
+        }
+        .meta-line {
+            font-size: 13px;
+            color: var(--text-muted);
+            padding: 12px 0;
+            border-top: 1px solid var(--border);
+            border-bottom: 1px solid var(--border);
+            margin-bottom: 20px;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px 16px;
+            align-items: center;
+        }
+        .share-row {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+            margin-bottom: 24px;
+        }
+        .share-chip {
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            padding: 6px 13px;
+            border-radius: 999px;
+            font-size: 12px;
+            font-weight: 600;
+            text-decoration: none;
+            border: 1px solid var(--border);
+            background: var(--surface-alt);
+            color: var(--text-main);
+            cursor: pointer;
+            transition: all 0.15s;
+        }
+        .share-chip:hover { border-color: var(--primary); color: var(--primary); }
+        .share-chip.wa { background: #ecfdf5; border-color: #a7f3d0; color: #047857; }
+        body.dark-mode .share-chip.wa { background: rgba(16, 185, 129, 0.15); border-color: rgba(16, 185, 129, 0.3); color: #6ee7b7; }
+        .article-body {
+            font-size: 16.5px;
+            line-height: 1.85;
+            color: var(--text-main);
+        }
+        .article-body p { margin: 0 0 1.25em 0; }
+        .article-body h2, .article-body h3 {
+            font-family: 'Newsreader', Georgia, serif;
+            letter-spacing: -0.01em;
+            margin-top: 1.6em;
+        }
+        .article-body img {
+            border-radius: 12px !important;
+            border: 1px solid var(--border);
+        }
+        .related-card:hover {
+            border-color: var(--primary) !important;
+            transform: translateY(-2px);
+        }
+        .ctrl-btn {
+            background: var(--surface-alt);
+            color: var(--text-main);
+            border: 1px solid var(--border);
+            padding: 6px 12px;
+            border-radius: 999px;
+            cursor: pointer;
+            font-size: 12px;
+            font-weight: 600;
+            transition: border-color 0.15s;
+        }
+        .ctrl-btn:hover { border-color: var(--primary); }
+        .article-footer {
+            margin-top: 36px;
+            padding-top: 20px;
+            border-top: 1px solid var(--border);
+            font-size: 12.5px;
+            color: var(--text-muted);
+            display: flex;
+            flex-wrap: wrap;
+            gap: 14px;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .article-footer a { color: var(--text-muted); text-decoration: none; font-weight: 500; }
+        .article-footer a:hover { color: var(--primary); }
+        @media (max-width: 680px) {
+            .article-wrapper { margin: 0; border-radius: 0; border-left: 0; border-right: 0; padding: 24px 18px; }
+            .site-strip { padding: 10px 16px; }
+        }
+    </style>
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+    <meta name="referrer" content="strict-origin-when-cross-origin">
+    <meta http-equiv="X-Content-Type-Options" content="nosniff">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Contributing to Firefox in 2026">
+    <meta name="twitter:description" content="This year, I've enjoyed contributing code to Firefox as a volunteer so much that I felt compelled to write my first blog post in 15 years about it. Industr">
+    <meta name="twitter:image" content="https://sajidanwar.com/blog/2026/contributing-to-firefox/og.png">
+</head>
+<body>
+    <header class="site-strip">
+        <div class="site-strip-inner">
+            <a href="../index.html" class="brand-mark">Global<span>Desk</span>.</a>
+            <div style="display:flex; gap:8px; align-items:center;">
+                <a href="../category-general.html" class="cat-badge">General</a>
+                <button class="ctrl-btn" id="themeToggleBtn" onclick="togglePageTheme()">Theme</button>
+            </div>
+        </div>
+    </header>
+    <main class="article-wrapper">
+        <div class="breadcrumb-row">
+            <a href="../index.html" class="back-link">&larr; Back to Edition</a>
+            <span class="sent-badge">⚖️ Neutral</span>
+        </div>
+        <h1>Contributing to Firefox in 2026</h1>
+        <div class="meta-line">
+            <span>By <strong>Sajidanwar</strong></span>
+            <span><time datetime="2026-12-30T07:00:00+07:00">30 Dec 2026, 07:00 (2 days ago)</time></span>
+            <span>29 min read</span>
+            <span>5807 words</span>
+            <span>📚 Deep Dive</span>
+            <span>🟡 Moderate</span>
+        </div>
+        <div class="share-row">
+            <a href="https://api.whatsapp.com/send?text=Contributing to Firefox in 2026%20https://slametalbarkah.github.io/newfresh/artikel/contributing-to-firefox-in-2026-3964.html" target="_blank" rel="noopener" class="share-chip wa">WhatsApp</a>
+            <a href="https://twitter.com/intent/tweet?text=Contributing to Firefox in 2026&url=https://slametalbarkah.github.io/newfresh/artikel/contributing-to-firefox-in-2026-3964.html" target="_blank" rel="noopener" class="share-chip">Share on X</a>
+            <button class="share-chip" onclick="navigator.clipboard.writeText(window.location.href).then(() => { this.innerText='Copied'; setTimeout(() => this.innerText='Copy Link', 1800); })">Copy Link</button>
+        </div>
+        
+        <div class="tldr-box" style="background: var(--accent-soft, rgba(194, 65, 12, 0.07)); border: 1px solid var(--border, #e7e5e4); border-left: 4px solid var(--primary, #c2410c); padding: 18px 22px; border-radius: 12px; margin: 24px 0;">
+            <div style="font-weight: 700; margin-bottom: 10px; color: var(--primary, #c2410c); font-size: 12px; text-transform: uppercase; letter-spacing: 0.09em;">Key Takeaways</div>
+            <ul style="margin: 0; padding-left: 18px; font-size: 14.5px; line-height: 1.7; color: var(--text-main, #18181b);"><li style='margin-bottom:6px;'>This year, I've enjoyed contributing code to Firefox as a volunteer so much that I felt compelled to write my first blog post in 15 years about it.</li><li style='margin-bottom:6px;'>Industry observers note that since January 1st, I've landed 113 patches to Firefox's layout and style systems and shipped a number of web platform features that developers have been looking forward to.</li><li style='margin-bottom:6px;'>It has been revealed that this was the result of a lot of evenings and weekends, probably a little lack of self-control, and a variety of motivations, the primary ones being: I want Firefox to be great, and I want developers to love Firefox; I want to love building software again; and I want to apply my professional experience to something that feels like it matters.</li></ul>
+        </div>
+        
+        
+        <div class="quick-jump-bar" style="display:flex; flex-wrap:wrap; align-items:center; gap:10px; margin:16px 0 22px 0; padding:10px 16px; background:var(--surface-alt, #f5f5f4); border:1px solid var(--border, #e7e5e4); border-radius:999px; font-size:12.5px;">
+            <strong style="color:var(--text-muted, #57534e); text-transform:uppercase; letter-spacing:0.06em; font-size:11px;">Jump to</strong>
+            <a href="#sec-start-3964"  style="color:var(--primary, #c2410c); text-decoration:none; font-weight:600;">01 Overview</a>
+            <span style="color:var(--border, #d6d3d1);">/</span>
+            <a href="#sec-mid-3964"  style="color:var(--primary, #c2410c); text-decoration:none; font-weight:600;">02 Key Details</a>
+            <span style="color:var(--border, #d6d3d1);">/</span>
+            <a href="#sec-end-3964"  style="color:var(--primary, #c2410c); text-decoration:none; font-weight:600;">03 Closing</a>
+        </div>
+        
+<div style="text-align:center; margin-bottom:20px;"><img decoding="async" alt="Contributing to Firefox in 2026" loading="lazy" src="https://sajidanwar.com/blog/2026/contributing-to-firefox/og.png" style="max-width:100%; height:auto; border-radius:8px;"/></div>
+<div style="text-align:center; margin:20px 0;">
+<script type="text/javascript">
+        atOptions = {
+            'key' : 'f9e40eb3b3cd05f1038aac7b36b33ad2',
+            'format' : 'iframe',
+            'height' : 90,
+            'width' : 728,
+            'params' : {}
+        };
+    </script>
+<script src="https://upholdbrilliancerecast.com/f9e40eb3b3cd05f1038aac7b36b33ad2/invoke.js" type="text/javascript"></script>
+</div>
+<div class="article-body" style="line-height: 1.8;">
+<p id="sec-start-3964">This year, I've enjoyed contributing code to Firefox as a volunteer so much that I felt compelled to write my first blog post in 15 years about it.</p>
+<p>Industry observers note that since January 1st, I've landed 113 patches to Firefox's layout and style systems and shipped a number of web platform features that developers have been looking forward to. I thought one nice way to celebrate that would be to create the playing cards demo above to show off many of them at once. I quite like the end result! The tour below goes into much deeper detail about the demo, but I feel like listing out all of the high-level work I contributed this year helped me appreciate the breadth:.</p>
+<p>It has been revealed that this was the result of a lot of evenings and weekends, probably a little lack of self-control, and a variety of motivations, the primary ones being: I want Firefox to be great, and I want developers to love Firefox; I want to love building software again; and I want to apply my professional experience to something that feels like it matters. Some of these goals are loftier than others, but looking back at the year, I'm so grateful for being able to contribute to something as incredible as the open web through development of the best browser.</p>
+<p>Last year, on the heels of work stress and continued malaise at big tech, my wife asked me to reflect on what I might consider my "passions" to be. I wasn't super happy that it took me a couple of minutes to come up with any real answer at all. "Tech" was the immediate one in my head, but that was so broad as to basically be embarrassing. I thought about maybe "programming", but I didn't want to put that one forward either — it might have felt right in the past, but just programming wasn't cutting it for me at my work. I finally got somewhere that felt like it was in the right area: "maybe open source software?". And yet, this too felt a little hollow, since I'd been essentially just a user of open source. But then my thoughts turned to Firefox.</p>
+<p>I think there are many developers who do want Firefox to succeed. When I was a kid, I installed Firefox 1.0 on our family computer and did as much as a 10-year-old could do to Spread Firefox, because it was clearly the best browser (and you can't forget how incredible Firebug was). But like many others, I switched to Chrome at some point (the comic must have been really effective on me) and kept using it for a long time.</p>
+<p>Recent findings suggest that in recent years, I think it started to become clear that I needed to switch back to Firefox. A lot of it stemmed from what I perceived as user-hostile moves from Google broadly and within Chrome specifically (privacy concerns, forced and unwanted AI Mode and Gemini integrations, Manifest V2 deprecation, for example). It's a long, ongoing project to consider how I can move away from these ecosystems owned and constrained by big tech companies, including Google. The easiest part of that was to come back to Firefox, but I have to admit that I was surprised by how much I liked it right off the bat; it felt fast, it looked modern, and vertical tabs were game-changing.</p>
+<p>In a recent development, but I've also come to recognize and greatly appreciate Mozilla's and Firefox's role in web engine diversity. They're a major player in shaping the web platform so that it remains open, and their position doesn't come with possible pressures to help or hinder standards that might conflict with competing interests (say, an operating system or two with alternative software delivery mechanisms). I think that's valuable and worth supporting with as much effort as I can spare. Really, the open web almost feels like a miracle, a bastion of freedom against ecosystems of app stores and walled gardens, filled with wonderful developers and a broad culture of knowledge sharing. It feels like it could be the right antidote against the isolated black box era of AI software development.</p>
+<p>I love the web — it was my first introduction to programming and to the incredible world of computers. Some of my most cherished memories come from that early era on my family's Windows 98 machine, like my brother and I checking out a book on HTML from the local library, building our first .html file in Notepad, and arguing far too long about what to choose as the bgcolor. But my professional career never really ventured down that path as a web developer, so my experience was more like an observer on the outside constantly peering in. In my spare time, I read all that I could about HTML5 and CSS3 when those were ushering in the future of the web; I browsed documentation and watched many conference talks about the game-changing paradigms of React and other frameworks; I read every JavaScript proposal so I could learn about what might be coming down the pipe to the world's most accessible language.</p>
+<p>And I watched so many episodes of HTTP 203. Two episodes in particular apparently burrowed their way deep into my brain to be activated later: Changing Web Standards and Surma's Interop Adventure. For the first time, I was able to think of the "web platform" concretely, as a collaborative community of people proposing and maintaining specifications, verifying them with the Web Platform Tests, and implementing them in browser engines. And importantly, anyone could contribute.</p>
+<p>So it didn't take me too long after my "open source" answer to realize that I could apply my professional software development experience to something that aligned with a lot of my beliefs and interests: contributing to Firefox and the open web. At the time, Mozilla was working on implementing anchor positioning, an extremely complex feature, the likes of which I had no hope of achieving as a volunteer. But it made me think that if I could do anything, however small, to push Firefox's engine forward, then the core engineers wouldn't need to worry about those things and could continue to focus on making Firefox an even more capable browser.</p>
+<p>Sources indicate that I've really enjoyed working on Firefox in my spare time this year and I find the endeavor really personally rewarding. But it's clear from the features I've shipped that this has been a large time commitment, so I think it's worth elaborating on what I feel that I'm getting out of it.</p>
+<p>Mainly, I had forgotten that software development could be fun, and Firefox has been helping me this year rediscover that.</p>
+<p>There are external factors — you know the big one — that have made it a genuine question about whether there's any joy to software development anymore. As with everything, it depends. I think it depends on whether any parts of the process let you feel pride, perhaps in the quality of the code you wrote, or the cleverness of the idea you pursued, or the knowledge you gained, or the community you're sharing with. But one thing that you should not be proud of is the capability of an AI model: if that's the only thing, discard it. We don't need to carry water for the AI companies.</p>
+<p>I think that's why a lot of professional software development is no longer joyful. A lot of people may have held pride in the part of the job that's getting automated away, and the parts that are left aren't actually that important to them.</p>
+<p>Industry observers note that for me, Firefox development is fun. I'm building a browser on my computer! I can modify some code, recompile, and observe changes on the web. When I was younger, I couldn't fathom how a video game could even be built (I still kind of can't); sometimes, I get the same feeling about web browsers. Especially in Firefox's case, it's sometimes hard to believe that a program as complex as this is actually pleasant to build and test, to write Rust code in, and to navigate the codebase (Searchfox is seriously good).</p>
+<p>Since I'm volunteering, I also don't have obligations regarding how I work. I can experience the magic of really learning a system by navigating and working directly in the code, internalizing the architecture in a way that I don't think you can get by interacting with an agent. Slow as it may be, I can sense myself moving at least slightly in the direction of "expert", giving me the knowledge and confidence I need to tackle even more ambitious features. And I can choose how I want to use AI to augment my work without it coming at the expense of my personal enjoyment. A code reviewer I could rely on to help me identify bugs before I presented them to the (incredible) engineers at Mozilla. An advanced coding assistant that could help me execute minor refactors much faster than I could without having any loss of understanding. An expert tinkerer to help me promptly optimize my desktop's CPU and memory performance so I could get slightly faster Firefox builds completed.</p>
+<p>I think there's something about the web platform that is just inherently communal. Here I am writing this blog post, wanting to share the details of my journey.</p>
+<p>According to recent reports, I've been thinking for a while that the ultimate design for my personal website would be one that integrated every single feature I implemented in Firefox. It's the perfect showcase! Well, it turns out that design is tough and I need way more time to figure that out ... so my homepage remains what it is. But as we headed into December, I was still stuck on the idea of integrating the features in some kind of a demo. The end result is the pile of playing cards at the top of this page — works best in Firefox Nightly!</p>
+<p>Then, Firefox for Web Developers started their advent calendar, each day highlighting a upcoming feature that shipped in Firefox in 2026. When it was sibling-index()'s and sibling-count()'s turn, I was reminded of some of the interesting behind-the-scenes implementation challenges that I faced. This made me think that I could present a relatively uncommon perspective: not just how a new web feature is used, but also how it made its way into the browser.</p>
+<p>In a recent development, with that in mind, let's walk through some of the features that I implemented for Firefox this year. I'll touch on both what that was like as a web engine developer and how the feature directly contributes to those lovely playing cards.</p>
+<p>I loved working on sibling-index() and sibling-count(), which were among my first forays into the CSS Values and Units space. I thought it was going to be really simple at the outset — I mean, counting elements in JavaScript is so straightforward. But it turned out to be a fun challenge, because I had to first upgrade calc()'s capabilities in Firefox.</p>
+<p>At the time, Firefox required that non- expressions consist of values that could be resolved at parse time, since they were stored as raw numbers under the hood. This was fairly reasonable, as nearly all non- expressions you could have written were absolute values consisting of only plain numbers, durations, angles, and so on. But you could already get around that (like with sign() or the famous tan(atan2()) hack), and the introduction of sibling-index() and sibling-count() made that limitation untenable. These values rely on page, device, or element data that isn't available until computed value time. Expressions like font-weight: calc(400 + 100 * sign(100vw - 800px)) or transition-delay: calc(sibling-index() * 0.1s) would fail to parse because the information required to compute them literally wasn't available immediately.</p>
+<p>That meant that to get to sibling-index() and sibling-count(), I first had to enable math functions to persist until computed value time when necessary. This was way more work than I was expecting — eight patches in the first stack with ten more that came later — but it laid the foundation for a lot of other features, including typed arithmetic and random().</p>
+<p>Sources indicate that the deck of cards is constructed using 52 identical .card elements, so each card can be uniquely identified by its sibling-index(). Simple arithmetic can be used to compute the suit and rank of an individual card: divide by 13 to get the suit, and mod 13 to get the rank within the suit. These are then used with ident() to render the card's visuals.</p>
+<p>Recent findings suggest that the sibling-index() is also used with sibling-count() in order to display the fanned-out cards in an arc. Using progress(sibling-index(), 1, sibling-count()) returns a value between 0 and 1 corresponding to the card's position along the full deck. This can then drive the card's rotation and its position in the arc (see the typed arithmetic section for that).</p>
+<p>And of course, I would be remiss not to include staggered animations, so the card's index is used to delay multiple transitions in the demo. This includes the deck's flip animation, where cards are flipped from left to right (in a half-baked effort to mimic a ribbon spread flip).</p>
+<p>In the inspector below, click around on various cards to see how the index and count calculations manifest as the card's suit, rank, and deck position. Click the "Flip" button to trigger the staggered flip animation.</p>
+<p>Sources indicate that I've worked on multiple substitution functions in Firefox, and I think ident() may truly be my favorite one. It's such a simple concept — string concatenation, essentially! But s are used everywhere in CSS (like property names in var(), animation names, and more), so this function unlocks so many dynamic behaviors (read more about this from Bramus). For example:
+            
+animation-name: ident("easing-type-" random(1, 5));
+view-timeline-name: ident("--tl-" sibling-index());
+color: var(ident("--color-level-" attr(data-level), black));.</p>
+<p>Industry observers note that unexpectedly, this was another CSS function that I thought would be a freebie and which turned out to be quite a bit more work. That's because in 2024, the CSS Working Group was discussing whether to allow nested substitution functions (for example, var(var(--x)), which was previously invalid since the literal text var(--x) was not a  at parse time). Then in 2025, the development of the if() specification necessitated a more complex parsing and substitution model for substitution functions, and so the CSSWG adopted a significant upgrade to all of them.</p>
+<p>Recent findings suggest that specifically, substitution functions now have two grammars: the argument grammar used at parse time (the "early" phase), and a syntax used at substitution time (the "late" phase). The argument grammar usually consists of an incredibly loose type definition called  that matches nearly any sequence of tokens. The goal of the argument grammar is to let a CSS parser understand which tokens in a function correspond to which arguments, without needing to determine if those arguments actually resolve to something valid. For var(), the argument grammar is var(, ?). This means in the early phase, the var() looks for a sequence of tokens (the first argument), then a comma delimiter and an optional sequence of tokens (the second argument). The syntax is then used when the function is actually processed during substitution, by parsing each argument's final token sequence into the required type. For var(), the syntax is var(, ?). This means in the late phase, after nested substitution functions are processed, the first argument is parsed as a , and the optional second argument is left unparsed as the fallback. This change to the substitution function model was necessary to implement sensible short-circuiting for if() — as in, if testA() in if(testA(): valueA, testB(): valueB) is true, then testB() and valueB should never be evaluated. But another consequence is that nested substitution functions like var(var(--x)) and attr(var(--attr-name) type()) can now be valid.</p>
+<p>Industry observers note that as a substitution function, ident() follows this same pattern and is therefore defined in terms of an argument grammar and a syntax. But since the specification change was so recent, Firefox had no support for the argument grammar model or the separated early and late parsing phases. Before I could get to ident(), I first had to introduce this model to var(), attr(), and env()! This was a relatively complex change, made more difficult by the need to retain cyclic dependency tracking as required by var() and attr(). But I was able to land it, and with that argument grammar foundation in place, just look at the implementation of ident(). It's so simple!</p>
+<p>Sources indicate that this demo uses ident() as the main workhorse for rendering each card, by leveraging the computed suit and rank (obtained from sibling-index()) to dynamically select the rendering properties and content of each card. It does this by setting up many custom properties for each suit and rank that store static values, like --suit-diamonds-symbol: '♦' and --rank-13-name: 'K'. Then for every card, the relevant suit and rank custom property names are constructed using ident(). Finally, the various pseudo-elements in the card's structure are populated by "dereferencing" the custom property names with var() into the content property.</p>
+<p>So for example, if the card's suit number was computed as 2 and rank as 13, then the .card style is able to construct custom property names like --suit-2-name (value of diamonds), --suit-diamonds-symbol (value of '♦'), and --rank-13-name (value of 'K').</p>
+<p>Sources indicate that in the inspector below, observe the computations that determine the suit, rank, and visual content of the selected card. Click the "Randomize" button to promptly flip through other cards. Expand the "Related Custom Properties" to see all of the relevant static properties that the card can reach for.</p>
+<p id="sec-mid-3964">The CSS random() math function allows authors to introduce randomness into their styles, generating a random value in a given range (with an optional increment) that is usable anywhere that math functions can be specified.</p>
+<p>Industry observers note that by default, random() generates values essentially "as randomly as possible", where each instance will generate a new random value. Authors can specify a random key to precisely control how random values are generated and shared across properties, elements, and/or globally.</p>
+<p>In a recent development, I want to introduce this one into every stylesheet in every website. The random() function is so much fun, but it's also remarkable how flexible it is with its deterministic cache key system. See Jake Archibald's video from Firefox for Web Developers for an excellent primer.</p>
+<p>At the outset, I'm not sure that I would have stated that random() made any sense in CSS. I think I have a generally good handle on the declarative nature of CSS, but a random function just feels like it only makes sense in an imperative language. It's as though there's some implied dependency on time, probably because random functions are usually strongly associated with stateful, sequential PRNGs which may even actually be seeded by the system clock.</p>
+<p>And yet, the CSS random() function is powerful, declarative, deterministic, and useful. The specification is an interesting read and I really enjoyed implementing the complexity that's required by its caching behavior. One thing to note: I've seen explainers that refer to the random cache key system working like a genuine cache that stores all generated values for lookup. That's a valid approach that the specification mentions, but I think it's more prone to confusion because of the mismatch between the imperative intuition of random functions and the declarative nature of CSS.</p>
+<p>In a recent development, in Firefox, instead of caching the random key and its corresponding random value, we always compute a hash from the cache key, use it as a seed for a PRNG, and pull the first random value. If the cache key stays the same, you always get the same hash, seed, and random value. No actual caching! I find this formulation simpler to understand and much more aligned with all other CSS math functions (deterministic functions that just compute an output from the inputs).</p>
+<p>One interesting wrinkle to the implementation was that the property-scoped and property-index-scoped values require that the property name be included in the cache key. I assumed that would be readily available, but it turns out that random() is the first time that the name of the current property has ever been required by any CSS value. I ended up needing to thread the property name through in a few more places than I'd expected. Once that was available, the specification mandates that property-scoped and property-index-scoped are replaced at parse time by a generated string. Run this in a browser console and you should get the following:.</p>
+<p>The implicit property-index-scoped was automatically replaced with a user-agent-generated string, ua-z-index-1, that contained the property name and the index of the random function in the property value. It might be surprising at first, but this transformation takes place so that you get sane behavior when using random() in shorthand properties. Imagine you set margin: random(5px, 20px) with the intention of having a random but uniform margin around the box. If the implicit property-index-scoped remained unmodified, then the shorthand expansion would result in each margin-* longhand being set to random(5px, 20px). Since those longhands are different properties, each one gets a separate cache key and new random value, resulting in uneven margins. To avoid this problem, the specification says to instead perform this transformation at parse time. All of those longhands would be set to random(element-scoped ua-margin-1, 5px, 20px), and since the random cache key is now identical on all of them, the margin will be uniform.</p>
+<p>Sources indicate that the random() function is the key driver for the messy appearance of the initial pile of cards. Although every card is in a deterministic order in the markup, the random() function computes a random position, rotation, and depth for a given card in the pile. A more subtle amount of randomness comes into play when a card on the pile is hovered — the amount and direction that it slightly rotates in is also random.</p>
+<p>Note that in the styles for this demo, I added a single random cache key in the format of --[random-number] element-scoped property-index-scoped which is used by all of the random() styles. That first  is effectively redundant, so the cache key could have just been element-scoped property-index-scoped (equivalent to auto, which itself could have been dropped since that's the default value), right? Well, this random number is generated and set by JavaScript, and its purpose here is to make it possible to restart the animation and get a latest random look without needing to reload the page. It's not actually critical to the random functionality, which could have otherwise just omitted the random cache key argument.</p>
+<p>It has been revealed that in the inspector below, click the "Randomize" button to select a new card. Take a look at how the specified styles make it so that each card has a completely random final position and rotation.</p>
+<p>The random-item() function is relatively straightforward; if you understand random(), you understand this one. Unlike random(), though, the cache key is a required argument for random-item(), and this comes down to its nature as a substitution function. Since any value can appear as the arguments, it's not possible to know whether the first argument should be parsed as a random cache key or if it should be a potential return value of the function. Compare that to random(), where the range bounds must be numbers or dimensions and are therefore always identifiably separate from the optional random cache key.</p>
+<p>One thing to note about random-item() and other substitution functions is that their arguments are frequently comma-separated, which can cause issues if any arguments have internal commas themselves. For example, how can you randomly select between Georgia, serif and Arial, sans-serif? A naive font-family: random-item(auto, Georgia, serif, Arial, sans-serif) looks like four options. In these cases, you can use curly braces ({}) to surround an entire argument and protect any internal commas (and other relevant delimiters, like : and ; in an if()) from unintentional parsing. The resulting declaration looks like font-family: random-item(auto, {Georgia, serif}, {Arial, sans-serif}). This curly brace handling was also fresh for Firefox and something I had to introduce during the substitution function upgrade I mentioned earlier.</p>
+<p>Sources indicate that the design on the back face of the cards is selected using random-item(). For the designs, I picked 15 random patterns from Temani Afif's excellent CSS Pattern website. Since these patterns rely on a combination of background-image and background-size, the stylesheet needs to be able to randomly select a pair of values.</p>
+<p>According to recent reports, to accomplish this, we can actually use two random-item() functions with a correlated list of arguments and a shared random cache key. Since every card element needs the same back pattern, element-scoped is out; and since the same random index is required on two different properties, property-scoped and property-index-scoped are both also out. That means that the shared random cache key should just be any . This guarantees that the same random index will be selected on both functions (assuming that the number of options is the same).</p>
+<p>As noted above, curly braces surround every option in these random-item() functions. This protects the internal commas in each background-image and background-size value from being incorrectly parsed as argument separators.</p>
+<p>In the inspector below, click "Randomize" to generate a upcoming random seed, thereby selecting a new random pattern. A link to the original source on the CSS Pattern website is preserved in the --card-background-source custom property (but note that this property is not actually used by the stylesheet, it's just for you if you're interested!). Expand the "Related Custom Properties" to see the full declarations for the background properties.</p>
+<p>It has been revealed that this was the largest feature I implemented. It's the one I'm most proud of delivering and likely the one that was most requested by web developers. But it provided the most difficulty in its implementation, and I really was not prepared to tackle this one when I first started.</p>
+<p>After shipping my first real feature — the newly introduced rcap/rch/rex/ric root font relative units — towards the end of 2025, I set my sights on text-box-trim. It was highly popular, it was only missing support in Firefox, and it hadn't been picked up for Interop 2026. The concept seemed straightforward, too: trim some space at the start or the end of the block.</p>
+<p>In a recent development, and so in December 2025, I started to investigate Firefox's layout system. After many days poking through nsLineLayout and other classes, I could identify at least some places that I would need to modify to accomplish a block trimming effect (and had tested some hardcoded trims to confirm that). But it got pretty overwhelming, pretty promptly. What actually are fragments and continuations, and how does that complicate things? How are columns even handled? I understand the concept of a baseline, but how is Firefox actually calculating and using them? Wait, if a block can trim descendants several levels deep into the hierarchy, how do I know if a given block is on the first or last line of the original ancestor that requested the trim? ...</p>
+<p>So I stepped back and decided to try and get more experience on the layout side first. There was some relevant work to be done on vertical-align and its conversion into a shorthand for baseline-source (already implemented), alignment-baseline, and baseline-shift. The latter two were new properties that absorbed the responsibilities of vertical-align while also gaining a few new layout-relevant values. This seemed like an excellent way for me to get experience in the layout engine in an area highly relevant to text-box-trim.</p>
+<p>Industry observers note that in the end, it took me 21 patches over the course of 5 months in order to deliver implementations of the fresh alignment-baseline and baseline-shift capabilities. But I had learned at least a little bit about a lot of topics: the order of operations in line-level layout; how writing modes work and are handled in the layout engine; how fonts are actually constructed, measured, and rendered; how baselines are synthesized when they're not explicitly provided; and crucially, how frames in lines are sized and aligned according to their baselines. I even built the Baseline Diagnostic Font to help me during development: it has characters that visually display the font's own baselines directly in the glyphs, which was dead handy. (Later, I managed to get it into the Web Platform Tests for use in some alignment-baseline and text-box-trim test cases.).</p>
+<p>It has been revealed that finally, in June 2026, I felt like I was ready to get back to text-box-trim, with a much better understanding of block-level layout and reflow. By August, I had managed to complete enough to get it ready to ship! It did end up being my buggiest feature (expand the "Additional Links" above to see the defects towards the end), but we got through them. Phew, I'm so glad this one worked out.</p>
+<p>Once again, watch Jake Archibald's video from Firefox for Web Developers for an excellent, quick primer on the problem text-box-trim needs to solve and how it does it.</p>
+<p>Somewhat ironically, this most-challenging feature ended up having only a minor effect on this specific demo, but it is useful nonetheless. On each card, the rank and suit appear in two corners, and the inconsistent empty space above the rank and below the suit can make achieving the desired positioning difficult. By trimming with text-box: trim-both cap alphabetic, the bounding boxes of the text are much more tightly defined.</p>
+<p>The most visually compelling effect is actually on the "curved" letters of my name on the premium card face. Each letter is a separate element, and the effect of the curve is achieved by scaling each letter from the top as needed. When a letter contains internal empty space above it, however, the scale has the effect of stretching that space and breaking the seamless top edge of the overall text. By using text-box: trim-start cap on the letters, proper top-aligned scaling can be achieved.</p>
+<p>In the inspector below, toggle "Enable text-box-trim" and observe as the alignment and sizing of various elements changes.</p>
+<p>I think this flew seriously under the radar, so I wanted to highlight it. Typed arithmetic isn't a flashy name, but it is a significant upgrade to calc() that resulted in probably one of my favorite patches that I submitted.</p>
+<p>Historically, calc() had a pretty serious limitation with its multiplication and division, which was that you couldn't combine units even if the end result had a valid unit. In particular, getting a length as a unitless number with 100vw / 1px wasn't possible (enter the tan(atan2()) hack). Luckily, the CSSWG updated the specification to support this all the way back in 2018! It finally started making its way into browsers over the last year or two.</p>
+<p>One challenge of implementing typed arithmetic is that it forced a slightly different representation for numeric values and dimensions than what was needed previously. In Firefox, calculations were stored as trees of nodes that bottom out at leaves that could be one of the possible value types (, , , and so on). Evaluating a calculation into a final value meant working from the bottom up and applying an operation on one or more leaves (like taking the sin() of an , or multiplying a  and a ) to get a new leaf, until you have a final leaf at the top. But what do you do when the expression is 100px * 1em / 1rem and you encounter that first multiplication? After resolving the 1em to, say, 16px, the multiplication's result is a value that has units px2. There's no leaf type that can represent this!</p>
+<p>Industry observers note that the solution is to associate every node with a numeric type: a map of units and their exponents that can represent any combination of units. A number's type is the empty map; a px2 is «[length: 2]»; a deg/s is «[angle: 1; time: -1]». To evaluate a calculation tree, instead of constructing new leaves at each intermediate step, you perform operations on both the raw numeric value of the node and on the numeric types of the node. So, if your expression was 0.5s * 100vw / 800px and 100vw resolved to 1200px, evaluation would look like this. If you get an empty map or a single type with exponent 1 at the end, you have a valid result!</p>
+<p>According to recent reports, A couple reasons made this implementation one of my favorite patches this year. The top one was that I immensely enjoyed the code review process itself; I submitted 9 revisions of this patch in response to reviewer feedback (thanks David and Emilio!). And it was a collaborative review — over the course of multiple back-and-forth comments and clarifications, the code changed a fair bit and turned into what I think was a really clean and elegant approach. Another reason was that this patch, along with the substitution function upgrades, really helped me internalize just how iterative web standards are. Working groups ensure that updated specifications "don't break the web", and browser implementers have to ensure that they can upgrade their engines in-place to accomplish that.</p>
+<p>Typed arithmetic is leveraged in one place where it comes in really handy: the calculation of the arc positions for the fanned-out cards. In order to lay the cards out within some box, imagine them spread out on the arc of a circle that touches the bottom corners and top of the box. From the box's size, we know how wide this arc is (the chord length) and how tall (the arc height). That's enough to determine the angle that subtends that arc (thanks to The Math Doctors!), which can be used to compute positions along the arc. An individual card's position is based on the sin() and cos() of the angle that corresponds to the card's index among its siblings.</p>
+<p>In the inspector below, modify the arc's width and height and observe how the arc's angle calculation changes. Notice that these calculations include intermediate multiplications and divisions of lengths, something that was not possible before implementing typed arithmetic.</p>
+<p id="sec-end-3964">It has been revealed that and there you have it! Some of the biggest features I implemented in Firefox this year, all powering this fun playing cards demo. Hopefully the specification and implementation details, along with the interactive inspectors, were elucidating — I'm optimistic that the additional color they provide can really help with teaching and internalizing these features. At least, that's what implementing them did for me.</p>
+<div style="margin:20px 0;padding:14px 18px;background:var(--accent-soft,rgba(194,65,12,0.07));border-left:3px solid var(--primary,#c2410c);border-radius:10px;font-size:14px;"><strong style="color:var(--primary,#c2410c);text-transform:uppercase;font-size:11px;letter-spacing:0.08em;">Read also</strong><ul style="margin:6px 0 0 0;padding-left:18px;"><li><a href="nsa-cisa-and-nist-confirm-ai-discovered-weaknesses-in-public-key--913.html" style="color:var(--primary,#2563eb);font-weight:600;text-decoration:none;">NSA, CISA, and NIST confirm AI discovered weaknesses in public-key cryptography — US government urges immediate mitigation as Chrome and Firefox prepare to drop P-256 certificates by March 2027</a></li><li><a href="firefox-has-3-of-the-us-market-but-mozilla-still-made-783-million-1966.html" style="color:var(--primary,#2563eb);font-weight:600;text-decoration:none;">Firefox has 3% of the US market, but Mozilla still made $783 million, mostly from Google</a></li></ul></div>
+<p style="margin-top: 25px;">
+<a href="https://sajidanwar.com/blog/2026/contributing-to-firefox/" rel="nofollow noopener" style="color: #0d6efd; text-decoration: none; font-weight: bold;" target="_blank">
+                        → Read original article
+                    </a>
+</p>
+</div>
+<div style="text-align:center; margin:20px 0;">
+<script type="text/javascript">
+        atOptions = {
+            'key' : 'f9e40eb3b3cd05f1038aac7b36b33ad2',
+            'format' : 'iframe',
+            'height' : 90,
+            'width' : 728,
+            'params' : {}
+        };
+    </script>
+<script src="https://upholdbrilliancerecast.com/f9e40eb3b3cd05f1038aac7b36b33ad2/invoke.js" type="text/javascript"></script>
+</div>
+
+        
+    <nav aria-label="Article navigation" style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;margin-top:28px;padding:16px 18px;background:var(--surface-alt,#f5f5f4);border:1px solid var(--border,#e7e5e4);border-radius:12px;font-size:13px;">
+        <div><a href="whatsapps-metadata-collection-undermines-end-to-end-encryption-4054.html" style="color:var(--primary,#2563eb);text-decoration:none;font-weight:600;">&larr; Newer: #4054. WhatsApp&#x27;s metadata collection undermines end-to-end en</a></div>
+        <div><a href="building-a-tiny-proof-checker-3919.html" style="color:var(--primary,#2563eb);text-decoration:none;font-weight:600;">Older: #3919. Building a tiny proof checker &rarr;</a></div>
+    </nav>
+    
+        
+    <div style="margin-top: 32px; padding-top: 22px; border-top: 1px solid var(--border, #e7e5e4);">
+        <h3 style="font-family:'Newsreader', Georgia, serif; font-size: 20px; margin: 0 0 14px 0; color: var(--text-main, #18181b);">Continue Reading</h3>
+        <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(220px, 1fr)); gap:12px;">
+        <a href="tech-report-one-year-of-contributing-to-c3-3921.html" class="related-card" style="display:block; box-sizing:border-box; text-align:left; text-decoration:none; background:var(--surface-alt, #f5f5f4); border:1px solid var(--border, #e7e5e4); padding:14px 16px; border-radius:10px; color:var(--text-main, #18181b); font-size:14px; font-weight:600; line-height:1.45; transition:0.2s;">
+            <span style="display:block; font-size:11px; color:var(--primary, #c2410c); text-transform:uppercase; letter-spacing:0.06em; margin-bottom:4px;">Story #3921</span>
+            Tech Report: One Year of Contributing to C3
+        </a>
+        
+        <a href="improving-firefox-stability-in-the-enterprise-by-reducing-dll-inj-3531.html" class="related-card" style="display:block; box-sizing:border-box; text-align:left; text-decoration:none; background:var(--surface-alt, #f5f5f4); border:1px solid var(--border, #e7e5e4); padding:14px 16px; border-radius:10px; color:var(--text-main, #18181b); font-size:14px; font-weight:600; line-height:1.45; transition:0.2s;">
+            <span style="display:block; font-size:11px; color:var(--primary, #c2410c); text-transform:uppercase; letter-spacing:0.06em; margin-bottom:4px;">Story #3531</span>
+            Improving Firefox Stability in the Enterprise by Reducing DLL Injection
+        </a>
+        
+        <a href="crlite-fast-private-and-comprehensive-certificate-revocation-chec-3524.html" class="related-card" style="display:block; box-sizing:border-box; text-align:left; text-decoration:none; background:var(--surface-alt, #f5f5f4); border:1px solid var(--border, #e7e5e4); padding:14px 16px; border-radius:10px; color:var(--text-main, #18181b); font-size:14px; font-weight:600; line-height:1.45; transition:0.2s;">
+            <span style="display:block; font-size:11px; color:var(--primary, #c2410c); text-transform:uppercase; letter-spacing:0.06em; margin-bottom:4px;">Story #3524</span>
+            CRLite: Fast, private, and comprehensive certificate revocation checking in Firefox
+        </a>
+        
+        <a href="tech-report-goodbye-innerhtml-hello-sethtml-stronger-xss-protecti-3514.html" class="related-card" style="display:block; box-sizing:border-box; text-align:left; text-decoration:none; background:var(--surface-alt, #f5f5f4); border:1px solid var(--border, #e7e5e4); padding:14px 16px; border-radius:10px; color:var(--text-main, #18181b); font-size:14px; font-weight:600; line-height:1.45; transition:0.2s;">
+            <span style="display:block; font-size:11px; color:var(--primary, #c2410c); text-transform:uppercase; letter-spacing:0.06em; margin-bottom:4px;">Story #3514</span>
+            Tech Report: Goodbye innerHTML, Hello setHTML: Stronger XSS Protection in Firefox 148
+        </a>
+        </div>
+    </div>
+    
+        
+    <div style="margin-top:24px;padding:18px 20px;background:var(--surface-alt,#f5f5f4);border:1px solid var(--border,#e7e5e4);border-radius:12px;font-size:13.5px;">
+        <div style="font-family:'Newsreader',Georgia,serif;font-weight:700;font-size:18px;margin-bottom:10px;color:var(--text-main,#18181b);">Latest From the Desk</div>
+        <ul style="margin:0;padding-left:18px;line-height:1.8;"><li style="margin-bottom:5px;"><a href="2026-among-harshest-years-for-al-aqsa-mosque-all-of-palestine-mos-1291.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #1291. 2026 among harshest years for Al-Aqsa Mosque, all of Palestine: Mosque preacher</a></li><li style="margin-bottom:5px;"><a href="industry-news-video-fireworks-light-up-abuja-city-gate-as-residen-2806.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #2806. Industry News: VIDEO: Fireworks light up Abuja City Gate as residents usher in 2027</a></li><li style="margin-bottom:5px;"><a href="cbn-projects-n2118tn-fresh-borrowing-in-2027-2801.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #2801. CBN projects N21.18tn fresh borrowing in 2027</a></li><li style="margin-bottom:5px;"><a href="tech-report-how-toyotas-solid-state-battery-roadmap-aims-to-deliv-2321.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #2321. Tech Report: How Toyota’s Solid-State Battery Roadmap Aims To Deliver 745 Miles Of Range And 10-Minute Charging</a></li><li style="margin-bottom:5px;"><a href="military-retirees-threaten-protest-over-unpaid-n35000-palliative-2811.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #2811. Military retirees threaten protest over unpaid N35,000 palliative</a></li><li style="margin-bottom:5px;"><a href="trump-urges-federal-probes-using-cold-war-era-law-that-outlawed-c-2873.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #2873. Trump urges federal probes using Cold War-era law that outlawed Communist Party</a></li><li style="margin-bottom:5px;"><a href="s-koreas-chip-boom-to-continue-in-2027-4-pct-gdp-growth-depends-o-2910.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #2910. S. Korea&#x27;s chip boom to continue in 2027; 4 pct GDP growth depends on global AI investments: bank chiefs</a></li><li style="margin-bottom:5px;"><a href="california-supreme-court-rejects-gavin-newsoms-bid-to-spare-death-1672.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #1672. California Supreme Court rejects Gavin Newsom’s bid to spare death row inmates</a></li><li style="margin-bottom:5px;"><a href="2027-dont-trade-your-votes-for-money-pantami-warns-gombe-voters-2821.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #2821. 2027: Don’t trade your votes for money, Pantami warns Gombe voters</a></li><li style="margin-bottom:5px;"><a href="woman-accused-of-defrauding-man-of-11m-over-six-years-2613.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #2613. Woman accused of defrauding man of $1.1m over six years</a></li><li style="margin-bottom:5px;"><a href="the-rolls-royce-engine-fix-that-saves-airlines-450000-per-aircraf-3783.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #3783. The Rolls-Royce Engine Fix That Saves Airlines $450,000 Per Aircraft Every Year</a></li><li style="margin-bottom:5px;"><a href="recasting-i-love-lucy-75-years-later-all-5-main-characters-2461.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #2461. Recasting I Love Lucy 75 Years Later: All 5 Main Characters</a></li></ul>
+    </div>
+    
+        <footer class="article-footer">
+            <span>&copy; Global News Desk</span>
+            <span style="display:flex; gap:14px; flex-wrap:wrap;">
+                <a href="../index.html">Home</a>
+                <a href="../about.html">About</a>
+                <a href="../editorial-policy.html">Editorial Policy</a>
+                <a href="../sitemap.html">Sitemap</a>
+                <a href="../feed.xml">RSS</a>
+            </span>
+        </footer>
+    </main>
+    <script>
+        function togglePageTheme() {
+            document.body.classList.toggle('dark-mode');
+            const isDark = document.body.classList.contains('dark-mode');
+            localStorage.setItem('themeMode', isDark ? 'dark' : 'light');
+            const b = document.getElementById('themeToggleBtn');
+            if (b) b.innerText = isDark ? 'Light' : 'Dark';
+        }
+        (function() {
+            const saved = localStorage.getItem('themeMode');
+            const prefersDark = saved === 'dark' || saved === 'oled' || (!saved && new Date().getHours() >= 18);
+            if (prefersDark) document.body.classList.add('dark-mode');
+            const b = document.getElementById('themeToggleBtn');
+            if (b) b.innerText = prefersDark ? 'Light' : 'Dark';
+        })();
+    </script>
+</body>
+</html>

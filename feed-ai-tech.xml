@@ -1,0 +1,118 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<rss version="2.0">
+<channel>
+    <title>Global News Desk - AI & Tech</title>
+    <link>https://slametalbarkah.github.io/newfresh/</link>
+    <description>Curated English news feed for AI & Tech.</description>
+    <language>en-us</language>
+    <lastBuildDate>Fri, 01 Jan 2027 11:47:57 +0700</lastBuildDate>
+    <pubDate>Fri, 01 Jan 2027 11:47:57 +0700</pubDate>
+    
+            <item>
+                <title>S. Korea's chip boom to continue in 2027; 4 pct GDP growth depends on global AI investments: bank chiefs</title>
+                <link>https://slametalbarkah.github.io/newfresh/artikel/s-koreas-chip-boom-to-continue-in-2027-4-pct-gdp-growth-depends-o-2910.html</link>
+                <guid>https://slametalbarkah.github.io/newfresh/artikel/s-koreas-chip-boom-to-continue-in-2027-4-pct-gdp-growth-depends-o-2910.html</guid>
+                <pubDate>Fri, 01 Jan 2027 10:04:10 +0700</pubDate>
+                <description>SEOUL, Jan. 1 (Yonhap) -- The chiefs of South Korea's major banking groups noted Friday they expect the semiconductor upcycle to continue in the new year, but whether the country's economic growth rate will reach 4 percent as widely forecast depends on the artificial intelligence...</description>
+            </item>
+            <item>
+                <title>How I’d benchmark an AI coding tool when the cost and token counts disagree</title>
+                <link>https://slametalbarkah.github.io/newfresh/artikel/how-id-benchmark-an-ai-coding-tool-when-the-cost-and-token-counts-1065.html</link>
+                <guid>https://slametalbarkah.github.io/newfresh/artikel/how-id-benchmark-an-ai-coding-tool-when-the-cost-and-token-counts-1065.html</guid>
+                <pubDate>Fri, 01 Jan 2027 09:40:23 +0700</pubDate>
+                <description>In a recent development, I expected a tool that helps Claude find code to reduce the number of tokens it used. On one of my tests the token count went up, and the API bill went down. I maintain SigMap, an open-source code index. I’m sharing the experiment because it changed which...</description>
+            </item>
+            <item>
+                <title>Breaking: US markets today: Nvidia, Broadcom to Anthropic – Which AI stocks ended 2026 with biggest gains and losses?</title>
+                <link>https://slametalbarkah.github.io/newfresh/artikel/breaking-us-markets-today-nvidia-broadcom-to-anthropic-which-ai-s-2667.html</link>
+                <guid>https://slametalbarkah.github.io/newfresh/artikel/breaking-us-markets-today-nvidia-broadcom-to-anthropic-which-ai-s-2667.html</guid>
+                <pubDate>Fri, 01 Jan 2027 09:37:11 +0700</pubDate>
+                <description>US markets today: US AI stocks ended the final trading session of 2026 on a mixed note on Thursday, December 31, as investors assessed the outlook for artificial intelligence (AI) spending, semiconductor demand and valuations. It has been revealed that nvidia shares fell 1.33% to...</description>
+            </item>
+            <item>
+                <title>New Local LLM Application for Windows and macOS</title>
+                <link>https://slametalbarkah.github.io/newfresh/artikel/new-local-llm-application-for-windows-and-macos-1097.html</link>
+                <guid>https://slametalbarkah.github.io/newfresh/artikel/new-local-llm-application-for-windows-and-macos-1097.html</guid>
+                <pubDate>Fri, 01 Jan 2027 09:10:44 +0700</pubDate>
+                <description>Did you know that an AI chat bot can run entirely locally in a mid-sized personal computer? We call that Personal AI. In a recent development, chat, summarize PDFs, and draft side-by-side. Inference stays on your Mac or PC. But more important, you are in control of your private i...</description>
+            </item>
+            <item>
+                <title>Show HN: SilentDiff – audit what your AI coding agent changed vs. what you asked</title>
+                <link>https://slametalbarkah.github.io/newfresh/artikel/show-hn-silentdiff-audit-what-your-ai-coding-agent-changed-vs-wha-3996.html</link>
+                <guid>https://slametalbarkah.github.io/newfresh/artikel/show-hn-silentdiff-audit-what-your-ai-coding-agent-changed-vs-wha-3996.html</guid>
+                <pubDate>Fri, 01 Jan 2027 09:03:56 +0700</pubDate>
+                <description>Real output from python3 silentdiff.py --demo —
+      a session asked to refactor login validation that quietly did much more. In a recent development, // dangerous demo → 0/100, exit 2. clean diff → 100/100, exit 0. verified by running it, not typed from memory. First download S...</description>
+            </item>
+            <item>
+                <title>ThreatsDay: FBI Data Breach, Record OpenSSH Fixes, AI-Run Ransomware and 17 More Stories</title>
+                <link>https://slametalbarkah.github.io/newfresh/artikel/threatsday-fbi-data-breach-record-openssh-fixes-ai-run-ransomware-994.html</link>
+                <guid>https://slametalbarkah.github.io/newfresh/artikel/threatsday-fbi-data-breach-record-openssh-fixes-ai-run-ransomware-994.html</guid>
+                <pubDate>Fri, 01 Jan 2027 09:03:00 +0700</pubDate>
+                <description>Some of the software showing up in this week's crime reports is stuff you'd happily pay for. Remote support tools, for one. The people using them to break into networks have little reason to build their own. Even an upgrade meant to make digital wallets safer has ended up costing...</description>
+            </item>
+            <item>
+                <title>Apache Software Foundation data breach exposed backups and credentials</title>
+                <link>https://slametalbarkah.github.io/newfresh/artikel/apache-software-foundation-data-breach-exposed-backups-and-creden-1976.html</link>
+                <guid>https://slametalbarkah.github.io/newfresh/artikel/apache-software-foundation-data-breach-exposed-backups-and-creden-1976.html</guid>
+                <pubDate>Fri, 01 Jan 2027 08:44:48 +0700</pubDate>
+                <description>The Apache Software Foundation (ASF) revealed last week that a connector included in its enterprise identity management project, Syncope, allowed an attacker to access its internal systems, backups, and credentials. The security notification explained that the breach was made pos...</description>
+            </item>
+            <item>
+                <title>Industry News: Google DeepMind builds fresh machine learning models it indicates could help grid operators relieve power congestion</title>
+                <link>https://slametalbarkah.github.io/newfresh/artikel/industry-news-google-deepmind-builds-fresh-machine-learning-model-1008.html</link>
+                <guid>https://slametalbarkah.github.io/newfresh/artikel/industry-news-google-deepmind-builds-fresh-machine-learning-model-1008.html</guid>
+                <pubDate>Fri, 01 Jan 2027 07:20:00 +0700</pubDate>
+                <description>Google DeepMind has developed two AI systems designed to help electricity network operators manage bottlenecks without depending heavily on expensive generation adjustments. Named CANOS-PST and CANOS-Switch, the AI tools calculate equipment configurations capable of redirecting e...</description>
+            </item>
+            <item>
+                <title>Breaking: I built a Claude Code skill for the one task I dread every week, and it's saved me more time than any app</title>
+                <link>https://slametalbarkah.github.io/newfresh/artikel/breaking-i-built-a-claude-code-skill-for-the-one-task-i-dread-eve-1907.html</link>
+                <guid>https://slametalbarkah.github.io/newfresh/artikel/breaking-i-built-a-claude-code-skill-for-the-one-task-i-dread-eve-1907.html</guid>
+                <pubDate>Fri, 01 Jan 2027 07:00:21 +0700</pubDate>
+                <description>In a recent development, up until a few months ago, I used to spend at least half an hour after wrapping up an article writing descriptions for every single image I'd included in it. Of course, this was for good reason. Besides helping search engines understand the contents of an...</description>
+            </item>
+            <item>
+                <title>5 Google Photos settings I change on every newly introduced Android phone</title>
+                <link>https://slametalbarkah.github.io/newfresh/artikel/5-google-photos-settings-i-change-on-every-newly-introduced-andro-993.html</link>
+                <guid>https://slametalbarkah.github.io/newfresh/artikel/5-google-photos-settings-i-change-on-every-newly-introduced-andro-993.html</guid>
+                <pubDate>Fri, 01 Jan 2027 07:00:17 +0700</pubDate>
+                <description>Google Photos has some genuinely     annoying features that are worth turning off. But it also has great ones. Its backup features are genuinely impressive but can become a nightmare if you don't manage them properly. When I get a new phone or install the app for the first time, ...</description>
+            </item>
+            <item>
+                <title>A Review of the 2026 AI Predictions</title>
+                <link>https://slametalbarkah.github.io/newfresh/artikel/a-review-of-the-2026-ai-predictions-1056.html</link>
+                <guid>https://slametalbarkah.github.io/newfresh/artikel/a-review-of-the-2026-ai-predictions-1056.html</guid>
+                <pubDate>Fri, 01 Jan 2027 07:00:00 +0700</pubDate>
+                <description>Recent findings suggest that it's prediction season. And due to the accelerant of AI, 2027 looks to be a wild year. For this post I decided to look back at how the predictions for 2026 went. My hunch before I started digging: the predictons would be pretty good, but either too na...</description>
+            </item>
+            <item>
+                <title>Industry News: Ask HN: What explains Anthropic's recent string of unpopular decisions?</title>
+                <link>https://slametalbarkah.github.io/newfresh/artikel/industry-news-ask-hn-what-explains-anthropics-recent-string-of-un-4011.html</link>
+                <guid>https://slametalbarkah.github.io/newfresh/artikel/industry-news-ask-hn-what-explains-anthropics-recent-string-of-un-4011.html</guid>
+                <pubDate>Fri, 01 Jan 2027 06:58:38 +0700</pubDate>
+                <description>- An Anthropic RL researcher wrote in a since-deleted personal post that "Claude should be allowed to kill in some circumstances," and later that "The elite who are in control do not need to be human" (https://x.com/mgrczyk/status/2136614860826067238). Anthropic's communications ...</description>
+            </item>
+            <item>
+                <title>SK Hynix set to spend over $10 billion on building out AI — Samsung's major rival set for major expansion, thanks to some deep pockets</title>
+                <link>https://slametalbarkah.github.io/newfresh/artikel/sk-hynix-set-to-spend-over-10-billion-on-building-out-ai-samsungs-1047.html</link>
+                <guid>https://slametalbarkah.github.io/newfresh/artikel/sk-hynix-set-to-spend-over-10-billion-on-building-out-ai-samsungs-1047.html</guid>
+                <pubDate>Fri, 01 Jan 2027 06:40:00 +0700</pubDate>
+                <description>South Korean chipmaker giant SK Hynix has revealed it intends to commit $10 billion to an investment vehicle focused on artificial intelligence and semiconductor businesses in 2027. The allocation adds a financial dimension to the tech giant's expansion as demand for advanced mem...</description>
+            </item>
+            <item>
+                <title>OpenAI’s Codex sent private code changes to its servers despite people disabling analytics</title>
+                <link>https://slametalbarkah.github.io/newfresh/artikel/openais-codex-sent-private-code-changes-to-its-servers-despite-pe-3036.html</link>
+                <guid>https://slametalbarkah.github.io/newfresh/artikel/openais-codex-sent-private-code-changes-to-its-servers-despite-pe-3036.html</guid>
+                <pubDate>Fri, 01 Jan 2027 06:30:02 +0700</pubDate>
+                <description>OpenAI’s coding app Codex sent local code changes to the manufacturer’s servers even when consumers had switched off analytics, Codex chief Tibo Sottiaux stated on Dec. 31. He said the data went unused and OpenAI honored users’ separate choice to keep their work out of model trai...</description>
+            </item>
+            <item>
+                <title>Media Stocks Winners &amp; Losers In 2026: Shares Catch Year-End Break As AI Darlings Stumble</title>
+                <link>https://slametalbarkah.github.io/newfresh/artikel/media-stocks-winners-losers-in-2026-shares-catch-year-end-break-a-1156.html</link>
+                <guid>https://slametalbarkah.github.io/newfresh/artikel/media-stocks-winners-losers-in-2026-shares-catch-year-end-break-a-1156.html</guid>
+                <pubDate>Fri, 01 Jan 2027 05:34:51 +0700</pubDate>
+                <description>A booming box office made stars of movie theater stocks in 2026 with AMC Entertainment, Cinemark, Marcus and Imax all cracking the top 10 best performers list. Vibrant demand for live events also powered shares of Live Nation and Sphere, especially after the latter confirmed look...</description>
+            </item>
+</channel>
+</rss>

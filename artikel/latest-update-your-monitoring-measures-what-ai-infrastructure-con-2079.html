@@ -1,0 +1,405 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="content-language" content="en">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Latest Update: Your monitoring measures what AI infrastructure consumes, never what it produces</title>
+    <meta name="description" content="In my H200 tests, GPU utilization stayed near 100% while energy per generated token fell twentyfold as load increased. Sources indicate that earlier this y">
+    <meta name="keywords" content="monitoring, measures, infrastructure, consumes, never, produces">
+    <link rel="canonical" href="https://slametalbarkah.github.io/newfresh/artikel/latest-update-your-monitoring-measures-what-ai-infrastructure-con-2079.html">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,500;6..72,600;6..72,700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <meta property="og:locale" content="en_US">
+    <meta property="og:title" content="Latest Update: Your monitoring measures what AI infrastructure consumes, never what it produces">
+    <meta property="og:description" content="In my H200 tests, GPU utilization stayed near 100% while energy per generated token fell twentyfold as load increased. Sources indicate that earlier this y">
+    <meta property="og:image" content="https://www.networkworld.com/wp-content/uploads/2026/12/4263154-0-67423800-1797843727-pirke_shutterstock_286066871_16z9.jpg?quality=50&strip=all&w=1024">
+    <meta property="og:url" content="https://slametalbarkah.github.io/newfresh/artikel/latest-update-your-monitoring-measures-what-ai-infrastructure-con-2079.html">
+    <meta property="og:type" content="article">
+    <meta property="og:updated_time" content="2027-01-01T10:04:59+07:00">
+    <meta name="pubdate" content="2026-12-19T01:08:20+07:00">
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "NewsArticle", "headline": "Latest Update: Your monitoring measures what AI infrastructure consumes, never what it produces", "image": ["https://www.networkworld.com/wp-content/uploads/2026/12/4263154-0-67423800-1797843727-pirke_shutterstock_286066871_16z9.jpg?quality=50&strip=all&w=1024"], "datePublished": "2026-12-19T01:08:20+07:00", "dateModified": "2027-01-01T10:04:59+07:00", "inLanguage": "en", "author": {"@type": "Person", "name": "Global News Desk Editor"}, "publisher": {"@type": "NewsMediaOrganization", "name": "Global News Desk", "logo": {"@type": "ImageObject", "url": "https://slametalbarkah.github.io/newfresh/favicon.ico"}}, "mainEntityOfPage": {"@type": "WebPage", "@id": "https://slametalbarkah.github.io/newfresh/artikel/latest-update-your-monitoring-measures-what-ai-infrastructure-con-2079.html"}}</script>
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://slametalbarkah.github.io/newfresh/"}, {"@type": "ListItem", "position": 2, "name": "AI & Tech", "item": "https://slametalbarkah.github.io/newfresh/category-ai-tech.html"}, {"@type": "ListItem", "position": 3, "name": "Latest Update: Your monitoring measures what AI infrastructure consumes, never what it produces", "item": "https://slametalbarkah.github.io/newfresh/artikel/latest-update-your-monitoring-measures-what-ai-infrastructure-con-2079.html"}]}</script>
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is the main update regarding Latest Update: Your monitoring measures what AI infrastructure consumes, never w?", "acceptedAnswer": {"@type": "Answer", "text": "In my H200 tests, GPU utilization stayed near 100% while energy per generated token fell twentyfold as load increased."}}, {"@type": "Question", "name": "What are the key details about Latest Update: Your monitoring measures what AI infrastructure consumes, never w?", "acceptedAnswer": {"@type": "Answer", "text": "Sources indicate that earlier this year, our team entered an internal innovation competition with a pitch for routing inference requests across GPU clusters. What stayed with me was the question nobody could answer: once you can send a request anywhere, how do you know which GPU is turning electrici"}}]}</script>
+    <meta property="article:section" content="AI &amp; Tech">
+    <meta property="article:published_time" content="2026-12-19T01:08:20+07:00">
+    <meta property="article:modified_time" content="2027-01-01T10:04:59+07:00">
+    <style>
+        :root {
+            --primary: #c2410c;
+            --primary-dark: #9a3412;
+            --accent-soft: rgba(194, 65, 12, 0.08);
+            --secondary: #0f766e;
+            --bg-color: #faf9f6;
+            --card-bg: #ffffff;
+            --surface-alt: #f5f5f4;
+            --text-main: #18181b;
+            --text-muted: #57534e;
+            --border: #e7e5e4;
+            --badge-bg: #fff7ed;
+            --badge-text: #9a3412;
+        }
+        body.dark-mode {
+            --bg-color: #111110;
+            --card-bg: #1c1b19;
+            --surface-alt: #262522;
+            --text-main: #f5f5f4;
+            --text-muted: #a8a29e;
+            --border: #2e2c29;
+            --badge-bg: rgba(194, 65, 12, 0.18);
+            --badge-text: #fdba74;
+            --accent-soft: rgba(194, 65, 12, 0.14);
+        }
+        * { box-sizing: border-box; }
+        body {
+            font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            margin: 0;
+            padding: 0;
+            line-height: 1.8;
+            transition: background-color 0.25s, color 0.25s;
+        }
+        .site-strip {
+            position: sticky;
+            top: 0;
+            z-index: 40;
+            background: rgba(250, 249, 246, 0.88);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid var(--border);
+            padding: 12px 24px;
+        }
+        body.dark-mode .site-strip {
+            background: rgba(17, 17, 16, 0.88);
+        }
+        .site-strip-inner {
+            max-width: 820px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+        .brand-mark {
+            font-family: 'Newsreader', Georgia, serif;
+            font-weight: 700;
+            font-size: 19px;
+            letter-spacing: -0.02em;
+            color: var(--text-main);
+            text-decoration: none;
+        }
+        .brand-mark span { color: var(--primary); }
+        .article-wrapper {
+            max-width: 780px;
+            margin: 32px auto 60px auto;
+            background: var(--card-bg);
+            padding: 44px 48px;
+            border-radius: 16px;
+            border: 1px solid var(--border);
+        }
+        .breadcrumb-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-bottom: 18px;
+        }
+        .back-link {
+            text-decoration: none;
+            color: var(--text-muted);
+            font-weight: 600;
+            font-size: 13px;
+            transition: color 0.15s;
+        }
+        .back-link:hover { color: var(--primary); }
+        .cat-badge {
+            background: var(--badge-bg);
+            color: var(--badge-text);
+            font-size: 11px;
+            font-weight: 700;
+            padding: 4px 10px;
+            border-radius: 999px;
+            text-decoration: none;
+            text-transform: uppercase;
+            letter-spacing: 0.06em;
+        }
+        .sent-badge {
+            background: var(--surface-alt);
+            color: var(--text-muted);
+            border: 1px solid var(--border);
+            font-size: 11px;
+            font-weight: 600;
+            padding: 3px 10px;
+            border-radius: 999px;
+        }
+        h1 {
+            font-family: 'Newsreader', Georgia, serif;
+            font-size: clamp(28px, 4vw, 40px);
+            font-weight: 700;
+            line-height: 1.18;
+            letter-spacing: -0.02em;
+            margin: 6px 0 18px 0;
+            color: var(--text-main);
+        }
+        .meta-line {
+            font-size: 13px;
+            color: var(--text-muted);
+            padding: 12px 0;
+            border-top: 1px solid var(--border);
+            border-bottom: 1px solid var(--border);
+            margin-bottom: 20px;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px 16px;
+            align-items: center;
+        }
+        .share-row {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+            margin-bottom: 24px;
+        }
+        .share-chip {
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            padding: 6px 13px;
+            border-radius: 999px;
+            font-size: 12px;
+            font-weight: 600;
+            text-decoration: none;
+            border: 1px solid var(--border);
+            background: var(--surface-alt);
+            color: var(--text-main);
+            cursor: pointer;
+            transition: all 0.15s;
+        }
+        .share-chip:hover { border-color: var(--primary); color: var(--primary); }
+        .share-chip.wa { background: #ecfdf5; border-color: #a7f3d0; color: #047857; }
+        body.dark-mode .share-chip.wa { background: rgba(16, 185, 129, 0.15); border-color: rgba(16, 185, 129, 0.3); color: #6ee7b7; }
+        .article-body {
+            font-size: 16.5px;
+            line-height: 1.85;
+            color: var(--text-main);
+        }
+        .article-body p { margin: 0 0 1.25em 0; }
+        .article-body h2, .article-body h3 {
+            font-family: 'Newsreader', Georgia, serif;
+            letter-spacing: -0.01em;
+            margin-top: 1.6em;
+        }
+        .article-body img {
+            border-radius: 12px !important;
+            border: 1px solid var(--border);
+        }
+        .related-card:hover {
+            border-color: var(--primary) !important;
+            transform: translateY(-2px);
+        }
+        .ctrl-btn {
+            background: var(--surface-alt);
+            color: var(--text-main);
+            border: 1px solid var(--border);
+            padding: 6px 12px;
+            border-radius: 999px;
+            cursor: pointer;
+            font-size: 12px;
+            font-weight: 600;
+            transition: border-color 0.15s;
+        }
+        .ctrl-btn:hover { border-color: var(--primary); }
+        .article-footer {
+            margin-top: 36px;
+            padding-top: 20px;
+            border-top: 1px solid var(--border);
+            font-size: 12.5px;
+            color: var(--text-muted);
+            display: flex;
+            flex-wrap: wrap;
+            gap: 14px;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .article-footer a { color: var(--text-muted); text-decoration: none; font-weight: 500; }
+        .article-footer a:hover { color: var(--primary); }
+        @media (max-width: 680px) {
+            .article-wrapper { margin: 0; border-radius: 0; border-left: 0; border-right: 0; padding: 24px 18px; }
+            .site-strip { padding: 10px 16px; }
+        }
+    </style>
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+    <meta name="referrer" content="strict-origin-when-cross-origin">
+    <meta http-equiv="X-Content-Type-Options" content="nosniff">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Latest Update: Your monitoring measures what AI infrastructure consumes, never what it produces">
+    <meta name="twitter:description" content="In my H200 tests, GPU utilization stayed near 100% while energy per generated token fell twentyfold as load increased. Sources indicate that earlier this y">
+    <meta name="twitter:image" content="https://www.networkworld.com/wp-content/uploads/2026/12/4263154-0-67423800-1797843727-pirke_shutterstock_286066871_16z9.jpg?quality=50&strip=all&w=1024">
+</head>
+<body>
+    <header class="site-strip">
+        <div class="site-strip-inner">
+            <a href="../index.html" class="brand-mark">Global<span>Desk</span>.</a>
+            <div style="display:flex; gap:8px; align-items:center;">
+                <a href="../category-ai-tech.html" class="cat-badge">AI & Tech</a>
+                <button class="ctrl-btn" id="themeToggleBtn" onclick="togglePageTheme()">Theme</button>
+            </div>
+        </div>
+    </header>
+    <main class="article-wrapper">
+        <div class="breadcrumb-row">
+            <a href="../index.html" class="back-link">&larr; Back to Edition</a>
+            <span class="sent-badge">⚖️ Neutral</span>
+        </div>
+        <h1>Latest Update: Your monitoring measures what AI infrastructure consumes, never what it produces</h1>
+        <div class="meta-line">
+            <span>By <strong>Networkworld</strong></span>
+            <span><time datetime="2026-12-19T01:08:20+07:00">19 Dec 2026, 01:08 (13 days ago)</time></span>
+            <span>6 min read</span>
+            <span>1163 words</span>
+            <span>📚 Deep Dive</span>
+            <span>🟡 Moderate</span>
+        </div>
+        <div class="share-row">
+            <a href="https://api.whatsapp.com/send?text=Latest Update: Your monitoring measures what AI infrastructure consumes, never what it produces%20https://slametalbarkah.github.io/newfresh/artikel/latest-update-your-monitoring-measures-what-ai-infrastructure-con-2079.html" target="_blank" rel="noopener" class="share-chip wa">WhatsApp</a>
+            <a href="https://twitter.com/intent/tweet?text=Latest Update: Your monitoring measures what AI infrastructure consumes, never what it produces&url=https://slametalbarkah.github.io/newfresh/artikel/latest-update-your-monitoring-measures-what-ai-infrastructure-con-2079.html" target="_blank" rel="noopener" class="share-chip">Share on X</a>
+            <button class="share-chip" onclick="navigator.clipboard.writeText(window.location.href).then(() => { this.innerText='Copied'; setTimeout(() => this.innerText='Copy Link', 1800); })">Copy Link</button>
+        </div>
+        
+        <div class="tldr-box" style="background: var(--accent-soft, rgba(194, 65, 12, 0.07)); border: 1px solid var(--border, #e7e5e4); border-left: 4px solid var(--primary, #c2410c); padding: 18px 22px; border-radius: 12px; margin: 24px 0;">
+            <div style="font-weight: 700; margin-bottom: 10px; color: var(--primary, #c2410c); font-size: 12px; text-transform: uppercase; letter-spacing: 0.09em;">Key Takeaways</div>
+            <ul style="margin: 0; padding-left: 18px; font-size: 14.5px; line-height: 1.7; color: var(--text-main, #18181b);"><li style='margin-bottom:6px;'>In my H200 tests, GPU utilization stayed near 100% while energy per generated token fell twentyfold as load increased.</li><li style='margin-bottom:6px;'>Sources indicate that earlier this year, our team entered an internal innovation competition with a pitch for routing inference requests across GPU clusters.</li><li style='margin-bottom:6px;'>Recent findings suggest that late on the afternoon of September 30, I finally tested it.</li></ul>
+        </div>
+        
+        
+        <div class="quick-jump-bar" style="display:flex; flex-wrap:wrap; align-items:center; gap:10px; margin:16px 0 22px 0; padding:10px 16px; background:var(--surface-alt, #f5f5f4); border:1px solid var(--border, #e7e5e4); border-radius:999px; font-size:12.5px;">
+            <strong style="color:var(--text-muted, #57534e); text-transform:uppercase; letter-spacing:0.06em; font-size:11px;">Jump to</strong>
+            <a href="#sec-start-2079"  style="color:var(--primary, #c2410c); text-decoration:none; font-weight:600;">01 Overview</a>
+            <span style="color:var(--border, #d6d3d1);">/</span>
+            <a href="#sec-mid-2079"  style="color:var(--primary, #c2410c); text-decoration:none; font-weight:600;">02 Key Details</a>
+            <span style="color:var(--border, #d6d3d1);">/</span>
+            <a href="#sec-end-2079"  style="color:var(--primary, #c2410c); text-decoration:none; font-weight:600;">03 Closing</a>
+        </div>
+        
+<div style="text-align:center; margin-bottom:20px;"><img decoding="async" alt="Latest Update: Your monitoring measures what AI infrastructure consumes, never what it produces" loading="lazy" src="https://www.networkworld.com/wp-content/uploads/2026/12/4263154-0-67423800-1797843727-pirke_shutterstock_286066871_16z9.jpg?quality=50&amp;strip=all&amp;w=1024" style="max-width:100%; height:auto; border-radius:8px;"/></div>
+<div style="text-align:center; margin:20px 0;">
+<script type="text/javascript">
+        atOptions = {
+            'key' : 'f9e40eb3b3cd05f1038aac7b36b33ad2',
+            'format' : 'iframe',
+            'height' : 90,
+            'width' : 728,
+            'params' : {}
+        };
+    </script>
+<script src="https://upholdbrilliancerecast.com/f9e40eb3b3cd05f1038aac7b36b33ad2/invoke.js" type="text/javascript"></script>
+</div>
+<div class="article-body" style="line-height: 1.8;">
+<p id="sec-start-2079">In my H200 tests, GPU utilization stayed near 100% while energy per generated token fell twentyfold as load increased.</p>
+<p>Sources indicate that earlier this year, our team entered an internal innovation competition with a pitch for routing inference requests across GPU clusters. What stayed with me was the question nobody could answer: once you can send a request anywhere, how do you know which GPU is turning electricity into useful work? The pitch settled nothing. We had a slide, not a measurement.</p>
+<p>Recent findings suggest that late on the afternoon of September 30, I finally tested it. I was watching a load sweep over SSH: an NVIDIA H200 serving a 27-billion-parameter model with vLLM, concurrency stepping from 1 to 128 requests, two minutes per point. I had built it to test a line in a paper I was writing: that energy per token depends on load and prompt length, not just on the model. I expected efficiency to climb with batch size and then level off.</p>
+<p>Sources indicate that it did. What I didn’t expect was how little the dashboard noticed: utilization sat between 95% and 100% for the entire sweep while energy per generated token changed by a factor of 20: 7.91 joules at one concurrent request, 0.39 at 128. That figure counts all board energy, prompt processing included, against generated tokens only.</p>
+<p>It has been revealed that I assumed my tooling was broken. During the measurement work, I found two bugs in the telemetry agent: it summed power across all four GPUs in the node while counting tokens from one, understating efficiency about fourfold, and during a model restart it had learned an idle floor of 79.8 watts against a true 95. Neither explained the 20x. I calculated it from that GPU’s energy-counter increase divided by its generated-token increase, without subtracting idle power.</p>
+<p>Industry observers note that that is when I started paying attention to Naveen Rao, co-founder and CEO of Unconventional AI and formerly head of AI at Databricks, who argues that power, not chips, now limits AI. He has stated that if his company brings energy per token down by 1,000x, “it’ll completely change the economics of AI.” His engineering blog names joules per token as the metric it optimizes for, at equal output quality.</p>
+<p>I agree with the metric. My sweep taught me how easy it is to get it wrong, because our dashboards tell us what AI infrastructure consumes, never what it produces.</p>
+<p>It has been revealed that GPU utilization, as reported through NVIDIA’s management library, is the share of a short sample period, between a sixth of a second and one second, in which at least one kernel was running on the device. It answers, “was anything running?” and cannot know whether what ran was worth the electricity.</p>
+<p>With 1,000-token prompts and fixed 256-token responses, utilization read 95% at one request and 97% to 100% from there on. Meanwhile, batching more requests together let each read of the model’s weights from memory serve more users, so energy per token fell by 95%. That matches Unconventional AI’s argument that moving data, not doing arithmetic, dominates inference energy.</p>
+<p id="sec-mid-2079">Industry observers note that I have called a node “fully used” from that chart myself. With the energy numbers, the same chart would have stated the GPU at one concurrent request was doing one-twentieth of the useful work per joule.</p>
+<p>The gauge also fails in the other direction. I sent one short request every 11 seconds and sampled every 5 seconds. Of the 24 intervals in which the GPU generated tokens, 20 reported 0% utilization: the work finished before the sample was taken.</p>
+<p>Industry observers note that prompt length changes the picture again. With 4,000-token prompts, energy per token varied about eightfold; with 16,000-token prompts, under threefold up to 32 concurrent requests. The long-prompt runs were dominated by prompt processing, so a tokens-per-joule figure needs its input and output lengths.</p>
+<p>I tried dividing generated tokens per second by sampled watts, and it fooled me three times before I trusted the result.</p>
+<p>I now compute tokens per joule from two counters, read together. The numerator is the serving engine’s cumulative count of generated tokens, which vLLM exposes as the Prometheus counter vllm:generation_tokens_total. The denominator is the GPU’s cumulative energy counter. I take the change in each over the same 5-second interval, on the same device. Because both are running totals, the counters retain activity between polls.</p>
+<p>The bigger change is that the approach I built publishes an evidence status with the efficiency figure. My checks ask whether the evidence holds up. Did the energy counter reset or disappear? Is the GPU producing so few tokens that the ratio is meaningless? Is an unmonitored process running on the same GPU? Does the token count exceed what the memory bandwidth physically allows? If any check fails, I still report the power reading, but I withhold the efficiency figure and publish the reason instead. The token audit needs enough request history to judge consistency, so early intervals can remain unverified. Unknown never gets recorded as zero, because a zero silently drags down every fleet average it touches. For fleet efficiency, sum tokens and energy over valid, comparable intervals, then divide, and report how much coverage was excluded.</p>
+<p>Once the number is trustworthy, it exposes choices that utilization hides. Raising concurrency from 1 to 16 cut energy per token by 90%, but each user’s stream ran 30% slower. At 128, energy per token fell 95% and streams ran 80% slower. Those numbers would make me test consolidation before buying another card, provided the slower streams met the service’s latency target.</p>
+<p>According to recent reports, the metric also surfaced something no dashboard had told me. At high load, board power reached about 596 watts, just under the H200 NVL’s 600-watt limit, and the streaming multiprocessor clock dropped from 1,785 MHz to about 1,370 MHz. Utilization still read 100%. My agent’s throttle-reason field was unparsed, so I can’t prove the cause, but the pattern points to the power cap.</p>
+<p>If a colleague asked whether to put tokens per joule on their dashboard, I would say yes, with three conditions. Compute it from counters, not sampled watts. State the prompt length and batch it was measured at. And add the checks that tell you when not to believe it. What worries me about the next two years is the reverse order: tokens-per-joule claims on vendor slides with no prompt length or batch attached, and chargeback built on fleet averages where every unknown interval was quietly stored as zero.</p>
+<p id="sec-end-2079">Industry observers note that my results come from one GPU, one model, random-token prompts and fixed 256-token outputs, with one run per point. They cover the GPU board, not the whole server or facility. I would not use utilization alone to justify more inference capacity. I want generated tokens per joule, the streaming rate delivered alongside it, and an explanation when the measurement cannot be trusted.</p>
+<div style="margin:20px 0;padding:14px 18px;background:var(--accent-soft,rgba(194,65,12,0.07));border-left:3px solid var(--primary,#c2410c);border-radius:10px;font-size:14px;"><strong style="color:var(--primary,#c2410c);text-transform:uppercase;font-size:11px;letter-spacing:0.08em;">Read also</strong><ul style="margin:6px 0 0 0;padding-left:18px;"><li><a href="tech-report-volunteers-love-helping-others-as-community-garden-pr-545.html" style="color:var(--primary,#2563eb);font-weight:600;text-decoration:none;">Tech Report: Volunteers love helping others as community garden produces $75k of food</a></li><li><a href="from-long-thanh-airport-to-hanoi-ring-roads-major-vietnam-infrast-3021.html" style="color:var(--primary,#2563eb);font-weight:600;text-decoration:none;">From Long Thanh airport to Hanoi ring roads: Major Vietnam infrastructure projects miss 2026 deadlines</a></li></ul></div>
+<p style="margin-top: 25px;">
+<a href="https://www.networkworld.com/article/4263154/your-monitoring-measures-what-ai-infrastructure-consumes-never-what-it-produces.html" rel="nofollow noopener" style="color: #0d6efd; text-decoration: none; font-weight: bold;" target="_blank">
+                        → Read original article
+                    </a>
+</p>
+</div>
+<div style="text-align:center; margin:20px 0;">
+<script type="text/javascript">
+        atOptions = {
+            'key' : 'f9e40eb3b3cd05f1038aac7b36b33ad2',
+            'format' : 'iframe',
+            'height' : 90,
+            'width' : 728,
+            'params' : {}
+        };
+    </script>
+<script src="https://upholdbrilliancerecast.com/f9e40eb3b3cd05f1038aac7b36b33ad2/invoke.js" type="text/javascript"></script>
+</div>
+
+        
+    <nav aria-label="Article navigation" style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;margin-top:28px;padding:16px 18px;background:var(--surface-alt,#f5f5f4);border:1px solid var(--border,#e7e5e4);border-radius:12px;font-size:13px;">
+        <div><a href="your-gpus-are-rented-in-one-cloud-and-your-data-lives-in-another-2075.html" style="color:var(--primary,#2563eb);text-decoration:none;font-weight:600;">&larr; Newer: #2075. Your GPUs are rented in one cloud and your data lives i</a></div>
+        <div><a href="latest-update-time-capsule-asteroid-samples-shed-light-on-formati-1533.html" style="color:var(--primary,#2563eb);text-decoration:none;font-weight:600;">Older: #1533. Latest Update: &quot;Time capsule&quot; asteroid samples shed lig &rarr;</a></div>
+    </nav>
+    
+        
+    <div style="margin-top: 32px; padding-top: 22px; border-top: 1px solid var(--border, #e7e5e4);">
+        <h3 style="font-family:'Newsreader', Georgia, serif; font-size: 20px; margin: 0 0 14px 0; color: var(--text-main, #18181b);">Continue Reading</h3>
+        <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(220px, 1fr)); gap:12px;">
+        <a href="latest-update-multifactor-yc-f25-is-hiring-an-agent-infrastructur-4024.html" class="related-card" style="display:block; box-sizing:border-box; text-align:left; text-decoration:none; background:var(--surface-alt, #f5f5f4); border:1px solid var(--border, #e7e5e4); padding:14px 16px; border-radius:10px; color:var(--text-main, #18181b); font-size:14px; font-weight:600; line-height:1.45; transition:0.2s;">
+            <span style="display:block; font-size:11px; color:var(--primary, #c2410c); text-transform:uppercase; letter-spacing:0.06em; margin-bottom:4px;">Story #4024</span>
+            Latest Update: Multifactor (YC F25) is hiring an agent infrastructure engineer in San Francisco
+        </a>
+        
+        <a href="latest-update-czech-measures-meet-eu-state-aid-rules-european-com-3801.html" class="related-card" style="display:block; box-sizing:border-box; text-align:left; text-decoration:none; background:var(--surface-alt, #f5f5f4); border:1px solid var(--border, #e7e5e4); padding:14px 16px; border-radius:10px; color:var(--text-main, #18181b); font-size:14px; font-weight:600; line-height:1.45; transition:0.2s;">
+            <span style="display:block; font-size:11px; color:var(--primary, #c2410c); text-transform:uppercase; letter-spacing:0.06em; margin-bottom:4px;">Story #3801</span>
+            Latest Update: Czech measures meet EU state aid rules, European Commission concludes
+        </a>
+        
+        <a href="trucking-company-owner-collected-475-million-for-shipments-that-n-3784.html" class="related-card" style="display:block; box-sizing:border-box; text-align:left; text-decoration:none; background:var(--surface-alt, #f5f5f4); border:1px solid var(--border, #e7e5e4); padding:14px 16px; border-radius:10px; color:var(--text-main, #18181b); font-size:14px; font-weight:600; line-height:1.45; transition:0.2s;">
+            <span style="display:block; font-size:11px; color:var(--primary, #c2410c); text-transform:uppercase; letter-spacing:0.06em; margin-bottom:4px;">Story #3784</span>
+            Trucking company owner collected $4.75 million for shipments that never happened
+        </a>
+        
+        <a href="holla-builds-an-ai-ready-data-infrastructure-with-mongodb-3652.html" class="related-card" style="display:block; box-sizing:border-box; text-align:left; text-decoration:none; background:var(--surface-alt, #f5f5f4); border:1px solid var(--border, #e7e5e4); padding:14px 16px; border-radius:10px; color:var(--text-main, #18181b); font-size:14px; font-weight:600; line-height:1.45; transition:0.2s;">
+            <span style="display:block; font-size:11px; color:var(--primary, #c2410c); text-transform:uppercase; letter-spacing:0.06em; margin-bottom:4px;">Story #3652</span>
+            HOLLA Builds An AI-Ready Data Infrastructure with MongoDB
+        </a>
+        </div>
+    </div>
+    
+        
+    <div style="margin-top:24px;padding:18px 20px;background:var(--surface-alt,#f5f5f4);border:1px solid var(--border,#e7e5e4);border-radius:12px;font-size:13.5px;">
+        <div style="font-family:'Newsreader',Georgia,serif;font-weight:700;font-size:18px;margin-bottom:10px;color:var(--text-main,#18181b);">Latest From the Desk</div>
+        <ul style="margin:0;padding-left:18px;line-height:1.8;"><li style="margin-bottom:5px;"><a href="2026-among-harshest-years-for-al-aqsa-mosque-all-of-palestine-mos-1291.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #1291. 2026 among harshest years for Al-Aqsa Mosque, all of Palestine: Mosque preacher</a></li><li style="margin-bottom:5px;"><a href="industry-news-video-fireworks-light-up-abuja-city-gate-as-residen-2806.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #2806. Industry News: VIDEO: Fireworks light up Abuja City Gate as residents usher in 2027</a></li><li style="margin-bottom:5px;"><a href="cbn-projects-n2118tn-fresh-borrowing-in-2027-2801.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #2801. CBN projects N21.18tn fresh borrowing in 2027</a></li><li style="margin-bottom:5px;"><a href="tech-report-how-toyotas-solid-state-battery-roadmap-aims-to-deliv-2321.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #2321. Tech Report: How Toyota’s Solid-State Battery Roadmap Aims To Deliver 745 Miles Of Range And 10-Minute Charging</a></li><li style="margin-bottom:5px;"><a href="military-retirees-threaten-protest-over-unpaid-n35000-palliative-2811.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #2811. Military retirees threaten protest over unpaid N35,000 palliative</a></li><li style="margin-bottom:5px;"><a href="trump-urges-federal-probes-using-cold-war-era-law-that-outlawed-c-2873.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #2873. Trump urges federal probes using Cold War-era law that outlawed Communist Party</a></li><li style="margin-bottom:5px;"><a href="s-koreas-chip-boom-to-continue-in-2027-4-pct-gdp-growth-depends-o-2910.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #2910. S. Korea&#x27;s chip boom to continue in 2027; 4 pct GDP growth depends on global AI investments: bank chiefs</a></li><li style="margin-bottom:5px;"><a href="california-supreme-court-rejects-gavin-newsoms-bid-to-spare-death-1672.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #1672. California Supreme Court rejects Gavin Newsom’s bid to spare death row inmates</a></li><li style="margin-bottom:5px;"><a href="2027-dont-trade-your-votes-for-money-pantami-warns-gombe-voters-2821.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #2821. 2027: Don’t trade your votes for money, Pantami warns Gombe voters</a></li><li style="margin-bottom:5px;"><a href="woman-accused-of-defrauding-man-of-11m-over-six-years-2613.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #2613. Woman accused of defrauding man of $1.1m over six years</a></li><li style="margin-bottom:5px;"><a href="the-rolls-royce-engine-fix-that-saves-airlines-450000-per-aircraf-3783.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #3783. The Rolls-Royce Engine Fix That Saves Airlines $450,000 Per Aircraft Every Year</a></li><li style="margin-bottom:5px;"><a href="recasting-i-love-lucy-75-years-later-all-5-main-characters-2461.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #2461. Recasting I Love Lucy 75 Years Later: All 5 Main Characters</a></li></ul>
+    </div>
+    
+        <footer class="article-footer">
+            <span>&copy; Global News Desk</span>
+            <span style="display:flex; gap:14px; flex-wrap:wrap;">
+                <a href="../index.html">Home</a>
+                <a href="../about.html">About</a>
+                <a href="../editorial-policy.html">Editorial Policy</a>
+                <a href="../sitemap.html">Sitemap</a>
+                <a href="../feed.xml">RSS</a>
+            </span>
+        </footer>
+    </main>
+    <script>
+        function togglePageTheme() {
+            document.body.classList.toggle('dark-mode');
+            const isDark = document.body.classList.contains('dark-mode');
+            localStorage.setItem('themeMode', isDark ? 'dark' : 'light');
+            const b = document.getElementById('themeToggleBtn');
+            if (b) b.innerText = isDark ? 'Light' : 'Dark';
+        }
+        (function() {
+            const saved = localStorage.getItem('themeMode');
+            const prefersDark = saved === 'dark' || saved === 'oled' || (!saved && new Date().getHours() >= 18);
+            if (prefersDark) document.body.classList.add('dark-mode');
+            const b = document.getElementById('themeToggleBtn');
+            if (b) b.innerText = prefersDark ? 'Light' : 'Dark';
+        })();
+    </script>
+</body>
+</html>

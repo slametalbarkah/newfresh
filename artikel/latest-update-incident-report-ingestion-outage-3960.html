@@ -1,0 +1,512 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="content-language" content="en">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Latest Update: Incident Report: Ingestion Outage</title>
+    <meta name="description" content="Written by: Fred Hebert, Principal SRE; Morgan Schryver, Senior SRE; and Liz Fong-Jones, Technical Fellow. According to recent reports, this report analyze">
+    <meta name="keywords" content="incident, ingestion, outage">
+    <link rel="canonical" href="https://slametalbarkah.github.io/newfresh/artikel/latest-update-incident-report-ingestion-outage-3960.html">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,500;6..72,600;6..72,700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <meta property="og:locale" content="en_US">
+    <meta property="og:title" content="Latest Update: Incident Report: Ingestion Outage">
+    <meta property="og:description" content="Written by: Fred Hebert, Principal SRE; Morgan Schryver, Senior SRE; and Liz Fong-Jones, Technical Fellow. According to recent reports, this report analyze">
+    <meta property="og:image" content="https://cdn.sanity.io/images/927dxq0h/production/adf1731d517860a41771b320d95df438532007bd-3840x2160.png?rect=0,77,3840,2006&w=1200&h=627&fit=crop">
+    <meta property="og:url" content="https://slametalbarkah.github.io/newfresh/artikel/latest-update-incident-report-ingestion-outage-3960.html">
+    <meta property="og:type" content="article">
+    <meta property="og:updated_time" content="2027-01-01T10:45:40+07:00">
+    <meta name="pubdate" content="2026-12-07T21:00:00+07:00">
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "NewsArticle", "headline": "Latest Update: Incident Report: Ingestion Outage", "image": ["https://cdn.sanity.io/images/927dxq0h/production/adf1731d517860a41771b320d95df438532007bd-3840x2160.png?rect=0,77,3840,2006&w=1200&h=627&fit=crop"], "datePublished": "2026-12-07T21:00:00+07:00", "dateModified": "2027-01-01T10:45:40+07:00", "inLanguage": "en", "author": {"@type": "Person", "name": "Global News Desk Editor"}, "publisher": {"@type": "NewsMediaOrganization", "name": "Global News Desk", "logo": {"@type": "ImageObject", "url": "https://slametalbarkah.github.io/newfresh/favicon.ico"}}, "mainEntityOfPage": {"@type": "WebPage", "@id": "https://slametalbarkah.github.io/newfresh/artikel/latest-update-incident-report-ingestion-outage-3960.html"}}</script>
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://slametalbarkah.github.io/newfresh/"}, {"@type": "ListItem", "position": 2, "name": "General", "item": "https://slametalbarkah.github.io/newfresh/category-general.html"}, {"@type": "ListItem", "position": 3, "name": "Latest Update: Incident Report: Ingestion Outage", "item": "https://slametalbarkah.github.io/newfresh/artikel/latest-update-incident-report-ingestion-outage-3960.html"}]}</script>
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is the main update regarding Latest Update: Incident Report: Ingestion Outage?", "acceptedAnswer": {"@type": "Answer", "text": "Written by: Fred Hebert, Principal SRE; Morgan Schryver, Senior SRE; and Liz Fong-Jones, Technical Fellow."}}, {"@type": "Question", "name": "What are the key details about Latest Update: Incident Report: Ingestion Outage?", "acceptedAnswer": {"@type": "Answer", "text": "According to recent reports, this report analyzes the impact, causes of, and contributors to the Ingest outage experienced on November 25, 2026. It also contains a description of Honeycomb's response, including completed and planned modifications to our system and processes. Our plan is to both sign"}}]}</script>
+    <meta property="article:section" content="General">
+    <meta property="article:published_time" content="2026-12-07T21:00:00+07:00">
+    <meta property="article:modified_time" content="2027-01-01T10:45:40+07:00">
+    <style>
+        :root {
+            --primary: #c2410c;
+            --primary-dark: #9a3412;
+            --accent-soft: rgba(194, 65, 12, 0.08);
+            --secondary: #0f766e;
+            --bg-color: #faf9f6;
+            --card-bg: #ffffff;
+            --surface-alt: #f5f5f4;
+            --text-main: #18181b;
+            --text-muted: #57534e;
+            --border: #e7e5e4;
+            --badge-bg: #fff7ed;
+            --badge-text: #9a3412;
+        }
+        body.dark-mode {
+            --bg-color: #111110;
+            --card-bg: #1c1b19;
+            --surface-alt: #262522;
+            --text-main: #f5f5f4;
+            --text-muted: #a8a29e;
+            --border: #2e2c29;
+            --badge-bg: rgba(194, 65, 12, 0.18);
+            --badge-text: #fdba74;
+            --accent-soft: rgba(194, 65, 12, 0.14);
+        }
+        * { box-sizing: border-box; }
+        body {
+            font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            margin: 0;
+            padding: 0;
+            line-height: 1.8;
+            transition: background-color 0.25s, color 0.25s;
+        }
+        .site-strip {
+            position: sticky;
+            top: 0;
+            z-index: 40;
+            background: rgba(250, 249, 246, 0.88);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid var(--border);
+            padding: 12px 24px;
+        }
+        body.dark-mode .site-strip {
+            background: rgba(17, 17, 16, 0.88);
+        }
+        .site-strip-inner {
+            max-width: 820px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+        .brand-mark {
+            font-family: 'Newsreader', Georgia, serif;
+            font-weight: 700;
+            font-size: 19px;
+            letter-spacing: -0.02em;
+            color: var(--text-main);
+            text-decoration: none;
+        }
+        .brand-mark span { color: var(--primary); }
+        .article-wrapper {
+            max-width: 780px;
+            margin: 32px auto 60px auto;
+            background: var(--card-bg);
+            padding: 44px 48px;
+            border-radius: 16px;
+            border: 1px solid var(--border);
+        }
+        .breadcrumb-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-bottom: 18px;
+        }
+        .back-link {
+            text-decoration: none;
+            color: var(--text-muted);
+            font-weight: 600;
+            font-size: 13px;
+            transition: color 0.15s;
+        }
+        .back-link:hover { color: var(--primary); }
+        .cat-badge {
+            background: var(--badge-bg);
+            color: var(--badge-text);
+            font-size: 11px;
+            font-weight: 700;
+            padding: 4px 10px;
+            border-radius: 999px;
+            text-decoration: none;
+            text-transform: uppercase;
+            letter-spacing: 0.06em;
+        }
+        .sent-badge {
+            background: var(--surface-alt);
+            color: var(--text-muted);
+            border: 1px solid var(--border);
+            font-size: 11px;
+            font-weight: 600;
+            padding: 3px 10px;
+            border-radius: 999px;
+        }
+        h1 {
+            font-family: 'Newsreader', Georgia, serif;
+            font-size: clamp(28px, 4vw, 40px);
+            font-weight: 700;
+            line-height: 1.18;
+            letter-spacing: -0.02em;
+            margin: 6px 0 18px 0;
+            color: var(--text-main);
+        }
+        .meta-line {
+            font-size: 13px;
+            color: var(--text-muted);
+            padding: 12px 0;
+            border-top: 1px solid var(--border);
+            border-bottom: 1px solid var(--border);
+            margin-bottom: 20px;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px 16px;
+            align-items: center;
+        }
+        .share-row {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+            margin-bottom: 24px;
+        }
+        .share-chip {
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            padding: 6px 13px;
+            border-radius: 999px;
+            font-size: 12px;
+            font-weight: 600;
+            text-decoration: none;
+            border: 1px solid var(--border);
+            background: var(--surface-alt);
+            color: var(--text-main);
+            cursor: pointer;
+            transition: all 0.15s;
+        }
+        .share-chip:hover { border-color: var(--primary); color: var(--primary); }
+        .share-chip.wa { background: #ecfdf5; border-color: #a7f3d0; color: #047857; }
+        body.dark-mode .share-chip.wa { background: rgba(16, 185, 129, 0.15); border-color: rgba(16, 185, 129, 0.3); color: #6ee7b7; }
+        .article-body {
+            font-size: 16.5px;
+            line-height: 1.85;
+            color: var(--text-main);
+        }
+        .article-body p { margin: 0 0 1.25em 0; }
+        .article-body h2, .article-body h3 {
+            font-family: 'Newsreader', Georgia, serif;
+            letter-spacing: -0.01em;
+            margin-top: 1.6em;
+        }
+        .article-body img {
+            border-radius: 12px !important;
+            border: 1px solid var(--border);
+        }
+        .related-card:hover {
+            border-color: var(--primary) !important;
+            transform: translateY(-2px);
+        }
+        .ctrl-btn {
+            background: var(--surface-alt);
+            color: var(--text-main);
+            border: 1px solid var(--border);
+            padding: 6px 12px;
+            border-radius: 999px;
+            cursor: pointer;
+            font-size: 12px;
+            font-weight: 600;
+            transition: border-color 0.15s;
+        }
+        .ctrl-btn:hover { border-color: var(--primary); }
+        .article-footer {
+            margin-top: 36px;
+            padding-top: 20px;
+            border-top: 1px solid var(--border);
+            font-size: 12.5px;
+            color: var(--text-muted);
+            display: flex;
+            flex-wrap: wrap;
+            gap: 14px;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .article-footer a { color: var(--text-muted); text-decoration: none; font-weight: 500; }
+        .article-footer a:hover { color: var(--primary); }
+        @media (max-width: 680px) {
+            .article-wrapper { margin: 0; border-radius: 0; border-left: 0; border-right: 0; padding: 24px 18px; }
+            .site-strip { padding: 10px 16px; }
+        }
+    </style>
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+    <meta name="referrer" content="strict-origin-when-cross-origin">
+    <meta http-equiv="X-Content-Type-Options" content="nosniff">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Latest Update: Incident Report: Ingestion Outage">
+    <meta name="twitter:description" content="Written by: Fred Hebert, Principal SRE; Morgan Schryver, Senior SRE; and Liz Fong-Jones, Technical Fellow. According to recent reports, this report analyze">
+    <meta name="twitter:image" content="https://cdn.sanity.io/images/927dxq0h/production/adf1731d517860a41771b320d95df438532007bd-3840x2160.png?rect=0,77,3840,2006&w=1200&h=627&fit=crop">
+</head>
+<body>
+    <header class="site-strip">
+        <div class="site-strip-inner">
+            <a href="../index.html" class="brand-mark">Global<span>Desk</span>.</a>
+            <div style="display:flex; gap:8px; align-items:center;">
+                <a href="../category-general.html" class="cat-badge">General</a>
+                <button class="ctrl-btn" id="themeToggleBtn" onclick="togglePageTheme()">Theme</button>
+            </div>
+        </div>
+    </header>
+    <main class="article-wrapper">
+        <div class="breadcrumb-row">
+            <a href="../index.html" class="back-link">&larr; Back to Edition</a>
+            <span class="sent-badge">⚖️ Neutral</span>
+        </div>
+        <h1>Latest Update: Incident Report: Ingestion Outage</h1>
+        <div class="meta-line">
+            <span>By <strong>Honeycomb</strong></span>
+            <span><time datetime="2026-12-07T21:00:00+07:00">07 Dec 2026, 21:00 (24 days ago)</time></span>
+            <span>29 min read</span>
+            <span>5897 words</span>
+            <span>📚 Deep Dive</span>
+            <span>🟡 Moderate</span>
+        </div>
+        <div class="share-row">
+            <a href="https://api.whatsapp.com/send?text=Latest Update: Incident Report: Ingestion Outage%20https://slametalbarkah.github.io/newfresh/artikel/latest-update-incident-report-ingestion-outage-3960.html" target="_blank" rel="noopener" class="share-chip wa">WhatsApp</a>
+            <a href="https://twitter.com/intent/tweet?text=Latest Update: Incident Report: Ingestion Outage&url=https://slametalbarkah.github.io/newfresh/artikel/latest-update-incident-report-ingestion-outage-3960.html" target="_blank" rel="noopener" class="share-chip">Share on X</a>
+            <button class="share-chip" onclick="navigator.clipboard.writeText(window.location.href).then(() => { this.innerText='Copied'; setTimeout(() => this.innerText='Copy Link', 1800); })">Copy Link</button>
+        </div>
+        
+        <div class="tldr-box" style="background: var(--accent-soft, rgba(194, 65, 12, 0.07)); border: 1px solid var(--border, #e7e5e4); border-left: 4px solid var(--primary, #c2410c); padding: 18px 22px; border-radius: 12px; margin: 24px 0;">
+            <div style="font-weight: 700; margin-bottom: 10px; color: var(--primary, #c2410c); font-size: 12px; text-transform: uppercase; letter-spacing: 0.09em;">Key Takeaways</div>
+            <ul style="margin: 0; padding-left: 18px; font-size: 14.5px; line-height: 1.7; color: var(--text-main, #18181b);"><li style='margin-bottom:6px;'>Written by: Fred Hebert, Principal SRE; Morgan Schryver, Senior SRE; and Liz Fong-Jones, Technical Fellow.</li><li style='margin-bottom:6px;'>According to recent reports, this report analyzes the impact, causes of, and contributors to the Ingest outage experienced on November 25, 2026.</li><li style='margin-bottom:6px;'>We're sorry for the disruption this outage caused our customers.</li></ul>
+        </div>
+        
+        
+        <div class="quick-jump-bar" style="display:flex; flex-wrap:wrap; align-items:center; gap:10px; margin:16px 0 22px 0; padding:10px 16px; background:var(--surface-alt, #f5f5f4); border:1px solid var(--border, #e7e5e4); border-radius:999px; font-size:12.5px;">
+            <strong style="color:var(--text-muted, #57534e); text-transform:uppercase; letter-spacing:0.06em; font-size:11px;">Jump to</strong>
+            <a href="#sec-start-3960"  style="color:var(--primary, #c2410c); text-decoration:none; font-weight:600;">01 Overview</a>
+            <span style="color:var(--border, #d6d3d1);">/</span>
+            <a href="#sec-mid-3960"  style="color:var(--primary, #c2410c); text-decoration:none; font-weight:600;">02 Key Details</a>
+            <span style="color:var(--border, #d6d3d1);">/</span>
+            <a href="#sec-end-3960"  style="color:var(--primary, #c2410c); text-decoration:none; font-weight:600;">03 Closing</a>
+        </div>
+        
+<div style="text-align:center; margin-bottom:20px;"><img decoding="async" alt="Latest Update: Incident Report: Ingestion Outage" loading="lazy" src="https://cdn.sanity.io/images/927dxq0h/production/adf1731d517860a41771b320d95df438532007bd-3840x2160.png?rect=0,77,3840,2006&amp;w=1200&amp;h=627&amp;fit=crop" style="max-width:100%; height:auto; border-radius:8px;"/></div>
+<div style="text-align:center; margin:20px 0;">
+<script type="text/javascript">
+        atOptions = {
+            'key' : 'f9e40eb3b3cd05f1038aac7b36b33ad2',
+            'format' : 'iframe',
+            'height' : 90,
+            'width' : 728,
+            'params' : {}
+        };
+    </script>
+<script src="https://upholdbrilliancerecast.com/f9e40eb3b3cd05f1038aac7b36b33ad2/invoke.js" type="text/javascript"></script>
+</div>
+<div class="article-body" style="line-height: 1.8;">
+<p id="sec-start-3960">Written by: Fred Hebert, Principal SRE; Morgan Schryver, Senior SRE; and Liz Fong-Jones, Technical Fellow.</p>
+<p>According to recent reports, this report analyzes the impact, causes of, and contributors to the Ingest outage experienced on November 25, 2026. It also contains a description of Honeycomb's response, including completed and planned modifications to our system and processes. Our plan is to both significantly reduce the risk of recurrence and improve the tools at our disposal in the event of an unpreventable incident so we can better protect availability for our customers.</p>
+<p>This report is structured in three parts:.</p>
+<p>We're sorry for the disruption this outage caused our customers. Honeycomb's inability to accept telemetry data during this incident does not meet the standards we set for ourselves. In response, we have focused exclusively on reliability in the days since the incident. All planned work on our ingest and query pipeline was paused while addressing the underlying causes and publishing this report. We are now in a second phase: keeping reliability centered while implementing additional remediations throughout our system.</p>
+<p>On November 25, 2026, Honeycomb's data ingestion service in the US region experienced 42 minutes of severe degradation, followed by 10 minutes of complete unavailability. During this time, api.honeycomb.io responded to a significant portion of sent data with error codes. Data rejected during this window without a successful retry was lost. Querying, the Honeycomb UI, and the EU region were not affected.</p>
+<p>Recent findings suggest that the disruption was triggered by changes to our Ingest service, which was being continuously optimized to tolerate higher workloads when encountering peak service loads, as expected during events like Black Friday or Cyber Monday. These changes had happened throughout November, and had been validated through high load soak tests and failure recovery tests before making it to production.</p>
+<p>On the morning of November 25, 06:32 PST (14:32 UTC), one of the optimizations, which targeted our Kafka producers, was believed to suddenly cause instability. Before we could revert the change, processing delays compounded, automated load shedding started refusing traffic, and failures reduced cluster capacity so severely that our only available course of action was to fully turn off Ingest at the load balancer level to bring capacity back. After 10 minutes, Ingest was allowed again and the system remained stable afterwards.</p>
+<p>Our investigation highlighted that the triggering optimization was only one of many. Counter to all our expectations, our overall improvement pattern inadvertently made the service more brittle by increasing the baseline load each instance of our ingest service would handle in the short time periods before scaling out could occur.</p>
+<p>These events are leading us to review our system robustness approach by prioritizing overload management mechanisms with a more systemic lens, modifying many of our incident response practices, and reassessing how our organization prioritizes reliability work.</p>
+<p>On November 24, 2026, at 23:30 PST (November 25, 07:32 UTC), a paging alert woke up Honeycomb's on-call platform engineer for a gap in production telemetry emitted to a monitoring environment. The glitch resolved without action from the on-call engineer in under three minutes. After looking at the self-recovery pattern and determining that no imminent risk existed, the engineer opted to continue their investigation. A change touching the ingest system had rolled out to production several hours earlier after being tested across all lower environments. The engineer had worked on this feature, fueling their scrutiny of the blip.</p>
+<p>The change involved a feature-flag-controlled configuration change on a Kafka client that enabled different mechanisms for buffering and memory allocation, increasing overall performance. Testing over the preceding weeks had proven the efficacy and value of the modification.</p>
+<p>Sources indicate that the on-call engineer found correlating logs of a NullPointerException (NPE) occurring on a Kafka broker's connection, but could detect no significant impact. The alert appeared related to a struggling ingest service's client-side buffer that self-recovered after a single minute. While the behavior warranted further examination, there were no signs of a critical glitch, only a transitory hiccup.</p>
+<p>Given the observed performance and potential stability improvements provided by the active feature flag, disabling it at night posed a risk: if the blip was unrelated to the change, a revert could impair the observed self-recovery ability by constraining server capacity.</p>
+<p>The on-call engineer stayed on the case until they gained a firm grasp of the system's health while monitoring for recurrences. After roughly 70 minutes of searching, they were reasonably confident that the already-resolved alert did not constitute a significant danger. Fleeting errors are relatively frequent in non-production environments, and could be investigated further in the morning.</p>
+<p>Sources indicate that on November 25 at 06:02 PST (14:02 UTC), the same engineer was paged again after a short night's sleep. Upon coming online, they spotted a Slack notification mentioning the same issue seen mere hours ago.</p>
+<p>Sources indicate that concerned by the recurrence, they opened an internal incident using the “time bomb” label, indicating the potential for future challenges, despite the lack of customer-facing impact at the time. This necessitates the same mustering of resources that a full public outage demands.</p>
+<p>Echoing the previous night's issue, the hiccup self-resolved. An incident commander (IC) from the SRE team joined the responders and received a stream of context from the overnight on call, bringing them up to speed regarding the observed behavior, recent changes, and the tendency for self-recovery. The on-call engineer requested additional eyes on the issue. In response, the IC sought out engineers that were familiar with the systems in question and already online.</p>
+<p>According to recent reports, once caught up, the IC noted impact to production ingest and pressed for greater urgency. This clashed with the on-call responder's interpretation, who had anticipated that the previous night's issue might recur. They had reflexively acknowledged the alert on their phone, and switched to their computer where the previous night's alert was still on display, seemingly confirming their expectations. The discussion made them realize something was off, and that they had been looking at the wrong alert.</p>
+<p>According to recent reports, the 14:02 UTC alert showed that Ingest experienced a spike of delays lasting for a handful of minutes. No errors were observed and all components remained functional, but with higher than expected latency.</p>
+<p>Recent findings suggest that while the symptom was newly introduced, this blip also self-recovered, though the recurrence prompted a more thorough reinvestigation. The Kafka client configuration change still appeared healthy overall. At 06:32 PST (14:32 UTC), ingest performance suffered a sudden degradation that revealed no signs of resolving:.</p>
+<p>Memory usage on the pods running the ingestion service ballooned, triggering an internal load shedding mechanism designed to preserve system stability. This mitigated a portion of the impact, but the inbound traffic nevertheless overwhelmed the available resources due to heavy garbage collection and lock contention. Nodes began failing under the load, marking themselves as unavailable while recovering, and traffic shifted to the remaining pods. Recovery by load shedding allows a node to return to service faster than it crashing after running out of memory, but the rapid growth in memory usage outpaced the protection mechanism. The cluster fell into a severely impaired state.</p>
+<p>In light of the rapidly deteriorating system health, the IC upgraded the outage's severity to critical at 06:38 PST (14:38 UTC). At that time, between 40% and 50% of incoming events were rejected. Some customers who had enabled retries were able to keep their data flowing through the lossy period, but for those who did not have retries enabled, this data was dropped. With the escalated urgency, additional responders joined: subject matter experts on the recent change, customer success representatives, and more SREs.</p>
+<p>By 06:45 PST (14:45 UTC), the IC narrowed active investigation to three streams in pursuit of the problem's source:.</p>
+<p>Industry observers note that minutes later at 06:47 PST (14:47 UTC), the substantial threat posed by the persistent crashes warranted a massive scale-out of the Ingest service. In the event of a fleet-wide failure, restoring the component's health becomes exceptionally difficult. For example, with only 10% of hosts available, each one would receive 10x the expected traffic, flooding the instances and knocking them offline before additional nodes can come online. This situation is known as a metastable failure, where the only viable path to recovery is the synchronized rejoining of all serving hosts at once. Historically, this has required stopping incoming traffic long enough for each instance of the Ingest service to reach a ready state.</p>
+<p>Recent findings suggest that the scale-out provided graduated relief. Symptoms improved slowly, but by this point, more than half of incoming traffic had been met with load balancer rejections for roughly 15 minutes. Full recovery appeared to be hours away at the current pace in the best-case scenario.</p>
+<p>Evidence pointing at the Kafka client configuration change surfaced, and the flag was reverted to its previous state at 06:50 PST (14:50 UTC). While this removed the initial catalyst for the failures, the knock-on effects persisted, and the Ingest service remained severely degraded. Cluster capacity was tripled from its baseline state, but this increase yielded no significant progress by 07:00 PST (15:00 UTC).</p>
+<p>Industry observers note that responders concluded that the system had entered the metastable state, despite all efforts to avoid it. This necessitated cutting off all ingest for a brief period while bringing up sufficient capacity to handle the entire load. Platform leadership was tapped to validate the decision; after receiving the current context and ramifications of the action, permission was granted to deploy the traffic cutoff.</p>
+<p>Industry observers note that the shut-off switch was ready at 07:10 PST (15:10 UTC), with customer communications warning of the procedure published to the incident's status page. Three minutes later, it was live.</p>
+<p>Traffic flow ceased, clearing internal alerts and allowing the ingestion service to stabilize. A deluge of public-facing system alerts fired, as no data could enter the system.</p>
+<p>Recent findings suggest that at 07:23 PST (15:23 UTC), with all Ingest pods appearing healthy, traffic was restored. The system remained stable, weathering five minutes of burst traffic from clients with accumulated buffers before settling to baseline levels. While functionality returned for most customers, a subset experienced knock-on effects due to the outage backing up their emitting pipelines. Our team reached out to those affected.</p>
+<p>Industry observers note that responders continuously monitored the system for another 6 hours, and the on-call team remained in a heightened alert state for 48 additional hours. When all components remained stable and a sufficient amount of time had passed to build confidence, the incident was closed.</p>
+<p>Additional investigation and mitigation efforts continued in the following hours and days.</p>
+<p>Before discussing the mitigations, providing additional context around the intended change is necessary. This change turned out to be a contributing trigger rather than the underlying cause. However, it highlights the team's stated aims, and how they were validated explains the caution used around the flagged configuration change.</p>
+<p>Sources indicate that in the second week of November, a Storage team engineer benchmarked the Franz-go library for Kafka producer mechanisms and we began exploring it in place of our existing library (Sarama). Both were well-reputed pure Go Kafka libraries, with respectively 3.3k and 12k stars on GitHub and thousands of downstream users.</p>
+<p>Early benchmarks highlighted that Franz could halve write latency and memory usage while addressing potential scaling woes in Sarama's buffering structure. Whichever Kafka client we use sits on critical code paths, which led us to include extensive testing and validation as part of Franz's deployment.</p>
+<p>According to recent reports, testing proceeded through six separate environments, each with multiple steps. Honeycomb runs in two regions with three tiers each:.</p>
+<p>Generally, the Dogfood US cluster runs hotter than other clusters; even Production. This makes it an excellent soaking environment where problems alert and page without impacting customers.</p>
+<p>In order, the changeset was first deployed to Kibble.</p>
+<p>Sources indicate that 0. Baseline values were obtained for all environments around the behavior while preparing an unrelated security upgrade, which created internal disruptions that are tolerated by existing software.</p>
+<p>1. When deployed to Kibble, the change first worked on a single Kafka partition, expanding to all after a one-day soak period. Kafka brokers were terminated to simulate host replacement and upgrades while observing performance. Concerns around shared buffers that were identified during benchmarking and library reviews were also tested.</p>
+<p>2. Dogfood followed a similar process, with one added test: Kafka instances were shut down abruptly, rather than gracefully replaced, to simulate hard crashes. On November 19, the hard kill test concluded successfully: no writes failed, and the buffer that most concerned the team remained below 3.75% usage. The soaking test continued for four more days.</p>
+<p>3. On November 23, the change was similarly shipped to Production EU, which runs much colder than Dogfood on average. An 11% CPU improvement was measured for writes—none of which failed—and the change was left to soak in this environment as well.</p>
+<p>It has been revealed that 4. On November 24, the change reached Production US. No negative impact was found, and the shared buffer never exceeded 0.10% usage, which was promising. By early afternoon PST (roughly 21:20 UTC), during one of Honeycomb's daily peak periods, the code path was active throughout the cluster. Nine automated checks, running every 20 minutes, probed for any variation in performance. All tests succeeded, with the buffer staying below 4.4%. Performance improvements lined up with expectations: CPU per write was down about 6.5% and allocations per write decreased by roughly 9.6%.</p>
+<p>Over weeks of testing, the project exhibited only positive evidence. Due diligence performed, we were now confident enough to roll out the changeset in preparation of the lead-up for Thanksgiving, Black Friday, and Cyber Monday.</p>
+<p>However, this was only one of multiple improvements we made to Ingest over these previous weeks:.</p>
+<p>All these elements together helped make Shepherd (our internal name for the service behind Ingest) much more efficient, and overall reduced the size of the fleet required for ingestion by 36%. This implied that for a fixed cluster size, we could now absorb significantly more traffic.</p>
+<p>Recent findings suggest that spare CPU capacity could play a key role during rapid scale-up events when new nodes must be added to the cluster before additional pods are scheduled. While waiting several minutes for fresh hosts, existing workers must shoulder the extra load. This could result in hiccups, most frequently observed in our Dogfood cluster that purposefully runs hot. In this capacity, Dogfood acted like a canary for peak-load Production, highlighting the need for these changes.</p>
+<p>Sources indicate that for the Kafka producer library change, the first observed negative signal came from a pre-production alert on November 24 at 23:32 PST (November 25 07:32 UTC). The investigation that followed surfaced the presence of NullPointerExceptions in Kafka, which caused concerns.</p>
+<p>The full explanation behind these was found after the outage recovery, and two elements were in play.</p>
+<p>The first one was a behavior we detected and reported in the Franz-go library.</p>
+<p>When a producer fails a batch after request creation but before serialization, it inserts null record placeholders instead of values and sends the request. This should have no impact, and until version 3.8.0, Kafka answered with an error while keeping the connection usable. This behavior aligns with the Kafka specification.</p>
+<p>However, newer Kafka versions began drifting from this specification, never returning a response and logging an internal NullPointerException (as we had detected). This stalls the connection until the client gives up. We opened an issue with the Apache Software Foundation, who now have a patch submitted by an external contributor available.</p>
+<p>These errors should remain relatively rare, only appearing through specific race conditions, which is why they did not percolate in soaking tests under heavy load, even while aggressively replacing brokers.</p>
+<p>On its own, this behavior did not account for the severity of the outage. Further investigation into weak signals—things we could know were relevant only in hindsight—surfaced surprising information. Not only did we find signs of this behavior that went undetected initially, but these indicators were present without the new library.</p>
+<p>Specifically, we found multiple lock spikes over the preceding weeks:.</p>
+<p>These earlier spikes pointed at something bigger: the new Kafka path may have acted as a trigger, but the conditions existed for a good while beforehand.</p>
+<p>We have already covered many of the optimizations involved in the lead-up to this incident. These became a fundamental part of the pre-conditions required for what we have seen.</p>
+<p>At the time of the outage, we had various feedback loops in play within each of our Shepherd instances, which we will walk through.</p>
+<p>The lock spikes we mention having detected touched a central lock, used when handling trace locality, which decides on which Kafka partition a given trace will be written:.</p>
+<p>This lock uses a Go sync.RWMutex, which, unbeknownst to us at the time, has a behavior where the more contention there is on the lock, the slower the hand-off to a new writer becomes. This phenomenon is historically described as a lock convoy, where requests waiting to be scheduled gradually amplify overall wait times until demand subsides.</p>
+<p>Another extra source of load came from instrumentation: as we continuously profile code to know what happens, every lock operation taking longer than 1ms gets very slightly more expensive overall. The lock convoy increased the number of long lock operations.</p>
+<p>According to recent reports, A final steady-state glitch we encountered is one of garbage collection, fueled by pending workers. Every time memory goes beyond a certain threshold, garbage collection (GC) is triggered. Once memory usage is high enough, GC can run on any latest allocations, even those within a lock-protected area. This further delays processing and increases contention. Furthermore, as memory usage goes up, garbage collection can become increasingly expensive to run due to some possible sub-optimal contention:.</p>
+<p>It has been revealed that this makes lock waiting longer, amplifying the numbers of writers, which increases memory usage further. The cycle becomes a self-sustaining downwards spiral.</p>
+<p id="sec-mid-3960">In general, this state is recoverable through dampening mechanisms we'll explain soon, or by reducing demand on a per-host basis by limiting the incoming workload. This process underpinned the self-recovering hiccups we saw. For example, lock spikes reported earlier peaked roughly every 30 minutes, which we believe stems from a natural routine of customers sending more telemetry at the half hour and hour mark—a common pattern when scheduling workloads such as cronjobs:.</p>
+<p>In a recent development, the producer buffer we use for customer telemetry contains its own concurrency mechanism. Its dispatching saw improvements on November 3 (as mentioned earlier), which increased contention. On the day of the outage, another change was the usage of the Franz library rather than Sarama. By introducing Franz and the accompanying bug to the equation, we added a major source of incidental contention:.</p>
+<p>According to recent reports, with higher throughput, the likelihood of Franz hitting one of these failure points during a write operation rises. Stalling here writes a null record to Kafka, which responds by hanging the connection as indicated in our bug report. These timeouts further blocked writes, escalating the number of parked requests and adding more memory pressure.</p>
+<p>In a recent development, this made the system's balance incredibly precarious. Despite self-recovering previously, the same mechanism was insufficient on November 25. As memory usage ballooned, load shedding engaged as a last-ditch counterbalance.</p>
+<p>According to recent reports, in this mode, Shepherd temporarily removes itself from the load balancer to insulate it from demand. The service completes work until it regains stability, then rejoins the pool. However, the memory increase proved too sudden and persistent for these defenses, and multiple pods crashed instead of recovering:.</p>
+<p>Sources indicate that when this happens, the Shepherd host restarts, requiring an internal state refresh before rejoining. In most cases, this process (including refilling in-memory schema tables) completes rapidly enough to serve traffic immediately. When contention and traffic are high, however, this can create another request pileup, causing a longer period of pod unavailability and reducing overall cluster capacity.</p>
+<p>The presence of these failures or the related load shedding often triggers retries in clients sending requests to Honeycomb. These buffer on their end while live traffic continues flowing, and total in-flight requests increase on our end:.</p>
+<p>Industry observers note that by this point, we are losing pods as demand increases and available capacity drops. Without rapid delivery of additional resources, this state becomes self-sustaining. Horizontal pod autoscaling and cluster autoscaling are intended to prevent this outcome by constantly adding capacity as required:.</p>
+<p>This often works, but the overload was severe and aggressive enough that load shedding engaged faster than new pods could spin up, some of which died even before joining. With the impossibility of adding capacity to the system, the failure became metastable.</p>
+<p>In this state, cutting ingest was the shortest path to reduce traffic and forestall the feedback loop until a stable state could be reached:.</p>
+<p>A key irony of our improvements is that by extensively optimizing CPU without changing the autoscaler's aggressiveness, we created a cluster capable of handling far more requests at full scale. However, this also removed several incidental blockers and bottlenecks that had previously protected us from the throughput limits of a suboptimal lock. Namely, the central sync.RWMutex degrades superlinearly, a massive departure from the spread-out set of locks and channels.</p>
+<p>In a recent development, by maintaining the same autoscaling thresholds, we shifted the baseline load of individual Shepherd pods. This increased the amount of in-flight traffic per instance by nearly 55% over the course of November while CPU use held steady. Memory usage remained stable, as each new request seen was handled proportionally faster, creating the appearance of stability.</p>
+<p>According to recent reports, in short, by improving CPU usage to better tolerate load spikes, we made CPU less relevant when autoscaling. This produced a system more vulnerable to sudden traffic increases during scale-out, hiding our ability to see lock contention at steady state.</p>
+<p>Ultimately, the mitigations required for the outage were in line with these feedback loops:.</p>
+<p>These actions retained most (but not all) of our gains in CPU. Paired with a higher base pod count that kept greater capacity available, we gained stability near instantly.</p>
+<p>Further analysis yielded more items worth addressing.</p>
+<p>In the immediate aftermath, we added other fixes that were informed by our view of the feedback loops involved. These included:.</p>
+<p>We also introduced an assessment of our ingest systems, with several areas of focus:.</p>
+<p>However, as hinted at by the sections below, more thorough and “permanent” fixes require a deeper analysis than what could be completed before writing this report.</p>
+<p>The narratives above contributed to establishing what we consider to be three dominant themes to this incident: the construction of trust into our systems, the surprising ironies of optimization, and the need for a systems view regarding overall reliability.</p>
+<p>A few interesting patterns demonstrated up in the course of the incident response, beginning on November 25, based on key events that stood out during the analysis:.</p>
+<p>In light of our investigation, we no longer believe that flipping the flag earlier would have prevented the system from encountering the failure we saw: too many conditions were in place, and we could expect other minor disruptions to carry the potential of triggering a similar cascade sooner or later. However, we do think that there is something to be learned from the way the trust pattern evolved in the lead-up to the incident.</p>
+<p>Basically, it appears that going through the due diligence of attempting to prove the changeset was safe also increased our hesitation to revert it.</p>
+<p>Industry observers note that because our engineers developed an evidence-based mental model of how the system worked, acting against that knowledge likely required a greater amount of contrary information. Dissonant signals (like the Kafka exceptions) induced doubt about the observed behavior (self-recovery), leading to increased caution when considering reversing the code change. The on-call responder proceeded by seeking additional perspectives on the confusing situation and better data to understand the underlying mechanisms.</p>
+<p>By comparison, the incident commander operated with heuristics based on recency: what changed, and what other failures have we seen like this? Because they lacked the same dissonance, the IC had a much lower threshold for reverting. Systems were impacted and the change in question appeared the most likely culprit; it should therefore be rolled back.</p>
+<p>The hiccup in Dogfood on the night of the first alert appeared fairly typical for that environment's load patterns, and had been seen by engineers prior to many optimizations. This further contributed to the on-call engineer's reticence around reverting during overnight hours. If the blips in pre-production stemmed from resource stress, removing optimizations could increase risks in the system, particularly if the issue was self-recovering.</p>
+<p>This mindset remained present on the morning of November 25, when a reversal would be safer to enact with everyone around, once at or after peak traffic.</p>
+<p>Industry observers note that both approaches have their value at different times. The concerns shown by the engineer were valid: if we need the newly gained capacity to recover, reversing could make things worse. The heuristics used by the IC are also worthwhile: if rolling back is safe, this could prevent further problems.</p>
+<p>Industry observers note that notably, thoroughness with validation before shipping a change can translate into greater hesitance to back out when signals are unclear. Diversity of experience with the change being rolled out likely plays a useful role to force a reinterpretation of what is considered normal, surprising, or worth trying.</p>
+<p>Recent findings suggest that we reviewed the lead-up of the various optimizations that led to this outage with the benefit of hindsight. At the time the changes were made, we strongly believed that the gains in efficiency we were making would help our system be more reliable.</p>
+<p>Engineers often have mental images of our system running at its hottest: peak traffic, maximal scale, with most components under immense stress. Optimizations let us do more with the same resources, gracefully handling unexpected workloads from surprising events.</p>
+<p>Sources indicate that this outage revealed that certain components, like our Ingest service, run hottest not during peak hours, but right as they begin scaling out. While overall load sits lower, the gap between traffic received and available resources is at its widest. This possibly explains why the Dogfood cluster did not function as an effective analogue and benchmark test could not provide a reliable signal.</p>
+<p>But because these scaling spikes are generally brief, lasting only as long as the autoscaler takes to resolve, they can resemble transitory blips or hiccups far more than major problems. As our feedback loop diagrams demonstrated, non-linear increases in single loops can enter a system in subtle and unpredictable ways.</p>
+<p>In a recent development, this leads to another irony: optimizing with a mindset for robustness amplifies the importance of any remaining bottlenecks. The read-write locks we encountered were far less effective at graceful degradation than the bottlenecks that previously sat in front of it.</p>
+<p>Counterintuitively, improvements to reduce CPU per event ingested caused the system to become more brittle. This can be attributed in part to optimizing the measurement our ingest service scaled on (CPU) without changing the autoscaling target.</p>
+<p>The previous dynamic highlights that reliability is a systems problem, even if it has multiple tendrils reaching into specific components.</p>
+<p>Industry observers note that over time, we observed interesting patterns around autoscaling behaviors. Operational teams responded to traffic spikes by configuring for earlier scale-outs, keeping the system cooler overall. Later optimization projects saw the spare capacity during slower periods and removed it for greater efficiency—until the next traffic surge began the cycle anew. Differing goals between teams or individuals on separate projects resulted in disparate system states.</p>
+<p>Additionally, the presence of minor, temporary, and hard-to-explain performance degradations in pre-production environments muddies the waters. Correlation and causation become tangled. Challenges arise when seeking conclusive answers, making faint signals weaker and the burden of evidence heavier.</p>
+<p>Sources indicate that while this is Honeycomb's first incident involving this particular mix of contributing factors, we have seen other metastable failures in the past. This points at unrelated internal mechanisms within the system that have the potential to generate behaviors with similar structures and consequences when seen from the outside.</p>
+<p>In our minds, this translates to an understanding that optimizations alone cannot prevent these sorts of events. Varied protections and degrees of analysis are required, and they must look further than the feedback loops of a single host for a holistic view of the interplaying factors.</p>
+<p>Beyond removal of individual contributing factors, protections against the systemic effects themselves are needed.</p>
+<p>In a recent development, this hints at various scales of reliability work. Local scales are based on hard evidence and observable behaviors favoring predictability and certainty. Global scales are where surprise becomes more common and likely, and as a result, the ability to anticipate and react become critical factors for success. We must foster flexible systemic views that draw on rich but imperfect collections of mental models at all levels.</p>
+<p>The incident spanned roughly 50 minutes from detection to recovery, with major impact. In addition to the more obvious lessons already fueling changes to our processes, we have identified other areas for ongoing development.</p>
+<p>First, the hard traffic cutoff performed to regain stability was highly disruptive and contributed to backpressure problems at multiple customer sites. In many ways, the partial self-sustaining crashing was less problematic to some telemetry pipelines than a full stop, even though recovery would have taken significantly longer.</p>
+<p>Since the incident, we have brainstormed less disruptive mechanisms for bringing up multiple healthy hosts without resorting to a hard ingest cut. Over the coming days and weeks, we will validate the implementation and add it to our procedures.</p>
+<p>We are also planning efforts that expand the scope of our outage response to encompass recovery at customer sites, with the goal of minimizing end-to-end data losses.</p>
+<p>Industry observers note that likewise, some challenges with incident communications were surfaced by customers, prompting a reassessment of our approaches. To ensure clear and concise communication should be available as an outage unfolds, we will revisit our protocols around incident command and escalation. This will also let us consider other ways of improving response based on our analysis, including how we want to balance incident command and subject matter expertise, and pre-establishing reversal criteria (and their regular re-evaluation) when rolling out certain changes.</p>
+<p>Recent findings suggest that we are looking for mechanisms that can better communicate load shedding situations and apply backpressure in less disruptive ways. To align with this, we will also be studying the impact of such incidents on customer telemetry pipelines, to make sure we can develop adequate recovery and protection mechanisms to prevent Honeycomb-side issues from impacting customer infrastructure.</p>
+<p>To ease the recovery of customer-side ingest pipelines, we are going to revisit the status codes and the information sent back when load shedding (such as Retry-After headers) to be more accurate, comprehensive, and helpful.</p>
+<p>Based on the technical investigations so far, our engineering work going forward includes elements such as better instrumentation to keep track of performance degradation and locking mechanisms' performance, to transform the weak signals we discovered in hindsight into predictive values for future work. In parallel, we have undertaken a complete auditing of all locking mechanisms in use in our systems to see how they can be modified or improved to reduce the risk of superlinear degradations.</p>
+<p>We have also recalibrated our per-pod horizontal scaling values to make load shedding mechanism more robust and reactive, and we are coupling these to improvements for ingest cold starts along with load-balancing policies such that under heavy load, we are less likely to saturate resources on upcoming pods.</p>
+<p>Goal Agents will also be put in place to ensure that for a given load, we don't reduce service capacity too much, so that optimizations are used for reliability at all times, and do not accidentally result in only efficiency and peak load performance.</p>
+<p>These should drastically reduce the likelihood of metastable failures. As these measures are put in place, we will also be following up on the fixes provided upstream to the bugs we have discovered, to integrate them into the system.</p>
+<p>Additionally, as the investigation provided insights regarding the need to “de-noise” some of our non-production clusters, in order for early, weak signals to be more salient to engineers and our tooling, making it easier to see a disruption and assign it higher levels of concern, before it is a full-blown glitch.</p>
+<p>Finally, we are investigating long term structural changes that would let us rely less on load shedding and instead store overflow work on Honeycomb's side of the infrastructure in cases of instability, which would ensure fewer customer-side impacts through backpressure, less data loss, and an ability to prioritize recent data in recovery.</p>
+<p>At an organizational level, we have heard the impact this incident has had on our customers and customers, and we are committing to adjustments in how we plan, implement, and react to such changes.</p>
+<p>Recent findings suggest that in terms of reaction, we have adopted an internal framework that let us prioritize reliability work based on circumstances and levels of urgency, and increase organizational alignment on these efforts. We have been using it since the outage to ensure all required efforts would be redirected to system stability, and will gradually adjust levels toward normal as we complete the implementation of measures listed earlier. We're establishing closer collaboration lines between our customer success teams and our incident command function so that communications and needs in the midst of an outage are clear and unambiguous.</p>
+<p>Recent findings suggest that overall, we also expect our baseline commitment to reliability work to be increased and more visible. This will include better tracking and scheduling of incident follow-ups, particularly for those requiring cross-team collaboration, but also of preventive efforts.</p>
+<p>We are going to revisit and restructure our readiness plans and efforts to not primarily focus on peak volume, but also on peak stress situations that can destabilize the system at any time, and on the response mobilization levels that may be needed.</p>
+<p>It has been revealed that another preventive measure will be in realigning how we balance reliability work with roadmap work, where we want to build processes that reinforce and maintain the proper heuristics. Part of this mechanism will include a closer collaboration between customer-facing parts of the organization and engineering, to ensure our SLOs and goals—which influence what we prioritize—are calibrated with user needs and experience.</p>
+<p>We expect this adjustment to further increase our ability to do proactive work such as chaos engineering, simulations, better testing and gating, and to prioritize preventative architectural work. Additionally, we are working on the best ways to use Goal Agents to help reduce background noise so that surfacing weak signals is easier.</p>
+<p>While many of these organizational changes will not have quick and directly observable results, we do believe they will help Honeycomb meet our and your expectations.</p>
+<p id="sec-end-3960">Industry observers note that we want to acknowledge the disruption this incident has caused to our customers. This report aims to live up to our values of transparency, and we consider it to be the first step to rebuilding trust. We know that the proof is in the follow-through, and we look forward to the opportunity to earn that trust back.</p>
+<div style="margin:20px 0;padding:14px 18px;background:var(--accent-soft,rgba(194,65,12,0.07));border-left:3px solid var(--primary,#c2410c);border-radius:10px;font-size:14px;"><strong style="color:var(--primary,#c2410c);text-transform:uppercase;font-size:11px;letter-spacing:0.08em;">Read also</strong><ul style="margin:6px 0 0 0;padding-left:18px;"><li><a href="icici-bank-latest-to-face-digital-outage-disruption-affects-banks-721.html" style="color:var(--primary,#2563eb);font-weight:600;text-decoration:none;">ICICI Bank latest to face digital outage; disruption affects bank’s mobile app, internet banking services</a></li><li><a href="observing-bgp-during-an-rpki-outage-3431.html" style="color:var(--primary,#2563eb);font-weight:600;text-decoration:none;">Observing BGP during an RPKI outage</a></li></ul></div>
+<p style="margin-top: 25px;">
+<a href="https://www.honeycomb.io/blog/incident-report-ingestion-outage" rel="nofollow noopener" style="color: #0d6efd; text-decoration: none; font-weight: bold;" target="_blank">
+                        → Read original article
+                    </a>
+</p>
+</div>
+<div style="text-align:center; margin:20px 0;">
+<script type="text/javascript">
+        atOptions = {
+            'key' : 'f9e40eb3b3cd05f1038aac7b36b33ad2',
+            'format' : 'iframe',
+            'height' : 90,
+            'width' : 728,
+            'params' : {}
+        };
+    </script>
+<script src="https://upholdbrilliancerecast.com/f9e40eb3b3cd05f1038aac7b36b33ad2/invoke.js" type="text/javascript"></script>
+</div>
+
+        
+    <nav aria-label="Article navigation" style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;margin-top:28px;padding:16px 18px;background:var(--surface-alt,#f5f5f4);border:1px solid var(--border,#e7e5e4);border-radius:12px;font-size:13px;">
+        <div><a href="elana-hashman-practical-recommendations-from-the-nsa-cryptography-4016.html" style="color:var(--primary,#2563eb);text-decoration:none;font-weight:600;">&larr; Newer: #4016. Elana Hashman: Practical recommendations from the NSA c</a></div>
+        <div><a href="industry-news-spacex-and-tesla-abandon-merger-cant-agree-on-how-m-3384.html" style="color:var(--primary,#2563eb);text-decoration:none;font-weight:600;">Older: #3384. Industry News: SpaceX and Tesla abandon merger, can&#x27;t a &rarr;</a></div>
+    </nav>
+    
+        
+    <div style="margin-top: 32px; padding-top: 22px; border-top: 1px solid var(--border, #e7e5e4);">
+        <h3 style="font-family:'Newsreader', Georgia, serif; font-size: 20px; margin: 0 0 14px 0; color: var(--text-main, #18181b);">Continue Reading</h3>
+        <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(220px, 1fr)); gap:12px;">
+        <a href="our-response-to-the-emudhra-key-disclosure-incident-3511.html" class="related-card" style="display:block; box-sizing:border-box; text-align:left; text-decoration:none; background:var(--surface-alt, #f5f5f4); border:1px solid var(--border, #e7e5e4); padding:14px 16px; border-radius:10px; color:var(--text-main, #18181b); font-size:14px; font-weight:600; line-height:1.45; transition:0.2s;">
+            <span style="display:block; font-size:11px; color:var(--primary, #c2410c); text-transform:uppercase; letter-spacing:0.06em; margin-bottom:4px;">Story #3511</span>
+            Our Response To The eMudhra Key Disclosure Incident
+        </a>
+        
+        <a href="observing-bgp-during-an-rpki-outage-3431.html" class="related-card" style="display:block; box-sizing:border-box; text-align:left; text-decoration:none; background:var(--surface-alt, #f5f5f4); border:1px solid var(--border, #e7e5e4); padding:14px 16px; border-radius:10px; color:var(--text-main, #18181b); font-size:14px; font-weight:600; line-height:1.45; transition:0.2s;">
+            <span style="display:block; font-size:11px; color:var(--primary, #c2410c); text-transform:uppercase; letter-spacing:0.06em; margin-bottom:4px;">Story #3431</span>
+            Observing BGP during an RPKI outage
+        </a>
+        
+        <a href="breaking-eurostar-warns-travelers-of-scams-after-supplier-app-inc-3410.html" class="related-card" style="display:block; box-sizing:border-box; text-align:left; text-decoration:none; background:var(--surface-alt, #f5f5f4); border:1px solid var(--border, #e7e5e4); padding:14px 16px; border-radius:10px; color:var(--text-main, #18181b); font-size:14px; font-weight:600; line-height:1.45; transition:0.2s;">
+            <span style="display:block; font-size:11px; color:var(--primary, #c2410c); text-transform:uppercase; letter-spacing:0.06em; margin-bottom:4px;">Story #3410</span>
+            Breaking: Eurostar Warns Travelers of Scams After Supplier App Incident
+        </a>
+        
+        <a href="your-ai-agent-just-went-rogue-and-theres-probably-no-incident-pla-3360.html" class="related-card" style="display:block; box-sizing:border-box; text-align:left; text-decoration:none; background:var(--surface-alt, #f5f5f4); border:1px solid var(--border, #e7e5e4); padding:14px 16px; border-radius:10px; color:var(--text-main, #18181b); font-size:14px; font-weight:600; line-height:1.45; transition:0.2s;">
+            <span style="display:block; font-size:11px; color:var(--primary, #c2410c); text-transform:uppercase; letter-spacing:0.06em; margin-bottom:4px;">Story #3360</span>
+            Your AI agent just went rogue, and there’s probably no incident plan
+        </a>
+        </div>
+    </div>
+    
+        
+    <div style="margin-top:24px;padding:18px 20px;background:var(--surface-alt,#f5f5f4);border:1px solid var(--border,#e7e5e4);border-radius:12px;font-size:13.5px;">
+        <div style="font-family:'Newsreader',Georgia,serif;font-weight:700;font-size:18px;margin-bottom:10px;color:var(--text-main,#18181b);">Latest From the Desk</div>
+        <ul style="margin:0;padding-left:18px;line-height:1.8;"><li style="margin-bottom:5px;"><a href="2026-among-harshest-years-for-al-aqsa-mosque-all-of-palestine-mos-1291.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #1291. 2026 among harshest years for Al-Aqsa Mosque, all of Palestine: Mosque preacher</a></li><li style="margin-bottom:5px;"><a href="industry-news-video-fireworks-light-up-abuja-city-gate-as-residen-2806.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #2806. Industry News: VIDEO: Fireworks light up Abuja City Gate as residents usher in 2027</a></li><li style="margin-bottom:5px;"><a href="cbn-projects-n2118tn-fresh-borrowing-in-2027-2801.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #2801. CBN projects N21.18tn fresh borrowing in 2027</a></li><li style="margin-bottom:5px;"><a href="tech-report-how-toyotas-solid-state-battery-roadmap-aims-to-deliv-2321.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #2321. Tech Report: How Toyota’s Solid-State Battery Roadmap Aims To Deliver 745 Miles Of Range And 10-Minute Charging</a></li><li style="margin-bottom:5px;"><a href="military-retirees-threaten-protest-over-unpaid-n35000-palliative-2811.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #2811. Military retirees threaten protest over unpaid N35,000 palliative</a></li><li style="margin-bottom:5px;"><a href="trump-urges-federal-probes-using-cold-war-era-law-that-outlawed-c-2873.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #2873. Trump urges federal probes using Cold War-era law that outlawed Communist Party</a></li><li style="margin-bottom:5px;"><a href="s-koreas-chip-boom-to-continue-in-2027-4-pct-gdp-growth-depends-o-2910.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #2910. S. Korea&#x27;s chip boom to continue in 2027; 4 pct GDP growth depends on global AI investments: bank chiefs</a></li><li style="margin-bottom:5px;"><a href="california-supreme-court-rejects-gavin-newsoms-bid-to-spare-death-1672.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #1672. California Supreme Court rejects Gavin Newsom’s bid to spare death row inmates</a></li><li style="margin-bottom:5px;"><a href="2027-dont-trade-your-votes-for-money-pantami-warns-gombe-voters-2821.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #2821. 2027: Don’t trade your votes for money, Pantami warns Gombe voters</a></li><li style="margin-bottom:5px;"><a href="woman-accused-of-defrauding-man-of-11m-over-six-years-2613.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #2613. Woman accused of defrauding man of $1.1m over six years</a></li><li style="margin-bottom:5px;"><a href="the-rolls-royce-engine-fix-that-saves-airlines-450000-per-aircraf-3783.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #3783. The Rolls-Royce Engine Fix That Saves Airlines $450,000 Per Aircraft Every Year</a></li><li style="margin-bottom:5px;"><a href="recasting-i-love-lucy-75-years-later-all-5-main-characters-2461.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #2461. Recasting I Love Lucy 75 Years Later: All 5 Main Characters</a></li></ul>
+    </div>
+    
+        <footer class="article-footer">
+            <span>&copy; Global News Desk</span>
+            <span style="display:flex; gap:14px; flex-wrap:wrap;">
+                <a href="../index.html">Home</a>
+                <a href="../about.html">About</a>
+                <a href="../editorial-policy.html">Editorial Policy</a>
+                <a href="../sitemap.html">Sitemap</a>
+                <a href="../feed.xml">RSS</a>
+            </span>
+        </footer>
+    </main>
+    <script>
+        function togglePageTheme() {
+            document.body.classList.toggle('dark-mode');
+            const isDark = document.body.classList.contains('dark-mode');
+            localStorage.setItem('themeMode', isDark ? 'dark' : 'light');
+            const b = document.getElementById('themeToggleBtn');
+            if (b) b.innerText = isDark ? 'Light' : 'Dark';
+        }
+        (function() {
+            const saved = localStorage.getItem('themeMode');
+            const prefersDark = saved === 'dark' || saved === 'oled' || (!saved && new Date().getHours() >= 18);
+            if (prefersDark) document.body.classList.add('dark-mode');
+            const b = document.getElementById('themeToggleBtn');
+            if (b) b.innerText = prefersDark ? 'Light' : 'Dark';
+        })();
+    </script>
+</body>
+</html>
