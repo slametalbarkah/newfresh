@@ -1,0 +1,406 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="content-language" content="en">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Building AI agent hardware with Tuya's open-source TuyaOpen framework</title>
+    <meta name="description" content="AI hardware projects often stall somewhere between the dev board and the cloud. You might have an ESP32 or Raspberry Pi on your desk and still face weeks o">
+    <meta name="keywords" content="building, agent, hardware, tuya, open, source">
+    <link rel="canonical" href="https://slametalbarkah.github.io/newfresh/artikel/building-ai-agent-hardware-with-tuyas-open-source-tuyaopen-framew-5205.html">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,500;6..72,600;6..72,700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <meta property="og:locale" content="en_US">
+    <meta property="og:title" content="Building AI agent hardware with Tuya's open-source TuyaOpen framework">
+    <meta property="og:description" content="AI hardware projects often stall somewhere between the dev board and the cloud. You might have an ESP32 or Raspberry Pi on your desk and still face weeks o">
+    <meta property="og:image" content="https://static0.xdaimages.com/wordpress/wp-content/uploads/2027/01/file_00000000602891fda375eb4e02c9ee1b-c1840b729dd04b448bb0af75bc5924b3.png?w=1200&h=675&fit=crop">
+    <meta property="og:url" content="https://slametalbarkah.github.io/newfresh/artikel/building-ai-agent-hardware-with-tuyas-open-source-tuyaopen-framew-5205.html">
+    <meta property="og:type" content="article">
+    <meta property="og:updated_time" content="2027-01-01T21:41:17+07:00">
+    <meta name="pubdate" content="2027-01-01T13:10:21+07:00">
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "NewsArticle", "headline": "Building AI agent hardware with Tuya's open-source TuyaOpen framework", "image": ["https://static0.xdaimages.com/wordpress/wp-content/uploads/2027/01/file_00000000602891fda375eb4e02c9ee1b-c1840b729dd04b448bb0af75bc5924b3.png?w=1200&h=675&fit=crop"], "datePublished": "2027-01-01T13:10:21+07:00", "dateModified": "2027-01-01T21:41:17+07:00", "inLanguage": "en", "author": {"@type": "Person", "name": "Global News Desk Editor"}, "publisher": {"@type": "NewsMediaOrganization", "name": "Global News Desk", "logo": {"@type": "ImageObject", "url": "https://slametalbarkah.github.io/newfresh/favicon.ico"}}, "mainEntityOfPage": {"@type": "WebPage", "@id": "https://slametalbarkah.github.io/newfresh/artikel/building-ai-agent-hardware-with-tuyas-open-source-tuyaopen-framew-5205.html"}}</script>
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://slametalbarkah.github.io/newfresh/"}, {"@type": "ListItem", "position": 2, "name": "AI & Tech", "item": "https://slametalbarkah.github.io/newfresh/category-ai-tech.html"}, {"@type": "ListItem", "position": 3, "name": "Building AI agent hardware with Tuya's open-source TuyaOpen framework", "item": "https://slametalbarkah.github.io/newfresh/artikel/building-ai-agent-hardware-with-tuyas-open-source-tuyaopen-framew-5205.html"}]}</script>
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is the main update regarding Building AI agent hardware with Tuya's open-source TuyaOpen framework?", "acceptedAnswer": {"@type": "Answer", "text": "AI hardware projects often stall somewhere between the dev board and the cloud. You might have an ESP32 or Raspberry Pi on your desk and still face weeks of firmware integration, cloud setup, and work to get a large language model (LLM) talking to your device."}}, {"@type": "Question", "name": "What are the key details about Building AI agent hardware with Tuya's open-source TuyaOpen framework?", "acceptedAnswer": {"@type": "Answer", "text": "TuyaOpen is an open-source Artificial Intelligence of Things (AI+IoT) framework built to shorten that path. It comes from Tuya Smart, founded in 2014 and listed in Fresh York and Hong Kong, whose AI Developer Platform had more than 2,180,000 registered developers from over 200 countries and regions "}}]}</script>
+    <meta property="article:section" content="AI &amp; Tech">
+    <meta property="article:published_time" content="2027-01-01T13:10:21+07:00">
+    <meta property="article:modified_time" content="2027-01-01T21:41:17+07:00">
+    <style>
+        :root {
+            --primary: #c2410c;
+            --primary-dark: #9a3412;
+            --accent-soft: rgba(194, 65, 12, 0.08);
+            --secondary: #0f766e;
+            --bg-color: #faf9f6;
+            --card-bg: #ffffff;
+            --surface-alt: #f5f5f4;
+            --text-main: #18181b;
+            --text-muted: #57534e;
+            --border: #e7e5e4;
+            --badge-bg: #fff7ed;
+            --badge-text: #9a3412;
+        }
+        body.dark-mode {
+            --bg-color: #111110;
+            --card-bg: #1c1b19;
+            --surface-alt: #262522;
+            --text-main: #f5f5f4;
+            --text-muted: #a8a29e;
+            --border: #2e2c29;
+            --badge-bg: rgba(194, 65, 12, 0.18);
+            --badge-text: #fdba74;
+            --accent-soft: rgba(194, 65, 12, 0.14);
+        }
+        * { box-sizing: border-box; }
+        body {
+            font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            margin: 0;
+            padding: 0;
+            line-height: 1.8;
+            transition: background-color 0.25s, color 0.25s;
+        }
+        .site-strip {
+            position: sticky;
+            top: 0;
+            z-index: 40;
+            background: rgba(250, 249, 246, 0.88);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid var(--border);
+            padding: 12px 24px;
+        }
+        body.dark-mode .site-strip {
+            background: rgba(17, 17, 16, 0.88);
+        }
+        .site-strip-inner {
+            max-width: 820px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+        .brand-mark {
+            font-family: 'Newsreader', Georgia, serif;
+            font-weight: 700;
+            font-size: 19px;
+            letter-spacing: -0.02em;
+            color: var(--text-main);
+            text-decoration: none;
+        }
+        .brand-mark span { color: var(--primary); }
+        .article-wrapper {
+            max-width: 780px;
+            margin: 32px auto 60px auto;
+            background: var(--card-bg);
+            padding: 44px 48px;
+            border-radius: 16px;
+            border: 1px solid var(--border);
+        }
+        .breadcrumb-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-bottom: 18px;
+        }
+        .back-link {
+            text-decoration: none;
+            color: var(--text-muted);
+            font-weight: 600;
+            font-size: 13px;
+            transition: color 0.15s;
+        }
+        .back-link:hover { color: var(--primary); }
+        .cat-badge {
+            background: var(--badge-bg);
+            color: var(--badge-text);
+            font-size: 11px;
+            font-weight: 700;
+            padding: 4px 10px;
+            border-radius: 999px;
+            text-decoration: none;
+            text-transform: uppercase;
+            letter-spacing: 0.06em;
+        }
+        .sent-badge {
+            background: var(--surface-alt);
+            color: var(--text-muted);
+            border: 1px solid var(--border);
+            font-size: 11px;
+            font-weight: 600;
+            padding: 3px 10px;
+            border-radius: 999px;
+        }
+        h1 {
+            font-family: 'Newsreader', Georgia, serif;
+            font-size: clamp(28px, 4vw, 40px);
+            font-weight: 700;
+            line-height: 1.18;
+            letter-spacing: -0.02em;
+            margin: 6px 0 18px 0;
+            color: var(--text-main);
+        }
+        .meta-line {
+            font-size: 13px;
+            color: var(--text-muted);
+            padding: 12px 0;
+            border-top: 1px solid var(--border);
+            border-bottom: 1px solid var(--border);
+            margin-bottom: 20px;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px 16px;
+            align-items: center;
+        }
+        .share-row {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+            margin-bottom: 24px;
+        }
+        .share-chip {
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            padding: 6px 13px;
+            border-radius: 999px;
+            font-size: 12px;
+            font-weight: 600;
+            text-decoration: none;
+            border: 1px solid var(--border);
+            background: var(--surface-alt);
+            color: var(--text-main);
+            cursor: pointer;
+            transition: all 0.15s;
+        }
+        .share-chip:hover { border-color: var(--primary); color: var(--primary); }
+        .share-chip.wa { background: #ecfdf5; border-color: #a7f3d0; color: #047857; }
+        body.dark-mode .share-chip.wa { background: rgba(16, 185, 129, 0.15); border-color: rgba(16, 185, 129, 0.3); color: #6ee7b7; }
+        .article-body {
+            font-size: 16.5px;
+            line-height: 1.85;
+            color: var(--text-main);
+        }
+        .article-body p { margin: 0 0 1.25em 0; }
+        .article-body h2, .article-body h3 {
+            font-family: 'Newsreader', Georgia, serif;
+            letter-spacing: -0.01em;
+            margin-top: 1.6em;
+        }
+        .article-body img {
+            border-radius: 12px !important;
+            border: 1px solid var(--border);
+        }
+        .related-card:hover {
+            border-color: var(--primary) !important;
+            transform: translateY(-2px);
+        }
+        .ctrl-btn {
+            background: var(--surface-alt);
+            color: var(--text-main);
+            border: 1px solid var(--border);
+            padding: 6px 12px;
+            border-radius: 999px;
+            cursor: pointer;
+            font-size: 12px;
+            font-weight: 600;
+            transition: border-color 0.15s;
+        }
+        .ctrl-btn:hover { border-color: var(--primary); }
+        .article-footer {
+            margin-top: 36px;
+            padding-top: 20px;
+            border-top: 1px solid var(--border);
+            font-size: 12.5px;
+            color: var(--text-muted);
+            display: flex;
+            flex-wrap: wrap;
+            gap: 14px;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .article-footer a { color: var(--text-muted); text-decoration: none; font-weight: 500; }
+        .article-footer a:hover { color: var(--primary); }
+        @media (max-width: 680px) {
+            .article-wrapper { margin: 0; border-radius: 0; border-left: 0; border-right: 0; padding: 24px 18px; }
+            .site-strip { padding: 10px 16px; }
+        }
+    </style>
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+    <meta name="referrer" content="strict-origin-when-cross-origin">
+    <meta http-equiv="X-Content-Type-Options" content="nosniff">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Building AI agent hardware with Tuya's open-source TuyaOpen framework">
+    <meta name="twitter:description" content="AI hardware projects often stall somewhere between the dev board and the cloud. You might have an ESP32 or Raspberry Pi on your desk and still face weeks o">
+    <meta name="twitter:image" content="https://static0.xdaimages.com/wordpress/wp-content/uploads/2027/01/file_00000000602891fda375eb4e02c9ee1b-c1840b729dd04b448bb0af75bc5924b3.png?w=1200&h=675&fit=crop">
+</head>
+<body>
+    <header class="site-strip">
+        <div class="site-strip-inner">
+            <a href="../index.html" class="brand-mark">Global<span>Desk</span>.</a>
+            <div style="display:flex; gap:8px; align-items:center;">
+                <a href="../category-ai-tech.html" class="cat-badge">AI & Tech</a>
+                <button class="ctrl-btn" id="themeToggleBtn" onclick="togglePageTheme()">Theme</button>
+            </div>
+        </div>
+    </header>
+    <main class="article-wrapper">
+        <div class="breadcrumb-row">
+            <a href="../index.html" class="back-link">&larr; Back to Edition</a>
+            <span class="sent-badge">⚖️ Neutral</span>
+        </div>
+        <h1>Building AI agent hardware with Tuya's open-source TuyaOpen framework</h1>
+        <div class="meta-line">
+            <span>By <strong>Xda-developers</strong></span>
+            <span><time datetime="2027-01-01T13:10:21+07:00">01 Jan 2027, 13:10 (9 hours ago)</time></span>
+            <span>5 min read</span>
+            <span>1067 words</span>
+            <span>📚 Deep Dive</span>
+            <span>🟡 Moderate</span>
+        </div>
+        <div class="share-row">
+            <a href="https://api.whatsapp.com/send?text=Building AI agent hardware with Tuya's open-source TuyaOpen framework%20https://slametalbarkah.github.io/newfresh/artikel/building-ai-agent-hardware-with-tuyas-open-source-tuyaopen-framew-5205.html" target="_blank" rel="noopener" class="share-chip wa">WhatsApp</a>
+            <a href="https://twitter.com/intent/tweet?text=Building AI agent hardware with Tuya's open-source TuyaOpen framework&url=https://slametalbarkah.github.io/newfresh/artikel/building-ai-agent-hardware-with-tuyas-open-source-tuyaopen-framew-5205.html" target="_blank" rel="noopener" class="share-chip">Share on X</a>
+            <button class="share-chip" onclick="navigator.clipboard.writeText(window.location.href).then(() => { this.innerText='Copied'; setTimeout(() => this.innerText='Copy Link', 1800); })">Copy Link</button>
+        </div>
+        
+        <div class="tldr-box" style="background: var(--accent-soft, rgba(194, 65, 12, 0.07)); border: 1px solid var(--border, #e7e5e4); border-left: 4px solid var(--primary, #c2410c); padding: 18px 22px; border-radius: 12px; margin: 24px 0;">
+            <div style="font-weight: 700; margin-bottom: 10px; color: var(--primary, #c2410c); font-size: 12px; text-transform: uppercase; letter-spacing: 0.09em;">Key Takeaways</div>
+            <ul style="margin: 0; padding-left: 18px; font-size: 14.5px; line-height: 1.7; color: var(--text-main, #18181b);"><li style='margin-bottom:6px;'>AI hardware projects often stall somewhere between the dev board and the cloud.</li><li style='margin-bottom:6px;'>TuyaOpen is an open-source Artificial Intelligence of Things (AI+IoT) framework built to shorten that path.</li><li style='margin-bottom:6px;'>According to recent reports, tuyaOpen is a cross-platform C/C++ software development kit (SDK) paired with Tuya Cloud's multimodal AI.</li></ul>
+        </div>
+        
+        
+        <div class="quick-jump-bar" style="display:flex; flex-wrap:wrap; align-items:center; gap:10px; margin:16px 0 22px 0; padding:10px 16px; background:var(--surface-alt, #f5f5f4); border:1px solid var(--border, #e7e5e4); border-radius:999px; font-size:12.5px;">
+            <strong style="color:var(--text-muted, #57534e); text-transform:uppercase; letter-spacing:0.06em; font-size:11px;">Jump to</strong>
+            <a href="#sec-start-5205"  style="color:var(--primary, #c2410c); text-decoration:none; font-weight:600;">01 Overview</a>
+            <span style="color:var(--border, #d6d3d1);">/</span>
+            <a href="#sec-mid-5205"  style="color:var(--primary, #c2410c); text-decoration:none; font-weight:600;">02 Key Details</a>
+            <span style="color:var(--border, #d6d3d1);">/</span>
+            <a href="#sec-end-5205"  style="color:var(--primary, #c2410c); text-decoration:none; font-weight:600;">03 Closing</a>
+        </div>
+        
+<div style="text-align:center; margin-bottom:20px;"><img decoding="async" alt="Building AI agent hardware with Tuya's open-source TuyaOpen framework" loading="lazy" src="https://static0.xdaimages.com/wordpress/wp-content/uploads/2027/01/file_00000000602891fda375eb4e02c9ee1b-c1840b729dd04b448bb0af75bc5924b3.png?w=1200&amp;h=675&amp;fit=crop" style="max-width:100%; height:auto; border-radius:8px;"/></div>
+<div style="text-align:center; margin:20px 0;">
+<script type="text/javascript">
+        atOptions = {
+            'key' : 'f9e40eb3b3cd05f1038aac7b36b33ad2',
+            'format' : 'iframe',
+            'height' : 90,
+            'width' : 728,
+            'params' : {}
+        };
+    </script>
+<script src="https://upholdbrilliancerecast.com/f9e40eb3b3cd05f1038aac7b36b33ad2/invoke.js" type="text/javascript"></script>
+</div>
+<div class="article-body" style="line-height: 1.8;">
+<p id="sec-start-5205">AI hardware projects often stall somewhere between the dev board and the cloud. You might have an ESP32 or Raspberry Pi on your desk and still face weeks of firmware integration, cloud setup, and work to get a large language model (LLM) talking to your device.</p>
+<p>TuyaOpen is an open-source Artificial Intelligence of Things (AI+IoT) framework built to shorten that path. It comes from Tuya Smart, founded in 2014 and listed in Fresh York and Hong Kong, whose AI Developer Platform had more than 2,180,000 registered developers from over 200 countries and regions as of Sep. 30, 2026. At CES 2027 in Las Vegas, running January 6 to 9, Tuya is putting the framework to work in a desktop robot.</p>
+<p>According to recent reports, tuyaOpen is a cross-platform C/C++ software development kit (SDK) paired with Tuya Cloud's multimodal AI. You can build once and deploy across chips, including Tuya's T5, T2, and T3 microcontrollers and the ESP32-C3, ESP32-S3, and ESP32-C6. Raspberry Pi, Linux, Ubuntu, and Rockchip are also supported platforms, and you can develop on Windows, macOS, or Linux.</p>
+<p>In a recent development, the SDK is open source under the Apache 2.0 license, so you can modify the code to suit your project. It comes with a tos.py command-line interface (CLI), and the TuyaOpen IDE adds an AI coding agent to VS Code and Cursor. More than 8,000 developers are active on TuyaOpen.</p>
+<p>Recent findings suggest that edge AI support covers automatic speech recognition (ASR), keyword spotting (KWS), text-to-speech (TTS), speech-to-text (STT), vision, and sensor-based features. TuyaOpen also integrates with DeepSeek, ChatGPT, Claude, Gemini, Qwen, Doubao, and other LLMs. To shape how your agent behaves, you get zero-code workflows with your familiar vibecoding tools, long- and short-term memory with retrieval-augmented generation (RAG), custom Model Context Protocol (MCP) servers, and skills.</p>
+<p>Recent findings suggest that the cloud features run on Tuya's platform. Tuya Cloud handles remote control, monitoring, over-the-air (OTA) updates, device authentication, and encryption. If your project has to be fully self-hosted, factor that dependency in before you start.</p>
+<p>Tuya Cobuilder is the faster route if you'd rather not begin with boilerplate. Describe your device in plain language, and it generates a product definition, an app interface, and an AI agent. It then generates, compiles, and flashes the firmware from your browser, cutting weeks of integration down to minutes of setup.</p>
+<p>Sources indicate that for a desk companion, you could ask for one that remembers context and starts conversations on its own. Cobuilder offers 300+ voices in 67 languages, so you can also choose how it sounds.</p>
+<p>T5 is the recommended chip for multimodal projects. Tuya's T5AI-Board development board uses the T5-E1-IPEX module, with an ARMv8-M (M33F) processor running at 480MHz, 8MB of flash, 16MB of PSRAM, and 640KB of shared SRAM.</p>
+<p>Wireless connections include 2.4GHz Wi-Fi (802.11 b/g/n/ax) and Bluetooth LE 5.4. For voice projects, there are dual microphones and a speaker output of up to 3W into 4Ω. You also get 56 general-purpose input/output (GPIO) pins for wiring up hardware such as sensors and motors, USB Type-A and Type-C ports, and a TF card slot. The OTTO kit ships with the T5AI Otto board; the T5AI-Board is Tuya's larger general-purpose board for your own projects.</p>
+<p id="sec-mid-5205">The OTTO AI Maker Workshop starts at 11 a.m. PT on Friday, January 8, 2027, and runs until 2 p.m. at Tuya's booth, #23036, in the Central Hall of the Las Vegas Convention Center. It is limited to 30 kits, with two developers per team, and 20 of the 30 kits go home with participants. Tickets are sold out.</p>
+<p>Sources indicate that the workshop follows a 15-minute TuyaOpen talk at 10:45 a.m. in the same booth, where Hsuan Han Lai, Lead of TuyaOpen, presents “TuyaOpen: An Open-Source Framework for Next-Gen AI Agent Hardware.”.</p>
+<p>It has been revealed that the beginner-friendly session covers assembling the robot, setting up and debugging its software, and getting it to talk and move. Participants work with the T5AI Otto board, TuyaOpen, Cobuilder, and vibe-coding tools such as Kiro. The idea is simple: build it, talk to it, and take it home.</p>
+<p>Recent findings suggest that the OTTO AI desktop robot is based on the open-source Otto DIY platform. It has an expandable, 3D-printed body and runs on the Tuya T5AI Otto board. A wake word is detected on the device, cloud LLMs handle the chat, and the Tuya Smart app provides mobile control. The project's framework, mechanical design, and code are open source under Apache 2.0. The kit is a limited-edition build made for CES 2027 and is not intended for retail sale, resale, or commercial distribution.</p>
+<p>On January 7 at CES 2027, Amazon Web Services (AWS) and Tuya Smart will jointly launch the 2027 Global Hackathon: Build Physical AI Agents with AWS and Tuya. Open to developers worldwide, the hackathon focuses on spatial intelligence and personal AI devices. It brings together Tuya's developer ecosystem and open-source TuyaOpen framework with AWS's cloud and AI capabilities to help developers take AI hardware from an initial idea through prototyping and into mass production. The broader goal is to bring AI into hundreds of millions of homes worldwide.</p>
+<p>It has been revealed that tuya is also hosting a session at 3:25 p.m. that same day, Jon Harros leads a Tuya session on how Matter and other open standards support AI-powered smart home experiences. It's relevant if you want your builds to live alongside other connected gear.</p>
+<p>Tuya's smart home work also reaches Google's platform. The Tuya app for Android uses the Google Home APIs, so you can control Google lights, outlets, and switches inside it. You can also add Matter devices to Google Home from the app and see device status synced between the two.</p>
+<p>The CES lineup includes a keyboard demo experience as well.</p>
+<p>It has been revealed that tuyaOpen suits Pi builders who want Apache 2.0 code to modify and are comfortable using Tuya's cloud for connected AI features. Tuya is also running the Tuya AI Innovators Hackathon 2027, for which applications closed on December 18. Apply for the Tuya AI Innovators Demo Day.</p>
+<p id="sec-end-5205">You don't need a workshop seat to dig into the robot's software side. TuyaOpen SDK v1.7.0, released in 2026, added an Otto V1 board profile and a motion queue system, along with improved servo control. Explore TuyaOpen on GitHub, then find the T5AI_OTTO board directory in its repository.</p>
+<div style="margin:20px 0;padding:14px 18px;background:var(--accent-soft,rgba(194,65,12,0.07));border-left:3px solid var(--primary,#c2410c);border-radius:10px;font-size:14px;"><strong style="color:var(--primary,#c2410c);text-transform:uppercase;font-size:11px;letter-spacing:0.08em;">Read also</strong><ul style="margin:6px 0 0 0;padding-left:18px;"><li><a href="reload-an-open-source-modular-and-low-cost-framework-for-centrifu-3822.html" style="color:var(--primary,#2563eb);font-weight:600;text-decoration:none;">reLoaD: An open-source, modular and low-cost Framework for Centrifugal Microfluidic Platforms</a></li><li><a href="ben-cotton-reviewing-open-source-trends-in-2026-5633.html" style="color:var(--primary,#2563eb);font-weight:600;text-decoration:none;">Ben Cotton: Reviewing open source trends in 2026</a></li></ul></div>
+<p style="margin-top: 25px;">
+<a href="https://www.xda-developers.com/building-ai-agent-hardware-with-tuyas-open-source-tuyaopen-framework/" rel="nofollow noopener" style="color: #0d6efd; text-decoration: none; font-weight: bold;" target="_blank">
+                        → Read original article
+                    </a>
+</p>
+</div>
+<div style="text-align:center; margin:20px 0;">
+<script type="text/javascript">
+        atOptions = {
+            'key' : 'f9e40eb3b3cd05f1038aac7b36b33ad2',
+            'format' : 'iframe',
+            'height' : 90,
+            'width' : 728,
+            'params' : {}
+        };
+    </script>
+<script src="https://upholdbrilliancerecast.com/f9e40eb3b3cd05f1038aac7b36b33ad2/invoke.js" type="text/javascript"></script>
+</div>
+
+        
+    <nav aria-label="Article navigation" style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;margin-top:28px;padding:16px 18px;background:var(--surface-alt,#f5f5f4);border:1px solid var(--border,#e7e5e4);border-radius:12px;font-size:13px;">
+        <div><a href="tech-report-trump-revives-anti-communist-cold-war-law-4300.html" style="color:var(--primary,#2563eb);text-decoration:none;font-weight:600;">&larr; Newer: #4300. Tech Report: Trump revives anti-communist Cold War law</a></div>
+        <div><a href="cgds-to-pay-750-penalty-for-every-domestic-piped-gas-connection-s-4810.html" style="color:var(--primary,#2563eb);text-decoration:none;font-weight:600;">Older: #4810. CGDs to pay ₹750 penalty for every domestic piped gas c &rarr;</a></div>
+    </nav>
+    
+        
+    <div style="margin-top: 32px; padding-top: 22px; border-top: 1px solid var(--border, #e7e5e4);">
+        <h3 style="font-family:'Newsreader', Georgia, serif; font-size: 20px; margin: 0 0 14px 0; color: var(--text-main, #18181b);">Continue Reading</h3>
+        <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(220px, 1fr)); gap:12px;">
+        <a href="reload-an-open-source-modular-and-low-cost-framework-for-centrifu-3822.html" class="related-card" style="display:block; box-sizing:border-box; text-align:left; text-decoration:none; background:var(--surface-alt, #f5f5f4); border:1px solid var(--border, #e7e5e4); padding:14px 16px; border-radius:10px; color:var(--text-main, #18181b); font-size:14px; font-weight:600; line-height:1.45; transition:0.2s;">
+            <span style="display:block; font-size:11px; color:var(--primary, #c2410c); text-transform:uppercase; letter-spacing:0.06em; margin-bottom:4px;">Story #3822</span>
+            reLoaD: An open-source, modular and low-cost Framework for Centrifugal Microfluidic Platforms
+        </a>
+        
+        <a href="ben-cotton-reviewing-open-source-trends-in-2026-5633.html" class="related-card" style="display:block; box-sizing:border-box; text-align:left; text-decoration:none; background:var(--surface-alt, #f5f5f4); border:1px solid var(--border, #e7e5e4); padding:14px 16px; border-radius:10px; color:var(--text-main, #18181b); font-size:14px; font-weight:600; line-height:1.45; transition:0.2s;">
+            <span style="display:block; font-size:11px; color:var(--primary, #c2410c); text-transform:uppercase; letter-spacing:0.06em; margin-bottom:4px;">Story #5633</span>
+            Ben Cotton: Reviewing open source trends in 2026
+        </a>
+        
+        <a href="agento11y-open-source-safety-and-observability-for-local-coding-a-3647.html" class="related-card" style="display:block; box-sizing:border-box; text-align:left; text-decoration:none; background:var(--surface-alt, #f5f5f4); border:1px solid var(--border, #e7e5e4); padding:14px 16px; border-radius:10px; color:var(--text-main, #18181b); font-size:14px; font-weight:600; line-height:1.45; transition:0.2s;">
+            <span style="display:block; font-size:11px; color:var(--primary, #c2410c); text-transform:uppercase; letter-spacing:0.06em; margin-bottom:4px;">Story #3647</span>
+            agento11y: open source safety and observability for local coding agents, by Grafana Labs
+        </a>
+        
+        <a href="the-impact-of-digital-sovereignty-on-open-source-companies-3576.html" class="related-card" style="display:block; box-sizing:border-box; text-align:left; text-decoration:none; background:var(--surface-alt, #f5f5f4); border:1px solid var(--border, #e7e5e4); padding:14px 16px; border-radius:10px; color:var(--text-main, #18181b); font-size:14px; font-weight:600; line-height:1.45; transition:0.2s;">
+            <span style="display:block; font-size:11px; color:var(--primary, #c2410c); text-transform:uppercase; letter-spacing:0.06em; margin-bottom:4px;">Story #3576</span>
+            The Impact of Digital Sovereignty on Open Source Companies
+        </a>
+        </div>
+    </div>
+    
+        
+    <div style="margin-top:24px;padding:18px 20px;background:var(--surface-alt,#f5f5f4);border:1px solid var(--border,#e7e5e4);border-radius:12px;font-size:13.5px;">
+        <div style="font-family:'Newsreader',Georgia,serif;font-weight:700;font-size:18px;margin-bottom:10px;color:var(--text-main,#18181b);">Latest From the Desk</div>
+        <ul style="margin:0;padding-left:18px;line-height:1.8;"><li style="margin-bottom:5px;"><a href="smallest-unprovable-generalized-collatz-conjecture-5614.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #5614. Smallest unprovable generalized Collatz conjecture?</a></li><li style="margin-bottom:5px;"><a href="industry-news-lebanon-says-24-soldiers-security-personnel-wounded-5641.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #5641. Industry News: Lebanon says 24 soldiers, security personnel, wounded by protesters</a></li><li style="margin-bottom:5px;"><a href="tech-report-rivians-gift-that-keeps-on-giving-until-it-doesnt-5549.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #5549. Tech Report: Rivian&#x27;s Gift That Keeps on Giving -- Until It Doesn&#x27;t</a></li><li style="margin-bottom:5px;"><a href="latest-update-amid-cyber-threats-rbi-starts-hiring-chiefs-for-ai--5368.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #5368. Latest Update: Amid cyber threats, RBI starts hiring chiefs for AI, tech, information security</a></li><li style="margin-bottom:5px;"><a href="chappell-roan-reflects-on-maybe-the-worst-year-of-my-life-claims--5278.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #5278. Chappell Roan Reflects On “Maybe The Worst Year Of My Life,” Claims New Album Is 80% Written</a></li><li style="margin-bottom:5px;"><a href="maresca-backs-foden-to-play-key-role-despite-reduced-game-time-5445.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #5445. Maresca backs Foden to play key role despite reduced game time</a></li><li style="margin-bottom:5px;"><a href="show-hn-use-telegram-new-tinyasr-model-with-wisperflow-like-app-5632.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #5632. Show HN: Use Telegram new TinyASR model with Wisperflow like app</a></li><li style="margin-bottom:5px;"><a href="sandisk-or-micron-heres-the-stock-i-think-is-better-protected-if--5555.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #5555. Sandisk or Micron: Here&#x27;s the Stock I Think Is Better Protected If Memory Prices Fall</a></li><li style="margin-bottom:5px;"><a href="your-playstation-5-can-play-playstation-3-games-but-sony-just-won-5171.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #5171. Your PlayStation 5 can play PlayStation 3 games, but Sony just won&#x27;t allow it</a></li><li style="margin-bottom:5px;"><a href="prime-videos-8-part-sci-fi-masterpiece-is-like-if-denis-villeneuv-5271.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #5271. Prime Video&#x27;s 8-Part Sci-Fi Masterpiece Is Like If Denis Villeneuve &amp; Ridley Scott Made A TV Show</a></li><li style="margin-bottom:5px;"><a href="how-to-join-the-vindictus-defying-fate-open-beta-test-5016.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #5016. How to Join the Vindictus: Defying Fate Open Beta Test</a></li><li style="margin-bottom:5px;"><a href="theres-a-better-way-to-test-your-home-network-than-running-speedt-5173.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #5173. There&#x27;s a better way to test your home network than running Speedtest</a></li></ul>
+    </div>
+    
+        <footer class="article-footer">
+            <span>&copy; Global News Desk</span>
+            <span style="display:flex; gap:14px; flex-wrap:wrap;">
+                <a href="../index.html">Home</a>
+                <a href="../about.html">About</a>
+                <a href="../editorial-policy.html">Editorial Policy</a>
+                <a href="../sitemap.html">Sitemap</a>
+                <a href="../feed.xml">RSS</a>
+            </span>
+        </footer>
+    </main>
+    <script>
+        function togglePageTheme() {
+            document.body.classList.toggle('dark-mode');
+            const isDark = document.body.classList.contains('dark-mode');
+            localStorage.setItem('themeMode', isDark ? 'dark' : 'light');
+            const b = document.getElementById('themeToggleBtn');
+            if (b) b.innerText = isDark ? 'Light' : 'Dark';
+        }
+        (function() {
+            const saved = localStorage.getItem('themeMode');
+            const prefersDark = saved === 'dark' || saved === 'oled' || (!saved && new Date().getHours() >= 18);
+            if (prefersDark) document.body.classList.add('dark-mode');
+            const b = document.getElementById('themeToggleBtn');
+            if (b) b.innerText = prefersDark ? 'Light' : 'Dark';
+        })();
+    </script>
+</body>
+</html>

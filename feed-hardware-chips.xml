@@ -5,9 +5,58 @@
     <link>https://slametalbarkah.github.io/newfresh/</link>
     <description>Curated English news feed for Hardware & Chips.</description>
     <language>en-us</language>
-    <lastBuildDate>Fri, 01 Jan 2027 11:47:57 +0700</lastBuildDate>
-    <pubDate>Fri, 01 Jan 2027 11:47:57 +0700</pubDate>
+    <lastBuildDate>Fri, 01 Jan 2027 23:01:56 +0700</lastBuildDate>
+    <pubDate>Fri, 01 Jan 2027 23:01:56 +0700</pubDate>
     
+            <item>
+                <title>Tech Report: My old laptop became a Proxmox node, and its built-in screen is the best monitoring dashboard I own</title>
+                <link>https://slametalbarkah.github.io/newfresh/artikel/tech-report-my-old-laptop-became-a-proxmox-node-and-its-built-in--5174.html</link>
+                <guid>https://slametalbarkah.github.io/newfresh/artikel/tech-report-my-old-laptop-became-a-proxmox-node-and-its-built-in--5174.html</guid>
+                <pubDate>Fri, 01 Jan 2027 21:00:22 +0700</pubDate>
+                <description>Industry observers note that confession time: For the longest time, I believed in the myth that only powerful machines can serve as home lab nodes. However, one Proxmox installation a few years ago proved me wrong, and it’s how I realized I could run LXCs (and even VMs) on the se...</description>
+            </item>
+            <item>
+                <title>Industry News: Does gaming finally have its own D.B. Cooper? After 4 months and numerous brazen leaks, Cyberleek remains anonymous and at large</title>
+                <link>https://slametalbarkah.github.io/newfresh/artikel/industry-news-does-gaming-finally-have-its-own-db-cooper-after-4--4901.html</link>
+                <guid>https://slametalbarkah.github.io/newfresh/artikel/industry-news-does-gaming-finally-have-its-own-db-cooper-after-4--4901.html</guid>
+                <pubDate>Fri, 01 Jan 2027 21:00:00 +0700</pubDate>
+                <description>Recent findings suggest that on August 18, a full three months before the console release of Grand Theft Auto 6, two video clips that looked very much like GTA 6 appeared online, along with what were purportedly screenshots of the game's full map. Their authenticity was uncertain...</description>
+            </item>
+            <item>
+                <title>I put Linux on an old laptop that can’t run Windows 11, and it’s faster than the day I bought it</title>
+                <link>https://slametalbarkah.github.io/newfresh/artikel/i-put-linux-on-an-old-laptop-that-cant-run-windows-11-and-its-fas-5176.html</link>
+                <guid>https://slametalbarkah.github.io/newfresh/artikel/i-put-linux-on-an-old-laptop-that-cant-run-windows-11-and-its-fas-5176.html</guid>
+                <pubDate>Fri, 01 Jan 2027 20:30:20 +0700</pubDate>
+                <description>When it comes to revitalizing older laptops, Linux has always been a rather solid choice. If you’re like me and have come to accumulate older laptops that have no official support for Windows 11, installing a lightweight Linux distro is one of the best “upgrades” you can give to ...</description>
+            </item>
+            <item>
+                <title>Jensen Huang donated $126 million in Nvidia stock in a single day, including $42 million to an unnamed donor-advised fund</title>
+                <link>https://slametalbarkah.github.io/newfresh/artikel/jensen-huang-donated-126-million-in-nvidia-stock-in-a-single-day--4971.html</link>
+                <guid>https://slametalbarkah.github.io/newfresh/artikel/jensen-huang-donated-126-million-in-nvidia-stock-in-a-single-day--4971.html</guid>
+                <pubDate>Fri, 01 Jan 2027 19:58:00 +0700</pubDate>
+                <description>Sources indicate that A month after getting his job back as Nvidia CEO, Jensen Huang has given away about $126 million in firm stock. But one-third of it went to an account the public can’t really follow. Sources indicate that on Dec. 22, the living trust Huang shares with his wi...</description>
+            </item>
+            <item>
+                <title>If Nvidia wants to course-correct its PR disaster, it needs to get the RTX 60 series right</title>
+                <link>https://slametalbarkah.github.io/newfresh/artikel/if-nvidia-wants-to-course-correct-its-pr-disaster-it-needs-to-get-4927.html</link>
+                <guid>https://slametalbarkah.github.io/newfresh/artikel/if-nvidia-wants-to-course-correct-its-pr-disaster-it-needs-to-get-4927.html</guid>
+                <pubDate>Fri, 01 Jan 2027 19:30:00 +0700</pubDate>
+                <description>It has been revealed that if you've been following the news in recent weeks you won't have been able to escape Nvidia. The tech giant's president and CEO, Jensen Huang, is embroiled in a scandal that saw him leave, and then return within a matter of days as the board course-corre...</description>
+            </item>
+            <item>
+                <title>Tech Report: RAM now costs more than a decent CPU, so here are the 3 PC parts I'd buy used (and 2 I would always avoid)</title>
+                <link>https://slametalbarkah.github.io/newfresh/artikel/tech-report-ram-now-costs-more-than-a-decent-cpu-so-here-are-the--5195.html</link>
+                <guid>https://slametalbarkah.github.io/newfresh/artikel/tech-report-ram-now-costs-more-than-a-decent-cpu-so-here-are-the--5195.html</guid>
+                <pubDate>Fri, 01 Jan 2027 19:00:22 +0700</pubDate>
+                <description>We're at a point where building a newly introduced gaming PC costs more than an arm and a leg. To put things into perspective, a 32GB DDR5 kit alone costs more than a high-end CPU like the Ryzen 7 9800X3D. Likewise, you have to pay what used to be flagship prices to get your hand...</description>
+            </item>
+            <item>
+                <title>(3rd LD) S. Korea's monthly exports hit US$141.3 bln in Dec. on record chip sales</title>
+                <link>https://slametalbarkah.github.io/newfresh/artikel/3rd-ld-s-koreas-monthly-exports-hit-us1413-bln-in-dec-on-record-c-5511.html</link>
+                <guid>https://slametalbarkah.github.io/newfresh/artikel/3rd-ld-s-koreas-monthly-exports-hit-us1413-bln-in-dec-on-record-c-5511.html</guid>
+                <pubDate>Fri, 01 Jan 2027 12:39:21 +0700</pubDate>
+                <description>(ATTN: ADDS info in paras 11, 14-15). In a recent development, SEOUL, Jan. 1 (Yonhap) -- South Korea's exports more than doubled from a year earlier to a latest record monthly high of US$141.3 billion in December, driven by a surge in chip shipments, data indicated Friday. Monthl...</description>
+            </item>
             <item>
                 <title>'Let’s just kill them’: How an Intel engineer helped make AMD’s older Ryzen chips faster on Linux</title>
                 <link>https://slametalbarkah.github.io/newfresh/artikel/lets-just-kill-them-how-an-intel-engineer-helped-make-amds-older--991.html</link>
@@ -63,58 +112,6 @@
                 <guid>https://slametalbarkah.github.io/newfresh/artikel/my-gaming-backlog-wasnt-massive-enough-so-i-automated-collecting--1913.html</guid>
                 <pubDate>Fri, 01 Jan 2027 07:00:21 +0700</pubDate>
                 <description>There has never been a better time to be a PC gamer. Dozens of games are given away for free each month, and while some might not be worth your time, plenty of these titles are fantastic experiences that are being given away just because they're a bit older. The problem I run int...</description>
-            </item>
-            <item>
-                <title>Breaking: A malicious web page can spy on your GPU to see what YouTube music video your browser is playing — and what other websites you're visiting too</title>
-                <link>https://slametalbarkah.github.io/newfresh/artikel/breaking-a-malicious-web-page-can-spy-on-your-gpu-to-see-what-you-1071.html</link>
-                <guid>https://slametalbarkah.github.io/newfresh/artikel/breaking-a-malicious-web-page-can-spy-on-your-gpu-to-see-what-you-1071.html</guid>
-                <pubDate>Fri, 01 Jan 2027 04:05:00 +0700</pubDate>
-                <description>Researchers have uncovered a browser-based attack which allows malicious websites to identify videos playing elsewhere and determine which other pages visitors access. The technique, called GPUScope, exploits shared graphics processing resources to monitor activity across browser...</description>
-            </item>
-            <item>
-                <title>I found a bizarre way to make my laptop's screen go black using my phone</title>
-                <link>https://slametalbarkah.github.io/newfresh/artikel/i-found-a-bizarre-way-to-make-my-laptops-screen-go-black-using-my-1909.html</link>
-                <guid>https://slametalbarkah.github.io/newfresh/artikel/i-found-a-bizarre-way-to-make-my-laptops-screen-go-black-using-my-1909.html</guid>
-                <pubDate>Fri, 01 Jan 2027 04:00:21 +0700</pubDate>
-                <description>I managed to get my iPhone 12 Pro to turn off the screen on my HP EliteBook. Then I shut down the iPhone and did it again. It took some trial and error to find the sweet spot. I moved my phone around most of the keyboard without getting so much as a flicker out of the display. Th...</description>
-            </item>
-            <item>
-                <title>Are Googlebooks powerful enough to replace your daily laptop?</title>
-                <link>https://slametalbarkah.github.io/newfresh/artikel/are-googlebooks-powerful-enough-to-replace-your-daily-laptop-852.html</link>
-                <guid>https://slametalbarkah.github.io/newfresh/artikel/are-googlebooks-powerful-enough-to-replace-your-daily-laptop-852.html</guid>
-                <pubDate>Fri, 01 Jan 2027 04:00:00 +0700</pubDate>
-                <description>The answer is "maybe." It all depends on how you use your laptop. In a recent development, google seemed poised to shake up the computer industry when it announced Android-based Googlebook laptops in early 2026. Unfortunately, while the first five laptops debuted in September wit...</description>
-            </item>
-            <item>
-                <title>I gave my old Android phone a upcoming job as a retro gaming handheld, and it plays better than I expected</title>
-                <link>https://slametalbarkah.github.io/newfresh/artikel/i-gave-my-old-android-phone-a-upcoming-job-as-a-retro-gaming-hand-1919.html</link>
-                <guid>https://slametalbarkah.github.io/newfresh/artikel/i-gave-my-old-android-phone-a-upcoming-job-as-a-retro-gaming-hand-1919.html</guid>
-                <pubDate>Fri, 01 Jan 2027 03:00:20 +0700</pubDate>
-                <description>According to recent reports, mobile phones can now run AAA games, but emulation is still my favorite way of playing games on them. I remember my first-ever mobile phone, 2014's Nokia X, which I used to play God of War: Chains of Olympus on via PPSSPP (a PSP emulator) back in high...</description>
-            </item>
-            <item>
-                <title>Nice work if you can get it — Samsung semiconductor employees receive a 100% bonus on their base salary for the second half-year in a row</title>
-                <link>https://slametalbarkah.github.io/newfresh/artikel/nice-work-if-you-can-get-it-samsung-semiconductor-employees-recei-1083.html</link>
-                <guid>https://slametalbarkah.github.io/newfresh/artikel/nice-work-if-you-can-get-it-samsung-semiconductor-employees-recei-1083.html</guid>
-                <pubDate>Fri, 01 Jan 2027 02:20:00 +0700</pubDate>
-                <description>Samsung Electronics is preparing another substantial employee payout, with semiconductor workers eligible for bonuses reaching 100% of their base salaries for the second half of 2026. The latest allocation matches the performance reward distributed to chip division employees duri...</description>
-            </item>
-            <item>
-                <title>The Next Evolution in Laptop Tech Starts With Your Screen</title>
-                <link>https://slametalbarkah.github.io/newfresh/artikel/the-next-evolution-in-laptop-tech-starts-with-your-screen-1242.html</link>
-                <guid>https://slametalbarkah.github.io/newfresh/artikel/the-next-evolution-in-laptop-tech-starts-with-your-screen-1242.html</guid>
-                <pubDate>Fri, 01 Jan 2027 01:30:21 +0700</pubDate>
-                <description>This article was produced in collaboration with our sponsor, ASUS ROG. We are well-and-truly beyond the age of laptops needing more than just a solid processor and graphic cards to do the countless tasks we ask of them. Of course, there’s no denying you do still need these as a s...</description>
-            </item>
-            <item>
-                <title>Melissa Wen: Weird colors, fixed: HDR on the Linux desktop with AMD</title>
-                <link>https://slametalbarkah.github.io/newfresh/artikel/melissa-wen-weird-colors-fixed-hdr-on-the-linux-desktop-with-amd-4007.html</link>
-                <guid>https://slametalbarkah.github.io/newfresh/artikel/melissa-wen-weird-colors-fixed-hdr-on-the-linux-desktop-with-amd-4007.html</guid>
-                <pubDate>Fri, 01 Jan 2027 00:45:00 +0700</pubDate>
-                <description>You managed to get an HDR-capable screen, and finally turn on the HDR option in
-your display settings, ready for the glorious future of bright highlights and
-deep colors. Ta-da! :tada:. But then your screen turns gray-washed, as if the forecast said it’d be sunny
-today :sunny:, b...</description>
             </item>
 </channel>
 </rss>

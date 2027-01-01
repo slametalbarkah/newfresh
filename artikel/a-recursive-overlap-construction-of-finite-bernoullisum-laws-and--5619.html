@@ -1,0 +1,519 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="content-language" content="en">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>A recursive overlap construction of finite Bernoulli‐sum laws and an entropy-concavity conjecture</title>
+    <meta name="description" content="Let $(a_{n})$ be a strictly increasing sequence of integers with $a_{1}=2$. Define probability vectors $P_n\in\mathbb R^{a_n}$ by $ P_1=(p,1-p)$ and $$ P_{">
+    <meta name="keywords" content="recursive, overlap, construction, finite, bernoulli, laws">
+    <link rel="canonical" href="https://slametalbarkah.github.io/newfresh/artikel/a-recursive-overlap-construction-of-finite-bernoullisum-laws-and--5619.html">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,500;6..72,600;6..72,700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <meta property="og:locale" content="en_US">
+    <meta property="og:title" content="A recursive overlap construction of finite Bernoulli‐sum laws and an entropy-concavity conjecture">
+    <meta property="og:description" content="Let $(a_{n})$ be a strictly increasing sequence of integers with $a_{1}=2$. Define probability vectors $P_n\in\mathbb R^{a_n}$ by $ P_1=(p,1-p)$ and $$ P_{">
+    <meta property="og:image" content="https://mathoverflow.net/Content/Sites/mathoverflow/Img/apple-touch-icon@2.png?v=f1c9606b77ff">
+    <meta property="og:url" content="https://slametalbarkah.github.io/newfresh/artikel/a-recursive-overlap-construction-of-finite-bernoullisum-laws-and--5619.html">
+    <meta property="og:type" content="article">
+    <meta property="og:updated_time" content="2027-01-01T22:07:51+07:00">
+    <meta name="pubdate" content="2026-08-28T19:32:54+07:00">
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "NewsArticle", "headline": "A recursive overlap construction of finite Bernoulli‐sum laws and an entropy-concavity conjecture", "image": ["https://mathoverflow.net/Content/Sites/mathoverflow/Img/apple-touch-icon@2.png?v=f1c9606b77ff"], "datePublished": "2026-08-28T19:32:54+07:00", "dateModified": "2027-01-01T22:07:51+07:00", "inLanguage": "en", "author": {"@type": "Person", "name": "Global News Desk Editor"}, "publisher": {"@type": "NewsMediaOrganization", "name": "Global News Desk", "logo": {"@type": "ImageObject", "url": "https://slametalbarkah.github.io/newfresh/favicon.ico"}}, "mainEntityOfPage": {"@type": "WebPage", "@id": "https://slametalbarkah.github.io/newfresh/artikel/a-recursive-overlap-construction-of-finite-bernoullisum-laws-and--5619.html"}}</script>
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://slametalbarkah.github.io/newfresh/"}, {"@type": "ListItem", "position": 2, "name": "General", "item": "https://slametalbarkah.github.io/newfresh/category-general.html"}, {"@type": "ListItem", "position": 3, "name": "A recursive overlap construction of finite Bernoulli‐sum laws and an entropy-concavity conjecture", "item": "https://slametalbarkah.github.io/newfresh/artikel/a-recursive-overlap-construction-of-finite-bernoullisum-laws-and--5619.html"}]}</script>
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is the main update regarding A recursive overlap construction of finite Bernoulli‐sum laws and an entropy-con?", "acceptedAnswer": {"@type": "Answer", "text": "Let $(a_{n})$ be a strictly increasing sequence of integers with $a_{1}=2$. Define probability vectors $P_n\\in\\mathbb R^{a_n}$ by\n$\nP_1=(p,1-p)$\nand $$\nP_{n+1}\n=\np\\,L(P_n)+(1-p)\\,R(P_n),\n$$\nwhere the “left’’ and “right’’ embedding operators\n$\nL:\\mathbb R^{a_n}\\to\\mathbb R^{a_{n+1}},\nR:\\mathbb R^{a_n"}}, {"@type": "Question", "name": "What are the key details about A recursive overlap construction of finite Bernoulli‐sum laws and an entropy-con?", "acceptedAnswer": {"@type": "Answer", "text": "I have now written an preprint https://arxiv.org/abs/2609.05546 on the problem."}}]}</script>
+    <meta property="article:section" content="General">
+    <meta property="article:published_time" content="2026-08-28T19:32:54+07:00">
+    <meta property="article:modified_time" content="2027-01-01T22:07:51+07:00">
+    <style>
+        :root {
+            --primary: #c2410c;
+            --primary-dark: #9a3412;
+            --accent-soft: rgba(194, 65, 12, 0.08);
+            --secondary: #0f766e;
+            --bg-color: #faf9f6;
+            --card-bg: #ffffff;
+            --surface-alt: #f5f5f4;
+            --text-main: #18181b;
+            --text-muted: #57534e;
+            --border: #e7e5e4;
+            --badge-bg: #fff7ed;
+            --badge-text: #9a3412;
+        }
+        body.dark-mode {
+            --bg-color: #111110;
+            --card-bg: #1c1b19;
+            --surface-alt: #262522;
+            --text-main: #f5f5f4;
+            --text-muted: #a8a29e;
+            --border: #2e2c29;
+            --badge-bg: rgba(194, 65, 12, 0.18);
+            --badge-text: #fdba74;
+            --accent-soft: rgba(194, 65, 12, 0.14);
+        }
+        * { box-sizing: border-box; }
+        body {
+            font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            margin: 0;
+            padding: 0;
+            line-height: 1.8;
+            transition: background-color 0.25s, color 0.25s;
+        }
+        .site-strip {
+            position: sticky;
+            top: 0;
+            z-index: 40;
+            background: rgba(250, 249, 246, 0.88);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid var(--border);
+            padding: 12px 24px;
+        }
+        body.dark-mode .site-strip {
+            background: rgba(17, 17, 16, 0.88);
+        }
+        .site-strip-inner {
+            max-width: 820px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+        .brand-mark {
+            font-family: 'Newsreader', Georgia, serif;
+            font-weight: 700;
+            font-size: 19px;
+            letter-spacing: -0.02em;
+            color: var(--text-main);
+            text-decoration: none;
+        }
+        .brand-mark span { color: var(--primary); }
+        .article-wrapper {
+            max-width: 780px;
+            margin: 32px auto 60px auto;
+            background: var(--card-bg);
+            padding: 44px 48px;
+            border-radius: 16px;
+            border: 1px solid var(--border);
+        }
+        .breadcrumb-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-bottom: 18px;
+        }
+        .back-link {
+            text-decoration: none;
+            color: var(--text-muted);
+            font-weight: 600;
+            font-size: 13px;
+            transition: color 0.15s;
+        }
+        .back-link:hover { color: var(--primary); }
+        .cat-badge {
+            background: var(--badge-bg);
+            color: var(--badge-text);
+            font-size: 11px;
+            font-weight: 700;
+            padding: 4px 10px;
+            border-radius: 999px;
+            text-decoration: none;
+            text-transform: uppercase;
+            letter-spacing: 0.06em;
+        }
+        .sent-badge {
+            background: var(--surface-alt);
+            color: var(--text-muted);
+            border: 1px solid var(--border);
+            font-size: 11px;
+            font-weight: 600;
+            padding: 3px 10px;
+            border-radius: 999px;
+        }
+        h1 {
+            font-family: 'Newsreader', Georgia, serif;
+            font-size: clamp(28px, 4vw, 40px);
+            font-weight: 700;
+            line-height: 1.18;
+            letter-spacing: -0.02em;
+            margin: 6px 0 18px 0;
+            color: var(--text-main);
+        }
+        .meta-line {
+            font-size: 13px;
+            color: var(--text-muted);
+            padding: 12px 0;
+            border-top: 1px solid var(--border);
+            border-bottom: 1px solid var(--border);
+            margin-bottom: 20px;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px 16px;
+            align-items: center;
+        }
+        .share-row {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+            margin-bottom: 24px;
+        }
+        .share-chip {
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            padding: 6px 13px;
+            border-radius: 999px;
+            font-size: 12px;
+            font-weight: 600;
+            text-decoration: none;
+            border: 1px solid var(--border);
+            background: var(--surface-alt);
+            color: var(--text-main);
+            cursor: pointer;
+            transition: all 0.15s;
+        }
+        .share-chip:hover { border-color: var(--primary); color: var(--primary); }
+        .share-chip.wa { background: #ecfdf5; border-color: #a7f3d0; color: #047857; }
+        body.dark-mode .share-chip.wa { background: rgba(16, 185, 129, 0.15); border-color: rgba(16, 185, 129, 0.3); color: #6ee7b7; }
+        .article-body {
+            font-size: 16.5px;
+            line-height: 1.85;
+            color: var(--text-main);
+        }
+        .article-body p { margin: 0 0 1.25em 0; }
+        .article-body h2, .article-body h3 {
+            font-family: 'Newsreader', Georgia, serif;
+            letter-spacing: -0.01em;
+            margin-top: 1.6em;
+        }
+        .article-body img {
+            border-radius: 12px !important;
+            border: 1px solid var(--border);
+        }
+        .related-card:hover {
+            border-color: var(--primary) !important;
+            transform: translateY(-2px);
+        }
+        .ctrl-btn {
+            background: var(--surface-alt);
+            color: var(--text-main);
+            border: 1px solid var(--border);
+            padding: 6px 12px;
+            border-radius: 999px;
+            cursor: pointer;
+            font-size: 12px;
+            font-weight: 600;
+            transition: border-color 0.15s;
+        }
+        .ctrl-btn:hover { border-color: var(--primary); }
+        .article-footer {
+            margin-top: 36px;
+            padding-top: 20px;
+            border-top: 1px solid var(--border);
+            font-size: 12.5px;
+            color: var(--text-muted);
+            display: flex;
+            flex-wrap: wrap;
+            gap: 14px;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .article-footer a { color: var(--text-muted); text-decoration: none; font-weight: 500; }
+        .article-footer a:hover { color: var(--primary); }
+        @media (max-width: 680px) {
+            .article-wrapper { margin: 0; border-radius: 0; border-left: 0; border-right: 0; padding: 24px 18px; }
+            .site-strip { padding: 10px 16px; }
+        }
+    </style>
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+    <meta name="referrer" content="strict-origin-when-cross-origin">
+    <meta http-equiv="X-Content-Type-Options" content="nosniff">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="A recursive overlap construction of finite Bernoulli‐sum laws and an entropy-concavity conjecture">
+    <meta name="twitter:description" content="Let $(a_{n})$ be a strictly increasing sequence of integers with $a_{1}=2$. Define probability vectors $P_n\in\mathbb R^{a_n}$ by $ P_1=(p,1-p)$ and $$ P_{">
+    <meta name="twitter:image" content="https://mathoverflow.net/Content/Sites/mathoverflow/Img/apple-touch-icon@2.png?v=f1c9606b77ff">
+</head>
+<body>
+    <header class="site-strip">
+        <div class="site-strip-inner">
+            <a href="../index.html" class="brand-mark">Global<span>Desk</span>.</a>
+            <div style="display:flex; gap:8px; align-items:center;">
+                <a href="../category-general.html" class="cat-badge">General</a>
+                <button class="ctrl-btn" id="themeToggleBtn" onclick="togglePageTheme()">Theme</button>
+            </div>
+        </div>
+    </header>
+    <main class="article-wrapper">
+        <div class="breadcrumb-row">
+            <a href="../index.html" class="back-link">&larr; Back to Edition</a>
+            <span class="sent-badge">⚖️ Neutral</span>
+        </div>
+        <h1>A recursive overlap construction of finite Bernoulli‐sum laws and an entropy-concavity conjecture</h1>
+        <div class="meta-line">
+            <span>By <strong>Mathoverflow</strong></span>
+            <span><time datetime="2026-08-28T19:32:54+07:00">28 Aug 2026, 19:32 (126 days ago)</time></span>
+            <span>7 min read</span>
+            <span>1468 words</span>
+            <span>📚 Deep Dive</span>
+            <span>🟢 Easy</span>
+        </div>
+        <div class="share-row">
+            <a href="https://api.whatsapp.com/send?text=A recursive overlap construction of finite Bernoulli‐sum laws and an entropy-concavity conjecture%20https://slametalbarkah.github.io/newfresh/artikel/a-recursive-overlap-construction-of-finite-bernoullisum-laws-and--5619.html" target="_blank" rel="noopener" class="share-chip wa">WhatsApp</a>
+            <a href="https://twitter.com/intent/tweet?text=A recursive overlap construction of finite Bernoulli‐sum laws and an entropy-concavity conjecture&url=https://slametalbarkah.github.io/newfresh/artikel/a-recursive-overlap-construction-of-finite-bernoullisum-laws-and--5619.html" target="_blank" rel="noopener" class="share-chip">Share on X</a>
+            <button class="share-chip" onclick="navigator.clipboard.writeText(window.location.href).then(() => { this.innerText='Copied'; setTimeout(() => this.innerText='Copy Link', 1800); })">Copy Link</button>
+        </div>
+        
+        <div class="tldr-box" style="background: var(--accent-soft, rgba(194, 65, 12, 0.07)); border: 1px solid var(--border, #e7e5e4); border-left: 4px solid var(--primary, #c2410c); padding: 18px 22px; border-radius: 12px; margin: 24px 0;">
+            <div style="font-weight: 700; margin-bottom: 10px; color: var(--primary, #c2410c); font-size: 12px; text-transform: uppercase; letter-spacing: 0.09em;">Key Takeaways</div>
+            <ul style="margin: 0; padding-left: 18px; font-size: 14.5px; line-height: 1.7; color: var(--text-main, #18181b);"><li style='margin-bottom:6px;'>Let $(a_{n})$ be a strictly increasing sequence of integers with $a_{1}=2$.</li><li style='margin-bottom:6px;'>I have now written an preprint https://arxiv.org/abs/2609.05546 on the problem.</li><li style='margin-bottom:6px;'>Here I propose a slightly extended equivalent conjecture for the one given in the OP, which, in my opinion, can be understood and analyzed more straightforwardly, making the underlying mechanism more transparent.</li></ul>
+        </div>
+        
+        
+        <div class="quick-jump-bar" style="display:flex; flex-wrap:wrap; align-items:center; gap:10px; margin:16px 0 22px 0; padding:10px 16px; background:var(--surface-alt, #f5f5f4); border:1px solid var(--border, #e7e5e4); border-radius:999px; font-size:12.5px;">
+            <strong style="color:var(--text-muted, #57534e); text-transform:uppercase; letter-spacing:0.06em; font-size:11px;">Jump to</strong>
+            <a href="#sec-start-5619"  style="color:var(--primary, #c2410c); text-decoration:none; font-weight:600;">01 Overview</a>
+            <span style="color:var(--border, #d6d3d1);">/</span>
+            <a href="#sec-mid-5619"  style="color:var(--primary, #c2410c); text-decoration:none; font-weight:600;">02 Key Details</a>
+            <span style="color:var(--border, #d6d3d1);">/</span>
+            <a href="#sec-end-5619"  style="color:var(--primary, #c2410c); text-decoration:none; font-weight:600;">03 Closing</a>
+        </div>
+        
+<div style="text-align:center; margin-bottom:20px;"><img decoding="async" alt="A recursive overlap construction of finite Bernoulli‐sum laws and an entropy-concavity conjecture" loading="lazy" src="https://mathoverflow.net/Content/Sites/mathoverflow/Img/apple-touch-icon@2.png?v=f1c9606b77ff" style="max-width:100%; height:auto; border-radius:8px;"/></div>
+<div style="text-align:center; margin:20px 0;">
+<script type="text/javascript">
+        atOptions = {
+            'key' : 'f9e40eb3b3cd05f1038aac7b36b33ad2',
+            'format' : 'iframe',
+            'height' : 90,
+            'width' : 728,
+            'params' : {}
+        };
+    </script>
+<script src="https://upholdbrilliancerecast.com/f9e40eb3b3cd05f1038aac7b36b33ad2/invoke.js" type="text/javascript"></script>
+</div>
+<div class="article-body" style="line-height: 1.8;">
+<p id="sec-start-5619">Let $(a_{n})$ be a strictly increasing sequence of integers with $a_{1}=2$. Define probability vectors $P_n\in\mathbb R^{a_n}$ by
+$
+P_1=(p,1-p)$
+and $$
+P_{n+1}
+=
+p\,L(P_n)+(1-p)\,R(P_n),
+$$
+where the “left’’ and “right’’ embedding operators
+$
+L:\mathbb R^{a_n}\to\mathbb R^{a_{n+1}},
+R:\mathbb R^{a_n}\to\mathbb R^{a_{n+1}}
+$
+are given by
+$$
+L(P_n)=(P_n,0,\ldots,0),
+\quad
+R(P_n)=(0,\ldots,0,P_n). $$ Is the entropy of $P_{n}$ concave in $p$? This is easy to prove for the non overlapping case $a_{n}\ge 2^n$ and fairly easy to prove for $a_{n}=n+1$. I tried to prove it for $a_{n}=n^2+1$ and Fibonacci like sequences given by $a_{n+1}=a_{n}+a_{n-1}+1$, which are of special interest for me, but I did not succeed. I ask ChatGpt to give me a Mathematica Code to test the conjecture. For any sequence that I tested up to $n=30$ (and for some sequences up to n=100) it seems to be true. But honestly I do not understand the mechanism.</p>
+<p>I have now written an preprint https://arxiv.org/abs/2609.05546 on the problem.</p>
+<p>Here I propose a slightly extended equivalent conjecture for the one given in the OP, which, in my opinion, can be understood and analyzed more straightforwardly, making the underlying mechanism more transparent.</p>
+<p>I prove the alternative conjecture for $m=2,3$ and verify it computationally for $m=4$. The case $m=4$ reveals why a complete proof can be very difficult, due to the combinatorial nature of the problem and the complexity of the resulting inequalities. I also discuss a general version of the conjecture.</p>
+<p>Sources indicate that the conjecture in the OP is implied by the following conjecture, by expressing the probability vector $P_n$ as a conic representation of iid Bernoulli random variables. It becomes equivalent to the following conjecture if all the $w_i$'s in (1) are positive integers.</p>
+<p>In a recent development, alternative conjecture. Given iid $B_i\sim {\rm Bernoulli}(p)$, the Shannon entropy of.</p>
+<p>$$
+S=\sum_{i=1}^m w_iB_i \tag{1}
+$$.</p>
+<p>is concave in $p\in[0,1]$, where the $w_i$'s are positive reals.</p>
+<p>Let $X_n$, taking values in ${1,\ldots,a_n}$, be the random index (coordinate) of the probability vector $P_n$, when $P_n$ is viewed as the probability mass function of an $a_n$-dimensional categorical distribution with one trial. Then, $X_n$ is a weighted sum of iid Bernoulli variables. Since.</p>
+<p>It has been revealed that $$
+X_1=1+B'_0, \qquad B'_0\sim {\rm Bernoulli}(1-p). $$.</p>
+<p>At the $i$-th step, the right embedding shifts the position by.</p>
+<p>If $B'_i\sim {\rm Bernoulli}(1-p)$ indicates that the right embedding is chosen at that step, then.</p>
+<p>$$
+X_n = 1+B'_0+\sum_{i=1}^{n-1}d_iB'_i,
+$$.</p>
+<p>In a recent development, where $B'_0,B'_1,\ldots,B'_{n-1}$ are iid ${\rm Bernoulli}(1-p)$. Since $a_i$ is strictly increasing, all the $d_i$'s are positive integers.</p>
+<p>Consequently, $X_n$ is, up to the irrelevant additive constant $1$, a weighted sum of $n$ iid Bernoulli variables as in (1), with $m=n$, replacing $p$ by $1-p$ and putting.</p>
+<p>According to recent reports, $$
+w_1=1, \qquad w_{i+1}=a_{i+1}-a_i,\quad 1\le i\le n-1. $$.</p>
+<p>In a recent development, this establishes that we can focus on the alternative conjecture, which simply deals with the distribution of $S$. For $s$ in the support of $S$, we have.</p>
+<p>$$
+q_s(p):=\mathbb P(S=s) = \sum_{k=0}^m N_{s,k}p^k(1-p)^{m-k},
+$$.</p>
+<p>Recent findings suggest that $$
+N_{s,k} = \left| \left\{ A\subseteq[m]: |A|=k,\ \sum_{i\in A}w_i=s \right\} \right|. $$.</p>
+<p>The vector $q(p)$ is obtained from the binomial probability vector $b(p)$ by a column-stochastic matrix:.</p>
+<p>Sources indicate that $$
+q(p)=Tb(p), \qquad T_{s,k} = \frac{N_{s,k}}{\binom{m}{k}}. \tag{2}
+$$.</p>
+<p>In a recent development, the matrix $T$ is special: its columns come from the level sets of one positive linear form on the Boolean cube. An arbitrary stochastic matrix does not have this property.</p>
+<p>We can consider the more general case.</p>
+<p>$$
+S_{\mathrm{hetr}} = \sum_{i=1}^m w_iB_i, \tag{3}
+$$.</p>
+<p>Industry observers note that where $B_i\sim {\rm Bernoulli}(p_i)$ are independent and the $w_i$'s are positive reals. The equal-$p$ case (1) is recovered by setting $p_i=p$ for all $i$.</p>
+<p>For $m=2$, the entropy is concave in $(p_1,p_2)\in[0,1]^2$ for any $w_1,w_2&gt;0$. Indeed, if $w_1\ne w_2$, the four possible values.</p>
+<p>$$
+0,\quad w_1,\quad w_2,\quad w_1+w_2
+$$.</p>
+<p>are distinct, so the entropy of $S_{\mathrm{hetr}}$ is simply.</p>
+<p>It has been revealed that where $h$ is the binary entropy. If $w_1=w_2$, the problem reduces to the entropy of $B_1+B_2$, which is precisely the $m=2$ case of the Shepp--Olkin entropy-concavity theorem: the entropy of a sum of independent Bernoulli variables is jointly concave in the Bernoulli parameters [1].</p>
+<p>According to recent reports, my initial checks also suggest that the result holds for $m=3$. However, I am still searching for a counterexample consisting of $w_1,\ldots,w_m&gt;0$ for which the Hessian of the negative entropy of $S_{\mathrm{hetr}}$ is not positive semidefinite somewhere on the hypercube $[0,1]^m$.</p>
+<p>I have verified the alternative conjecture directly for $m=2,3$. Let us define $h(p)=-p\log p-(1-p)\log(1-p)$ and let $k=|\operatorname{supp}(S)|$ denote the number of distinct subset sums of $S$ in (1). In the sequel, I briefly explain how the concavity of the entropy of $S$ can be proven.</p>
+<p>It has been revealed that for $m=3$, there are $2^3=8$ Bernoulli configurations. Since the empty set and the full set always give two distinct extreme values, and the weights are positive, one has $4\le k\le8$. Thus there are exactly five possible values of $k$. The five cases can be classified according to the collisions among the eight subset sums as follows.</p>
+<p>There are no collisions among the eight subset sums. Hence.</p>
+<p>and therefore $H''(p)=-\frac{3}{p(1-p)}&lt;0.$.</p>
+<p>There is exactly one collision. The only possible collision is between a singleton and a two-element subset: ${i}\sim{j,\ell}$, that is, one weight is the sum of the other two, say.</p>
+<p id="sec-mid-5619">The two configurations have probabilities $p(1-p)^2$ and $p^2(1-p)$, so their merging produces an entropy loss of $p(1-p)h(p)$, and consequently,.</p>
+<p>Writing $G(p)=p(1-p)h(p)$, one obtains.</p>
+<p>$$
+G''(p)=(6p-2)\log p+(4-6p)\log(1-p)-1. $$.</p>
+<p>Moreover, $G''(p)\ge -1-\log4$, and therefore.</p>
+<p>According to recent reports, $$
+H''(p)
+=-\frac{3}{p(1-p)}-G''(p)
+\le -12+1+\log4&lt;0. $$.</p>
+<p>Sources indicate that there are two collisions. In this case two weights must be equal, say $w_1=w_2=a$, while $w_3$ is different from both $a$ and $2a$.</p>
+<p>Industry observers note that the two collisions are $100\sim010$ and, by taking complements, $101\sim011$. The first collision has two atoms of probability $p(1-p)^2$, while the second has two atoms of probability $p^2(1-p)$. Thus, the total entropy loss is.</p>
+<p>$$
+2p(1-p)^2\log2+2p^2(1-p)\log2
+=2p(1-p)\log2,
+$$.</p>
+<p>$$
+H''(p)
+=-\frac{3}{p(1-p)}+4\log2
+\le -12+4\log2&lt;0. $$.</p>
+<p>According to recent reports, there are three collisions. This occurs precisely when two weights are equal and the third is their sum, say.</p>
+<p>Sources indicate that the three collision classes are $100\sim010$, $001\sim110$, and $101\sim011$. Their entropy losses are, respectively, $2p(1-p)^2\log2$, $p(1-p)h(p)$, and $2p^2(1-p)\log2$. Hence,.</p>
+<p>Recent findings suggest that $$
+H(S)=3h(p)-4p(1-p)\log2-p(1-p)h(p). $$.</p>
+<p>Using again $G(p)=p(1-p)h(p)$ and $G''(p)\ge-1-\log4$,.</p>
+<p>$$
+H''(p)
+=-\frac{3}{p(1-p)}-4\log2-G''(p)
+\le -12-4\log2+1+\log4
+=-11-2\log2&lt;0. $$.</p>
+<p>There are four distinct support values. This is possible only when all three weights are equal,.</p>
+<p>Then $S/w_1\sim{\rm Binomial}(3,p)$, and therefore.</p>
+<p>$$
+H''(p)
+=-\frac{3}{p(1-p)}+6\log3
+\le -12+6\log3&lt;0. $$.</p>
+<p>Thus the five possible support sizes $k=4,5,6,7,8$ give exactly five collision patterns, and in every case $H''(p)&lt;0$. Therefore the conjectured concavity holds for every choice of positive $w_1,w_2,w_3$.</p>
+<p>Industry observers note that for $m=4$, the support size $k$ of $S$ ranges from $5$ to $16$, and there are $23$ distinct collision patterns. All $23$ cases have been verified numerically, but only $7$ can presently be proved analytically; the remaining $16$ lead to highly complicated real-function inequalities. This illustrates the analytical difficulty of the problem. Moreover, the rapid growth in the number of collision patterns, from $2$ for $m=2$ to $23$ for $m=4$, reflects the underlying combinatorial complexity. Thus, extending the proof to arbitrary $m$ appears to require substantially latest ideas.</p>
+<p>According to recent reports, my initial guess was that the entropy of $S_{\mathrm{heter}}$ in (3) is jointly concave in $p_1,\ldots,p_m$. This has been proved for $m=2$. For $m=3$, among the five cases above, I was able to prove the heterogeneous version only for Cases 1, 3, and 5. Cases 2 and 4 remained unresolved.</p>
+<p>It has been revealed that @ssssnnnn has now found a counterexample in Case 4. For $a=1$ in Case 4, take.</p>
+<p>In a recent development, $$
+p_1=\frac15+t,\qquad p_2=\frac15-t,\qquad p_3=\frac12. $$.</p>
+<p>Then, for $S=B_1+B_2+2B_3$, the probabilities of $S=0,1,2,3,4$ are.</p>
+<p>Industry observers note that $$
+\left(
+\frac{8}{25}-\frac{t^2}{2},
+\frac4{25}+t^2,
+\frac{17}{50}-t^2,
+\frac4{25}+t^2,
+\frac1{50}-\frac{t^2}{2}
+\right). $$.</p>
+<p>At $t=0$, the first derivatives of all five probabilities vanish, while.</p>
+<p>$$
+(q_0'',q_1'',q_2'',q_3'',q_4'')=(-1,2,-2,2,-1). $$.</p>
+<p>$$
+H''(0)
+=-\sum_{s=0}^4q_s''(0)\log q_s(0)
+=\log\frac{289}{256}&gt;0. $$.</p>
+<p>Sources indicate that thus, the entropy is not concave along this one-dimensional perturbation. This disproves the heterogeneous conjecture in Case 4, and hence the entropy need not be concave for arbitrary positive weights $w_i$ in the heterogeneous setting.</p>
+<p>For $m=3$, it remains possible that the heterogeneous version holds in Case 2, while Cases 1, 3, and 5 have already been established.</p>
+<p>Sources indicate that wanxia Wu now provided a computer assisted refutation of the general conjecture and a proof in the Fibonacci and in the $n^2+1$ case. See.</p>
+<p>https://github.com/wanxiawu914/bernoulli-entropy-counterexample.</p>
+<p>https://github.com/wanxiawu914/fibonacci-bernoulli-entropy-concavity.</p>
+<p>https://github.com/wanxiawu914/square-bernoulli-entropy-concavity.</p>
+<p>We did not check all details but the main arguments seem to be perfectly sound to us.</p>
+<p>Find the answer to your question by asking.</p>
+<p id="sec-end-5619">See similar questions with these tags.</p>
+<div style="margin:20px 0;padding:14px 18px;background:var(--accent-soft,rgba(194,65,12,0.07));border-left:3px solid var(--primary,#c2410c);border-radius:10px;font-size:14px;"><strong style="color:var(--primary,#c2410c);text-transform:uppercase;font-size:11px;letter-spacing:0.08em;">Read also</strong><ul style="margin:6px 0 0 0;padding-left:18px;"><li><a href="latest-update-assam-at-top-for-second-consecutive-year-in-impleme-4823.html" style="color:var(--primary,#2563eb);font-weight:600;text-decoration:none;">Latest Update: Assam at top for second consecutive year in implementing latest criminal laws: Himanta</a></li><li><a href="meet-the-upcoming-tech-laws-of-2027-4869.html" style="color:var(--primary,#2563eb);font-weight:600;text-decoration:none;">Meet the upcoming tech laws of 2027</a></li></ul></div>
+<p style="margin-top: 25px;">
+<a href="https://mathoverflow.net/questions/514729/a-recursive-overlap-construction-of-finite-bernoulli-sum-laws-and-an-entropy-con" rel="nofollow noopener" style="color: #0d6efd; text-decoration: none; font-weight: bold;" target="_blank">
+                        → Read original article
+                    </a>
+</p>
+</div>
+<div style="text-align:center; margin:20px 0;">
+<script type="text/javascript">
+        atOptions = {
+            'key' : 'f9e40eb3b3cd05f1038aac7b36b33ad2',
+            'format' : 'iframe',
+            'height' : 90,
+            'width' : 728,
+            'params' : {}
+        };
+    </script>
+<script src="https://upholdbrilliancerecast.com/f9e40eb3b3cd05f1038aac7b36b33ad2/invoke.js" type="text/javascript"></script>
+</div>
+
+        
+    <nav aria-label="Article navigation" style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;margin-top:28px;padding:16px 18px;background:var(--surface-alt,#f5f5f4);border:1px solid var(--border,#e7e5e4);border-radius:12px;font-size:13px;">
+        <div><a href="the-incredible-transformation-of-mia-schem-young-israeli-is-now-a-4721.html" style="color:var(--primary,#2563eb);text-decoration:none;font-weight:600;">&larr; Newer: #4721. The incredible transformation of Mia Schem: Young Israe</a></div>
+        <div><a href="why-your-backups-are-too-big-a-practical-guide-to-content-defined-3588.html" style="color:var(--primary,#2563eb);text-decoration:none;font-weight:600;">Older: #3588. Why Your Backups Are Too Big: A Practical Guide to Cont &rarr;</a></div>
+    </nav>
+    
+        
+    <div style="margin-top: 32px; padding-top: 22px; border-top: 1px solid var(--border, #e7e5e4);">
+        <h3 style="font-family:'Newsreader', Georgia, serif; font-size: 20px; margin: 0 0 14px 0; color: var(--text-main, #18181b);">Continue Reading</h3>
+        <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(220px, 1fr)); gap:12px;">
+        <a href="status-of-cyclic-goethals-seidel-quadruple-conjecture-5615.html" class="related-card" style="display:block; box-sizing:border-box; text-align:left; text-decoration:none; background:var(--surface-alt, #f5f5f4); border:1px solid var(--border, #e7e5e4); padding:14px 16px; border-radius:10px; color:var(--text-main, #18181b); font-size:14px; font-weight:600; line-height:1.45; transition:0.2s;">
+            <span style="display:block; font-size:11px; color:var(--primary, #c2410c); text-transform:uppercase; letter-spacing:0.06em; margin-bottom:4px;">Story #5615</span>
+            Status of cyclic Goethals-Seidel quadruple conjecture?
+        </a>
+        
+        <a href="smallest-unprovable-generalized-collatz-conjecture-5614.html" class="related-card" style="display:block; box-sizing:border-box; text-align:left; text-decoration:none; background:var(--surface-alt, #f5f5f4); border:1px solid var(--border, #e7e5e4); padding:14px 16px; border-radius:10px; color:var(--text-main, #18181b); font-size:14px; font-weight:600; line-height:1.45; transition:0.2s;">
+            <span style="display:block; font-size:11px; color:var(--primary, #c2410c); text-transform:uppercase; letter-spacing:0.06em; margin-bottom:4px;">Story #5614</span>
+            Smallest unprovable generalized Collatz conjecture?
+        </a>
+        
+        <a href="new-laws-new-president-everything-that-changes-in-france-in-2027-5525.html" class="related-card" style="display:block; box-sizing:border-box; text-align:left; text-decoration:none; background:var(--surface-alt, #f5f5f4); border:1px solid var(--border, #e7e5e4); padding:14px 16px; border-radius:10px; color:var(--text-main, #18181b); font-size:14px; font-weight:600; line-height:1.45; transition:0.2s;">
+            <span style="display:block; font-size:11px; color:var(--primary, #c2410c); text-transform:uppercase; letter-spacing:0.06em; margin-bottom:4px;">Story #5525</span>
+            New laws, new president: Everything that changes in France in 2027
+        </a>
+        
+        <a href="ai-crackdowns-and-controversial-car-seat-restrictions-here-are-ca-5083.html" class="related-card" style="display:block; box-sizing:border-box; text-align:left; text-decoration:none; background:var(--surface-alt, #f5f5f4); border:1px solid var(--border, #e7e5e4); padding:14px 16px; border-radius:10px; color:var(--text-main, #18181b); font-size:14px; font-weight:600; line-height:1.45; transition:0.2s;">
+            <span style="display:block; font-size:11px; color:var(--primary, #c2410c); text-transform:uppercase; letter-spacing:0.06em; margin-bottom:4px;">Story #5083</span>
+            AI crackdowns and controversial car seat restrictions: Here are California's new laws
+        </a>
+        </div>
+    </div>
+    
+        
+    <div style="margin-top:24px;padding:18px 20px;background:var(--surface-alt,#f5f5f4);border:1px solid var(--border,#e7e5e4);border-radius:12px;font-size:13.5px;">
+        <div style="font-family:'Newsreader',Georgia,serif;font-weight:700;font-size:18px;margin-bottom:10px;color:var(--text-main,#18181b);">Latest From the Desk</div>
+        <ul style="margin:0;padding-left:18px;line-height:1.8;"><li style="margin-bottom:5px;"><a href="smallest-unprovable-generalized-collatz-conjecture-5614.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #5614. Smallest unprovable generalized Collatz conjecture?</a></li><li style="margin-bottom:5px;"><a href="industry-news-lebanon-says-24-soldiers-security-personnel-wounded-5641.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #5641. Industry News: Lebanon says 24 soldiers, security personnel, wounded by protesters</a></li><li style="margin-bottom:5px;"><a href="tech-report-rivians-gift-that-keeps-on-giving-until-it-doesnt-5549.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #5549. Tech Report: Rivian&#x27;s Gift That Keeps on Giving -- Until It Doesn&#x27;t</a></li><li style="margin-bottom:5px;"><a href="latest-update-amid-cyber-threats-rbi-starts-hiring-chiefs-for-ai--5368.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #5368. Latest Update: Amid cyber threats, RBI starts hiring chiefs for AI, tech, information security</a></li><li style="margin-bottom:5px;"><a href="chappell-roan-reflects-on-maybe-the-worst-year-of-my-life-claims--5278.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #5278. Chappell Roan Reflects On “Maybe The Worst Year Of My Life,” Claims New Album Is 80% Written</a></li><li style="margin-bottom:5px;"><a href="maresca-backs-foden-to-play-key-role-despite-reduced-game-time-5445.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #5445. Maresca backs Foden to play key role despite reduced game time</a></li><li style="margin-bottom:5px;"><a href="show-hn-use-telegram-new-tinyasr-model-with-wisperflow-like-app-5632.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #5632. Show HN: Use Telegram new TinyASR model with Wisperflow like app</a></li><li style="margin-bottom:5px;"><a href="sandisk-or-micron-heres-the-stock-i-think-is-better-protected-if--5555.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #5555. Sandisk or Micron: Here&#x27;s the Stock I Think Is Better Protected If Memory Prices Fall</a></li><li style="margin-bottom:5px;"><a href="your-playstation-5-can-play-playstation-3-games-but-sony-just-won-5171.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #5171. Your PlayStation 5 can play PlayStation 3 games, but Sony just won&#x27;t allow it</a></li><li style="margin-bottom:5px;"><a href="prime-videos-8-part-sci-fi-masterpiece-is-like-if-denis-villeneuv-5271.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #5271. Prime Video&#x27;s 8-Part Sci-Fi Masterpiece Is Like If Denis Villeneuve &amp; Ridley Scott Made A TV Show</a></li><li style="margin-bottom:5px;"><a href="how-to-join-the-vindictus-defying-fate-open-beta-test-5016.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #5016. How to Join the Vindictus: Defying Fate Open Beta Test</a></li><li style="margin-bottom:5px;"><a href="theres-a-better-way-to-test-your-home-network-than-running-speedt-5173.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #5173. There&#x27;s a better way to test your home network than running Speedtest</a></li></ul>
+    </div>
+    
+        <footer class="article-footer">
+            <span>&copy; Global News Desk</span>
+            <span style="display:flex; gap:14px; flex-wrap:wrap;">
+                <a href="../index.html">Home</a>
+                <a href="../about.html">About</a>
+                <a href="../editorial-policy.html">Editorial Policy</a>
+                <a href="../sitemap.html">Sitemap</a>
+                <a href="../feed.xml">RSS</a>
+            </span>
+        </footer>
+    </main>
+    <script>
+        function togglePageTheme() {
+            document.body.classList.toggle('dark-mode');
+            const isDark = document.body.classList.contains('dark-mode');
+            localStorage.setItem('themeMode', isDark ? 'dark' : 'light');
+            const b = document.getElementById('themeToggleBtn');
+            if (b) b.innerText = isDark ? 'Light' : 'Dark';
+        }
+        (function() {
+            const saved = localStorage.getItem('themeMode');
+            const prefersDark = saved === 'dark' || saved === 'oled' || (!saved && new Date().getHours() >= 18);
+            if (prefersDark) document.body.classList.add('dark-mode');
+            const b = document.getElementById('themeToggleBtn');
+            if (b) b.innerText = prefersDark ? 'Light' : 'Dark';
+        })();
+    </script>
+</body>
+</html>

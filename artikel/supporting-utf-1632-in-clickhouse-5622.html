@@ -1,0 +1,466 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="content-language" content="en">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Supporting UTF-16/32 in ClickHouse</title>
+    <meta name="description" content="It has been revealed that AI disclosure: This post is AI-assisted. The narrative, learnings, and edits are my own; the technical breakdowns, Mermaid diagra">
+    <meta name="keywords" content="supporting, clickhouse">
+    <link rel="canonical" href="https://slametalbarkah.github.io/newfresh/artikel/supporting-utf-1632-in-clickhouse-5622.html">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,500;6..72,600;6..72,700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <meta property="og:locale" content="en_US">
+    <meta property="og:title" content="Supporting UTF-16/32 in ClickHouse">
+    <meta property="og:description" content="It has been revealed that AI disclosure: This post is AI-assisted. The narrative, learnings, and edits are my own; the technical breakdowns, Mermaid diagra">
+    <meta property="og:image" content="https://res.cloudinary.com/ddq6sqvno/image/upload/v1798379836/WhatsApp_Image_2026-12-27_at_19.25.47_pskfrg.jpg">
+    <meta property="og:url" content="https://slametalbarkah.github.io/newfresh/artikel/supporting-utf-1632-in-clickhouse-5622.html">
+    <meta property="og:type" content="article">
+    <meta property="og:updated_time" content="2027-01-01T22:13:12+07:00">
+    <meta name="pubdate" content="2026-12-31T07:00:00+07:00">
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "NewsArticle", "headline": "Supporting UTF-16/32 in ClickHouse", "image": ["https://res.cloudinary.com/ddq6sqvno/image/upload/v1798379836/WhatsApp_Image_2026-12-27_at_19.25.47_pskfrg.jpg"], "datePublished": "2026-12-31T07:00:00+07:00", "dateModified": "2027-01-01T22:13:12+07:00", "inLanguage": "en", "author": {"@type": "Person", "name": "Global News Desk Editor"}, "publisher": {"@type": "NewsMediaOrganization", "name": "Global News Desk", "logo": {"@type": "ImageObject", "url": "https://slametalbarkah.github.io/newfresh/favicon.ico"}}, "mainEntityOfPage": {"@type": "WebPage", "@id": "https://slametalbarkah.github.io/newfresh/artikel/supporting-utf-1632-in-clickhouse-5622.html"}}</script>
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://slametalbarkah.github.io/newfresh/"}, {"@type": "ListItem", "position": 2, "name": "General", "item": "https://slametalbarkah.github.io/newfresh/category-general.html"}, {"@type": "ListItem", "position": 3, "name": "Supporting UTF-16/32 in ClickHouse", "item": "https://slametalbarkah.github.io/newfresh/artikel/supporting-utf-1632-in-clickhouse-5622.html"}]}</script>
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is the main update regarding Supporting UTF-16/32 in ClickHouse?", "acceptedAnswer": {"@type": "Answer", "text": "It has been revealed that AI disclosure: This post is AI-assisted. The narrative, learnings, and edits are my own; the technical breakdowns, Mermaid diagrams, and PR matter summaries were drafted and polished with AI."}}, {"@type": "Question", "name": "What are the key details about Supporting UTF-16/32 in ClickHouse?", "acceptedAnswer": {"@type": "Answer", "text": "In a recent development, I picked this glitch after my PR for adding conv function was merged in ClickHouse. I was really excited to continue the journey of contribution in ClickHouse. Little did I know that it will take me more than a year to bring it to closure. Today my PR is merged in the codeba"}}]}</script>
+    <meta property="article:section" content="General">
+    <meta property="article:published_time" content="2026-12-31T07:00:00+07:00">
+    <meta property="article:modified_time" content="2027-01-01T22:13:12+07:00">
+    <style>
+        :root {
+            --primary: #c2410c;
+            --primary-dark: #9a3412;
+            --accent-soft: rgba(194, 65, 12, 0.08);
+            --secondary: #0f766e;
+            --bg-color: #faf9f6;
+            --card-bg: #ffffff;
+            --surface-alt: #f5f5f4;
+            --text-main: #18181b;
+            --text-muted: #57534e;
+            --border: #e7e5e4;
+            --badge-bg: #fff7ed;
+            --badge-text: #9a3412;
+        }
+        body.dark-mode {
+            --bg-color: #111110;
+            --card-bg: #1c1b19;
+            --surface-alt: #262522;
+            --text-main: #f5f5f4;
+            --text-muted: #a8a29e;
+            --border: #2e2c29;
+            --badge-bg: rgba(194, 65, 12, 0.18);
+            --badge-text: #fdba74;
+            --accent-soft: rgba(194, 65, 12, 0.14);
+        }
+        * { box-sizing: border-box; }
+        body {
+            font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            margin: 0;
+            padding: 0;
+            line-height: 1.8;
+            transition: background-color 0.25s, color 0.25s;
+        }
+        .site-strip {
+            position: sticky;
+            top: 0;
+            z-index: 40;
+            background: rgba(250, 249, 246, 0.88);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid var(--border);
+            padding: 12px 24px;
+        }
+        body.dark-mode .site-strip {
+            background: rgba(17, 17, 16, 0.88);
+        }
+        .site-strip-inner {
+            max-width: 820px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+        .brand-mark {
+            font-family: 'Newsreader', Georgia, serif;
+            font-weight: 700;
+            font-size: 19px;
+            letter-spacing: -0.02em;
+            color: var(--text-main);
+            text-decoration: none;
+        }
+        .brand-mark span { color: var(--primary); }
+        .article-wrapper {
+            max-width: 780px;
+            margin: 32px auto 60px auto;
+            background: var(--card-bg);
+            padding: 44px 48px;
+            border-radius: 16px;
+            border: 1px solid var(--border);
+        }
+        .breadcrumb-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-bottom: 18px;
+        }
+        .back-link {
+            text-decoration: none;
+            color: var(--text-muted);
+            font-weight: 600;
+            font-size: 13px;
+            transition: color 0.15s;
+        }
+        .back-link:hover { color: var(--primary); }
+        .cat-badge {
+            background: var(--badge-bg);
+            color: var(--badge-text);
+            font-size: 11px;
+            font-weight: 700;
+            padding: 4px 10px;
+            border-radius: 999px;
+            text-decoration: none;
+            text-transform: uppercase;
+            letter-spacing: 0.06em;
+        }
+        .sent-badge {
+            background: var(--surface-alt);
+            color: var(--text-muted);
+            border: 1px solid var(--border);
+            font-size: 11px;
+            font-weight: 600;
+            padding: 3px 10px;
+            border-radius: 999px;
+        }
+        h1 {
+            font-family: 'Newsreader', Georgia, serif;
+            font-size: clamp(28px, 4vw, 40px);
+            font-weight: 700;
+            line-height: 1.18;
+            letter-spacing: -0.02em;
+            margin: 6px 0 18px 0;
+            color: var(--text-main);
+        }
+        .meta-line {
+            font-size: 13px;
+            color: var(--text-muted);
+            padding: 12px 0;
+            border-top: 1px solid var(--border);
+            border-bottom: 1px solid var(--border);
+            margin-bottom: 20px;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px 16px;
+            align-items: center;
+        }
+        .share-row {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+            margin-bottom: 24px;
+        }
+        .share-chip {
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            padding: 6px 13px;
+            border-radius: 999px;
+            font-size: 12px;
+            font-weight: 600;
+            text-decoration: none;
+            border: 1px solid var(--border);
+            background: var(--surface-alt);
+            color: var(--text-main);
+            cursor: pointer;
+            transition: all 0.15s;
+        }
+        .share-chip:hover { border-color: var(--primary); color: var(--primary); }
+        .share-chip.wa { background: #ecfdf5; border-color: #a7f3d0; color: #047857; }
+        body.dark-mode .share-chip.wa { background: rgba(16, 185, 129, 0.15); border-color: rgba(16, 185, 129, 0.3); color: #6ee7b7; }
+        .article-body {
+            font-size: 16.5px;
+            line-height: 1.85;
+            color: var(--text-main);
+        }
+        .article-body p { margin: 0 0 1.25em 0; }
+        .article-body h2, .article-body h3 {
+            font-family: 'Newsreader', Georgia, serif;
+            letter-spacing: -0.01em;
+            margin-top: 1.6em;
+        }
+        .article-body img {
+            border-radius: 12px !important;
+            border: 1px solid var(--border);
+        }
+        .related-card:hover {
+            border-color: var(--primary) !important;
+            transform: translateY(-2px);
+        }
+        .ctrl-btn {
+            background: var(--surface-alt);
+            color: var(--text-main);
+            border: 1px solid var(--border);
+            padding: 6px 12px;
+            border-radius: 999px;
+            cursor: pointer;
+            font-size: 12px;
+            font-weight: 600;
+            transition: border-color 0.15s;
+        }
+        .ctrl-btn:hover { border-color: var(--primary); }
+        .article-footer {
+            margin-top: 36px;
+            padding-top: 20px;
+            border-top: 1px solid var(--border);
+            font-size: 12.5px;
+            color: var(--text-muted);
+            display: flex;
+            flex-wrap: wrap;
+            gap: 14px;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .article-footer a { color: var(--text-muted); text-decoration: none; font-weight: 500; }
+        .article-footer a:hover { color: var(--primary); }
+        @media (max-width: 680px) {
+            .article-wrapper { margin: 0; border-radius: 0; border-left: 0; border-right: 0; padding: 24px 18px; }
+            .site-strip { padding: 10px 16px; }
+        }
+    </style>
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+    <meta name="referrer" content="strict-origin-when-cross-origin">
+    <meta http-equiv="X-Content-Type-Options" content="nosniff">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Supporting UTF-16/32 in ClickHouse">
+    <meta name="twitter:description" content="It has been revealed that AI disclosure: This post is AI-assisted. The narrative, learnings, and edits are my own; the technical breakdowns, Mermaid diagra">
+    <meta name="twitter:image" content="https://res.cloudinary.com/ddq6sqvno/image/upload/v1798379836/WhatsApp_Image_2026-12-27_at_19.25.47_pskfrg.jpg">
+</head>
+<body>
+    <header class="site-strip">
+        <div class="site-strip-inner">
+            <a href="../index.html" class="brand-mark">Global<span>Desk</span>.</a>
+            <div style="display:flex; gap:8px; align-items:center;">
+                <a href="../category-general.html" class="cat-badge">General</a>
+                <button class="ctrl-btn" id="themeToggleBtn" onclick="togglePageTheme()">Theme</button>
+            </div>
+        </div>
+    </header>
+    <main class="article-wrapper">
+        <div class="breadcrumb-row">
+            <a href="../index.html" class="back-link">&larr; Back to Edition</a>
+            <span class="sent-badge">⚖️ Neutral</span>
+        </div>
+        <h1>Supporting UTF-16/32 in ClickHouse</h1>
+        <div class="meta-line">
+            <span>By <strong>Github</strong></span>
+            <span><time datetime="2026-12-31T07:00:00+07:00">31 Dec 2026, 07:00 (1 day ago)</time></span>
+            <span>9 min read</span>
+            <span>1806 words</span>
+            <span>📚 Deep Dive</span>
+            <span>🟡 Moderate</span>
+        </div>
+        <div class="share-row">
+            <a href="https://api.whatsapp.com/send?text=Supporting UTF-16/32 in ClickHouse%20https://slametalbarkah.github.io/newfresh/artikel/supporting-utf-1632-in-clickhouse-5622.html" target="_blank" rel="noopener" class="share-chip wa">WhatsApp</a>
+            <a href="https://twitter.com/intent/tweet?text=Supporting UTF-16/32 in ClickHouse&url=https://slametalbarkah.github.io/newfresh/artikel/supporting-utf-1632-in-clickhouse-5622.html" target="_blank" rel="noopener" class="share-chip">Share on X</a>
+            <button class="share-chip" onclick="navigator.clipboard.writeText(window.location.href).then(() => { this.innerText='Copied'; setTimeout(() => this.innerText='Copy Link', 1800); })">Copy Link</button>
+        </div>
+        
+        <div class="tldr-box" style="background: var(--accent-soft, rgba(194, 65, 12, 0.07)); border: 1px solid var(--border, #e7e5e4); border-left: 4px solid var(--primary, #c2410c); padding: 18px 22px; border-radius: 12px; margin: 24px 0;">
+            <div style="font-weight: 700; margin-bottom: 10px; color: var(--primary, #c2410c); font-size: 12px; text-transform: uppercase; letter-spacing: 0.09em;">Key Takeaways</div>
+            <ul style="margin: 0; padding-left: 18px; font-size: 14.5px; line-height: 1.7; color: var(--text-main, #18181b);"><li style='margin-bottom:6px;'>It has been revealed that AI disclosure: This post is AI-assisted.</li><li style='margin-bottom:6px;'>In a recent development, I picked this glitch after my PR for adding conv function was merged in ClickHouse.</li><li style='margin-bottom:6px;'>This was a Github issue created by Alexey Milovidov himself to add support for UTF-16 in ClickHouse.</li></ul>
+        </div>
+        
+        
+        <div class="quick-jump-bar" style="display:flex; flex-wrap:wrap; align-items:center; gap:10px; margin:16px 0 22px 0; padding:10px 16px; background:var(--surface-alt, #f5f5f4); border:1px solid var(--border, #e7e5e4); border-radius:999px; font-size:12.5px;">
+            <strong style="color:var(--text-muted, #57534e); text-transform:uppercase; letter-spacing:0.06em; font-size:11px;">Jump to</strong>
+            <a href="#sec-start-5622"  style="color:var(--primary, #c2410c); text-decoration:none; font-weight:600;">01 Overview</a>
+            <span style="color:var(--border, #d6d3d1);">/</span>
+            <a href="#sec-mid-5622"  style="color:var(--primary, #c2410c); text-decoration:none; font-weight:600;">02 Key Details</a>
+            <span style="color:var(--border, #d6d3d1);">/</span>
+            <a href="#sec-end-5622"  style="color:var(--primary, #c2410c); text-decoration:none; font-weight:600;">03 Closing</a>
+        </div>
+        
+<div style="text-align:center; margin-bottom:20px;"><img decoding="async" alt="Supporting UTF-16/32 in ClickHouse" loading="lazy" src="https://res.cloudinary.com/ddq6sqvno/image/upload/v1798379836/WhatsApp_Image_2026-12-27_at_19.25.47_pskfrg.jpg" style="max-width:100%; height:auto; border-radius:8px;"/></div>
+<div style="text-align:center; margin:20px 0;">
+<script type="text/javascript">
+        atOptions = {
+            'key' : 'f9e40eb3b3cd05f1038aac7b36b33ad2',
+            'format' : 'iframe',
+            'height' : 90,
+            'width' : 728,
+            'params' : {}
+        };
+    </script>
+<script src="https://upholdbrilliancerecast.com/f9e40eb3b3cd05f1038aac7b36b33ad2/invoke.js" type="text/javascript"></script>
+</div>
+<div class="article-body" style="line-height: 1.8;">
+<p id="sec-start-5622">It has been revealed that AI disclosure: This post is AI-assisted. The narrative, learnings, and edits are my own; the technical breakdowns, Mermaid diagrams, and PR matter summaries were drafted and polished with AI.</p>
+<p>In a recent development, I picked this glitch after my PR for adding conv function was merged in ClickHouse. I was really excited to continue the journey of contribution in ClickHouse. Little did I know that it will take me more than a year to bring it to closure. Today my PR is merged in the codebase and I thought I will write about the process and what I learnt during this journey.</p>
+<p>This was a Github issue created by Alexey Milovidov himself to add support for UTF-16 in ClickHouse. If you ever tried to use a CSV/TSV file with an encoding other than UTF-8 in ClickHouse, you would see something like the following:.</p>
+<p>It is a nice feature to have so people can load files encoded in something other than UTF-8 without converting them first at their end.</p>
+<p>Before going into the approach and implementation, I want to briefly gloss over Unicode and its significance.</p>
+<p>For the full picture, refer to Joel Spolsky’s classic blog post: The Absolute Minimum Every Software Developer Absolutely, Positively Needs To Know About Unicode.</p>
+<p>It has been revealed that unicode assigns a unique number to every character. That number is called a codepoint, written as U+XXXX in hexadecimal.</p>
+<p>There is one Unicode standard, but multiple ways to encode those codepoints into bytes: UTF-8, UTF-16, and UTF-32.</p>
+<p>It has been revealed that for plain ASCII characters(128 characters), the bytes look very similar. Take A (U+0041):.</p>
+<p>For characters outside ASCII limit we see less zeroes in encoding. For example: take é (U+00E9):.</p>
+<p>When a database (or any program reading text files) receives a file, it needs a way to know which encoding and byte order(or endianness) the file uses to correctly parse it.</p>
+<p>Recent findings suggest that that is what a Byte Order Mark (BOM) is for. It is simply the character U+FEFF placed at the start of a file, and its raw bytes tell you both the encoding and endianness:.</p>
+<p>So altogether, we have these encodings possible in Unicode for a file: UTF-8, UTF-16LE, UTF-16BE, UTF-32LE, and UTF-32BE.</p>
+<p>One more thing with UTF-16 is that a single 16-bit unit can only hold values from 0x0000 to 0xFFFF (65,536 values),
+while Unicode has more than 1 million codepoints. So, to fix this we have something known as surrogate pairs. It is a reserved range of 0xD800-0xDFFF 
+where two 16-bit code units denote one codepoint (high surrogate is from 0xD800-0xDBFF range while low surrogate is from 0xDC00-0xDFFF). Emojis are some of the characters which are outside typical UTF-16 range. UTF-8 avoids this with variable-length 1–4 byte sequences, and UTF-32 avoids it by giving every codepoint a full 32 bits.</p>
+<p>You can reconstruct the actual codepoint with:.</p>
+<p>For example, 😀 (U+1F600) is stored in UTF-16 as 0xD83D followed by 0xDE00, which gives 0x10000 + (0x3D &lt;&lt; 10) + 0x200 = 0x1F600.</p>
+<p>We saw how Unicode is represented in files but how does ClickHouse read them is something we should familiarize with before moving to seeing the fix.</p>
+<p>Any file when you pass in a query like following:.</p>
+<p>goes through 2 passes. One is for inferring the schema and second is for reading
+the input data.</p>
+<p>There are three main pieces involved when ClickHouse reads a text file:.</p>
+<p>Chunk is columnar batch of rows which flows between stages of query execution pipeline.</p>
+<p>It has been revealed that continuing the above SQL example. Let’s say that the file contains 
+\xEF\xBB\xBFid,name\n1,Alice\n2,Bob\n.</p>
+<p>Before my fix for detection of UTF-16/32, Data was loaded in memory by following:.</p>
+<p>So the pipeline looks like this:.</p>
+<p id="sec-mid-5622">Industry observers note that if the file was UTF-8 (with or without a BOM), everything worked. If it was UTF-16 or UTF-32, skipBOMIfExists didn’t match \xEF\xBB\xBF, and the CSV parser tried to read raw bytes like 0xFF 0xFE 0x69 0x00 ... straight as column names and values which resulted in error.</p>
+<p>According to recent reports, instead of putting the logic of identifying BOM in every text parser (CSV, TSV, JSONEachRow, CustomSeparated, etc.),
+I pushed encoding detection and conversion down into a new ReadBuffer wrapper called UTFConvertingReadBuffer,
+wired up centrally in FormatFactory. This was also the approach Alexey Milovidov suggested on the original issue here.</p>
+<p>I introduced a setting to enable or disable UTF BOM detection, input_format_detect_utf_bom which is enabled by default and the pipeline becomes:.</p>
+<p>The parsers themselves don’t even have to know the input wasn’t UTF-8.</p>
+<p>On the very first read (nextImpl), UTFConvertingReadBuffer calls detectBOM to peek at up to the first 4 bytes.</p>
+<p>Industry observers note that it only looks for UTF-16 and UTF-32 BOM prefixes (0xFF, 0xFE, 0x00). For a normal ASCII file starting with 'i' or a UTF-8 file with a BOM starting with 0xEF,
+it stops on the very first byte, rewinds it, switches to Encoding::UTF8, and passes the underlying working_buffer straight through with zero copying. That also means skipBOMIfExists keeps handling the UTF-8 BOM \xEF\xBB\xBF at the format layer exactly like before.</p>
+<p>When checking multi-byte BOMs, UTF-32 has to be checked before UTF-16 because UTF-32LE (FF FE 00 00) starts with the same two bytes as UTF-16LE (FF FE).</p>
+<p>For UTF-16 and UTF-32 files, it decodes chunks on the fly into an internal UTF-8 buffer,
+ one code unit or codepoint at a time. If a surrogate pair or a multi-byte code unit gets cut off at the end of a buffer, it saves the leftover state in pending_high_surrogate or pending_bytes and finishes it on the next read. Invalid byte sequences are controlled by a second setting, input_format_utf_replace_invalid_sequences (default true, which replaces them with U+FFFD).</p>
+<p>In a recent development, also this BOM detection shouldn’t be implemented for all Parsers,
+ so I put field inside each parser if whether to detect BOM or not in this File format. Binary formats must not opt in because random binary data can easily start with bytes that look like a BOM. Both FormatFactory::getSchemaReader and FormatFactory::getInputImpl simply check creators.is_text_input &amp;&amp; format_settings.detect_utf_bom.</p>
+<p>With explicit marking, this covers CSV, TSV, CustomSeparated, and the JSON family, along with TSKV, LineAsString, Regexp, Template, TemplateIgnoreSpaces, MySQLDump, Form, HiveText, Freeform, and GeoJSON.</p>
+<p>Take a UTF-16LE CSV file created in Python:.</p>
+<p>According to recent reports, and if you run the exact same query on csv_with_utf8-bom.csv, detectBOM sees 0xEF,
+stops immediately, rewinds 1 byte, hands back the original buffer zero-copy, and skipBOMIfExists strips \xEF\xBB\xBF. UTF-8 pays basically no overhead.</p>
+<p>Although the approach was clear from the start, it took me more than a year to
+get my PR merged. There were so many intricacies which only crept up when I ran the
+test suite and faced failures because of my implementation. Here are some of them:.</p>
+<p>In a recent development, double-wrapping and PeekableReadBuffer rollback bugs (async inserts)
+Some formats (CSVRowInputFormat, CustomSeparatedRowInputFormat, TabSeparatedRowInputFormat, RegexpRowInputFormat, TemplateRowInputFormat, FreeformRowInputFormat, etc.) 
+can have setReadBuffer called again after construction,
+for example during async inserts. When both FormatFactory and setReadBuffer wrapped the buffer, you ended up with a stack like:.</p>
+<p>Recent findings suggest that that outer wrapper started at a non-zero offset,
+which exposed an offset calculation bug in PeekableReadBuffer::rollbackToCheckpoint and triggered CANNOT_PARSE_INPUT_ASSERTION_FAILED. The fix was to guard wrapping with !typeid_cast(∈_) inside IInputFormat::wrapReadBufferForBOMIfNeeded and have those formats call setReadBufferWithoutBOMWrapping right after wrapping.</p>
+<p>Format auto-detection rejects NUL bytes
+0x00 is also called NUL byte. When you don’t specify a format (SELECT * FROM file('data.csv')), 
+readSchemaFromFormatImpl scans the start of the file for 0x00 bytes so that it doesn’t mistake a binary file for CSV or TSV. The catch is that plain ASCII text encoded in UTF-16 or UTF-32 is full of 0x00 bytes ('i' is 69 00). In ReadSchemaUtils.cpp, if a file contains NUL bytes and starts with a UTF-16 or UTF-32 BOM,
+we now run the NUL byte check on the decoded UTF-8 prefix instead. Binary files still get rejected, and UTF-16/32 auto-detection works.</p>
+<p>Byte-count and read_bytes accounting across decoded buffers
+Schema inference enforces input_format_max_bytes_to_read_for_schema_inference using in.count(), and query metrics and quotas track read_bytes. Once UTFConvertingReadBuffer decodes a whole chunk at once,
+its count() reflects UTF-8 output bytes,
+while the underlying file buffer has already moved ahead of what the parser actually consumed.</p>
+<p>To see why, imagine a UTF-16LE file with a 2-byte BOM followed by 100 bytes of ASCII text (50 characters). UTFConvertingReadBuffer decodes all 100 source bytes into 50 UTF-8 bytes. If the parser has only consumed 10 of those 50 UTF-8 bytes (20% of the chunk), reporting 10 bytes undercounts the file, and reporting 102 bytes overcounts it.</p>
+<p>Streaming inserts must not block
+During HTTP streaming inserts with input_format_connection_handling,
+rows that have already arrived need to be flushed before a timeout hits. Early on, convertFromUTF16 and convertFromUTF32 kept trying to pull the next code unit even after they already had decoded bytes ready. Returning early as soon as some output is produced and the next complete code unit isn’t immediately available fixed those timeout flushes.</p>
+<p>It has been revealed that safe rewinding when peeking hits EOF or a buffer boundary
+In detectBOM, rewinding with impl-&gt;position() -= bytes_read only works when all peeked bytes came from the same working_buffer. If peeking triggered a buffer refill or hit EOF, stepping backward would move past working_buffer.begin. Tracking can_rewind_in_impl and falling back to pending_bytes made tiny and short files safe.</p>
+<p>Windows macro clashes
+Near the end, classic platform quirks demonstrated up too: constant names like HIGH_SURROGATE_START collided with macros in winnls.h on Windows, so they got renamed with a UTF16_ prefix.</p>
+<p>Sources indicate that this particular PR took me more than a year to get it merged. In the process, I learnt a lot about encodings and how those should be handled, ClickHouse’s handling of different files, and asynchronous insertions in ClickHouse. It also kind of
+made me think that this is the second time that I am working on a
+parsing related problem in a database, first was reading
+frm files in MariaDB and now this. Also not to
+forget I also had some feature fix at my organization
+related to parsing. I think universe is trying to tell me something XD.</p>
+<p>Anyways, Happy Upcoming Year. Hopefully 2027 will be a bit more optimistic than 2026. We have begun to understand and realize the capability of agents, 2027 will be when they will become more accessible.</p>
+<p>While I was writing this, I learnt that there is some Vuln in UTF-7 parsing in glibc which can grant root access, That is scary. AI is exposing issues like these a lot. Hopefully 2027 will be kinder to us.</p>
+<p id="sec-end-5622">In a recent development, 💡 Comments are powered by GitHub Discussions. When you sign in to comment, no personal data is collected or stored by this website. All interactions are handled directly through GitHub's secure authentication system.</p>
+<div style="margin:20px 0;padding:14px 18px;background:var(--accent-soft,rgba(194,65,12,0.07));border-left:3px solid var(--primary,#c2410c);border-radius:10px;font-size:14px;"><strong style="color:var(--primary,#c2410c);text-transform:uppercase;font-size:11px;letter-spacing:0.08em;">Read also</strong><ul style="margin:6px 0 0 0;padding-left:18px;"><li><a href="a-global-urban-typology-supporting-coordinated-climate-action-3669.html" style="color:var(--primary,#2563eb);font-weight:600;text-decoration:none;">A global urban typology supporting coordinated climate action</a></li><li><a href="tech-report-clickhouse-releases-in-numbers-2026-3570.html" style="color:var(--primary,#2563eb);font-weight:600;text-decoration:none;">Tech Report: ClickHouse releases in numbers: 2026</a></li></ul></div>
+<p style="margin-top: 25px;">
+<a href="https://hp77-creator.github.io/blogs/clickhouse-utf-bom-support" rel="nofollow noopener" style="color: #0d6efd; text-decoration: none; font-weight: bold;" target="_blank">
+                        → Read original article
+                    </a>
+</p>
+</div>
+<div style="text-align:center; margin:20px 0;">
+<script type="text/javascript">
+        atOptions = {
+            'key' : 'f9e40eb3b3cd05f1038aac7b36b33ad2',
+            'format' : 'iframe',
+            'height' : 90,
+            'width' : 728,
+            'params' : {}
+        };
+    </script>
+<script src="https://upholdbrilliancerecast.com/f9e40eb3b3cd05f1038aac7b36b33ad2/invoke.js" type="text/javascript"></script>
+</div>
+
+        
+    <nav aria-label="Article navigation" style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;margin-top:28px;padding:16px 18px;background:var(--surface-alt,#f5f5f4);border:1px solid var(--border,#e7e5e4);border-radius:12px;font-size:13px;">
+        <div><a href="backlash-against-meta-chief-who-called-humans-retards-and-remarke-4609.html" style="color:var(--primary,#2563eb);text-decoration:none;font-weight:600;">&larr; Newer: #4609. Backlash against Meta chief who called humans &#x27;retards&#x27;</a></div>
+        <div><a href="rust-ue-a-5g-ue-stack-in-rust-now-with-handover-4981.html" style="color:var(--primary,#2563eb);text-decoration:none;font-weight:600;">Older: #4981. Rust-ue: a 5G UE stack in Rust, now with handover &rarr;</a></div>
+    </nav>
+    
+        
+    <div style="margin-top: 32px; padding-top: 22px; border-top: 1px solid var(--border, #e7e5e4);">
+        <h3 style="font-family:'Newsreader', Georgia, serif; font-size: 20px; margin: 0 0 14px 0; color: var(--text-main, #18181b);">Continue Reading</h3>
+        <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(220px, 1fr)); gap:12px;">
+        <a href="a-global-urban-typology-supporting-coordinated-climate-action-3669.html" class="related-card" style="display:block; box-sizing:border-box; text-align:left; text-decoration:none; background:var(--surface-alt, #f5f5f4); border:1px solid var(--border, #e7e5e4); padding:14px 16px; border-radius:10px; color:var(--text-main, #18181b); font-size:14px; font-weight:600; line-height:1.45; transition:0.2s;">
+            <span style="display:block; font-size:11px; color:var(--primary, #c2410c); text-transform:uppercase; letter-spacing:0.06em; margin-bottom:4px;">Story #3669</span>
+            A global urban typology supporting coordinated climate action
+        </a>
+        
+        <a href="how-spoton-moved-restaurant-reporting-from-postgres-to-clickhouse-3638.html" class="related-card" style="display:block; box-sizing:border-box; text-align:left; text-decoration:none; background:var(--surface-alt, #f5f5f4); border:1px solid var(--border, #e7e5e4); padding:14px 16px; border-radius:10px; color:var(--text-main, #18181b); font-size:14px; font-weight:600; line-height:1.45; transition:0.2s;">
+            <span style="display:block; font-size:11px; color:var(--primary, #c2410c); text-transform:uppercase; letter-spacing:0.06em; margin-bottom:4px;">Story #3638</span>
+            How SpotOn moved restaurant reporting from Postgres to ClickHouse Cloud for sub-second load times
+        </a>
+        
+        <a href="tech-report-sterling-labs-gives-anyone-a-hedge-funds-toolkit-with-3630.html" class="related-card" style="display:block; box-sizing:border-box; text-align:left; text-decoration:none; background:var(--surface-alt, #f5f5f4); border:1px solid var(--border, #e7e5e4); padding:14px 16px; border-radius:10px; color:var(--text-main, #18181b); font-size:14px; font-weight:600; line-height:1.45; transition:0.2s;">
+            <span style="display:block; font-size:11px; color:var(--primary, #c2410c); text-transform:uppercase; letter-spacing:0.06em; margin-bottom:4px;">Story #3630</span>
+            Tech Report: Sterling Labs gives anyone a hedge fund’s toolkit with ClickHouse Cloud and Managed Postgres
+        </a>
+        
+        <a href="vector-search-without-a-vector-index-quantized-codecs-in-clickhou-3622.html" class="related-card" style="display:block; box-sizing:border-box; text-align:left; text-decoration:none; background:var(--surface-alt, #f5f5f4); border:1px solid var(--border, #e7e5e4); padding:14px 16px; border-radius:10px; color:var(--text-main, #18181b); font-size:14px; font-weight:600; line-height:1.45; transition:0.2s;">
+            <span style="display:block; font-size:11px; color:var(--primary, #c2410c); text-transform:uppercase; letter-spacing:0.06em; margin-bottom:4px;">Story #3622</span>
+            Vector search without a vector index: quantized codecs in ClickHouse
+        </a>
+        </div>
+    </div>
+    
+        
+    <div style="margin-top:24px;padding:18px 20px;background:var(--surface-alt,#f5f5f4);border:1px solid var(--border,#e7e5e4);border-radius:12px;font-size:13.5px;">
+        <div style="font-family:'Newsreader',Georgia,serif;font-weight:700;font-size:18px;margin-bottom:10px;color:var(--text-main,#18181b);">Latest From the Desk</div>
+        <ul style="margin:0;padding-left:18px;line-height:1.8;"><li style="margin-bottom:5px;"><a href="smallest-unprovable-generalized-collatz-conjecture-5614.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #5614. Smallest unprovable generalized Collatz conjecture?</a></li><li style="margin-bottom:5px;"><a href="industry-news-lebanon-says-24-soldiers-security-personnel-wounded-5641.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #5641. Industry News: Lebanon says 24 soldiers, security personnel, wounded by protesters</a></li><li style="margin-bottom:5px;"><a href="tech-report-rivians-gift-that-keeps-on-giving-until-it-doesnt-5549.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #5549. Tech Report: Rivian&#x27;s Gift That Keeps on Giving -- Until It Doesn&#x27;t</a></li><li style="margin-bottom:5px;"><a href="latest-update-amid-cyber-threats-rbi-starts-hiring-chiefs-for-ai--5368.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #5368. Latest Update: Amid cyber threats, RBI starts hiring chiefs for AI, tech, information security</a></li><li style="margin-bottom:5px;"><a href="chappell-roan-reflects-on-maybe-the-worst-year-of-my-life-claims--5278.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #5278. Chappell Roan Reflects On “Maybe The Worst Year Of My Life,” Claims New Album Is 80% Written</a></li><li style="margin-bottom:5px;"><a href="maresca-backs-foden-to-play-key-role-despite-reduced-game-time-5445.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #5445. Maresca backs Foden to play key role despite reduced game time</a></li><li style="margin-bottom:5px;"><a href="show-hn-use-telegram-new-tinyasr-model-with-wisperflow-like-app-5632.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #5632. Show HN: Use Telegram new TinyASR model with Wisperflow like app</a></li><li style="margin-bottom:5px;"><a href="sandisk-or-micron-heres-the-stock-i-think-is-better-protected-if--5555.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #5555. Sandisk or Micron: Here&#x27;s the Stock I Think Is Better Protected If Memory Prices Fall</a></li><li style="margin-bottom:5px;"><a href="your-playstation-5-can-play-playstation-3-games-but-sony-just-won-5171.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #5171. Your PlayStation 5 can play PlayStation 3 games, but Sony just won&#x27;t allow it</a></li><li style="margin-bottom:5px;"><a href="prime-videos-8-part-sci-fi-masterpiece-is-like-if-denis-villeneuv-5271.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #5271. Prime Video&#x27;s 8-Part Sci-Fi Masterpiece Is Like If Denis Villeneuve &amp; Ridley Scott Made A TV Show</a></li><li style="margin-bottom:5px;"><a href="how-to-join-the-vindictus-defying-fate-open-beta-test-5016.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #5016. How to Join the Vindictus: Defying Fate Open Beta Test</a></li><li style="margin-bottom:5px;"><a href="theres-a-better-way-to-test-your-home-network-than-running-speedt-5173.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #5173. There&#x27;s a better way to test your home network than running Speedtest</a></li></ul>
+    </div>
+    
+        <footer class="article-footer">
+            <span>&copy; Global News Desk</span>
+            <span style="display:flex; gap:14px; flex-wrap:wrap;">
+                <a href="../index.html">Home</a>
+                <a href="../about.html">About</a>
+                <a href="../editorial-policy.html">Editorial Policy</a>
+                <a href="../sitemap.html">Sitemap</a>
+                <a href="../feed.xml">RSS</a>
+            </span>
+        </footer>
+    </main>
+    <script>
+        function togglePageTheme() {
+            document.body.classList.toggle('dark-mode');
+            const isDark = document.body.classList.contains('dark-mode');
+            localStorage.setItem('themeMode', isDark ? 'dark' : 'light');
+            const b = document.getElementById('themeToggleBtn');
+            if (b) b.innerText = isDark ? 'Light' : 'Dark';
+        }
+        (function() {
+            const saved = localStorage.getItem('themeMode');
+            const prefersDark = saved === 'dark' || saved === 'oled' || (!saved && new Date().getHours() >= 18);
+            if (prefersDark) document.body.classList.add('dark-mode');
+            const b = document.getElementById('themeToggleBtn');
+            if (b) b.innerText = prefersDark ? 'Light' : 'Dark';
+        })();
+    </script>
+</body>
+</html>

@@ -1,0 +1,405 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="content-language" content="en">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Industry News: 3 Python scripts I use to automate the boring stuff on my Windows 11 PC</title>
+    <meta name="description" content="Recent findings suggest that dibakar Ghosh is a tech journalist at How-To Geek with over a decade of experience using and writing about open-source softwar">
+    <meta name="keywords" content="industry, python, scripts, automate, boring, stuff">
+    <link rel="canonical" href="https://slametalbarkah.github.io/newfresh/artikel/industry-news-3-python-scripts-i-use-to-automate-the-boring-stuff-5197.html">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,500;6..72,600;6..72,700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <meta property="og:locale" content="en_US">
+    <meta property="og:title" content="Industry News: 3 Python scripts I use to automate the boring stuff on my Windows 11 PC">
+    <meta property="og:description" content="Recent findings suggest that dibakar Ghosh is a tech journalist at How-To Geek with over a decade of experience using and writing about open-source softwar">
+    <meta property="og:image" content="https://static0.howtogeekimages.com/wordpress/wp-content/uploads/wm/2026/12/automate-the-boring-stuff-with-python-open-on-a-tablet-with-python-code-on-the-monitor-behind-it-69a3d87520d9eced95bbbb9f8177f56e.jpg?w=1600&h=900&fit=crop">
+    <meta property="og:url" content="https://slametalbarkah.github.io/newfresh/artikel/industry-news-3-python-scripts-i-use-to-automate-the-boring-stuff-5197.html">
+    <meta property="og:type" content="article">
+    <meta property="og:updated_time" content="2027-01-01T21:41:15+07:00">
+    <meta name="pubdate" content="2027-01-01T19:00:20+07:00">
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "NewsArticle", "headline": "Industry News: 3 Python scripts I use to automate the boring stuff on my Windows 11 PC", "image": ["https://static0.howtogeekimages.com/wordpress/wp-content/uploads/wm/2026/12/automate-the-boring-stuff-with-python-open-on-a-tablet-with-python-code-on-the-monitor-behind-it-69a3d87520d9eced95bbbb9f8177f56e.jpg?w=1600&h=900&fit=crop"], "datePublished": "2027-01-01T19:00:20+07:00", "dateModified": "2027-01-01T21:41:15+07:00", "inLanguage": "en", "author": {"@type": "Person", "name": "Global News Desk Editor"}, "publisher": {"@type": "NewsMediaOrganization", "name": "Global News Desk", "logo": {"@type": "ImageObject", "url": "https://slametalbarkah.github.io/newfresh/favicon.ico"}}, "mainEntityOfPage": {"@type": "WebPage", "@id": "https://slametalbarkah.github.io/newfresh/artikel/industry-news-3-python-scripts-i-use-to-automate-the-boring-stuff-5197.html"}}</script>
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://slametalbarkah.github.io/newfresh/"}, {"@type": "ListItem", "position": 2, "name": "General", "item": "https://slametalbarkah.github.io/newfresh/category-general.html"}, {"@type": "ListItem", "position": 3, "name": "Industry News: 3 Python scripts I use to automate the boring stuff on my Windows 11 PC", "item": "https://slametalbarkah.github.io/newfresh/artikel/industry-news-3-python-scripts-i-use-to-automate-the-boring-stuff-5197.html"}]}</script>
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is the main update regarding Industry News: 3 Python scripts I use to automate the boring stuff on my Windows?", "acceptedAnswer": {"@type": "Answer", "text": "Recent findings suggest that dibakar Ghosh is a tech journalist at How-To Geek with over a decade of experience using and writing about open-source software, Linux, Android, AI, and personal productivity. He writes about software, operating systems, and tools that help people get more from the techn"}}, {"@type": "Question", "name": "What are the key details about Industry News: 3 Python scripts I use to automate the boring stuff on my Windows?", "acceptedAnswer": {"@type": "Answer", "text": "According to recent reports, I spend most of my time in front of a computer. While a good chunk of that time goes into research, writing, and generally creative and engaging work, an uncomfortable amount also goes into boring, mundane chores. I'm talking about moving files around, copying things fro"}}]}</script>
+    <meta property="article:section" content="General">
+    <meta property="article:published_time" content="2027-01-01T19:00:20+07:00">
+    <meta property="article:modified_time" content="2027-01-01T21:41:15+07:00">
+    <style>
+        :root {
+            --primary: #c2410c;
+            --primary-dark: #9a3412;
+            --accent-soft: rgba(194, 65, 12, 0.08);
+            --secondary: #0f766e;
+            --bg-color: #faf9f6;
+            --card-bg: #ffffff;
+            --surface-alt: #f5f5f4;
+            --text-main: #18181b;
+            --text-muted: #57534e;
+            --border: #e7e5e4;
+            --badge-bg: #fff7ed;
+            --badge-text: #9a3412;
+        }
+        body.dark-mode {
+            --bg-color: #111110;
+            --card-bg: #1c1b19;
+            --surface-alt: #262522;
+            --text-main: #f5f5f4;
+            --text-muted: #a8a29e;
+            --border: #2e2c29;
+            --badge-bg: rgba(194, 65, 12, 0.18);
+            --badge-text: #fdba74;
+            --accent-soft: rgba(194, 65, 12, 0.14);
+        }
+        * { box-sizing: border-box; }
+        body {
+            font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            margin: 0;
+            padding: 0;
+            line-height: 1.8;
+            transition: background-color 0.25s, color 0.25s;
+        }
+        .site-strip {
+            position: sticky;
+            top: 0;
+            z-index: 40;
+            background: rgba(250, 249, 246, 0.88);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid var(--border);
+            padding: 12px 24px;
+        }
+        body.dark-mode .site-strip {
+            background: rgba(17, 17, 16, 0.88);
+        }
+        .site-strip-inner {
+            max-width: 820px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+        .brand-mark {
+            font-family: 'Newsreader', Georgia, serif;
+            font-weight: 700;
+            font-size: 19px;
+            letter-spacing: -0.02em;
+            color: var(--text-main);
+            text-decoration: none;
+        }
+        .brand-mark span { color: var(--primary); }
+        .article-wrapper {
+            max-width: 780px;
+            margin: 32px auto 60px auto;
+            background: var(--card-bg);
+            padding: 44px 48px;
+            border-radius: 16px;
+            border: 1px solid var(--border);
+        }
+        .breadcrumb-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-bottom: 18px;
+        }
+        .back-link {
+            text-decoration: none;
+            color: var(--text-muted);
+            font-weight: 600;
+            font-size: 13px;
+            transition: color 0.15s;
+        }
+        .back-link:hover { color: var(--primary); }
+        .cat-badge {
+            background: var(--badge-bg);
+            color: var(--badge-text);
+            font-size: 11px;
+            font-weight: 700;
+            padding: 4px 10px;
+            border-radius: 999px;
+            text-decoration: none;
+            text-transform: uppercase;
+            letter-spacing: 0.06em;
+        }
+        .sent-badge {
+            background: var(--surface-alt);
+            color: var(--text-muted);
+            border: 1px solid var(--border);
+            font-size: 11px;
+            font-weight: 600;
+            padding: 3px 10px;
+            border-radius: 999px;
+        }
+        h1 {
+            font-family: 'Newsreader', Georgia, serif;
+            font-size: clamp(28px, 4vw, 40px);
+            font-weight: 700;
+            line-height: 1.18;
+            letter-spacing: -0.02em;
+            margin: 6px 0 18px 0;
+            color: var(--text-main);
+        }
+        .meta-line {
+            font-size: 13px;
+            color: var(--text-muted);
+            padding: 12px 0;
+            border-top: 1px solid var(--border);
+            border-bottom: 1px solid var(--border);
+            margin-bottom: 20px;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px 16px;
+            align-items: center;
+        }
+        .share-row {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+            margin-bottom: 24px;
+        }
+        .share-chip {
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            padding: 6px 13px;
+            border-radius: 999px;
+            font-size: 12px;
+            font-weight: 600;
+            text-decoration: none;
+            border: 1px solid var(--border);
+            background: var(--surface-alt);
+            color: var(--text-main);
+            cursor: pointer;
+            transition: all 0.15s;
+        }
+        .share-chip:hover { border-color: var(--primary); color: var(--primary); }
+        .share-chip.wa { background: #ecfdf5; border-color: #a7f3d0; color: #047857; }
+        body.dark-mode .share-chip.wa { background: rgba(16, 185, 129, 0.15); border-color: rgba(16, 185, 129, 0.3); color: #6ee7b7; }
+        .article-body {
+            font-size: 16.5px;
+            line-height: 1.85;
+            color: var(--text-main);
+        }
+        .article-body p { margin: 0 0 1.25em 0; }
+        .article-body h2, .article-body h3 {
+            font-family: 'Newsreader', Georgia, serif;
+            letter-spacing: -0.01em;
+            margin-top: 1.6em;
+        }
+        .article-body img {
+            border-radius: 12px !important;
+            border: 1px solid var(--border);
+        }
+        .related-card:hover {
+            border-color: var(--primary) !important;
+            transform: translateY(-2px);
+        }
+        .ctrl-btn {
+            background: var(--surface-alt);
+            color: var(--text-main);
+            border: 1px solid var(--border);
+            padding: 6px 12px;
+            border-radius: 999px;
+            cursor: pointer;
+            font-size: 12px;
+            font-weight: 600;
+            transition: border-color 0.15s;
+        }
+        .ctrl-btn:hover { border-color: var(--primary); }
+        .article-footer {
+            margin-top: 36px;
+            padding-top: 20px;
+            border-top: 1px solid var(--border);
+            font-size: 12.5px;
+            color: var(--text-muted);
+            display: flex;
+            flex-wrap: wrap;
+            gap: 14px;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .article-footer a { color: var(--text-muted); text-decoration: none; font-weight: 500; }
+        .article-footer a:hover { color: var(--primary); }
+        @media (max-width: 680px) {
+            .article-wrapper { margin: 0; border-radius: 0; border-left: 0; border-right: 0; padding: 24px 18px; }
+            .site-strip { padding: 10px 16px; }
+        }
+    </style>
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+    <meta name="referrer" content="strict-origin-when-cross-origin">
+    <meta http-equiv="X-Content-Type-Options" content="nosniff">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Industry News: 3 Python scripts I use to automate the boring stuff on my Windows 11 PC">
+    <meta name="twitter:description" content="Recent findings suggest that dibakar Ghosh is a tech journalist at How-To Geek with over a decade of experience using and writing about open-source softwar">
+    <meta name="twitter:image" content="https://static0.howtogeekimages.com/wordpress/wp-content/uploads/wm/2026/12/automate-the-boring-stuff-with-python-open-on-a-tablet-with-python-code-on-the-monitor-behind-it-69a3d87520d9eced95bbbb9f8177f56e.jpg?w=1600&h=900&fit=crop">
+</head>
+<body>
+    <header class="site-strip">
+        <div class="site-strip-inner">
+            <a href="../index.html" class="brand-mark">Global<span>Desk</span>.</a>
+            <div style="display:flex; gap:8px; align-items:center;">
+                <a href="../category-general.html" class="cat-badge">General</a>
+                <button class="ctrl-btn" id="themeToggleBtn" onclick="togglePageTheme()">Theme</button>
+            </div>
+        </div>
+    </header>
+    <main class="article-wrapper">
+        <div class="breadcrumb-row">
+            <a href="../index.html" class="back-link">&larr; Back to Edition</a>
+            <span class="sent-badge">📈 Bullish</span>
+        </div>
+        <h1>Industry News: 3 Python scripts I use to automate the boring stuff on my Windows 11 PC</h1>
+        <div class="meta-line">
+            <span>By <strong>Howtogeek</strong></span>
+            <span><time datetime="2027-01-01T19:00:20+07:00">01 Jan 2027, 19:00 (4 hours ago)</time></span>
+            <span>7 min read</span>
+            <span>1345 words</span>
+            <span>📚 Deep Dive</span>
+            <span>🟡 Moderate</span>
+        </div>
+        <div class="share-row">
+            <a href="https://api.whatsapp.com/send?text=Industry News: 3 Python scripts I use to automate the boring stuff on my Windows 11 PC%20https://slametalbarkah.github.io/newfresh/artikel/industry-news-3-python-scripts-i-use-to-automate-the-boring-stuff-5197.html" target="_blank" rel="noopener" class="share-chip wa">WhatsApp</a>
+            <a href="https://twitter.com/intent/tweet?text=Industry News: 3 Python scripts I use to automate the boring stuff on my Windows 11 PC&url=https://slametalbarkah.github.io/newfresh/artikel/industry-news-3-python-scripts-i-use-to-automate-the-boring-stuff-5197.html" target="_blank" rel="noopener" class="share-chip">Share on X</a>
+            <button class="share-chip" onclick="navigator.clipboard.writeText(window.location.href).then(() => { this.innerText='Copied'; setTimeout(() => this.innerText='Copy Link', 1800); })">Copy Link</button>
+        </div>
+        
+        <div class="tldr-box" style="background: var(--accent-soft, rgba(194, 65, 12, 0.07)); border: 1px solid var(--border, #e7e5e4); border-left: 4px solid var(--primary, #c2410c); padding: 18px 22px; border-radius: 12px; margin: 24px 0;">
+            <div style="font-weight: 700; margin-bottom: 10px; color: var(--primary, #c2410c); font-size: 12px; text-transform: uppercase; letter-spacing: 0.09em;">Key Takeaways</div>
+            <ul style="margin: 0; padding-left: 18px; font-size: 14.5px; line-height: 1.7; color: var(--text-main, #18181b);"><li style='margin-bottom:6px;'>Recent findings suggest that dibakar Ghosh is a tech journalist at How-To Geek with over a decade of experience using and writing about open-source software, Linux, Android, AI, and personal productivity.</li><li style='margin-bottom:6px;'>According to recent reports, I spend most of my time in front of a computer.</li><li style='margin-bottom:6px;'>Unfortunately, chores are a part of life.</li></ul>
+        </div>
+        
+        
+        <div class="quick-jump-bar" style="display:flex; flex-wrap:wrap; align-items:center; gap:10px; margin:16px 0 22px 0; padding:10px 16px; background:var(--surface-alt, #f5f5f4); border:1px solid var(--border, #e7e5e4); border-radius:999px; font-size:12.5px;">
+            <strong style="color:var(--text-muted, #57534e); text-transform:uppercase; letter-spacing:0.06em; font-size:11px;">Jump to</strong>
+            <a href="#sec-start-5197"  style="color:var(--primary, #c2410c); text-decoration:none; font-weight:600;">01 Overview</a>
+            <span style="color:var(--border, #d6d3d1);">/</span>
+            <a href="#sec-mid-5197"  style="color:var(--primary, #c2410c); text-decoration:none; font-weight:600;">02 Key Details</a>
+            <span style="color:var(--border, #d6d3d1);">/</span>
+            <a href="#sec-end-5197"  style="color:var(--primary, #c2410c); text-decoration:none; font-weight:600;">03 Closing</a>
+        </div>
+        
+<div style="text-align:center; margin-bottom:20px;"><img decoding="async" alt="Industry News: 3 Python scripts I use to automate the boring stuff on my Windows 11 PC" loading="lazy" src="https://static0.howtogeekimages.com/wordpress/wp-content/uploads/wm/2026/12/automate-the-boring-stuff-with-python-open-on-a-tablet-with-python-code-on-the-monitor-behind-it-69a3d87520d9eced95bbbb9f8177f56e.jpg?w=1600&amp;h=900&amp;fit=crop" style="max-width:100%; height:auto; border-radius:8px;"/></div>
+<div style="text-align:center; margin:20px 0;">
+<script type="text/javascript">
+        atOptions = {
+            'key' : 'f9e40eb3b3cd05f1038aac7b36b33ad2',
+            'format' : 'iframe',
+            'height' : 90,
+            'width' : 728,
+            'params' : {}
+        };
+    </script>
+<script src="https://upholdbrilliancerecast.com/f9e40eb3b3cd05f1038aac7b36b33ad2/invoke.js" type="text/javascript"></script>
+</div>
+<div class="article-body" style="line-height: 1.8;">
+<p id="sec-start-5197">Recent findings suggest that dibakar Ghosh is a tech journalist at How-To Geek with over a decade of experience using and writing about open-source software, Linux, Android, AI, and personal productivity. He writes about software, operating systems, and tools that help people get more from the technology they already use.</p>
+<p>According to recent reports, I spend most of my time in front of a computer. While a good chunk of that time goes into research, writing, and generally creative and engaging work, an uncomfortable amount also goes into boring, mundane chores. I'm talking about moving files around, copying things from one place to another, and all that stuff.</p>
+<p>Unfortunately, chores are a part of life. But the good news is that you can automate a lot of these repetitive tasks on your computer using Python. If something follows an "if this, then that" structure or a specific logical system, you can translate that logic into a Python script and let your computer take care of it. Here are three of my favorite Python scripts that I use regularly, to give you an idea of what's possible.</p>
+<p>You don't need to know Python to find this useful. I do hope you eventually learn it, but for now, you can explain what you want to an LLM like Claude or ChatGPT and have it build the script for you. I've named the Python libraries I used along the way so you can also paste in a section as a starting point. Just ask it to explain what the script does, and test it on a virtual machine with copies of your files before you run it on your own system.</p>
+<p>Recent findings suggest that most of us have a Downloads folder that's filled with all sorts of junk, from images and documents to app installers and that video your grandma sent on Christmas. Sure, you could avoid this by deliberately choosing the right folder every time, but to me, that feels like more of a chore than a convenience. I'd much rather dump everything into Downloads and sort it out tomorrow. The only problem is that tomorrow never comes.</p>
+<p>It has been revealed that fortunately, this is where Python can get really handy. With roughly 50 lines of code, you can set up a script that moves files from your Downloads into designated folders using matching file extensions. For example, JPGs and PNGs go to Images, PDFs go to Documents, MP4s go to Videos, and so on. In my implementation, the script sits in the Downloads folder. When I double-click it, it reads each file's name and extension using pathlib, moves it with shutil, and lists what went where.</p>
+<p>Recent findings suggest that that said, file extensions can only tell you so much. A receipt and a router manual can both be PDFs, and you probably don't want them in the same folder. So you can optimize the script by having it check for keywords in the file name first. Anything with "invoice" or "receipt" in its name goes to the Receipts folder, and anything with "manual" or "guide" goes to Documents.</p>
+<p>Sources indicate that it still isn't perfect, though. For example, a file called "guide for creating client invoices.jpg" matches more than one rule. So I've configured the script to leave a file where it is if it matches no rule, or if its name points to more than one folder. Sure, this might not completely clean up my Downloads folder, but it reduces the clutter from a hundred files to a handful, which I can just sort manually.</p>
+<p>It has been revealed that if you have accounts at more than one bank, you've probably dealt with the headache of no two banks formatting their statements the same way. For example, one can have separate Debit and Credit columns, while another uses a single Amount column with a minus sign for withdrawals. This becomes a problem when you're trying to get a clear picture of your spending while filing taxes.</p>
+<p id="sec-mid-5197">Recent findings suggest that fortunately, this is another area where Python can help. I download the statements as CSV or XLSX files, put them in a folder with the script, and double-click it. It finds the header row in each file and matches the column names against a list. For example, Narration, Payee, and Details all become Description. Likewise, it splits every transaction into Income and Expense — terminology my simple brain can understand. Then it uses pandas to sort everything by date and saves a single master sheet with openpyxl.</p>
+<p>Each transaction is labeled with the bank it came from. If the same date, description, and amount show up at two different banks, the script marks it as a possible duplicate. There's also a Summary tab with the total income, expenses, and net for each bank, so you can swiftly compare them with your original statements.</p>
+<p>If a bank uses a column name the script doesn't know, it throws an error, and I just have to add that name to the list. Dates need more care, because 03/04/2026 can mean March 4 or April 3. So the script looks at all the dates in a file to work out the format, and warns me if it can't tell.</p>
+<p>Now, you might be thinking that you can already do this in Excel using Power Query, and you're right. But I personally use ONLYOFFICE, which doesn't have Power Query, so this Python script has been super useful.</p>
+<p>This is another example of using Python for stuff you'd usually do by hand, but it's a little different from the other two. You see, you can use Python to control AI models directly instead of having to fiddle around with a poorly designed, often bloated interface. So I made a script that uses Whisper, a free and open-source transcription model, to turn my voice into text and do away with typing.</p>
+<p>The script uses the faster-whisper library to run Whisper Large V3 Turbo, a version of the larger Whisper model that’s optimized for speed without compromising on accuracy. On my RTX 3060, it uses a little over 2GB of VRAM and transcribes a 10-minute recording in about 20 seconds.</p>
+<p>Sources indicate that you can still use Whisper if your PC doesn't have a dedicated graphics card. It can run on your CPU, but transcription will be a lot slower.</p>
+<p>That stated, before transcribing your audio, the model needs to load into memory, and this can take a few seconds, but you can optimize for it. For example, I have mine configured to auto-run with Windows and stay in memory. A small label in the top-left corner of the screen, made with tkinter, tells me when it's ready. To use it, I just put my cursor where I want the text to go, press F8, and start talking. The keyboard library listens for that key in any app, and sounddevice records my microphone. A "Recording" label pops up in the same corner, so I know it's working.</p>
+<p>When I press F8 again, the label changes to "Transcribing" while Whisper works in a separate thread, which keeps the label from freezing. The script then copies the text to the clipboard using pyperclip and then pastes it at my cursor. This way, if I had the wrong window selected, I can just paste it again. The script also saves every recording next to its transcript, in a folder. So if Whisper mishears something, I can go back and check what I actually stated.</p>
+<p id="sec-end-5197">There you have it: three ways I use Python to automate my chores and save myself hours of menial work. I understand if none of these workflows particularly appeal to you or fit the way you use your computer. But I hope they gave you an idea of what's possible and how to approach these problems. Also, if you want to start learning Python, Al Sweigart's Automate the Boring Stuff with Python is a great place to start, and it's completely free to read online.</p>
+<div style="margin:20px 0;padding:14px 18px;background:var(--accent-soft,rgba(194,65,12,0.07));border-left:3px solid var(--primary,#c2410c);border-radius:10px;font-size:14px;"><strong style="color:var(--primary,#c2410c);text-transform:uppercase;font-size:11px;letter-spacing:0.08em;">Read also</strong><ul style="margin:6px 0 0 0;padding-left:18px;"><li><a href="industry-news-use-betmgm-bonus-code-cbssports-to-claim-1500-in-bo-1241.html" style="color:var(--primary,#2563eb);font-weight:600;text-decoration:none;">Industry News: Use BetMGM bonus code CBSSPORTS to claim $1,500 in bonus bets for Bengals vs. Ravens, Thursday Night Football</a></li><li><a href="industry-news-how-to-use-docker-sandboxes-with-zed-and-claude-cod-3480.html" style="color:var(--primary,#2563eb);font-weight:600;text-decoration:none;">Industry News: How to use Docker Sandboxes with Zed and Claude Code</a></li></ul></div>
+<p style="margin-top: 25px;">
+<a href="https://www.howtogeek.com/python-scripts-i-use-to-automate-the-boring-stuff-on-my-windows-11-pc/" rel="nofollow noopener" style="color: #0d6efd; text-decoration: none; font-weight: bold;" target="_blank">
+                        → Read original article
+                    </a>
+</p>
+</div>
+<div style="text-align:center; margin:20px 0;">
+<script type="text/javascript">
+        atOptions = {
+            'key' : 'f9e40eb3b3cd05f1038aac7b36b33ad2',
+            'format' : 'iframe',
+            'height' : 90,
+            'width' : 728,
+            'params' : {}
+        };
+    </script>
+<script src="https://upholdbrilliancerecast.com/f9e40eb3b3cd05f1038aac7b36b33ad2/invoke.js" type="text/javascript"></script>
+</div>
+
+        
+    <nav aria-label="Article navigation" style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;margin-top:28px;padding:16px 18px;background:var(--surface-alt,#f5f5f4);border:1px solid var(--border,#e7e5e4);border-radius:12px;font-size:13px;">
+        <div><a href="i-finally-have-iphone-mirroring-on-windows-without-apples-help-5188.html" style="color:var(--primary,#2563eb);text-decoration:none;font-weight:600;">&larr; Newer: #5188. I finally have iPhone mirroring on Windows without Appl</a></div>
+        <div><a href="7-apps-that-changed-how-i-used-my-galaxy-phone-in-2026-4930.html" style="color:var(--primary,#2563eb);text-decoration:none;font-weight:600;">Older: #4930. 7 apps that changed how I used my Galaxy phone in 2026 &rarr;</a></div>
+    </nav>
+    
+        
+    <div style="margin-top: 32px; padding-top: 22px; border-top: 1px solid var(--border, #e7e5e4);">
+        <h3 style="font-family:'Newsreader', Georgia, serif; font-size: 20px; margin: 0 0 14px 0; color: var(--text-main, #18181b);">Continue Reading</h3>
+        <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(220px, 1fr)); gap:12px;">
+        <a href="industry-news-how-to-use-docker-sandboxes-with-zed-and-claude-cod-3480.html" class="related-card" style="display:block; box-sizing:border-box; text-align:left; text-decoration:none; background:var(--surface-alt, #f5f5f4); border:1px solid var(--border, #e7e5e4); padding:14px 16px; border-radius:10px; color:var(--text-main, #18181b); font-size:14px; font-weight:600; line-height:1.45; transition:0.2s;">
+            <span style="display:block; font-size:11px; color:var(--primary, #c2410c); text-transform:uppercase; letter-spacing:0.06em; margin-bottom:4px;">Story #3480</span>
+            Industry News: How to use Docker Sandboxes with Zed and Claude Code
+        </a>
+        
+        <a href="industry-news-foodmarble-raises-89m-to-use-breath-tests-and-ai-to-3264.html" class="related-card" style="display:block; box-sizing:border-box; text-align:left; text-decoration:none; background:var(--surface-alt, #f5f5f4); border:1px solid var(--border, #e7e5e4); padding:14px 16px; border-radius:10px; color:var(--text-main, #18181b); font-size:14px; font-weight:600; line-height:1.45; transition:0.2s;">
+            <span style="display:block; font-size:11px; color:var(--primary, #c2410c); text-transform:uppercase; letter-spacing:0.06em; margin-bottom:4px;">Story #3264</span>
+            Industry News: FoodMarble raises $8.9M to use breath tests and AI to decode the gut microbiome
+        </a>
+        
+        <a href="industry-news-apple-reveals-its-2026-app-store-award-winners-not--1996.html" class="related-card" style="display:block; box-sizing:border-box; text-align:left; text-decoration:none; background:var(--surface-alt, #f5f5f4); border:1px solid var(--border, #e7e5e4); padding:14px 16px; border-radius:10px; color:var(--text-main, #18181b); font-size:14px; font-weight:600; line-height:1.45; transition:0.2s;">
+            <span style="display:block; font-size:11px; color:var(--primary, #c2410c); text-transform:uppercase; letter-spacing:0.06em; margin-bottom:4px;">Story #1996</span>
+            Industry News: Apple reveals its 2026 App Store Award winners — (Not Boring) Camera takes the iPhone crown, with Things 3 and Bevel also recognized
+        </a>
+        
+        <a href="industry-news-todays-best-laptop-deals-save-big-on-work-school-ho-1983.html" class="related-card" style="display:block; box-sizing:border-box; text-align:left; text-decoration:none; background:var(--surface-alt, #f5f5f4); border:1px solid var(--border, #e7e5e4); padding:14px 16px; border-radius:10px; color:var(--text-main, #18181b); font-size:14px; font-weight:600; line-height:1.45; transition:0.2s;">
+            <span style="display:block; font-size:11px; color:var(--primary, #c2410c); text-transform:uppercase; letter-spacing:0.06em; margin-bottom:4px;">Story #1983</span>
+            Industry News: Today’s best laptop deals: Save big on work, school, home use, and gaming
+        </a>
+        </div>
+    </div>
+    
+        
+    <div style="margin-top:24px;padding:18px 20px;background:var(--surface-alt,#f5f5f4);border:1px solid var(--border,#e7e5e4);border-radius:12px;font-size:13.5px;">
+        <div style="font-family:'Newsreader',Georgia,serif;font-weight:700;font-size:18px;margin-bottom:10px;color:var(--text-main,#18181b);">Latest From the Desk</div>
+        <ul style="margin:0;padding-left:18px;line-height:1.8;"><li style="margin-bottom:5px;"><a href="smallest-unprovable-generalized-collatz-conjecture-5614.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #5614. Smallest unprovable generalized Collatz conjecture?</a></li><li style="margin-bottom:5px;"><a href="industry-news-lebanon-says-24-soldiers-security-personnel-wounded-5641.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #5641. Industry News: Lebanon says 24 soldiers, security personnel, wounded by protesters</a></li><li style="margin-bottom:5px;"><a href="tech-report-rivians-gift-that-keeps-on-giving-until-it-doesnt-5549.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #5549. Tech Report: Rivian&#x27;s Gift That Keeps on Giving -- Until It Doesn&#x27;t</a></li><li style="margin-bottom:5px;"><a href="latest-update-amid-cyber-threats-rbi-starts-hiring-chiefs-for-ai--5368.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #5368. Latest Update: Amid cyber threats, RBI starts hiring chiefs for AI, tech, information security</a></li><li style="margin-bottom:5px;"><a href="chappell-roan-reflects-on-maybe-the-worst-year-of-my-life-claims--5278.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #5278. Chappell Roan Reflects On “Maybe The Worst Year Of My Life,” Claims New Album Is 80% Written</a></li><li style="margin-bottom:5px;"><a href="maresca-backs-foden-to-play-key-role-despite-reduced-game-time-5445.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #5445. Maresca backs Foden to play key role despite reduced game time</a></li><li style="margin-bottom:5px;"><a href="show-hn-use-telegram-new-tinyasr-model-with-wisperflow-like-app-5632.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #5632. Show HN: Use Telegram new TinyASR model with Wisperflow like app</a></li><li style="margin-bottom:5px;"><a href="sandisk-or-micron-heres-the-stock-i-think-is-better-protected-if--5555.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #5555. Sandisk or Micron: Here&#x27;s the Stock I Think Is Better Protected If Memory Prices Fall</a></li><li style="margin-bottom:5px;"><a href="your-playstation-5-can-play-playstation-3-games-but-sony-just-won-5171.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #5171. Your PlayStation 5 can play PlayStation 3 games, but Sony just won&#x27;t allow it</a></li><li style="margin-bottom:5px;"><a href="prime-videos-8-part-sci-fi-masterpiece-is-like-if-denis-villeneuv-5271.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #5271. Prime Video&#x27;s 8-Part Sci-Fi Masterpiece Is Like If Denis Villeneuve &amp; Ridley Scott Made A TV Show</a></li><li style="margin-bottom:5px;"><a href="how-to-join-the-vindictus-defying-fate-open-beta-test-5016.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #5016. How to Join the Vindictus: Defying Fate Open Beta Test</a></li><li style="margin-bottom:5px;"><a href="theres-a-better-way-to-test-your-home-network-than-running-speedt-5173.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #5173. There&#x27;s a better way to test your home network than running Speedtest</a></li></ul>
+    </div>
+    
+        <footer class="article-footer">
+            <span>&copy; Global News Desk</span>
+            <span style="display:flex; gap:14px; flex-wrap:wrap;">
+                <a href="../index.html">Home</a>
+                <a href="../about.html">About</a>
+                <a href="../editorial-policy.html">Editorial Policy</a>
+                <a href="../sitemap.html">Sitemap</a>
+                <a href="../feed.xml">RSS</a>
+            </span>
+        </footer>
+    </main>
+    <script>
+        function togglePageTheme() {
+            document.body.classList.toggle('dark-mode');
+            const isDark = document.body.classList.contains('dark-mode');
+            localStorage.setItem('themeMode', isDark ? 'dark' : 'light');
+            const b = document.getElementById('themeToggleBtn');
+            if (b) b.innerText = isDark ? 'Light' : 'Dark';
+        }
+        (function() {
+            const saved = localStorage.getItem('themeMode');
+            const prefersDark = saved === 'dark' || saved === 'oled' || (!saved && new Date().getHours() >= 18);
+            if (prefersDark) document.body.classList.add('dark-mode');
+            const b = document.getElementById('themeToggleBtn');
+            if (b) b.innerText = prefersDark ? 'Light' : 'Dark';
+        })();
+    </script>
+</body>
+</html>

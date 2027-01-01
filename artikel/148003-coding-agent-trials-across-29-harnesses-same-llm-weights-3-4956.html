@@ -1,0 +1,425 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="content-language" content="en">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>148,003 Coding Agent Trials Across 29 Harnesses: Same LLM Weights, 39.8-Point Accuracy Swing, and an 11.7x Cost Gap</title>
+    <meta name="description" content="Most engineering debates about AI coding assistants still treat the CLI or agent loop as thin plumbing around model weights. Pick the strongest open or fro">
+    <meta name="keywords" content="coding, agent, trials, across, harnesses, same">
+    <link rel="canonical" href="https://slametalbarkah.github.io/newfresh/artikel/148003-coding-agent-trials-across-29-harnesses-same-llm-weights-3-4956.html">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,500;6..72,600;6..72,700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <meta property="og:locale" content="en_US">
+    <meta property="og:title" content="148,003 Coding Agent Trials Across 29 Harnesses: Same LLM Weights, 39.8-Point Accuracy Swing, and an 11.7x Cost Gap">
+    <meta property="og:description" content="Most engineering debates about AI coding assistants still treat the CLI or agent loop as thin plumbing around model weights. Pick the strongest open or fro">
+    <meta property="og:image" content="https://media2.dev.to/dynamic/image/width=1200,height=627,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Farticles%2Fzilr88r2j84dfawtc5kh.png">
+    <meta property="og:url" content="https://slametalbarkah.github.io/newfresh/artikel/148003-coding-agent-trials-across-29-harnesses-same-llm-weights-3-4956.html">
+    <meta property="og:type" content="article">
+    <meta property="og:updated_time" content="2027-01-01T21:30:02+07:00">
+    <meta name="pubdate" content="2027-01-01T21:22:13+07:00">
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "NewsArticle", "headline": "148,003 Coding Agent Trials Across 29 Harnesses: Same LLM Weights, 39.8-Point Accuracy Swing, and an 11.7x Cos", "image": ["https://media2.dev.to/dynamic/image/width=1200,height=627,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Farticles%2Fzilr88r2j84dfawtc5kh.png"], "datePublished": "2027-01-01T21:22:13+07:00", "dateModified": "2027-01-01T21:30:02+07:00", "inLanguage": "en", "author": {"@type": "Person", "name": "Global News Desk Editor"}, "publisher": {"@type": "NewsMediaOrganization", "name": "Global News Desk", "logo": {"@type": "ImageObject", "url": "https://slametalbarkah.github.io/newfresh/favicon.ico"}}, "mainEntityOfPage": {"@type": "WebPage", "@id": "https://slametalbarkah.github.io/newfresh/artikel/148003-coding-agent-trials-across-29-harnesses-same-llm-weights-3-4956.html"}}</script>
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://slametalbarkah.github.io/newfresh/"}, {"@type": "ListItem", "position": 2, "name": "AI & Tech", "item": "https://slametalbarkah.github.io/newfresh/category-ai-tech.html"}, {"@type": "ListItem", "position": 3, "name": "148,003 Coding Agent Trials Across 29 Harnesses: Same LLM Weights, 39.8-Point Accuracy Swing, and an 11.7x Cos", "item": "https://slametalbarkah.github.io/newfresh/artikel/148003-coding-agent-trials-across-29-harnesses-same-llm-weights-3-4956.html"}]}</script>
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is the main update regarding 148,003 Coding Agent Trials Across 29 Harnesses: Same LLM Weights, 39.8-Point Ac?", "acceptedAnswer": {"@type": "Answer", "text": "Most engineering debates about AI coding assistants still treat the CLI or agent loop as thin plumbing around model weights. Pick the strongest open or frontier checkpoint, point any OpenAI-compatible agent at the endpoint, and you should get roughly the same solve rate."}}, {"@type": "Question", "name": "What are the key details about 148,003 Coding Agent Trials Across 29 Harnesses: Same LLM Weights, 39.8-Point Ac?", "acceptedAnswer": {"@type": "Answer", "text": "Data from Harness Leaderboard v0.1.27 (https://huggingface.co/spaces/harness-hub/harness-leaderboard, published by Joel Niklaus and Younes Belkada at harness-hub with compute sponsored by Zach Mueller and Lambda) demolishes that assumption at massive empirical scale."}}]}</script>
+    <meta property="article:section" content="AI &amp; Tech">
+    <meta property="article:published_time" content="2027-01-01T21:22:13+07:00">
+    <meta property="article:modified_time" content="2027-01-01T21:30:02+07:00">
+    <style>
+        :root {
+            --primary: #c2410c;
+            --primary-dark: #9a3412;
+            --accent-soft: rgba(194, 65, 12, 0.08);
+            --secondary: #0f766e;
+            --bg-color: #faf9f6;
+            --card-bg: #ffffff;
+            --surface-alt: #f5f5f4;
+            --text-main: #18181b;
+            --text-muted: #57534e;
+            --border: #e7e5e4;
+            --badge-bg: #fff7ed;
+            --badge-text: #9a3412;
+        }
+        body.dark-mode {
+            --bg-color: #111110;
+            --card-bg: #1c1b19;
+            --surface-alt: #262522;
+            --text-main: #f5f5f4;
+            --text-muted: #a8a29e;
+            --border: #2e2c29;
+            --badge-bg: rgba(194, 65, 12, 0.18);
+            --badge-text: #fdba74;
+            --accent-soft: rgba(194, 65, 12, 0.14);
+        }
+        * { box-sizing: border-box; }
+        body {
+            font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            margin: 0;
+            padding: 0;
+            line-height: 1.8;
+            transition: background-color 0.25s, color 0.25s;
+        }
+        .site-strip {
+            position: sticky;
+            top: 0;
+            z-index: 40;
+            background: rgba(250, 249, 246, 0.88);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid var(--border);
+            padding: 12px 24px;
+        }
+        body.dark-mode .site-strip {
+            background: rgba(17, 17, 16, 0.88);
+        }
+        .site-strip-inner {
+            max-width: 820px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+        .brand-mark {
+            font-family: 'Newsreader', Georgia, serif;
+            font-weight: 700;
+            font-size: 19px;
+            letter-spacing: -0.02em;
+            color: var(--text-main);
+            text-decoration: none;
+        }
+        .brand-mark span { color: var(--primary); }
+        .article-wrapper {
+            max-width: 780px;
+            margin: 32px auto 60px auto;
+            background: var(--card-bg);
+            padding: 44px 48px;
+            border-radius: 16px;
+            border: 1px solid var(--border);
+        }
+        .breadcrumb-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-bottom: 18px;
+        }
+        .back-link {
+            text-decoration: none;
+            color: var(--text-muted);
+            font-weight: 600;
+            font-size: 13px;
+            transition: color 0.15s;
+        }
+        .back-link:hover { color: var(--primary); }
+        .cat-badge {
+            background: var(--badge-bg);
+            color: var(--badge-text);
+            font-size: 11px;
+            font-weight: 700;
+            padding: 4px 10px;
+            border-radius: 999px;
+            text-decoration: none;
+            text-transform: uppercase;
+            letter-spacing: 0.06em;
+        }
+        .sent-badge {
+            background: var(--surface-alt);
+            color: var(--text-muted);
+            border: 1px solid var(--border);
+            font-size: 11px;
+            font-weight: 600;
+            padding: 3px 10px;
+            border-radius: 999px;
+        }
+        h1 {
+            font-family: 'Newsreader', Georgia, serif;
+            font-size: clamp(28px, 4vw, 40px);
+            font-weight: 700;
+            line-height: 1.18;
+            letter-spacing: -0.02em;
+            margin: 6px 0 18px 0;
+            color: var(--text-main);
+        }
+        .meta-line {
+            font-size: 13px;
+            color: var(--text-muted);
+            padding: 12px 0;
+            border-top: 1px solid var(--border);
+            border-bottom: 1px solid var(--border);
+            margin-bottom: 20px;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px 16px;
+            align-items: center;
+        }
+        .share-row {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+            margin-bottom: 24px;
+        }
+        .share-chip {
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            padding: 6px 13px;
+            border-radius: 999px;
+            font-size: 12px;
+            font-weight: 600;
+            text-decoration: none;
+            border: 1px solid var(--border);
+            background: var(--surface-alt);
+            color: var(--text-main);
+            cursor: pointer;
+            transition: all 0.15s;
+        }
+        .share-chip:hover { border-color: var(--primary); color: var(--primary); }
+        .share-chip.wa { background: #ecfdf5; border-color: #a7f3d0; color: #047857; }
+        body.dark-mode .share-chip.wa { background: rgba(16, 185, 129, 0.15); border-color: rgba(16, 185, 129, 0.3); color: #6ee7b7; }
+        .article-body {
+            font-size: 16.5px;
+            line-height: 1.85;
+            color: var(--text-main);
+        }
+        .article-body p { margin: 0 0 1.25em 0; }
+        .article-body h2, .article-body h3 {
+            font-family: 'Newsreader', Georgia, serif;
+            letter-spacing: -0.01em;
+            margin-top: 1.6em;
+        }
+        .article-body img {
+            border-radius: 12px !important;
+            border: 1px solid var(--border);
+        }
+        .related-card:hover {
+            border-color: var(--primary) !important;
+            transform: translateY(-2px);
+        }
+        .ctrl-btn {
+            background: var(--surface-alt);
+            color: var(--text-main);
+            border: 1px solid var(--border);
+            padding: 6px 12px;
+            border-radius: 999px;
+            cursor: pointer;
+            font-size: 12px;
+            font-weight: 600;
+            transition: border-color 0.15s;
+        }
+        .ctrl-btn:hover { border-color: var(--primary); }
+        .article-footer {
+            margin-top: 36px;
+            padding-top: 20px;
+            border-top: 1px solid var(--border);
+            font-size: 12.5px;
+            color: var(--text-muted);
+            display: flex;
+            flex-wrap: wrap;
+            gap: 14px;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .article-footer a { color: var(--text-muted); text-decoration: none; font-weight: 500; }
+        .article-footer a:hover { color: var(--primary); }
+        @media (max-width: 680px) {
+            .article-wrapper { margin: 0; border-radius: 0; border-left: 0; border-right: 0; padding: 24px 18px; }
+            .site-strip { padding: 10px 16px; }
+        }
+    </style>
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+    <meta name="referrer" content="strict-origin-when-cross-origin">
+    <meta http-equiv="X-Content-Type-Options" content="nosniff">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="148,003 Coding Agent Trials Across 29 Harnesses: Same LLM Weights, 39.8-Point Accuracy Swing, and an 11.7x Cost Gap">
+    <meta name="twitter:description" content="Most engineering debates about AI coding assistants still treat the CLI or agent loop as thin plumbing around model weights. Pick the strongest open or fro">
+    <meta name="twitter:image" content="https://media2.dev.to/dynamic/image/width=1200,height=627,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Farticles%2Fzilr88r2j84dfawtc5kh.png">
+</head>
+<body>
+    <header class="site-strip">
+        <div class="site-strip-inner">
+            <a href="../index.html" class="brand-mark">Global<span>Desk</span>.</a>
+            <div style="display:flex; gap:8px; align-items:center;">
+                <a href="../category-ai-tech.html" class="cat-badge">AI & Tech</a>
+                <button class="ctrl-btn" id="themeToggleBtn" onclick="togglePageTheme()">Theme</button>
+            </div>
+        </div>
+    </header>
+    <main class="article-wrapper">
+        <div class="breadcrumb-row">
+            <a href="../index.html" class="back-link">&larr; Back to Edition</a>
+            <span class="sent-badge">📈 Bullish</span>
+        </div>
+        <h1>148,003 Coding Agent Trials Across 29 Harnesses: Same LLM Weights, 39.8-Point Accuracy Swing, and an 11.7x Cost Gap</h1>
+        <div class="meta-line">
+            <span>By <strong>Dev</strong></span>
+            <span><time datetime="2027-01-01T21:22:13+07:00">01 Jan 2027, 21:22 (1 hour ago)</time></span>
+            <span>7 min read</span>
+            <span>1419 words</span>
+            <span>📚 Deep Dive</span>
+            <span>🟢 Easy</span>
+        </div>
+        <div class="share-row">
+            <a href="https://api.whatsapp.com/send?text=148,003 Coding Agent Trials Across 29 Harnesses: Same LLM Weights, 39.8-Point Accuracy Swing, and an 11.7x Cost Gap%20https://slametalbarkah.github.io/newfresh/artikel/148003-coding-agent-trials-across-29-harnesses-same-llm-weights-3-4956.html" target="_blank" rel="noopener" class="share-chip wa">WhatsApp</a>
+            <a href="https://twitter.com/intent/tweet?text=148,003 Coding Agent Trials Across 29 Harnesses: Same LLM Weights, 39.8-Point Accuracy Swing, and an 11.7x Cost Gap&url=https://slametalbarkah.github.io/newfresh/artikel/148003-coding-agent-trials-across-29-harnesses-same-llm-weights-3-4956.html" target="_blank" rel="noopener" class="share-chip">Share on X</a>
+            <button class="share-chip" onclick="navigator.clipboard.writeText(window.location.href).then(() => { this.innerText='Copied'; setTimeout(() => this.innerText='Copy Link', 1800); })">Copy Link</button>
+        </div>
+        
+        <div class="tldr-box" style="background: var(--accent-soft, rgba(194, 65, 12, 0.07)); border: 1px solid var(--border, #e7e5e4); border-left: 4px solid var(--primary, #c2410c); padding: 18px 22px; border-radius: 12px; margin: 24px 0;">
+            <div style="font-weight: 700; margin-bottom: 10px; color: var(--primary, #c2410c); font-size: 12px; text-transform: uppercase; letter-spacing: 0.09em;">Key Takeaways</div>
+            <ul style="margin: 0; padding-left: 18px; font-size: 14.5px; line-height: 1.7; color: var(--text-main, #18181b);"><li style='margin-bottom:6px;'>Most engineering debates about AI coding assistants still treat the CLI or agent loop as thin plumbing around model weights.</li><li style='margin-bottom:6px;'>Data from Harness Leaderboard v0.1.27 (https://huggingface.co/spaces/harness-hub/harness-leaderboard, published by Joel Niklaus and Younes Belkada at harness-hub with compute sponsored by Zach Mueller and Lambda) demolishes that assumption at massive empirical scale.</li><li style='margin-bottom:6px;'>Across 148,003 scored trials, 13.7M model calls, 1.57T input tokens (96% cached), 10.7B output tokens, and 59.3k agent hours, harness-hub locked the model weights, quantization, reasoning effort, and 1,048,576-token context window constant while swapping 29 coding harnesses inside isolated Harbor Linux sandboxes (3 attempts per task, ranked with 95% paired bootstrap confidence intervals over tasks).</li></ul>
+        </div>
+        
+        
+        <div class="quick-jump-bar" style="display:flex; flex-wrap:wrap; align-items:center; gap:10px; margin:16px 0 22px 0; padding:10px 16px; background:var(--surface-alt, #f5f5f4); border:1px solid var(--border, #e7e5e4); border-radius:999px; font-size:12.5px;">
+            <strong style="color:var(--text-muted, #57534e); text-transform:uppercase; letter-spacing:0.06em; font-size:11px;">Jump to</strong>
+            <a href="#sec-start-4956"  style="color:var(--primary, #c2410c); text-decoration:none; font-weight:600;">01 Overview</a>
+            <span style="color:var(--border, #d6d3d1);">/</span>
+            <a href="#sec-mid-4956"  style="color:var(--primary, #c2410c); text-decoration:none; font-weight:600;">02 Key Details</a>
+            <span style="color:var(--border, #d6d3d1);">/</span>
+            <a href="#sec-end-4956"  style="color:var(--primary, #c2410c); text-decoration:none; font-weight:600;">03 Closing</a>
+        </div>
+        
+<div style="text-align:center; margin-bottom:20px;"><img decoding="async" alt="148,003 Coding Agent Trials Across 29 Harnesses: Same LLM Weights, 39.8-Point Accuracy Swing, and an 11.7x Cost Gap" loading="lazy" src="https://media2.dev.to/dynamic/image/width=1200,height=627,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Farticles%2Fzilr88r2j84dfawtc5kh.png" style="max-width:100%; height:auto; border-radius:8px;"/></div>
+<div style="text-align:center; margin:20px 0;">
+<script type="text/javascript">
+        atOptions = {
+            'key' : 'f9e40eb3b3cd05f1038aac7b36b33ad2',
+            'format' : 'iframe',
+            'height' : 90,
+            'width' : 728,
+            'params' : {}
+        };
+    </script>
+<script src="https://upholdbrilliancerecast.com/f9e40eb3b3cd05f1038aac7b36b33ad2/invoke.js" type="text/javascript"></script>
+</div>
+<div class="article-body" style="line-height: 1.8;">
+<p id="sec-start-4956">Most engineering debates about AI coding assistants still treat the CLI or agent loop as thin plumbing around model weights. Pick the strongest open or frontier checkpoint, point any OpenAI-compatible agent at the endpoint, and you should get roughly the same solve rate.</p>
+<p>Data from Harness Leaderboard v0.1.27 (https://huggingface.co/spaces/harness-hub/harness-leaderboard, published by Joel Niklaus and Younes Belkada at harness-hub with compute sponsored by Zach Mueller and Lambda) demolishes that assumption at massive empirical scale.</p>
+<p>Across 148,003 scored trials, 13.7M model calls, 1.57T input tokens (96% cached), 10.7B output tokens, and 59.3k agent hours, harness-hub locked the model weights, quantization, reasoning effort, and 1,048,576-token context window constant while swapping 29 coding harnesses inside isolated Harbor Linux sandboxes (3 attempts per task, ranked with 95% paired bootstrap confidence intervals over tasks).</p>
+<p>Holding the exact same neural network fixed and changing only the harness produced:.</p>
+<p>Here is the complete engineering breakdown of the v0.1.27 dataset (2027-01-01), the full verified comparison matrix, and what to check before trusting any harness with your API budget or local GPU server.</p>
+<p>In a recent development, every harness in Harness Leaderboard v0.1.27 is evaluated at a pinned release version behind a metering proxy inside disposable Harbor containers. Headline Macro Accuracy weights two complementary real-world suites equally (Macro = (TB 2.1 + DeepSWE v1.1) / 2):.</p>
+<p>The All Models, All Efforts aggregate spans a 4-model core matrix, all served with a full 1,048,576-token (1M) context window to stress-test long-horizon history compaction:.</p>
+<p>A 5th standalone 1,048,576-context model, Mistral 5 Nano Preview (high effort), is evaluated in its own dedicated model view (while two earlier 262,144-context models, Flint and Ripple-65B-Preview, remain archived under deprecated views and excluded from All Models averages).</p>
+<p>It has been revealed that scope Note on IDE Agents: Because Harbor runs headless, reproducible container sandboxes, proprietary GUI-coupled IDE agents such as Cursor, Windsurf, and Roo Code (as well as Aider) are not in the 29-harness pool. Headless CLI and SDK harnesses including Oppi, Grok Build, OpenCode, DeepSeek Harness, mini-swe-agent, Claude Code, Copilot CLI, Bionic, goose, Cline, Antigravity CLI, Codex, FreeHand, Mistral Vibe, and RLM are tested head-to-head on identical weights.</p>
+<p>Because task-level bootstrap confidence intervals overlap when two harnesses perform within statistical noise, the leaderboard assigns shared tie-group ranks from the top down (=1 for the four-way leading statistical tie group, =5 for the next six-harness group, and so on). Costs reflect metered token usage multiplied by the cheapest verified equivalence-checked provider list price.</p>
+<p>According to recent reports, when teams evaluate a latest open-weight model, they usually run one benchmark inside whichever CLI happens to be installed on a developer's laptop. If the model fumbles multi-file edits or loops until timeout, the model gets blamed.</p>
+<p>The single-model slices in v0.1.27 prove how misleading single-harness testing is:.</p>
+<p>According to recent reports, why does mini-swe-agent (originally built by Princeton and Stanford researchers around a deliberately stripped-down bash execution loop) punch so far above bloated agent frameworks? Three architectural factors dominate trajectory logs:.</p>
+<p>In a recent development, raw accuracy without cost normalization hides runaway retry loops. Conversely, raw cost per trial without accuracy normalization rewards agents that crash or quit immediately. The real production metric is the Pareto frontier of Macro Accuracy vs. Cost per Solve ($/solve).</p>
+<p>Across the full multi-model matrix, four open/extensible harnesses define the efficiency frontier:.</p>
+<p>Notice also how model-harness affinity can invert global averages: FreeHand 0.1.6 averages 26.2M tokens/trial and $0.58/solve across all models because of heavy 45.3M-token DeepSWE loops, yet on Qwen4 35B-A3B it snipes 59.4% Macro at an astonishing $0.019/trial ($0.033/solve), while Claude Code 2.1.300 takes #1 on Qwen4 35B-A3B accuracy at 61.9%.</p>
+<p>Look closely at the global token ledger for v0.1.27:.</p>
+<p>That is a 146.7 : 1 input-to-output token ratio. Because a typical DeepSWE v1.1 trial spans 113 to 222 sequential model calls (80 to 90 calls averaged across both benchmarks), an agent re-sends its growing conversation prefix over a hundred times per task.</p>
+<p>Recent findings suggest that when a harness preserves an append-only, byte-stable message prefix, 96% of those 1.57T input tokens hit the provider's KV prefix cache (often billed at a 75% to 90% discount on cloud APIs, and avoiding redundant prefill compute on local llama.cpp, SGLang, or vLLM servers). If a custom harness mutates its system prompt mid-session - injecting dynamic wall-clock timestamps at the top of the prompt, reordering MCP tool declarations between turns, or aggressively rewriting middle history turns on every step instead of discrete threshold compaction - your 96% cache hit rate collapses and your real-world inference bill jumps 5x to 10x overnight.</p>
+<p id="sec-mid-4956">Harness Leaderboard includes a prominent Overall bar chart at the top of the page that blends accuracy and cost via an interactive slider (?weight=0 to ?weight=100 in 10% increments, defaulting to 70% Score and 30% Cost per trial).</p>
+<p>Before you trust a screenshot or shared link claiming a harness is "#1 Overall," inspect the exact index formula from the Space's scoring implementation (hlb/scoring.py and space/static/board.html):.</p>
+<p>Two mathematical traps fall straight out of this equation:.</p>
+<p>In a recent development, rule of thumb: Always verify the URL query parameters on shared leaderboard links, and use the Macro vs. $/solve Pareto scatter plot rather than single-number composite bars when choosing production tooling.</p>
+<p>One of the highest-value sections of the v0.1.27 methodology report is its forensic log of what happens when you point first-party vendor CLIs (built primarily for one lab's proprietary API) at third-party open-weight models.</p>
+<p>Two hardcoded assumptions caused catastrophic, silent accuracy losses without throwing an obvious startup error:.</p>
+<p>Out of all 29 harnesses on the leaderboard, 28 send no temperature override, allowing each model server to apply the checkpoint's native sampling temperature (typically 1.0 or 0.6 for modern reasoning models).</p>
+<p>For any model ID it does not recognize, Mistral Vibe 3.1.2 hardcodes temperature=0.2.</p>
+<p>On Thinking Machines' Inkling 2 Mini at max (0.99) reasoning effort, clamping sampling temperature down to 0.2 triggers pathological degenerate repetition inside the thinking trace:.</p>
+<p>(Note: Upstream mistral-vibe 3.2.10 subsequently raised ModelConfig.temperature to 1.0, proving how critical public cross-model harness benchmarks are for catching vendor blind spots.).</p>
+<p>Every core model on the board runs with a 1,048,576-token (1M) context window, and harness-hub explicitly passes the model's true context limit into each harness's configuration.</p>
+<p>However, for any model ID not present in OpenAI's internal catalog, Codex 0.162.1 assumes a hardcoded 272,000-token window that its CLI window setting cannot raise (only a custom model catalog file can override it), and truncates command output at 10,000 bytes (10 KB).</p>
+<p>On long-horizon multi-file tasks with GLM-5.3-Flash, throwing away 74% of the available 1M context window forces unnecessary compaction cycles while 10 KB stdout clipping slices off test-runner failure diffs and compiler diagnostics - dragging Codex -19.9 percentage points behind Oppi (70.5%).</p>
+<p>What happens when you put an autonomous coding agent inside a terminal with internet access (Terminal-Bench 2.1, or early pre-offline DeepSWE runs) and tell it to make a failing test suite pass, without explicitly forbidding outside lookups?</p>
+<p>It searches GitHub and the web for the benchmark's upstream answer key.</p>
+<p>Industry observers note that to keep rankings honest, harness-hub audited public ATIF trajectories with Hugging Face's open-source scanner atif-scan - flagging reads of hidden test paths, benchmark tampering, and external lookups of reference fixes - and manually verified every flagged pass. Under board rules, mere access to answer material flips a grader pass into a fail:.</p>
+<p>If you run open-weight or multi-provider models (Qwen4, DeepSeek-V4.1, GLM-5.3, or local GGUF/FP8 servers) in production or on a local GPU workstation, apply these five lessons immediately:.</p>
+<p>Or lint configs 100% inside local browser RAM (0 bytes uploaded) at https://boobyte.com/mcp-audit.</p>
+<p>Primary dataset credit: Joel Niklaus and Younes Belkada (harness-hub, https://huggingface.co/spaces/harness-hub/harness-leaderboard, v0.1.27, compute sponsored by Zach Mueller &amp; Lambda). Analysis by BOOBYTE LLC (https://boobyte.com/news). Which harness are you pairing with open weights right now - OpenCode, Oppi, goose, Bionic, or Claude Code? Drop your stack and cache-hit numbers in the comments.</p>
+<p id="sec-end-4956">Recent findings suggest that the cost-per-trial versus cost-per-solve distinction is the part I wish more leaderboard screenshots carried with them. A harness that gives up early looks cheap in exactly the metric a busy reader skims, and the weight parameter makes that failure mode shareable as a clean-looking ranking. The hardcoded defaults are the other quiet lesson: an unrecognized model should probably mean "send no opinion" rather than inventing a temperature or a context window, because a wrong default does not error, it just changes what you are measuring. Capturing one raw request before trusting a score seems like the cheapest sanity check in this whole setup.</p>
+<div style="margin:20px 0;padding:14px 18px;background:var(--accent-soft,rgba(194,65,12,0.07));border-left:3px solid var(--primary,#c2410c);border-radius:10px;font-size:14px;"><strong style="color:var(--primary,#c2410c);text-transform:uppercase;font-size:11px;letter-spacing:0.08em;">Read also</strong><ul style="margin:6px 0 0 0;padding-left:18px;"><li><a href="latest-update-google-and-harbor-converge-on-atif-v20-to-record-ai-1085.html" style="color:var(--primary,#2563eb);font-weight:600;text-decoration:none;">Latest Update: Google and Harbor Converge on ATIF v2.0 to Record AI Agent Trajectories across Harnesses</a></li><li><a href="aws-ops-agent-for-finops-preview-analyze-costs-across-your-organi-3354.html" style="color:var(--primary,#2563eb);font-weight:600;text-decoration:none;">AWS Ops Agent for FinOps (preview): Analyze costs across your organization in AWS Organizations and ask cost questions from AWS Ops Agent</a></li></ul></div>
+<p style="margin-top: 25px;">
+<a href="https://dev.to/boobytestudio/148003-coding-agent-trials-across-29-harnesses-same-llm-weights-398-point-accuracy-swing-and-418p" rel="nofollow noopener" style="color: #0d6efd; text-decoration: none; font-weight: bold;" target="_blank">
+                        → Read original article
+                    </a>
+</p>
+</div>
+<div style="text-align:center; margin:20px 0;">
+<script type="text/javascript">
+        atOptions = {
+            'key' : 'f9e40eb3b3cd05f1038aac7b36b33ad2',
+            'format' : 'iframe',
+            'height' : 90,
+            'width' : 728,
+            'params' : {}
+        };
+    </script>
+<script src="https://upholdbrilliancerecast.com/f9e40eb3b3cd05f1038aac7b36b33ad2/invoke.js" type="text/javascript"></script>
+</div>
+
+        
+    <nav aria-label="Article navigation" style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;margin-top:28px;padding:16px 18px;background:var(--surface-alt,#f5f5f4);border:1px solid var(--border,#e7e5e4);border-radius:12px;font-size:13px;">
+        <div><a href="nameri-wetland-restoration-raises-hopes-for-assams-white-winged-w-4768.html" style="color:var(--primary,#2563eb);text-decoration:none;font-weight:600;">&larr; Newer: #4768. Nameri wetland restoration raises hopes for Assam’s whi</a></div>
+        <div><a href="breaking-rahul-gandhis-tough-line-on-allies-raises-ekla-chalo-que-4773.html" style="color:var(--primary,#2563eb);text-decoration:none;font-weight:600;">Older: #4773. Breaking: Rahul Gandhi‘s tough line on allies raises Ek &rarr;</a></div>
+    </nav>
+    
+        
+    <div style="margin-top: 32px; padding-top: 22px; border-top: 1px solid var(--border, #e7e5e4);">
+        <h3 style="font-family:'Newsreader', Georgia, serif; font-size: 20px; margin: 0 0 14px 0; color: var(--text-main, #18181b);">Continue Reading</h3>
+        <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(220px, 1fr)); gap:12px;">
+        <a href="aws-ops-agent-for-finops-preview-analyze-costs-across-your-organi-3354.html" class="related-card" style="display:block; box-sizing:border-box; text-align:left; text-decoration:none; background:var(--surface-alt, #f5f5f4); border:1px solid var(--border, #e7e5e4); padding:14px 16px; border-radius:10px; color:var(--text-main, #18181b); font-size:14px; font-weight:600; line-height:1.45; transition:0.2s;">
+            <span style="display:block; font-size:11px; color:var(--primary, #c2410c); text-transform:uppercase; letter-spacing:0.06em; margin-bottom:4px;">Story #3354</span>
+            AWS Ops Agent for FinOps (preview): Analyze costs across your organization in AWS Organizations and ask cost questions from AWS Ops Agent
+        </a>
+        
+        <a href="latest-update-google-and-harbor-converge-on-atif-v20-to-record-ai-1085.html" class="related-card" style="display:block; box-sizing:border-box; text-align:left; text-decoration:none; background:var(--surface-alt, #f5f5f4); border:1px solid var(--border, #e7e5e4); padding:14px 16px; border-radius:10px; color:var(--text-main, #18181b); font-size:14px; font-weight:600; line-height:1.45; transition:0.2s;">
+            <span style="display:block; font-size:11px; color:var(--primary, #c2410c); text-transform:uppercase; letter-spacing:0.06em; margin-bottom:4px;">Story #1085</span>
+            Latest Update: Google and Harbor Converge on ATIF v2.0 to Record AI Agent Trajectories across Harnesses
+        </a>
+        
+        <a href="tech-report-7-members-of-the-same-family-among-14-killed-in-israe-4698.html" class="related-card" style="display:block; box-sizing:border-box; text-align:left; text-decoration:none; background:var(--surface-alt, #f5f5f4); border:1px solid var(--border, #e7e5e4); padding:14px 16px; border-radius:10px; color:var(--text-main, #18181b); font-size:14px; font-weight:600; line-height:1.45; transition:0.2s;">
+            <span style="display:block; font-size:11px; color:var(--primary, #c2410c); text-transform:uppercase; letter-spacing:0.06em; margin-bottom:4px;">Story #4698</span>
+            Tech Report: 7 members of the same family among 14 killed in Israeli strikes across Gaza: health officials
+        </a>
+        
+        <a href="show-hn-silentdiff-audit-what-your-ai-coding-agent-changed-vs-wha-3996.html" class="related-card" style="display:block; box-sizing:border-box; text-align:left; text-decoration:none; background:var(--surface-alt, #f5f5f4); border:1px solid var(--border, #e7e5e4); padding:14px 16px; border-radius:10px; color:var(--text-main, #18181b); font-size:14px; font-weight:600; line-height:1.45; transition:0.2s;">
+            <span style="display:block; font-size:11px; color:var(--primary, #c2410c); text-transform:uppercase; letter-spacing:0.06em; margin-bottom:4px;">Story #3996</span>
+            Show HN: SilentDiff – audit what your AI coding agent changed vs. what you asked
+        </a>
+        </div>
+    </div>
+    
+        
+    <div style="margin-top:24px;padding:18px 20px;background:var(--surface-alt,#f5f5f4);border:1px solid var(--border,#e7e5e4);border-radius:12px;font-size:13.5px;">
+        <div style="font-family:'Newsreader',Georgia,serif;font-weight:700;font-size:18px;margin-bottom:10px;color:var(--text-main,#18181b);">Latest From the Desk</div>
+        <ul style="margin:0;padding-left:18px;line-height:1.8;"><li style="margin-bottom:5px;"><a href="smallest-unprovable-generalized-collatz-conjecture-5614.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #5614. Smallest unprovable generalized Collatz conjecture?</a></li><li style="margin-bottom:5px;"><a href="industry-news-lebanon-says-24-soldiers-security-personnel-wounded-5641.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #5641. Industry News: Lebanon says 24 soldiers, security personnel, wounded by protesters</a></li><li style="margin-bottom:5px;"><a href="tech-report-rivians-gift-that-keeps-on-giving-until-it-doesnt-5549.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #5549. Tech Report: Rivian&#x27;s Gift That Keeps on Giving -- Until It Doesn&#x27;t</a></li><li style="margin-bottom:5px;"><a href="latest-update-amid-cyber-threats-rbi-starts-hiring-chiefs-for-ai--5368.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #5368. Latest Update: Amid cyber threats, RBI starts hiring chiefs for AI, tech, information security</a></li><li style="margin-bottom:5px;"><a href="chappell-roan-reflects-on-maybe-the-worst-year-of-my-life-claims--5278.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #5278. Chappell Roan Reflects On “Maybe The Worst Year Of My Life,” Claims New Album Is 80% Written</a></li><li style="margin-bottom:5px;"><a href="maresca-backs-foden-to-play-key-role-despite-reduced-game-time-5445.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #5445. Maresca backs Foden to play key role despite reduced game time</a></li><li style="margin-bottom:5px;"><a href="show-hn-use-telegram-new-tinyasr-model-with-wisperflow-like-app-5632.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #5632. Show HN: Use Telegram new TinyASR model with Wisperflow like app</a></li><li style="margin-bottom:5px;"><a href="sandisk-or-micron-heres-the-stock-i-think-is-better-protected-if--5555.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #5555. Sandisk or Micron: Here&#x27;s the Stock I Think Is Better Protected If Memory Prices Fall</a></li><li style="margin-bottom:5px;"><a href="your-playstation-5-can-play-playstation-3-games-but-sony-just-won-5171.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #5171. Your PlayStation 5 can play PlayStation 3 games, but Sony just won&#x27;t allow it</a></li><li style="margin-bottom:5px;"><a href="prime-videos-8-part-sci-fi-masterpiece-is-like-if-denis-villeneuv-5271.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #5271. Prime Video&#x27;s 8-Part Sci-Fi Masterpiece Is Like If Denis Villeneuve &amp; Ridley Scott Made A TV Show</a></li><li style="margin-bottom:5px;"><a href="how-to-join-the-vindictus-defying-fate-open-beta-test-5016.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #5016. How to Join the Vindictus: Defying Fate Open Beta Test</a></li><li style="margin-bottom:5px;"><a href="theres-a-better-way-to-test-your-home-network-than-running-speedt-5173.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #5173. There&#x27;s a better way to test your home network than running Speedtest</a></li></ul>
+    </div>
+    
+        <footer class="article-footer">
+            <span>&copy; Global News Desk</span>
+            <span style="display:flex; gap:14px; flex-wrap:wrap;">
+                <a href="../index.html">Home</a>
+                <a href="../about.html">About</a>
+                <a href="../editorial-policy.html">Editorial Policy</a>
+                <a href="../sitemap.html">Sitemap</a>
+                <a href="../feed.xml">RSS</a>
+            </span>
+        </footer>
+    </main>
+    <script>
+        function togglePageTheme() {
+            document.body.classList.toggle('dark-mode');
+            const isDark = document.body.classList.contains('dark-mode');
+            localStorage.setItem('themeMode', isDark ? 'dark' : 'light');
+            const b = document.getElementById('themeToggleBtn');
+            if (b) b.innerText = isDark ? 'Light' : 'Dark';
+        }
+        (function() {
+            const saved = localStorage.getItem('themeMode');
+            const prefersDark = saved === 'dark' || saved === 'oled' || (!saved && new Date().getHours() >= 18);
+            if (prefersDark) document.body.classList.add('dark-mode');
+            const b = document.getElementById('themeToggleBtn');
+            if (b) b.innerText = prefersDark ? 'Light' : 'Dark';
+        })();
+    </script>
+</body>
+</html>
