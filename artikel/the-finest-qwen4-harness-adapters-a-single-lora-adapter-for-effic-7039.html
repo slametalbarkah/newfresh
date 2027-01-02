@@ -1,0 +1,526 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="content-language" content="en">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The finest Qwen4 harness adapters: a single LoRA adapter for efficient agentic coding at every reasoning level</title>
+    <meta name="description" content="Think like high, spend like low. On SWE-bench Pro Hard, our Qwen4-35B-A3B harness adapter at high reasoning effort uses 21% fewer output tokens per solved ">
+    <meta name="keywords" content="finest, harness, adapters, single, lora, adapter">
+    <link rel="canonical" href="https://slametalbarkah.github.io/newfresh/artikel/the-finest-qwen4-harness-adapters-a-single-lora-adapter-for-effic-7039.html">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,500;6..72,600;6..72,700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <meta property="og:locale" content="en_US">
+    <meta property="og:title" content="The finest Qwen4 harness adapters: a single LoRA adapter for efficient agentic coding at every reasoning level">
+    <meta property="og:description" content="Think like high, spend like low. On SWE-bench Pro Hard, our Qwen4-35B-A3B harness adapter at high reasoning effort uses 21% fewer output tokens per solved ">
+    <meta property="og:image" content="https://huggingface.co/blog/assets/qwen4-harness-adapters/thumbnail.png">
+    <meta property="og:url" content="https://slametalbarkah.github.io/newfresh/artikel/the-finest-qwen4-harness-adapters-a-single-lora-adapter-for-effic-7039.html">
+    <meta property="og:type" content="article">
+    <meta property="og:updated_time" content="2027-01-02T06:15:50+07:00">
+    <meta name="pubdate" content="2026-12-18T07:00:00+07:00">
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "NewsArticle", "headline": "The finest Qwen4 harness adapters: a single LoRA adapter for efficient agentic coding at every reasoning level", "image": ["https://huggingface.co/blog/assets/qwen4-harness-adapters/thumbnail.png"], "datePublished": "2026-12-18T07:00:00+07:00", "dateModified": "2027-01-02T06:15:50+07:00", "inLanguage": "en", "author": {"@type": "Person", "name": "Global News Desk Editor"}, "publisher": {"@type": "NewsMediaOrganization", "name": "Global News Desk", "logo": {"@type": "ImageObject", "url": "https://slametalbarkah.github.io/newfresh/favicon.ico"}}, "mainEntityOfPage": {"@type": "WebPage", "@id": "https://slametalbarkah.github.io/newfresh/artikel/the-finest-qwen4-harness-adapters-a-single-lora-adapter-for-effic-7039.html"}}</script>
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://slametalbarkah.github.io/newfresh/"}, {"@type": "ListItem", "position": 2, "name": "General", "item": "https://slametalbarkah.github.io/newfresh/category-general.html"}, {"@type": "ListItem", "position": 3, "name": "The finest Qwen4 harness adapters: a single LoRA adapter for efficient agentic coding at every reasoning level", "item": "https://slametalbarkah.github.io/newfresh/artikel/the-finest-qwen4-harness-adapters-a-single-lora-adapter-for-effic-7039.html"}]}</script>
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is the main update regarding The finest Qwen4 harness adapters: a single LoRA adapter for efficient agentic c?", "acceptedAnswer": {"@type": "Answer", "text": "Think like high, spend like low. On SWE-bench Pro Hard, our Qwen4-35B-A3B harness adapter at high reasoning effort uses 21% fewer output tokens per solved attempt than the base model at low. At high, both models achieve a solve rate of 69.3% (avg@3, the mean solve rate over three attempts per task)."}}, {"@type": "Question", "name": "What are the key details about The finest Qwen4 harness adapters: a single LoRA adapter for efficient agentic c?", "acceptedAnswer": {"@type": "Answer", "text": "Industry observers note that figure 1 shows how accuracy and token use change as you switch between low, high and xhigh. The model card compares the adapter with the base model. The chart uses a different set of tasks for token counts because it includes only those solved by every model shown."}}]}</script>
+    <meta property="article:section" content="General">
+    <meta property="article:published_time" content="2026-12-18T07:00:00+07:00">
+    <meta property="article:modified_time" content="2027-01-02T06:15:50+07:00">
+    <style>
+        :root {
+            --primary: #c2410c;
+            --primary-dark: #9a3412;
+            --accent-soft: rgba(194, 65, 12, 0.08);
+            --secondary: #0f766e;
+            --bg-color: #faf9f6;
+            --card-bg: #ffffff;
+            --surface-alt: #f5f5f4;
+            --text-main: #18181b;
+            --text-muted: #57534e;
+            --border: #e7e5e4;
+            --badge-bg: #fff7ed;
+            --badge-text: #9a3412;
+        }
+        body.dark-mode {
+            --bg-color: #111110;
+            --card-bg: #1c1b19;
+            --surface-alt: #262522;
+            --text-main: #f5f5f4;
+            --text-muted: #a8a29e;
+            --border: #2e2c29;
+            --badge-bg: rgba(194, 65, 12, 0.18);
+            --badge-text: #fdba74;
+            --accent-soft: rgba(194, 65, 12, 0.14);
+        }
+        * { box-sizing: border-box; }
+        body {
+            font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            margin: 0;
+            padding: 0;
+            line-height: 1.8;
+            transition: background-color 0.25s, color 0.25s;
+        }
+        .site-strip {
+            position: sticky;
+            top: 0;
+            z-index: 40;
+            background: rgba(250, 249, 246, 0.88);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid var(--border);
+            padding: 12px 24px;
+        }
+        body.dark-mode .site-strip {
+            background: rgba(17, 17, 16, 0.88);
+        }
+        .site-strip-inner {
+            max-width: 820px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+        .brand-mark {
+            font-family: 'Newsreader', Georgia, serif;
+            font-weight: 700;
+            font-size: 19px;
+            letter-spacing: -0.02em;
+            color: var(--text-main);
+            text-decoration: none;
+        }
+        .brand-mark span { color: var(--primary); }
+        .article-wrapper {
+            max-width: 780px;
+            margin: 32px auto 60px auto;
+            background: var(--card-bg);
+            padding: 44px 48px;
+            border-radius: 16px;
+            border: 1px solid var(--border);
+        }
+        .breadcrumb-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-bottom: 18px;
+        }
+        .back-link {
+            text-decoration: none;
+            color: var(--text-muted);
+            font-weight: 600;
+            font-size: 13px;
+            transition: color 0.15s;
+        }
+        .back-link:hover { color: var(--primary); }
+        .cat-badge {
+            background: var(--badge-bg);
+            color: var(--badge-text);
+            font-size: 11px;
+            font-weight: 700;
+            padding: 4px 10px;
+            border-radius: 999px;
+            text-decoration: none;
+            text-transform: uppercase;
+            letter-spacing: 0.06em;
+        }
+        .sent-badge {
+            background: var(--surface-alt);
+            color: var(--text-muted);
+            border: 1px solid var(--border);
+            font-size: 11px;
+            font-weight: 600;
+            padding: 3px 10px;
+            border-radius: 999px;
+        }
+        h1 {
+            font-family: 'Newsreader', Georgia, serif;
+            font-size: clamp(28px, 4vw, 40px);
+            font-weight: 700;
+            line-height: 1.18;
+            letter-spacing: -0.02em;
+            margin: 6px 0 18px 0;
+            color: var(--text-main);
+        }
+        .meta-line {
+            font-size: 13px;
+            color: var(--text-muted);
+            padding: 12px 0;
+            border-top: 1px solid var(--border);
+            border-bottom: 1px solid var(--border);
+            margin-bottom: 20px;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px 16px;
+            align-items: center;
+        }
+        .share-row {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+            margin-bottom: 24px;
+        }
+        .share-chip {
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            padding: 6px 13px;
+            border-radius: 999px;
+            font-size: 12px;
+            font-weight: 600;
+            text-decoration: none;
+            border: 1px solid var(--border);
+            background: var(--surface-alt);
+            color: var(--text-main);
+            cursor: pointer;
+            transition: all 0.15s;
+        }
+        .share-chip:hover { border-color: var(--primary); color: var(--primary); }
+        .share-chip.wa { background: #ecfdf5; border-color: #a7f3d0; color: #047857; }
+        body.dark-mode .share-chip.wa { background: rgba(16, 185, 129, 0.15); border-color: rgba(16, 185, 129, 0.3); color: #6ee7b7; }
+        .article-body {
+            font-size: 16.5px;
+            line-height: 1.85;
+            color: var(--text-main);
+        }
+        .article-body p { margin: 0 0 1.25em 0; }
+        .article-body h2, .article-body h3 {
+            font-family: 'Newsreader', Georgia, serif;
+            letter-spacing: -0.01em;
+            margin-top: 1.6em;
+        }
+        .article-body img {
+            border-radius: 12px !important;
+            border: 1px solid var(--border);
+        }
+        .related-card:hover {
+            border-color: var(--primary) !important;
+            transform: translateY(-2px);
+        }
+        .ctrl-btn {
+            background: var(--surface-alt);
+            color: var(--text-main);
+            border: 1px solid var(--border);
+            padding: 6px 12px;
+            border-radius: 999px;
+            cursor: pointer;
+            font-size: 12px;
+            font-weight: 600;
+            transition: border-color 0.15s;
+        }
+        .ctrl-btn:hover { border-color: var(--primary); }
+        .article-footer {
+            margin-top: 36px;
+            padding-top: 20px;
+            border-top: 1px solid var(--border);
+            font-size: 12.5px;
+            color: var(--text-muted);
+            display: flex;
+            flex-wrap: wrap;
+            gap: 14px;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .article-footer a { color: var(--text-muted); text-decoration: none; font-weight: 500; }
+        .article-footer a:hover { color: var(--primary); }
+        @media (max-width: 680px) {
+            .article-wrapper { margin: 0; border-radius: 0; border-left: 0; border-right: 0; padding: 24px 18px; }
+            .site-strip { padding: 10px 16px; }
+        }
+    </style>
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+    <meta name="referrer" content="strict-origin-when-cross-origin">
+    <meta http-equiv="X-Content-Type-Options" content="nosniff">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="The finest Qwen4 harness adapters: a single LoRA adapter for efficient agentic coding at every reasoning level">
+    <meta name="twitter:description" content="Think like high, spend like low. On SWE-bench Pro Hard, our Qwen4-35B-A3B harness adapter at high reasoning effort uses 21% fewer output tokens per solved ">
+    <meta name="twitter:image" content="https://huggingface.co/blog/assets/qwen4-harness-adapters/thumbnail.png">
+</head>
+<body>
+    <header class="site-strip">
+        <div class="site-strip-inner">
+            <a href="../index.html" class="brand-mark">Global<span>Desk</span>.</a>
+            <div style="display:flex; gap:8px; align-items:center;">
+                <a href="../category-general.html" class="cat-badge">General</a>
+                <button class="ctrl-btn" id="themeToggleBtn" onclick="togglePageTheme()">Theme</button>
+            </div>
+        </div>
+    </header>
+    <main class="article-wrapper">
+        <div class="breadcrumb-row">
+            <a href="../index.html" class="back-link">&larr; Back to Edition</a>
+            <span class="sent-badge">⚖️ Neutral</span>
+        </div>
+        <h1>The finest Qwen4 harness adapters: a single LoRA adapter for efficient agentic coding at every reasoning level</h1>
+        <div class="meta-line">
+            <span>By <strong>Hugging Face</strong></span>
+            <span><time datetime="2026-12-18T07:00:00+07:00">18 Dec 2026, 07:00 (15 days ago)</time></span>
+            <span>21 min read</span>
+            <span>4145 words</span>
+            <span>📚 Deep Dive</span>
+            <span>🟢 Easy</span>
+        </div>
+        <div class="share-row">
+            <a href="https://api.whatsapp.com/send?text=The finest Qwen4 harness adapters: a single LoRA adapter for efficient agentic coding at every reasoning level%20https://slametalbarkah.github.io/newfresh/artikel/the-finest-qwen4-harness-adapters-a-single-lora-adapter-for-effic-7039.html" target="_blank" rel="noopener" class="share-chip wa">WhatsApp</a>
+            <a href="https://twitter.com/intent/tweet?text=The finest Qwen4 harness adapters: a single LoRA adapter for efficient agentic coding at every reasoning level&url=https://slametalbarkah.github.io/newfresh/artikel/the-finest-qwen4-harness-adapters-a-single-lora-adapter-for-effic-7039.html" target="_blank" rel="noopener" class="share-chip">Share on X</a>
+            <button class="share-chip" onclick="navigator.clipboard.writeText(window.location.href).then(() => { this.innerText='Copied'; setTimeout(() => this.innerText='Copy Link', 1800); })">Copy Link</button>
+        </div>
+        
+        <div class="tldr-box" style="background: var(--accent-soft, rgba(194, 65, 12, 0.07)); border: 1px solid var(--border, #e7e5e4); border-left: 4px solid var(--primary, #c2410c); padding: 18px 22px; border-radius: 12px; margin: 24px 0;">
+            <div style="font-weight: 700; margin-bottom: 10px; color: var(--primary, #c2410c); font-size: 12px; text-transform: uppercase; letter-spacing: 0.09em;">Key Takeaways</div>
+            <ul style="margin: 0; padding-left: 18px; font-size: 14.5px; line-height: 1.7; color: var(--text-main, #18181b);"><li style='margin-bottom:6px;'>On SWE-bench Pro Hard, our Qwen4-35B-A3B harness adapter at high reasoning effort uses 21% fewer output tokens per solved attempt than the base model at low.</li><li style='margin-bottom:6px;'>Industry observers note that figure 1 shows how accuracy and token use change as you switch between low, high and xhigh.</li><li style='margin-bottom:6px;'>Each line connects the three reasoning levels for one model.</li></ul>
+        </div>
+        
+        
+        <div class="quick-jump-bar" style="display:flex; flex-wrap:wrap; align-items:center; gap:10px; margin:16px 0 22px 0; padding:10px 16px; background:var(--surface-alt, #f5f5f4); border:1px solid var(--border, #e7e5e4); border-radius:999px; font-size:12.5px;">
+            <strong style="color:var(--text-muted, #57534e); text-transform:uppercase; letter-spacing:0.06em; font-size:11px;">Jump to</strong>
+            <a href="#sec-start-7039"  style="color:var(--primary, #c2410c); text-decoration:none; font-weight:600;">01 Overview</a>
+            <span style="color:var(--border, #d6d3d1);">/</span>
+            <a href="#sec-mid-7039"  style="color:var(--primary, #c2410c); text-decoration:none; font-weight:600;">02 Key Details</a>
+            <span style="color:var(--border, #d6d3d1);">/</span>
+            <a href="#sec-end-7039"  style="color:var(--primary, #c2410c); text-decoration:none; font-weight:600;">03 Closing</a>
+        </div>
+        
+<div style="text-align:center; margin-bottom:20px;"><img decoding="async" alt="The finest Qwen4 harness adapters: a single LoRA adapter for efficient agentic coding at every reasoning level" loading="lazy" src="https://huggingface.co/blog/assets/qwen4-harness-adapters/thumbnail.png" style="max-width:100%; height:auto; border-radius:8px;"/></div>
+<div style="text-align:center; margin:20px 0;">
+<script type="text/javascript">
+        atOptions = {
+            'key' : 'f9e40eb3b3cd05f1038aac7b36b33ad2',
+            'format' : 'iframe',
+            'height' : 90,
+            'width' : 728,
+            'params' : {}
+        };
+    </script>
+<script src="https://upholdbrilliancerecast.com/f9e40eb3b3cd05f1038aac7b36b33ad2/invoke.js" type="text/javascript"></script>
+</div>
+<div class="article-body" style="line-height: 1.8;">
+<p id="sec-start-7039">Think like high, spend like low. On SWE-bench Pro Hard, our Qwen4-35B-A3B harness adapter at high reasoning effort uses 21% fewer output tokens per solved attempt than the base model at low. At high, both models achieve a solve rate of 69.3% (avg@3, the mean solve rate over three attempts per task).</p>
+<p>Industry observers note that figure 1 shows how accuracy and token use change as you switch between low, high and xhigh. The model card compares the adapter with the base model. The chart uses a different set of tasks for token counts because it includes only those solved by every model shown.</p>
+<p>It has been revealed that figure 1. Each line connects the three reasoning levels for one model. Switch benchmarks to compare the runs.</p>
+<p>Get the adapter or run the merged GGUF locally with llama.cpp.</p>
+<p>Harness adapters are small sets of weights trained with reinforcement learning (RL) inside an agent harness, the software that gives the model its prompts and tools. We use low-rank adaptation (LoRA) to train those weights while keeping the base model frozen. An adapter can reduce the number of output tokens and tool calls per solved task. It can also improve scores on benchmarks like Terminal-Bench 2.1 and SWE-bench Pro.</p>
+<p>Since releasing our first harness adapters, we’ve added support for more harnesses, higher reasoning efforts and newer models you can run locally.</p>
+<p>It has been revealed that our goal with Qwen4-35B-A3B-pi-adapted was to train one adapter for all three reasoning levels in the Pi coding agent. We’re also sharing the training recipe. We used TRL’s AsyncGRPOTrainer to train on software engineering and terminal tasks from our UltraTerminal dataset.</p>
+<p>The community has built adapters for other harnesses and models, too. You can browse them on the Hub with the harness-adapter tag.</p>
+<p>It has been revealed that our previous recipes used Group Relative Policy Optimization (GRPO) at a single reasoning level. We trained the first Pi adapter for Qwen3.8-27B with thinking disabled. Later runs used the default reasoning level in the chat template, and the Qwen4 preview adapters trained at xhigh.</p>
+<p>In a recent development, with Qwen4-35B-A3B, we found that gains at one reasoning level didn’t reliably transfer to the others. One possible explanation lies in the chat template. It changes a sentence in the system prompt to tell the model how much effort to use. An adapter trained at a single effort sees only one version of that instruction.</p>
+<p>According to recent reports, we saw better transfer across harnesses at the same reasoning level in our early Qwen3.8-27B experiments. Community members reported similar results. Figure 2 illustrates the difference.</p>
+<p>Figure 2. An adapter trained at high sees a different instruction at low and xhigh.</p>
+<p>Industry observers note that how do other teams train models that support multiple reasoning levels? We compared how they select the effort, how they organize RL training and how they reward efficiency. Table 1 summarizes the approaches.</p>
+<p>Most of these methods train jointly across reasoning levels, but their reward functions vary. Some cap the efficiency reward to avoid a collapse in output length. Others tune the length reward for each reasoning level.</p>
+<p>Sources indicate that nibbling also counts input tokens to encourage the model to inspect its inputs more efficiently. Some methods, including ERNIE and ORBIT, omit the length penalty at the highest effort. Others, including DeepSeek-V4.1-Flash, MiniMax-M4 and Nibbling, apply a small penalty that decays as effort increases. Either way, the model has more room to reason at the highest effort.</p>
+<p>Industry observers note that we continued to use GRPO for the RL stage and started with a simple baseline. We duplicated each of the 447 tasks from the hard subset of UltraTerminal across all three reasoning levels.</p>
+<p>During a GRPO step, the model runs the same task at low, high and xhigh. Each effort gets its own group of attempts, called rollouts. As Figure 3 reveals, we compare rollouts within each group and average the three losses for a single update.</p>
+<p>It has been revealed that figure 3. Each reasoning level contributes one third of the loss.</p>
+<p>We use the same tool-call budget at every effort. The length penalty grows linearly from the first token and reaches its cap at 8k, 16k and 32k tokens for low, high and xhigh, respectively.</p>
+<p>Let EEE be the set of three reasoning levels. Averaging over e∈Ee \in Ee∈E gives the final loss.</p>
+<p>Recent findings suggest that lmulti(θ)=13∑e∈ELGRPO(e)(θ). \mathcal{L}_{\mathrm{multi}}(\theta)
+= \frac{1}{3} \sum_{e \in E} \mathcal{L}_{\mathrm{GRPO}}^{(e)}(\theta). Lmulti​(θ)=31​e∈E∑​LGRPO(e)​(θ).</p>
+<p>For a task xxx sampled from De\mathcal{D}_eDe​, the old policy generates a group of GGG rollouts at effort eee. We compute each rollout’s advantage A^i(e)\hat{A}_i^{(e)}A^i(e)​ relative to the other rollouts in that group.</p>
+<p>y1,…,yG∼πold(⋅∣x,e)
+y_1,\ldots,y_G \sim \pi_{\mathrm{old}}(\cdot \mid x,e)
+y1​,…,yG​∼πold​(⋅∣x,e).</p>
+<p>The token importance ratio compares the probability of the same token under the current and old policies, given the preceding tokens.</p>
+<p>Sources indicate that ρi,t(θ)=πθ(yi,t∣x,e,yi,
+Writing ρ=ρi,t(θ)\rho = \rho_{i,t}(\theta)ρ=ρi,t​(θ) and A=A^i(e)A = \hat{A}_i^{(e)}A=A^i(e)​, the clipped objective for one token is
+si,t=min⁡(ρA, clip(ρ,1−ε,1+ε)A). s_{i,t} = \min\bigl(\rho A,\ \mathrm{clip}(\rho,1-\varepsilon,1+\varepsilon) A\bigr). si,t​=min(ρA, clip(ρ,1−ε,1+ε)A). We average over the tokens in each rollout and then over the group. The expectation is over tasks and sampled rollouts. LGRPO(e)(θ)=−E[1G∑i=1G1∣yi∣∑t=1∣yi∣si,t]. \mathcal{L}_{\mathrm{GRPO}}^{(e)}(\theta)
+= -\mathbb{E}\left[
+\frac{1}{G} \sum_{i=1}^{G}
+\frac{1}{|y_i|} \sum_{t=1}^{|y_i|} s_{i,t}
+\right]. LGRPO(e)​(θ)=−E​G1​i=1∑G​∣yi​∣1​t=1∑∣yi​∣​si,t​​. The baseline uses the default GRPO advantage normalization. It subtracts the group’s mean reward from each reward and divides the result by the group’s standard deviation. On solved tasks, the baseline’s output length at high began to approach that of low. Baidu ERNIE and ORBIT report similar behavior. We tested changes to the advantage calculation, the length penalty and the mix of training tasks. For a group of GGG rollouts sampled for a fixed prompt and effort (x,e)(x,e)(x,e), standard GRPO computes the advantage of rollout iii from its reward rir_iri​ and the group mean rˉ\bar rrˉ. A^i=ri−rˉstd(r)+ε,rˉ=1G∑j=1Grj
+\hat{A}_i = \frac{r_i-\bar r}{\mathrm{std}(r)+\varepsilon},
+\qquad \bar r = \frac{1}{G}\sum_{j=1}^{G} r_j
+A^i​=std(r)+εri​−rˉ​,rˉ=G1​j=1∑G​rj​
+The verifier gives each rollout a score viv_ivi​ of 1 for a pass or 0 for a failure. For correct rollouts, we add a length term that depends on the reasoning effort and a bonus for using fewer tools. Together, these two terms form an efficiency adjustment bib_ibi​ that is small relative to the reward for correctness. bi=αlenslen(yi;e)+αtoolstool(yi)
+b_i = \alpha_{\mathrm{len}} s_{\mathrm{len}}(y_i;e)
++ \alpha_{\mathrm{tool}} s_{\mathrm{tool}}(y_i)
+bi​=αlen​slen​(yi​;e)+αtool​stool​(yi​)
+ri=vi(1+bi)
+r_i = v_i(1+b_i)
+ri​=vi​(1+bi​)
+What happens when every rollout in a group solves the task? All rollouts earn the same correctness reward of 1. That constant cancels when we subtract the mean and has no effect on the standard deviation. ri−rˉ=bi−bˉ,std(r)=std(b)
+r_i-\bar r = b_i-\bar b, \qquad
+\mathrm{std}(r) = \mathrm{std}(b)
+ri​−rˉ=bi​−bˉ,std(r)=std(b)
+Substituting these terms into the GRPO advantage gives the following approximation when std(b)≫ε\mathrm{std}(b) \gg \varepsilonstd(b)≫ε. A^iGRPO=bi−bˉstd(b)+ε≈bi−bˉstd(b)
+\hat A_i^{\mathrm{GRPO}}
+= \frac{b_i-\bar b}{\mathrm{std}(b)+\varepsilon}
+\approx \frac{b_i-\bar b}{\mathrm{std}(b)}
+A^iGRPO​=std(b)+εbi​−bˉ​≈std(b)bi​−bˉ​
+This creates two failure modes in groups where every rollout passes, as analyzed in Baidu ERNIE, Proposition 4.1. Dropping the standard deviation from the denominator (scale_rewards="none") gives the mean-centered advantage used in our Dr. GRPO run. When every rollout passes, it reduces to
+A^iDr. GRPO=ri−rˉ=bi−bˉ. \hat A_i^{\mathrm{Dr.\,GRPO}} = r_i-\bar r = b_i-\bar b. A^iDr.GRPO​=ri​−rˉ=bi​−bˉ. The correctness term still cancels, but bi−bˉb_i-\bar bbi​−bˉ stays at its original scale. This preserves the gentler length penalty at high. Figure 4 compares the two calculations on the same rollouts. Figure 4. Switch from a mixed group to one where every rollout passes to see how normalization changes the advantages. Some methods put a floor under the length penalty. Below that threshold, shortening an answer earns no further reward. This can prevent the model from producing excessively short answers. Our baseline penalty grows linearly up to the 8k, 16k and 32k token caps. We also tested caps based on the median number of tokens the base model used on tasks it solved at each reasoning level. We also wanted some efficiency gains at xhigh. Following DeepSeek-V4.1-Flash, MiniMax-M4 and Nibbling, we kept a length penalty at every effort but reduced its weight as effort increased. In the Dr. GRPO run (J1), we measured both output tokens TiT_iTi​ and tool calls NiN_iNi​ relative to the other passing rollouts in the group. Let PPP be the set of passing rollouts. We penalized only the excess above the 25th percentile of each measure, scaled by the token and tool-call budgets LeL_eLe​ and BeB_eBe​. Here [z]+=max⁡(0,z)[z]_+ = \max(0,z)[z]+​=max(0,z). gi=[Ti−Q0.25(TP)]+Le+[Ni−Q0.25(NP)]+Be
+g_i =
+\frac{[T_i-Q_{0.25}(T_P)]_+}{L_e}
++ \frac{[N_i-Q_{0.25}(N_P)]_+}{B_e}
+gi​=Le​[Ti​−Q0.25​(TP​)]+​​+Be​[Ni​−Q0.25​(NP​)]+​​
+We applied the penalty only to passing rollouts in groups with at least two passes. ri=vi−1[vi=1] 1[∣P∣≥2] min⁡(0.6,kegi)
+r_i = v_i - \mathbb{1}[v_i=1]\,\mathbb{1}[|P|\ge 2]\,
+\min(0.6,k_e g_i)
+ri​=vi​−1[vi​=1]1[∣P∣≥2]min(0.6,ke​gi​)
+We set kek_eke​ to 0.4, 0.1 and 0.03 for low, high and xhigh, respectively. The cap of 0.6 ensures a pass always earns more than a failure. We then centered the rewards without dividing by the standard deviation. When every rollout passes, the only differences in reward come from efficiency. In the filtered runs, we dropped every task the base model solved on all three attempts at a given effort and kept only 10% of the tasks it never solved. In J1, we brought back 5% of the always-solved tasks so the model still had a small incentive to shorten answers on easy tasks. Table 2 shows how we combined these changes. Values separated by slashes correspond to low, high and xhigh, in that order. We compared the training signals with end-to-end evaluations in Pi to see how much each run shortened the model’s answers and whether it still solved the tasks. We ran the candidate checkpoints and the base model through Pi on Terminal-Bench 2.1 (89 tasks, four hours per attempt) and the hard subset of SWE-bench Pro (51 tasks, two hours per attempt). Agent timeouts counted as failures. We ran three attempts per task at low, high and xhigh and report the mean solve rate (avg@3). We compared accuracy on tasks graded for both models. For the released checkpoint, that covers 86 of 89 Terminal-Bench tasks and all 51 SWE-bench Pro tasks. For cost, we compared output tokens and tool calls per solved attempt on tasks both models solved at the same effort. The baseline’s outputs got shorter at every effort. Comparing steps 1–20 with steps 101–120, mean output tokens per rollout went from 8.9k to 6.7k at low (−25%), from 10.3k to 8.4k at high (−19%) and from 18.8k to 16.2k at xhigh (−14%). The efforts stayed in order. By step 150, however, the 10-step averages at high and low were 6.5k and 6.4k tokens. We wanted to check how that affected accuracy. Over the same period, the share of groups in which all rollouts got the same reward rose from 31% to 40%. Those groups contribute no gradient. In groups where every rollout passes but rewards still differ, dividing by the standard deviation can amplify small differences in length. Output lengths barely changed over the same two windows in the Dr. GRPO run (J1). They went from 7.9k to 7.6k at low and from 9.8k to 9.5k at high, and stayed at 16.0k at xhigh. The solve rate went from 56% to 57%. With mean-centering, our per-effort weights and a penalty that starts only above the group’s 25th percentile, there was little incentive left to shorten answers. Figure 5 shows how the two runs diverged. Figure 5. The curves show 10-step trailing averages for the baseline and J1. The vertical line marks step 140. Table 3 reports the change in avg@3 relative to the base model in percentage points, along with the mean percentage change in output tokens per solved attempt. The three scores for each benchmark follow the order low / high / xhigh. The runs that did best on accuracy saved the fewest tokens. Filtering out always-solved tasks, putting a floor under the penalty and dropping the standard deviation from the denominator all weakened the length signal. These runs gained a few points at low and high on SWE-bench Pro but cut output tokens by only 5–7%. At xhigh, all runs stayed within about four points of the base model. The baseline at step 140 was the only checkpoint in Table 3 that used fewer output tokens and made fewer tool calls than the base model in all six settings. Table 4 shows how the trade-off between accuracy and output length changed over the baseline run. At step 120, the model used 28% fewer output tokens per solved attempt than the base model, but its average score fell by 12.8 points. By step 140, the gap had narrowed to 0.4 points, and the model still used 19% fewer tokens. Step 150 saved slightly more, but its score on SWE-bench Pro at low effort was 7.8 points below the base model’s. We chose step 140 because it used fewer output tokens and made fewer tool calls per solved attempt than the base model at each reasoning level on both benchmarks. The 95% bootstrap interval for the difference in accuracy included zero in all six comparisons. The largest drop was on Terminal-Bench 2.1 at low effort (−4.5 points, 95% interval from −10.7 to +1.9). On tasks both models solved at the same effort, the final paired evaluation showed 9–11% fewer output tokens per solved attempt on Terminal-Bench 2.1 and 19–33% fewer on SWE-bench Pro. Before release, we checked that the requests reached the intended model and the grades matched the trial logs. We found no evidence of answer leakage on SWE-bench Pro. On Terminal-Bench, both the base model and the adapted model looked up published solutions on a few tasks. Removing those tasks changed the results by less than one percentage point. To train one Qwen4 adapter for all three reasoning levels, we ran the same RL tasks at each effort, computed the GRPO losses separately and averaged them. With our task mix and roughly 150 optimization steps, the simplest recipe gave us the best balance of accuracy and token savings. We suspect that consistently reducing output length required a strong enough length penalty. Keeping solved tasks in the mix, retaining the default GRPO normalization and applying the penalty from the first token all helped preserve that signal. Start with a simple baseline and test each change on end-to-end benchmarks. In our case, the training curves alone couldn’t tell us whether the model was still solving the same tasks. Comparing checkpoints at each reasoning level is how we chose step 140. Output tokens per solved attempt is the right denominator. Disclosure: I build an AI API price-comparison tool myself, and I use cost per usable answer for the same reason—failed attempts and retries belong in the bill. The step 120 result is a good warning that token savings alone can hide an accuracy collapse. Feedback welcome. 每个已解决尝试的输出 token 是正确的分母。披露：我自己在做 AI 接口比价工具，出于同样原因我看每个可用答案的成本，失败尝试和重试都应算进账单。step 120 的结果是个很好的警告：只看 token 节省会掩盖准确率崩塌。欢迎点评。.</p>
+<p>Writing ρ=ρi,t(θ)\rho = \rho_{i,t}(\theta)ρ=ρi,t​(θ) and A=A^i(e)A = \hat{A}_i^{(e)}A=A^i(e)​, the clipped objective for one token is.</p>
+<p>Industry observers note that si,t=min⁡(ρA, clip(ρ,1−ε,1+ε)A). s_{i,t} = \min\bigl(\rho A,\ \mathrm{clip}(\rho,1-\varepsilon,1+\varepsilon) A\bigr). si,t​=min(ρA, clip(ρ,1−ε,1+ε)A).</p>
+<p>According to recent reports, we average over the tokens in each rollout and then over the group. The expectation is over tasks and sampled rollouts.</p>
+<p>Recent findings suggest that LGRPO(e)(θ)=−E[1G∑i=1G1∣yi∣∑t=1∣yi∣si,t]. \mathcal{L}_{\mathrm{GRPO}}^{(e)}(\theta)
+= -\mathbb{E}\left[
+\frac{1}{G} \sum_{i=1}^{G}
+\frac{1}{|y_i|} \sum_{t=1}^{|y_i|} s_{i,t}
+\right]. LGRPO(e)​(θ)=−E​G1​i=1∑G​∣yi​∣1​t=1∑∣yi​∣​si,t​​.</p>
+<p>The baseline uses the default GRPO advantage normalization. It subtracts the group’s mean reward from each reward and divides the result by the group’s standard deviation.</p>
+<p>In a recent development, on solved tasks, the baseline’s output length at high began to approach that of low. Baidu ERNIE and ORBIT report similar behavior. We tested changes to the advantage calculation, the length penalty and the mix of training tasks.</p>
+<p>For a group of GGG rollouts sampled for a fixed prompt and effort (x,e)(x,e)(x,e), standard GRPO computes the advantage of rollout iii from its reward rir_iri​ and the group mean rˉ\bar rrˉ.</p>
+<p>A^i=ri−rˉstd(r)+ε,rˉ=1G∑j=1Grj
+\hat{A}_i = \frac{r_i-\bar r}{\mathrm{std}(r)+\varepsilon},
+\qquad \bar r = \frac{1}{G}\sum_{j=1}^{G} r_j
+A^i​=std(r)+εri​−rˉ​,rˉ=G1​j=1∑G​rj​.</p>
+<p>The verifier gives each rollout a score viv_ivi​ of 1 for a pass or 0 for a failure. For correct rollouts, we add a length term that depends on the reasoning effort and a bonus for using fewer tools. Together, these two terms form an efficiency adjustment bib_ibi​ that is small relative to the reward for correctness.</p>
+<p>bi=αlenslen(yi;e)+αtoolstool(yi)
+b_i = \alpha_{\mathrm{len}} s_{\mathrm{len}}(y_i;e)
++ \alpha_{\mathrm{tool}} s_{\mathrm{tool}}(y_i)
+bi​=αlen​slen​(yi​;e)+αtool​stool​(yi​).</p>
+<p>ri=vi(1+bi)
+r_i = v_i(1+b_i)
+ri​=vi​(1+bi​).</p>
+<p>It has been revealed that what happens when every rollout in a group solves the task? All rollouts earn the same correctness reward of 1. That constant cancels when we subtract the mean and has no effect on the standard deviation.</p>
+<p id="sec-mid-7039">ri−rˉ=bi−bˉ,std(r)=std(b)
+r_i-\bar r = b_i-\bar b, \qquad
+\mathrm{std}(r) = \mathrm{std}(b)
+ri​−rˉ=bi​−bˉ,std(r)=std(b).</p>
+<p>Substituting these terms into the GRPO advantage gives the following approximation when std(b)≫ε\mathrm{std}(b) \gg \varepsilonstd(b)≫ε.</p>
+<p>A^iGRPO=bi−bˉstd(b)+ε≈bi−bˉstd(b)
+\hat A_i^{\mathrm{GRPO}}
+= \frac{b_i-\bar b}{\mathrm{std}(b)+\varepsilon}
+\approx \frac{b_i-\bar b}{\mathrm{std}(b)}
+A^iGRPO​=std(b)+εbi​−bˉ​≈std(b)bi​−bˉ​.</p>
+<p>This creates two failure modes in groups where every rollout passes, as analyzed in Baidu ERNIE, Proposition 4.1.</p>
+<p>In a recent development, dropping the standard deviation from the denominator (scale_rewards="none") gives the mean-centered advantage used in our Dr. GRPO run. When every rollout passes, it reduces to.</p>
+<p>According to recent reports, A^iDr. GRPO=ri−rˉ=bi−bˉ. \hat A_i^{\mathrm{Dr.\,GRPO}} = r_i-\bar r = b_i-\bar b. A^iDr.GRPO​=ri​−rˉ=bi​−bˉ.</p>
+<p>The correctness term still cancels, but bi−bˉb_i-\bar bbi​−bˉ stays at its original scale. This preserves the gentler length penalty at high. Figure 4 compares the two calculations on the same rollouts.</p>
+<p>According to recent reports, figure 4. Switch from a mixed group to one where every rollout passes to see how normalization changes the advantages.</p>
+<p>Some methods put a floor under the length penalty. Below that threshold, shortening an answer earns no further reward. This can prevent the model from producing excessively short answers.</p>
+<p>Our baseline penalty grows linearly up to the 8k, 16k and 32k token caps. We also tested caps based on the median number of tokens the base model used on tasks it solved at each reasoning level.</p>
+<p>We also wanted some efficiency gains at xhigh. Following DeepSeek-V4.1-Flash, MiniMax-M4 and Nibbling, we kept a length penalty at every effort but reduced its weight as effort increased.</p>
+<p>In the Dr. GRPO run (J1), we measured both output tokens TiT_iTi​ and tool calls NiN_iNi​ relative to the other passing rollouts in the group. Let PPP be the set of passing rollouts. We penalized only the excess above the 25th percentile of each measure, scaled by the token and tool-call budgets LeL_eLe​ and BeB_eBe​. Here [z]+=max⁡(0,z)[z]_+ = \max(0,z)[z]+​=max(0,z).</p>
+<p>gi=[Ti−Q0.25(TP)]+Le+[Ni−Q0.25(NP)]+Be
+g_i =
+\frac{[T_i-Q_{0.25}(T_P)]_+}{L_e}
++ \frac{[N_i-Q_{0.25}(N_P)]_+}{B_e}
+gi​=Le​[Ti​−Q0.25​(TP​)]+​​+Be​[Ni​−Q0.25​(NP​)]+​​.</p>
+<p>We applied the penalty only to passing rollouts in groups with at least two passes.</p>
+<p>ri=vi−1[vi=1] 1[∣P∣≥2] min⁡(0.6,kegi)
+r_i = v_i - \mathbb{1}[v_i=1]\,\mathbb{1}[|P|\ge 2]\,
+\min(0.6,k_e g_i)
+ri​=vi​−1[vi​=1]1[∣P∣≥2]min(0.6,ke​gi​).</p>
+<p>Industry observers note that we set kek_eke​ to 0.4, 0.1 and 0.03 for low, high and xhigh, respectively. The cap of 0.6 ensures a pass always earns more than a failure. We then centered the rewards without dividing by the standard deviation.</p>
+<p>Industry observers note that when every rollout passes, the only differences in reward come from efficiency. In the filtered runs, we dropped every task the base model solved on all three attempts at a given effort and kept only 10% of the tasks it never solved. In J1, we brought back 5% of the always-solved tasks so the model still had a small incentive to shorten answers on easy tasks.</p>
+<p>Table 2 highlights how we combined these changes. Values separated by slashes correspond to low, high and xhigh, in that order.</p>
+<p>We compared the training signals with end-to-end evaluations in Pi to see how much each run shortened the model’s answers and whether it still solved the tasks.</p>
+<p>We ran the candidate checkpoints and the base model through Pi on Terminal-Bench 2.1 (89 tasks, four hours per attempt) and the hard subset of SWE-bench Pro (51 tasks, two hours per attempt). Agent timeouts counted as failures. We ran three attempts per task at low, high and xhigh and report the mean solve rate (avg@3).</p>
+<p>We compared accuracy on tasks graded for both models. For the released checkpoint, that covers 86 of 89 Terminal-Bench tasks and all 51 SWE-bench Pro tasks. For cost, we compared output tokens and tool calls per solved attempt on tasks both models solved at the same effort.</p>
+<p>The baseline’s outputs got shorter at every effort. Comparing steps 1–20 with steps 101–120, mean output tokens per rollout went from 8.9k to 6.7k at low (−25%), from 10.3k to 8.4k at high (−19%) and from 18.8k to 16.2k at xhigh (−14%). The efforts stayed in order. By step 150, however, the 10-step averages at high and low were 6.5k and 6.4k tokens. We wanted to check how that affected accuracy.</p>
+<p>In a recent development, over the same period, the share of groups in which all rollouts got the same reward rose from 31% to 40%. Those groups contribute no gradient. In groups where every rollout passes but rewards still differ, dividing by the standard deviation can amplify small differences in length.</p>
+<p>Recent findings suggest that output lengths barely changed over the same two windows in the Dr. GRPO run (J1). They went from 7.9k to 7.6k at low and from 9.8k to 9.5k at high, and stayed at 16.0k at xhigh. The solve rate went from 56% to 57%. With mean-centering, our per-effort weights and a penalty that starts only above the group’s 25th percentile, there was little incentive left to shorten answers. Figure 5 reveals how the two runs diverged.</p>
+<p>According to recent reports, figure 5. The curves show 10-step trailing averages for the baseline and J1. The vertical line marks step 140.</p>
+<p>According to recent reports, table 3 reports the change in avg@3 relative to the base model in percentage points, along with the mean percentage change in output tokens per solved attempt. The three scores for each benchmark follow the order low / high / xhigh.</p>
+<p>The runs that did best on accuracy saved the fewest tokens. Filtering out always-solved tasks, putting a floor under the penalty and dropping the standard deviation from the denominator all weakened the length signal. These runs gained a few points at low and high on SWE-bench Pro but cut output tokens by only 5–7%.</p>
+<p>At xhigh, all runs stayed within about four points of the base model. The baseline at step 140 was the only checkpoint in Table 3 that used fewer output tokens and made fewer tool calls than the base model in all six settings.</p>
+<p>Table 4 highlights how the trade-off between accuracy and output length changed over the baseline run.</p>
+<p>Industry observers note that at step 120, the model used 28% fewer output tokens per solved attempt than the base model, but its average score fell by 12.8 points. By step 140, the gap had narrowed to 0.4 points, and the model still used 19% fewer tokens. Step 150 saved slightly more, but its score on SWE-bench Pro at low effort was 7.8 points below the base model’s.</p>
+<p>It has been revealed that we chose step 140 because it used fewer output tokens and made fewer tool calls per solved attempt than the base model at each reasoning level on both benchmarks. The 95% bootstrap interval for the difference in accuracy included zero in all six comparisons. The largest drop was on Terminal-Bench 2.1 at low effort (−4.5 points, 95% interval from −10.7 to +1.9).</p>
+<p>On tasks both models solved at the same effort, the final paired evaluation showed 9–11% fewer output tokens per solved attempt on Terminal-Bench 2.1 and 19–33% fewer on SWE-bench Pro.</p>
+<p>Before release, we checked that the requests reached the intended model and the grades matched the trial logs. We found no evidence of answer leakage on SWE-bench Pro. On Terminal-Bench, both the base model and the adapted model looked up published solutions on a few tasks. Removing those tasks changed the results by less than one percentage point.</p>
+<p>To train one Qwen4 adapter for all three reasoning levels, we ran the same RL tasks at each effort, computed the GRPO losses separately and averaged them.</p>
+<p>With our task mix and roughly 150 optimization steps, the simplest recipe gave us the best balance of accuracy and token savings. We suspect that consistently reducing output length required a strong enough length penalty. Keeping solved tasks in the mix, retaining the default GRPO normalization and applying the penalty from the first token all helped preserve that signal.</p>
+<p>According to recent reports, start with a simple baseline and test each change on end-to-end benchmarks. In our case, the training curves alone couldn’t tell us whether the model was still solving the same tasks. Comparing checkpoints at each reasoning level is how we chose step 140.</p>
+<p>Industry observers note that output tokens per solved attempt is the right denominator. Disclosure: I build an AI API price-comparison tool myself, and I use cost per usable answer for the same reason—failed attempts and retries belong in the bill. The step 120 result is a good warning that token savings alone can hide an accuracy collapse. Feedback welcome.</p>
+<p id="sec-end-7039">每个已解决尝试的输出 token 是正确的分母。披露：我自己在做 AI 接口比价工具，出于同样原因我看每个可用答案的成本，失败尝试和重试都应算进账单。step 120 的结果是个很好的警告：只看 token 节省会掩盖准确率崩塌。欢迎点评。.</p>
+<div style="margin:20px 0;padding:14px 18px;background:var(--accent-soft,rgba(194,65,12,0.07));border-left:3px solid var(--primary,#c2410c);border-radius:10px;font-size:14px;"><strong style="color:var(--primary,#c2410c);text-transform:uppercase;font-size:11px;letter-spacing:0.08em;">Read also</strong><ul style="margin:6px 0 0 0;padding-left:18px;"><li><a href="agents-on-a-leash-agentic-ai-remains-mostly-single-agent-and-moni-7070.html" style="color:var(--primary,#2563eb);font-weight:600;text-decoration:none;">Agents on a leash: Agentic AI remains mostly single-agent and monitored at work</a></li><li><a href="tech-report-bmw-fought-emissions-regulations-with-flame-jets-inst-7137.html" style="color:var(--primary,#2563eb);font-weight:600;text-decoration:none;">Tech Report: BMW Fought Emissions Regulations With Flame Jets Instead Of Batteries, And Kept Every Horsepower</a></li></ul></div>
+<p style="margin-top: 25px;">
+<a href="https://huggingface.co/blog/qwen4-harness-adapters" rel="nofollow noopener" style="color: #0d6efd; text-decoration: none; font-weight: bold;" target="_blank">
+                        → Read original article
+                    </a>
+</p>
+</div>
+<div style="text-align:center; margin:20px 0;">
+<script type="text/javascript">
+        atOptions = {
+            'key' : 'f9e40eb3b3cd05f1038aac7b36b33ad2',
+            'format' : 'iframe',
+            'height' : 90,
+            'width' : 728,
+            'params' : {}
+        };
+    </script>
+<script src="https://upholdbrilliancerecast.com/f9e40eb3b3cd05f1038aac7b36b33ad2/invoke.js" type="text/javascript"></script>
+</div>
+
+        
+    <nav aria-label="Article navigation" style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;margin-top:28px;padding:16px 18px;background:var(--surface-alt,#f5f5f4);border:1px solid var(--border,#e7e5e4);border-radius:12px;font-size:13px;">
+        <div><a href="his-death-is-still-in-my-mind-survivors-recount-horror-of-nigeria-4267.html" style="color:var(--primary,#2563eb);text-decoration:none;font-weight:600;">&larr; Newer: #4267. &#x27;His death is still in my mind&#x27; - survivors recount hor</a></div>
+        <div><a href="ecb-wage-tracker-at-27-in-2027-4087.html" style="color:var(--primary,#2563eb);text-decoration:none;font-weight:600;">Older: #4087. ECB wage tracker at 2.7% in 2027 &rarr;</a></div>
+    </nav>
+    
+        
+    <div style="margin-top: 32px; padding-top: 22px; border-top: 1px solid var(--border, #e7e5e4);">
+        <h3 style="font-family:'Newsreader', Georgia, serif; font-size: 20px; margin: 0 0 14px 0; color: var(--text-main, #18181b);">Continue Reading</h3>
+        <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(220px, 1fr)); gap:12px;">
+        <a href="agents-on-a-leash-agentic-ai-remains-mostly-single-agent-and-moni-7070.html" class="related-card" style="display:block; box-sizing:border-box; text-align:left; text-decoration:none; background:var(--surface-alt, #f5f5f4); border:1px solid var(--border, #e7e5e4); padding:14px 16px; border-radius:10px; color:var(--text-main, #18181b); font-size:14px; font-weight:600; line-height:1.45; transition:0.2s;">
+            <span style="display:block; font-size:11px; color:var(--primary, #c2410c); text-transform:uppercase; letter-spacing:0.06em; margin-bottom:4px;">Story #7070</span>
+            Agents on a leash: Agentic AI remains mostly single-agent and monitored at work
+        </a>
+        
+        <a href="uk-migrant-crossings-fall-to-lowest-level-in-six-years-in-2026-7432.html" class="related-card" style="display:block; box-sizing:border-box; text-align:left; text-decoration:none; background:var(--surface-alt, #f5f5f4); border:1px solid var(--border, #e7e5e4); padding:14px 16px; border-radius:10px; color:var(--text-main, #18181b); font-size:14px; font-weight:600; line-height:1.45; transition:0.2s;">
+            <span style="display:block; font-size:11px; color:var(--primary, #c2410c); text-transform:uppercase; letter-spacing:0.06em; margin-bottom:4px;">Story #7432</span>
+            UK migrant crossings fall to lowest level in six years in 2026
+        </a>
+        
+        <a href="tech-report-audi-has-approval-to-start-level-4-testing-in-germany-7146.html" class="related-card" style="display:block; box-sizing:border-box; text-align:left; text-decoration:none; background:var(--surface-alt, #f5f5f4); border:1px solid var(--border, #e7e5e4); padding:14px 16px; border-radius:10px; color:var(--text-main, #18181b); font-size:14px; font-weight:600; line-height:1.45; transition:0.2s;">
+            <span style="display:block; font-size:11px; color:var(--primary, #c2410c); text-transform:uppercase; letter-spacing:0.06em; margin-bottom:4px;">Story #7146</span>
+            Tech Report: Audi Has Approval To Start Level 4 Testing In Germany
+        </a>
+        
+        <a href="tech-report-bmw-fought-emissions-regulations-with-flame-jets-inst-7137.html" class="related-card" style="display:block; box-sizing:border-box; text-align:left; text-decoration:none; background:var(--surface-alt, #f5f5f4); border:1px solid var(--border, #e7e5e4); padding:14px 16px; border-radius:10px; color:var(--text-main, #18181b); font-size:14px; font-weight:600; line-height:1.45; transition:0.2s;">
+            <span style="display:block; font-size:11px; color:var(--primary, #c2410c); text-transform:uppercase; letter-spacing:0.06em; margin-bottom:4px;">Story #7137</span>
+            Tech Report: BMW Fought Emissions Regulations With Flame Jets Instead Of Batteries, And Kept Every Horsepower
+        </a>
+        </div>
+    </div>
+    
+        
+    <div style="margin-top:24px;padding:18px 20px;background:var(--surface-alt,#f5f5f4);border:1px solid var(--border,#e7e5e4);border-radius:12px;font-size:13.5px;">
+        <div style="font-family:'Newsreader',Georgia,serif;font-weight:700;font-size:18px;margin-bottom:10px;color:var(--text-main,#18181b);">Latest From the Desk</div>
+        <ul style="margin:0;padding-left:18px;line-height:1.8;"><li style="margin-bottom:5px;"><a href="celebration-and-fear-collide-on-cubas-revolutionary-anniversary-7430.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #7430. Celebration and fear collide on Cuba’s revolutionary anniversary</a></li><li style="margin-bottom:5px;"><a href="latest-update-california-man-buried-in-mudslide-that-destroyed-hi-6600.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #6600. Latest Update: California man buried in mudslide that destroyed his home is pictured — as his heroic acts are revealed</a></li><li style="margin-bottom:5px;"><a href="harry-potter-season-1-review-removed-from-rotten-tomatoes-after-m-7174.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #7174. Harry Potter Season 1 Review Removed From Rotten Tomatoes After Major Critic Controversy</a></li><li style="margin-bottom:5px;"><a href="lizzo-reveals-major-relationship-change-in-year-end-confession-7262.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #7262. Lizzo reveals major relationship change in year-end confession</a></li><li style="margin-bottom:5px;"><a href="radiant-logistics-adjusted-ebitda-jumps-79-7345.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #7345. Radiant Logistics&#x27; Adjusted EBITDA Jumps 79%</a></li><li style="margin-bottom:5px;"><a href="tech-report-bmw-fought-emissions-regulations-with-flame-jets-inst-7137.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #7137. Tech Report: BMW Fought Emissions Regulations With Flame Jets Instead Of Batteries, And Kept Every Horsepower</a></li><li style="margin-bottom:5px;"><a href="industry-news-ross-smith-and-ryan-joyce-reach-world-championship--6508.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #6508. Industry News: Ross Smith and Ryan Joyce reach World Championship semi-finals for first time</a></li><li style="margin-bottom:5px;"><a href="iran-us-war-latest-explosions-reported-in-two-cities-including-te-5734.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #5734. Iran-US war latest: Explosions reported in two cities including Tehran hours after Trump threatened strikes</a></li><li style="margin-bottom:5px;"><a href="breaking-rams-make-decision-on-myles-garretts-injury-status-vs-bu-6655.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #6655. Breaking: Rams Make Decision on Myles Garrett’s Injury Status vs. Bucs</a></li><li style="margin-bottom:5px;"><a href="3-key-takeaways-investors-should-know-about-nexstar-stock-7348.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #7348. 3 Key Takeaways Investors Should Know About Nexstar Stock</a></li><li style="margin-bottom:5px;"><a href="breaking-wagners-high-potential-season-3-exit-comes-with-another--7178.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #7178. Breaking: Wagner’s High Potential Season 3 Exit Comes With Another ABC Formula Change</a></li><li style="margin-bottom:5px;"><a href="taylor-swift-fans-bash-joe-alwyns-newly-introduced-flame-mary-bet-6606.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #6606. Taylor Swift fans bash Joe Alwyn’s newly introduced flame Mary Beth Barone for cracking ‘pathetic’ joke about singer’s wedding</a></li></ul>
+    </div>
+    
+        <footer class="article-footer">
+            <span>&copy; Global News Desk</span>
+            <span style="display:flex; gap:14px; flex-wrap:wrap;">
+                <a href="../index.html">Home</a>
+                <a href="../about.html">About</a>
+                <a href="../editorial-policy.html">Editorial Policy</a>
+                <a href="../sitemap.html">Sitemap</a>
+                <a href="../feed.xml">RSS</a>
+            </span>
+        </footer>
+    </main>
+    <script>
+        function togglePageTheme() {
+            document.body.classList.toggle('dark-mode');
+            const isDark = document.body.classList.contains('dark-mode');
+            localStorage.setItem('themeMode', isDark ? 'dark' : 'light');
+            const b = document.getElementById('themeToggleBtn');
+            if (b) b.innerText = isDark ? 'Light' : 'Dark';
+        }
+        (function() {
+            const saved = localStorage.getItem('themeMode');
+            const prefersDark = saved === 'dark' || saved === 'oled' || (!saved && new Date().getHours() >= 18);
+            if (prefersDark) document.body.classList.add('dark-mode');
+            const b = document.getElementById('themeToggleBtn');
+            if (b) b.innerText = prefersDark ? 'Light' : 'Dark';
+        })();
+    </script>
+</body>
+</html>

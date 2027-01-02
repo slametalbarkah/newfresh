@@ -1,0 +1,443 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="content-language" content="en">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tech Report: Should You Actually Add AI To That? A Four-Question Audit For Product Teams</title>
+    <meta name="description" content="Victor Yocco, PhD, is a UX Researcher with a focus on AI and the author of Designing Agentic AI Experiences (CRC Press, 2026), Design for the Mind (Manning">
+    <meta name="keywords" content="tech, should, actually, four, question, audit">
+    <link rel="canonical" href="https://slametalbarkah.github.io/newfresh/artikel/tech-report-should-you-actually-add-ai-to-that-a-four-question-au-7112.html">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,500;6..72,600;6..72,700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <meta property="og:locale" content="en_US">
+    <meta property="og:title" content="Tech Report: Should You Actually Add AI To That? A Four-Question Audit For Product Teams">
+    <meta property="og:description" content="Victor Yocco, PhD, is a UX Researcher with a focus on AI and the author of Designing Agentic AI Experiences (CRC Press, 2026), Design for the Mind (Manning">
+    <meta property="og:image" content="https://files.smashing.media/articles/should-you-add-au-audit-product-teams/should-you-add-ai-audit-product-teams.jpg">
+    <meta property="og:url" content="https://slametalbarkah.github.io/newfresh/artikel/tech-report-should-you-actually-add-ai-to-that-a-four-question-au-7112.html">
+    <meta property="og:type" content="article">
+    <meta property="og:updated_time" content="2027-01-02T06:15:58+07:00">
+    <meta name="pubdate" content="2026-11-12T17:00:00+07:00">
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "NewsArticle", "headline": "Tech Report: Should You Actually Add AI To That? A Four-Question Audit For Product Teams", "image": ["https://files.smashing.media/articles/should-you-add-au-audit-product-teams/should-you-add-ai-audit-product-teams.jpg"], "datePublished": "2026-11-12T17:00:00+07:00", "dateModified": "2027-01-02T06:15:58+07:00", "inLanguage": "en", "author": {"@type": "Person", "name": "Global News Desk Editor"}, "publisher": {"@type": "NewsMediaOrganization", "name": "Global News Desk", "logo": {"@type": "ImageObject", "url": "https://slametalbarkah.github.io/newfresh/favicon.ico"}}, "mainEntityOfPage": {"@type": "WebPage", "@id": "https://slametalbarkah.github.io/newfresh/artikel/tech-report-should-you-actually-add-ai-to-that-a-four-question-au-7112.html"}}</script>
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://slametalbarkah.github.io/newfresh/"}, {"@type": "ListItem", "position": 2, "name": "AI & Tech", "item": "https://slametalbarkah.github.io/newfresh/category-ai-tech.html"}, {"@type": "ListItem", "position": 3, "name": "Tech Report: Should You Actually Add AI To That? A Four-Question Audit For Product Teams", "item": "https://slametalbarkah.github.io/newfresh/artikel/tech-report-should-you-actually-add-ai-to-that-a-four-question-au-7112.html"}]}</script>
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is the main update regarding Tech Report: Should You Actually Add AI To That? A Four-Question Audit For Produ?", "acceptedAnswer": {"@type": "Answer", "text": "Victor Yocco, PhD, is a UX Researcher with a focus on AI and the author of Designing Agentic AI Experiences (CRC Press, 2026), Design for the Mind (Manning, …\nMore about\nVictor ↬."}}, {"@type": "Question", "name": "What are the key details about Tech Report: Should You Actually Add AI To That? A Four-Question Audit For Produ?", "acceptedAnswer": {"@type": "Answer", "text": "Sources indicate that A product team at a large health insurer wants to add AI that writes the full written determination for benefits appeals specialists. The technology works as specified. However, the specialists stop using it, and the ones who keep using it take longer on each case than the ones"}}]}</script>
+    <meta property="article:section" content="AI &amp; Tech">
+    <meta property="article:published_time" content="2026-11-12T17:00:00+07:00">
+    <meta property="article:modified_time" content="2027-01-02T06:15:58+07:00">
+    <style>
+        :root {
+            --primary: #c2410c;
+            --primary-dark: #9a3412;
+            --accent-soft: rgba(194, 65, 12, 0.08);
+            --secondary: #0f766e;
+            --bg-color: #faf9f6;
+            --card-bg: #ffffff;
+            --surface-alt: #f5f5f4;
+            --text-main: #18181b;
+            --text-muted: #57534e;
+            --border: #e7e5e4;
+            --badge-bg: #fff7ed;
+            --badge-text: #9a3412;
+        }
+        body.dark-mode {
+            --bg-color: #111110;
+            --card-bg: #1c1b19;
+            --surface-alt: #262522;
+            --text-main: #f5f5f4;
+            --text-muted: #a8a29e;
+            --border: #2e2c29;
+            --badge-bg: rgba(194, 65, 12, 0.18);
+            --badge-text: #fdba74;
+            --accent-soft: rgba(194, 65, 12, 0.14);
+        }
+        * { box-sizing: border-box; }
+        body {
+            font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            margin: 0;
+            padding: 0;
+            line-height: 1.8;
+            transition: background-color 0.25s, color 0.25s;
+        }
+        .site-strip {
+            position: sticky;
+            top: 0;
+            z-index: 40;
+            background: rgba(250, 249, 246, 0.88);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid var(--border);
+            padding: 12px 24px;
+        }
+        body.dark-mode .site-strip {
+            background: rgba(17, 17, 16, 0.88);
+        }
+        .site-strip-inner {
+            max-width: 820px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+        .brand-mark {
+            font-family: 'Newsreader', Georgia, serif;
+            font-weight: 700;
+            font-size: 19px;
+            letter-spacing: -0.02em;
+            color: var(--text-main);
+            text-decoration: none;
+        }
+        .brand-mark span { color: var(--primary); }
+        .article-wrapper {
+            max-width: 780px;
+            margin: 32px auto 60px auto;
+            background: var(--card-bg);
+            padding: 44px 48px;
+            border-radius: 16px;
+            border: 1px solid var(--border);
+        }
+        .breadcrumb-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-bottom: 18px;
+        }
+        .back-link {
+            text-decoration: none;
+            color: var(--text-muted);
+            font-weight: 600;
+            font-size: 13px;
+            transition: color 0.15s;
+        }
+        .back-link:hover { color: var(--primary); }
+        .cat-badge {
+            background: var(--badge-bg);
+            color: var(--badge-text);
+            font-size: 11px;
+            font-weight: 700;
+            padding: 4px 10px;
+            border-radius: 999px;
+            text-decoration: none;
+            text-transform: uppercase;
+            letter-spacing: 0.06em;
+        }
+        .sent-badge {
+            background: var(--surface-alt);
+            color: var(--text-muted);
+            border: 1px solid var(--border);
+            font-size: 11px;
+            font-weight: 600;
+            padding: 3px 10px;
+            border-radius: 999px;
+        }
+        h1 {
+            font-family: 'Newsreader', Georgia, serif;
+            font-size: clamp(28px, 4vw, 40px);
+            font-weight: 700;
+            line-height: 1.18;
+            letter-spacing: -0.02em;
+            margin: 6px 0 18px 0;
+            color: var(--text-main);
+        }
+        .meta-line {
+            font-size: 13px;
+            color: var(--text-muted);
+            padding: 12px 0;
+            border-top: 1px solid var(--border);
+            border-bottom: 1px solid var(--border);
+            margin-bottom: 20px;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px 16px;
+            align-items: center;
+        }
+        .share-row {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+            margin-bottom: 24px;
+        }
+        .share-chip {
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            padding: 6px 13px;
+            border-radius: 999px;
+            font-size: 12px;
+            font-weight: 600;
+            text-decoration: none;
+            border: 1px solid var(--border);
+            background: var(--surface-alt);
+            color: var(--text-main);
+            cursor: pointer;
+            transition: all 0.15s;
+        }
+        .share-chip:hover { border-color: var(--primary); color: var(--primary); }
+        .share-chip.wa { background: #ecfdf5; border-color: #a7f3d0; color: #047857; }
+        body.dark-mode .share-chip.wa { background: rgba(16, 185, 129, 0.15); border-color: rgba(16, 185, 129, 0.3); color: #6ee7b7; }
+        .article-body {
+            font-size: 16.5px;
+            line-height: 1.85;
+            color: var(--text-main);
+        }
+        .article-body p { margin: 0 0 1.25em 0; }
+        .article-body h2, .article-body h3 {
+            font-family: 'Newsreader', Georgia, serif;
+            letter-spacing: -0.01em;
+            margin-top: 1.6em;
+        }
+        .article-body img {
+            border-radius: 12px !important;
+            border: 1px solid var(--border);
+        }
+        .related-card:hover {
+            border-color: var(--primary) !important;
+            transform: translateY(-2px);
+        }
+        .ctrl-btn {
+            background: var(--surface-alt);
+            color: var(--text-main);
+            border: 1px solid var(--border);
+            padding: 6px 12px;
+            border-radius: 999px;
+            cursor: pointer;
+            font-size: 12px;
+            font-weight: 600;
+            transition: border-color 0.15s;
+        }
+        .ctrl-btn:hover { border-color: var(--primary); }
+        .article-footer {
+            margin-top: 36px;
+            padding-top: 20px;
+            border-top: 1px solid var(--border);
+            font-size: 12.5px;
+            color: var(--text-muted);
+            display: flex;
+            flex-wrap: wrap;
+            gap: 14px;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .article-footer a { color: var(--text-muted); text-decoration: none; font-weight: 500; }
+        .article-footer a:hover { color: var(--primary); }
+        @media (max-width: 680px) {
+            .article-wrapper { margin: 0; border-radius: 0; border-left: 0; border-right: 0; padding: 24px 18px; }
+            .site-strip { padding: 10px 16px; }
+        }
+    </style>
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+    <meta name="referrer" content="strict-origin-when-cross-origin">
+    <meta http-equiv="X-Content-Type-Options" content="nosniff">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Tech Report: Should You Actually Add AI To That? A Four-Question Audit For Product Teams">
+    <meta name="twitter:description" content="Victor Yocco, PhD, is a UX Researcher with a focus on AI and the author of Designing Agentic AI Experiences (CRC Press, 2026), Design for the Mind (Manning">
+    <meta name="twitter:image" content="https://files.smashing.media/articles/should-you-add-au-audit-product-teams/should-you-add-ai-audit-product-teams.jpg">
+</head>
+<body>
+    <header class="site-strip">
+        <div class="site-strip-inner">
+            <a href="../index.html" class="brand-mark">Global<span>Desk</span>.</a>
+            <div style="display:flex; gap:8px; align-items:center;">
+                <a href="../category-ai-tech.html" class="cat-badge">AI & Tech</a>
+                <button class="ctrl-btn" id="themeToggleBtn" onclick="togglePageTheme()">Theme</button>
+            </div>
+        </div>
+    </header>
+    <main class="article-wrapper">
+        <div class="breadcrumb-row">
+            <a href="../index.html" class="back-link">&larr; Back to Edition</a>
+            <span class="sent-badge">⚖️ Neutral</span>
+        </div>
+        <h1>Tech Report: Should You Actually Add AI To That? A Four-Question Audit For Product Teams</h1>
+        <div class="meta-line">
+            <span>By <strong>Smashingmagazine</strong></span>
+            <span><time datetime="2026-11-12T17:00:00+07:00">12 Nov 2026, 17:00 (50 days ago)</time></span>
+            <span>14 min read</span>
+            <span>2774 words</span>
+            <span>📚 Deep Dive</span>
+            <span>🟡 Moderate</span>
+        </div>
+        <div class="share-row">
+            <a href="https://api.whatsapp.com/send?text=Tech Report: Should You Actually Add AI To That? A Four-Question Audit For Product Teams%20https://slametalbarkah.github.io/newfresh/artikel/tech-report-should-you-actually-add-ai-to-that-a-four-question-au-7112.html" target="_blank" rel="noopener" class="share-chip wa">WhatsApp</a>
+            <a href="https://twitter.com/intent/tweet?text=Tech Report: Should You Actually Add AI To That? A Four-Question Audit For Product Teams&url=https://slametalbarkah.github.io/newfresh/artikel/tech-report-should-you-actually-add-ai-to-that-a-four-question-au-7112.html" target="_blank" rel="noopener" class="share-chip">Share on X</a>
+            <button class="share-chip" onclick="navigator.clipboard.writeText(window.location.href).then(() => { this.innerText='Copied'; setTimeout(() => this.innerText='Copy Link', 1800); })">Copy Link</button>
+        </div>
+        
+        <div class="tldr-box" style="background: var(--accent-soft, rgba(194, 65, 12, 0.07)); border: 1px solid var(--border, #e7e5e4); border-left: 4px solid var(--primary, #c2410c); padding: 18px 22px; border-radius: 12px; margin: 24px 0;">
+            <div style="font-weight: 700; margin-bottom: 10px; color: var(--primary, #c2410c); font-size: 12px; text-transform: uppercase; letter-spacing: 0.09em;">Key Takeaways</div>
+            <ul style="margin: 0; padding-left: 18px; font-size: 14.5px; line-height: 1.7; color: var(--text-main, #18181b);"><li style='margin-bottom:6px;'>Victor Yocco, PhD, is a UX Researcher with a focus on AI and the author of Designing Agentic AI Experiences (CRC Press, 2026), Design for the Mind (Manning, …
+More about
+Victor ↬.</li><li style='margin-bottom:6px;'>Weekly tips on front-end & UX.Trusted by 182,000+ folks.</li><li style='margin-bottom:6px;'>Sources indicate that A product team at a large health insurer wants to add AI that writes the full written determination for benefits appeals specialists.</li></ul>
+        </div>
+        
+        
+        <div class="quick-jump-bar" style="display:flex; flex-wrap:wrap; align-items:center; gap:10px; margin:16px 0 22px 0; padding:10px 16px; background:var(--surface-alt, #f5f5f4); border:1px solid var(--border, #e7e5e4); border-radius:999px; font-size:12.5px;">
+            <strong style="color:var(--text-muted, #57534e); text-transform:uppercase; letter-spacing:0.06em; font-size:11px;">Jump to</strong>
+            <a href="#sec-start-7112"  style="color:var(--primary, #c2410c); text-decoration:none; font-weight:600;">01 Overview</a>
+            <span style="color:var(--border, #d6d3d1);">/</span>
+            <a href="#sec-mid-7112"  style="color:var(--primary, #c2410c); text-decoration:none; font-weight:600;">02 Key Details</a>
+            <span style="color:var(--border, #d6d3d1);">/</span>
+            <a href="#sec-end-7112"  style="color:var(--primary, #c2410c); text-decoration:none; font-weight:600;">03 Closing</a>
+        </div>
+        
+<div style="text-align:center; margin-bottom:20px;"><img decoding="async" alt="Tech Report: Should You Actually Add AI To That? A Four-Question Audit For Product Teams" loading="lazy" src="https://files.smashing.media/articles/should-you-add-au-audit-product-teams/should-you-add-ai-audit-product-teams.jpg" style="max-width:100%; height:auto; border-radius:8px;"/></div>
+<div style="text-align:center; margin:20px 0;">
+<script type="text/javascript">
+        atOptions = {
+            'key' : 'f9e40eb3b3cd05f1038aac7b36b33ad2',
+            'format' : 'iframe',
+            'height' : 90,
+            'width' : 728,
+            'params' : {}
+        };
+    </script>
+<script src="https://upholdbrilliancerecast.com/f9e40eb3b3cd05f1038aac7b36b33ad2/invoke.js" type="text/javascript"></script>
+</div>
+<div class="article-body" style="line-height: 1.8;">
+<p id="sec-start-7112">Victor Yocco, PhD, is a UX Researcher with a focus on AI and the author of Designing Agentic AI Experiences (CRC Press, 2026), Design for the Mind (Manning, …
+More about
+Victor ↬.</p>
+<p>Weekly tips on front-end &amp; UX.Trusted by 182,000+ folks.</p>
+<p>Sources indicate that A product team at a large health insurer wants to add AI that writes the full written determination for benefits appeals specialists. The technology works as specified. However, the specialists stop using it, and the ones who keep using it take longer on each case than the ones who ignore it.</p>
+<p>Recent findings suggest that A short evaluation with the specialists surfaces the problem fast: reading an AI-written determination carefully enough to sign it takes about as long as writing one, and the specialist also has to check for mistakes they would never have made themselves. The feature adds work to a task these people had already mastered.</p>
+<p>Sources indicate that rescoping the release fixes it. A second version surfaces the policy provisions and prior decisions relevant to each appeal and leaves the writing to the specialist. The search step disappears, review time drops, and the part of the job the specialist is good at stays where it was.</p>
+<p>The technology is identical in both versions, and the difference is which part of the task the AI handles.</p>
+<p>According to recent reports, every interface change costs the user something before it pays anything back. They have to rebuild their picture of how the tool works, learn where things are now, and decide how far to trust what the AI hands them. Nelson Cowan’s review of working memory research (2001) put the limit at about four items held in mind at once. All three of those jobs draw on the same small supply.</p>
+<p>An AI feature in an enterprise software setting requires more from the user than a redesigned menu, because it changes what they do all day. Hand the synthesis to an AI and the user becomes a checker. Give it the recommendation too, and the job shrinks to signing off. Either change costs user attention, and for people whose training is their standing at work, either one can feel like a demotion. For example, in one study, Sophia Ackerhans (2025) and colleagues found that physicians asked to sign AI-assisted decisions reported a more serious threat to their professional identity, and explanations of the AI’s reasoning raised both trust and that threat together.</p>
+<p>According to recent reports, we can call that the break-even line. Returns to consumers come in three forms:.</p>
+<p>Recent findings suggest that for example, an AI-powered fraud screening tool shows the errors-caught form at work, since the analyst reviews flags they would never have raised themselves, which costs attention, and the catch rate pays for it. That puts the feature above the break-even line.</p>
+<p>According to recent reports, four questions can help your team locate the break-even line before design work starts. Each one produces a design condition the brief can act on.</p>
+<p>These questions do not replace the build decision. Funding, strategy, and existing commitments all weigh on that, and four questions cannot see any of it.</p>
+<p>Recent findings suggest that run through all four questions together, since no single question settles the issue alone. Do it while the feature is still a proposal, before anyone sinks weeks into design. You will also need at least one person who does the task for a living, such as a loan officer, analyst, or benefits specialist. They do not have to sit in the roadmap meeting, and a short conversation tells you where the mental effort actually sits and whether the feature would help or add work.</p>
+<p>Count everything the task asks of the user: the thinking, the clicking, and the checking they will owe once AI is involved. Fewer clicks proves nothing on its own, because a feature can cut clicks and still leave the person working harder. Write down the cost even when it goes up, since Question 2 may find a return that pays for it.</p>
+<p>A loan officer reading 40 financial disclosures to find the three that conflict with lending policy is thinking hard, and AI that surfaces those conflicts cuts that demand directly. Compare that with typing a loan number into a tracking system, which costs a few seconds and almost no thought. Pre-filling that field relocates the cost instead of removing it, because the officer now checks what the machine entered. Conventional wisdom states to automate the repetitive and monotonous tasks, and the pre-filled field is where that advice misfires. In this example:.</p>
+<p>You can find the tasks worth automating by comparing total effort before and after. Count the checking the user inherits on the after side.</p>
+<p>Who the user is matters as much as what the task is. One feature can clear the line for a junior analyst and fall short for a senior one. Hand a junior analyst an AI-drafted risk summary, and they gain a starting point they lack the pattern library to produce on their own. A senior analyst, however, reads that same summary against the analysis already formed in their head, spends four minutes doing it, and learns nothing.</p>
+<p>A finding like that tells you who to ship to. Scope the addition to the group it serves.</p>
+<p>Compare the AI approach against the user’s current method, including the spreadsheets and workarounds they built for themselves. Genuine ambiguity is one reason AI comes out ahead when someone explores options, produces a starting point, or looks for patterns too numerous to spot by hand. Scale, speed, and consistency across a group of people doing the same job are three more. A fourth is catching what the current method reliably misses, which is how the fraud screening tool earns its place. The advantage disappears once the user has a practiced route to a known answer.</p>
+<p>It has been revealed that for example, an HR team building a succession planning tool finds the answer running both ways inside one product. Using AI to surface internal candidates whose skill combinations nobody would think to search for wins on ambiguity and scale together, since no single right answer exists and manual review of that search space would take weeks. Drafting the notification email after someone picks a candidate loses to the method already in place. The format is familiar, the writing takes two minutes, and the person sending it holds firm opinions about tone. The candidate search earns the addition. The email draft layers an interaction onto a task that runs fine without one.</p>
+<p>Recent findings suggest that the nature of the input and the shape of the output are separate decisions. A task can hold genuine ambiguity and still call for a structured visual result instead of a conversational one. Pair this audit with a modality evaluation for the output side.</p>
+<p>In a recent development, every AI system makes mistakes. The question is whether your user will notice. Start with how visible the error is. Then weigh what it costs when nobody catches it, and whether the user still has the skill to catch it. Question 1 asks what checking costs. This one asks whether checking is even possible.</p>
+<p>Error visibility varies enormously, and product teams tend to estimate it badly. For example, an AI trip planner that suggests a museum on the day it closes produces an invisible error, because nothing in the output looks wrong. The traveler finds out while standing outside a locked door in Tokyo. Compare that with a suggested flight that departs before the connecting flight lands, where the contradiction sits right there on the screen.</p>
+<p>According to recent reports, automation bias makes the invisible cases worse. Raja Parasuraman and Dietrich Manzey (2010) reviewed decades of human factors research showing that people defer to automated output even when that output is wrong, across aviation, medicine, and process control. Trust climbs fast, and rarely as a conscious decision. Once it does, owners stop applying the scrutiny that would catch the mistake.</p>
+<p>According to recent reports, map the error surface, meaning the ways this feature can be wrong, before design work starts. List the three likeliest error types. Rate each one on visibility to the user and consequence if it slips through. Any combination of low visibility and high consequence becomes a design requirement.</p>
+<p>Recent findings suggest that show users where the output came from and how the system produced it. That is provenance, and it is what lets trust settle at the right level. People who can see the source, the data behind it, and when it was pulled catch errors more often. Tell the traveler that a restaurant’s hours came from a page cached in March and they know what to check. A confident-sounding paragraph with no source attached leaves them guessing.</p>
+<p id="sec-mid-7112">Letting the routine work go is a real benefit of adding AI. Nobody needs to protect a specialist’s ability to format a citation or an analyst’s ability to total a column by hand, and arguing to preserve skills the technology has absorbed wastes everyone’s time.</p>
+<p>Still, the judgment that catches the machine’s mistakes stays exempt from replacement. That judgment makes every other delegation safe, and disuse degrades it like any other skill.</p>
+<p>Research in radiology reveals how fast a suggestion can override a reader’s own judgment. In a 2023 experiment, Thomas Dratsch and colleagues had 27 radiologists read mammograms alongside what they were told was an AI system (a simulation created solely for the experiment). The radiologists worked through a 10-image training set where the suggested category was always correct, then 40 more mammograms with incorrect suggestions planted in 12 of them. The result highlighted how incorrect AI suggestions damaged diagnostic accuracy at every experience level. The most experienced readers, averaging 15 years, assigned the correct category 82.3% of the time when the suggestion was right and 45.5% of the time when it was wrong, while the least experienced group fell from 79.7% to 19.8%. Experience softened the effect without preventing it. A year of deferring to the same system, with the judgment it replaced sitting unused, leaves a reader in a weaker position than the one these radiologists started from.</p>
+<p>Question 3 looks at your user today. Extend the same test 12 months forward and you arrive at Question 4. Teams that answer the first and skip the second read the resulting failures as a quality problem in the model, when the cause is the human judgment they took out of daily use.</p>
+<p>Ask whether this user could judge the quality of the output 12 months from now if the feature vanished tomorrow. When the answer is no, the design needs a mechanism that keeps verification skill in use. Periodic blind review works well and costs little, with the user forming a judgment before seeing what the AI produced. Rotating a share of cases off AI assistance does a similar job, as does a weekly comparison between machine output and a human-produced version.</p>
+<p>Table 1 below gathers the four questions, the signals pointing each way, and the condition each one produces.</p>
+<p>Recent findings suggest that table 1: The AI Addition Decision Matrix. Clear answers across all four questions point toward building the feature as proposed. A poor answer on Question 1 calls for a design condition or a change in scope, unless Question 2 finds a return that covers the cost. Questions 2 and 4 work the same way without that exception. A poor answer on Question 3 can stop the build.</p>
+<p>Put the conditions in the design brief, where they become project requirements. Teams reduce AI features to yes or no because roadmap reviews demand it, and that throws away everything the audit found. A feature that answers well on Questions 1 and 2 and poorly on Question 3 proceeds only with provenance built in. Write that in on day one. Requirements that arrive at the end read as polish, and teams cut polish when timelines slip.</p>
+<p>Sources indicate that let’s return to the insurer scenario from our opening. The first version of the tool fails Question 1. Writing a determination takes sustained thought, and the AI that produces the draft moves that effort into verification without reducing the total. An hour with the four questions would surface that before the first version reaches design.</p>
+<p>Question 2 points in the same direction. Appeals determinations follow a familiar structure, and specialists reach the answer through a practiced route. The ambiguity in the task sits earlier, in finding which provisions and prior decisions apply.</p>
+<p>Industry observers note that question 3 raises the stakes. A wrong determination affects someone’s medical coverage, and an error buried in fluent prose stays invisible until the next appeal arrives. That answer produces the provenance requirement in the second version, which cites the source document and retrieval date for every provision it surfaces.</p>
+<p>Sources indicate that question 4 explains why the second version holds up. Specialists still write every determination, so the judgment that evaluates the retrieved material stays in daily use. Keeping version one would train specialists for a year to approve text they no longer have the practice to assess.</p>
+<p>AI-generated meeting summaries sit inside products that millions of people open every day, and the audit reaches a different answer for them.</p>
+<p>Sources indicate that on Question 1, a summary removes the work of writing notes and adds the work of checking whether it attributed a decision to the right person. Total effort drops for the participant who never took notes. For the person who always took the notes and circulated them, the trade is closer, and the verification lands on them. That split is exactly what Question 1 is built to surface.</p>
+<p>Question 2 compares the summary against someone typing while half-listening, which produces patchy notes. A summary beats that on completeness and on consistency from meeting to meeting, so the feature clears this question for most teams.</p>
+<p>A summary that assigns a commitment to the wrong person looks exactly like a correct one, and nobody rereads the transcript to check. On Question 3, low visibility and real consequence together turn into a requirement for a linked source timestamp behind every action item.</p>
+<p>It has been revealed that the feature clears Question 4, and the design needs no mechanism. Nobody loses a skill worth protecting by giving up meeting notes, and the participants keep making every decision the summary records.</p>
+<p>Two clear answers, one segment finding, and one condition. The timestamps ship with the feature, and the habitual note-taker is the segment the team checks after launch.</p>
+<p>You can run this before the next AI feature reaches your roadmap.</p>
+<p>Everett Rogers (2003) called this pro-innovation bias, the assumption that latest capability means progress before anyone verifies the benefit, and competitive pressure turns a rival’s announcement into an internal mandate. An hour of structured questions gives your team a way to answer that pressure.</p>
+<p>It has been revealed that audit results land badly when a designer presents them as reasons the feature should not exist. The conditions are the useful output, so bring those into the product review.</p>
+<p>According to recent reports, start by naming the segment the feature serves, which makes the answer a yes for someone. Hand over the error surface as a requirement with a cost attached. A product manager can act on a request for timestamps behind every attributed decision, and nobody can act on a worry that users might not trust the output. Then offer the change in scope without waiting to be asked. A version that surfaces the provisions instead of writing the determination is a smaller build with a better adoption story, and that framing moves a roadmap conversation forward.</p>
+<p>A sentence that works out loud: We think this clears the bar for junior analysts and adds a verification step for senior analysts, so we would scope it to onboarding and revisit the rest next quarter.</p>
+<p>According to recent reports, the attention a person can spend in a working day stays fixed no matter how good your model gets. Before the next feature reaches design, write down what it will cost the person doing the work and which of the three returns pays for it. With both answers in hand, your team can walk into the roadmap review with a scope to propose.</p>
+<p>It has been revealed that tips on front-end &amp; UX, delivered weekly in your inbox. Just the things you can actually use.</p>
+<p>With practical takeaways, live sessions, video recordings and a friendly Q&amp;A.</p>
+<p id="sec-end-7112">Everything TypeScript, with code walkthroughs and examples. And other printed books.</p>
+<div style="margin:20px 0;padding:14px 18px;background:var(--accent-soft,rgba(194,65,12,0.07));border-left:3px solid var(--primary,#c2410c);border-radius:10px;font-size:14px;"><strong style="color:var(--primary,#c2410c);text-transform:uppercase;font-size:11px;letter-spacing:0.08em;">Read also</strong><ul style="margin:6px 0 0 0;padding-left:18px;"><li><a href="tech-report-inside-the-christian-horner-to-ferrari-saga-why-lewis-6602.html" style="color:var(--primary,#2563eb);font-weight:600;text-decoration:none;">Tech Report: Inside the Christian Horner to Ferrari saga: Why Lewis Hamilton is actually open to the idea, where sources are telling me talks are at and the one man who could scupper the deal, writes JONATHAN McEVOY</a></li><li><a href="tech-report-ranking-dolphins-options-with-no-1-pick-in-2027-nfl-d-5033.html" style="color:var(--primary,#2563eb);font-weight:600;text-decoration:none;">Tech Report: Ranking Dolphins&#x27; options with No. 1 pick in 2027 NFL Draft: Why Miami should take Jeremiah Smith</a></li></ul></div>
+<p style="margin-top: 25px;">
+<a href="https://smashingmagazine.com/2026/11/should-you-add-ai-audit-product-teams/" rel="nofollow noopener" style="color: #0d6efd; text-decoration: none; font-weight: bold;" target="_blank">
+                        → Read original article
+                    </a>
+</p>
+</div>
+<div style="text-align:center; margin:20px 0;">
+<script type="text/javascript">
+        atOptions = {
+            'key' : 'f9e40eb3b3cd05f1038aac7b36b33ad2',
+            'format' : 'iframe',
+            'height' : 90,
+            'width' : 728,
+            'params' : {}
+        };
+    </script>
+<script src="https://upholdbrilliancerecast.com/f9e40eb3b3cd05f1038aac7b36b33ad2/invoke.js" type="text/javascript"></script>
+</div>
+
+        
+    <nav aria-label="Article navigation" style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;margin-top:28px;padding:16px 18px;background:var(--surface-alt,#f5f5f4);border:1px solid var(--border,#e7e5e4);border-radius:12px;font-size:13px;">
+        <div><a href="adapting-cpython-for-yk-4009.html" style="color:var(--primary,#2563eb);text-decoration:none;font-weight:600;">&larr; Newer: #4009. Adapting CPython for yk</a></div>
+        <div><a href="tech-report-announcing-rust-11000-3502.html" style="color:var(--primary,#2563eb);text-decoration:none;font-weight:600;">Older: #3502. Tech Report: Announcing Rust 1.100.0 &rarr;</a></div>
+    </nav>
+    
+        
+    <div style="margin-top: 32px; padding-top: 22px; border-top: 1px solid var(--border, #e7e5e4);">
+        <h3 style="font-family:'Newsreader', Georgia, serif; font-size: 20px; margin: 0 0 14px 0; color: var(--text-main, #18181b);">Continue Reading</h3>
+        <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(220px, 1fr)); gap:12px;">
+        <a href="tech-report-south-korea-is-reviewing-apples-iphone-16-ads-investi-6921.html" class="related-card" style="display:block; box-sizing:border-box; text-align:left; text-decoration:none; background:var(--surface-alt, #f5f5f4); border:1px solid var(--border, #e7e5e4); padding:14px 16px; border-radius:10px; color:var(--text-main, #18181b); font-size:14px; font-weight:600; line-height:1.45; transition:0.2s;">
+            <span style="display:block; font-size:11px; color:var(--primary, #c2410c); text-transform:uppercase; letter-spacing:0.06em; margin-bottom:4px;">Story #6921</span>
+            Tech Report: South Korea is reviewing Apple’s iPhone 16 ads — investigators say four of nine AI features weren’t delivered as advertised
+        </a>
+        
+        <a href="tech-report-inside-the-christian-horner-to-ferrari-saga-why-lewis-6602.html" class="related-card" style="display:block; box-sizing:border-box; text-align:left; text-decoration:none; background:var(--surface-alt, #f5f5f4); border:1px solid var(--border, #e7e5e4); padding:14px 16px; border-radius:10px; color:var(--text-main, #18181b); font-size:14px; font-weight:600; line-height:1.45; transition:0.2s;">
+            <span style="display:block; font-size:11px; color:var(--primary, #c2410c); text-transform:uppercase; letter-spacing:0.06em; margin-bottom:4px;">Story #6602</span>
+            Tech Report: Inside the Christian Horner to Ferrari saga: Why Lewis Hamilton is actually open to the idea, where sources are telling me talks are at and the one man who could scupper the deal, writes JONATHAN McEVOY
+        </a>
+        
+        <a href="industry-news-how-to-make-the-perfect-cup-of-tea-according-to-sci-5821.html" class="related-card" style="display:block; box-sizing:border-box; text-align:left; text-decoration:none; background:var(--surface-alt, #f5f5f4); border:1px solid var(--border, #e7e5e4); padding:14px 16px; border-radius:10px; color:var(--text-main, #18181b); font-size:14px; font-weight:600; line-height:1.45; transition:0.2s;">
+            <span style="display:block; font-size:11px; color:var(--primary, #c2410c); text-transform:uppercase; letter-spacing:0.06em; margin-bottom:4px;">Story #5821</span>
+            Industry News: How to make the perfect cup of tea, according to science - from the ideal brewing time to when you should add the milk
+        </a>
+        
+        <a href="tech-report-extending-the-managed-land-proxy-to-corporate-and-pro-5601.html" class="related-card" style="display:block; box-sizing:border-box; text-align:left; text-decoration:none; background:var(--surface-alt, #f5f5f4); border:1px solid var(--border, #e7e5e4); padding:14px 16px; border-radius:10px; color:var(--text-main, #18181b); font-size:14px; font-weight:600; line-height:1.45; transition:0.2s;">
+            <span style="display:block; font-size:11px; color:var(--primary, #c2410c); text-transform:uppercase; letter-spacing:0.06em; margin-bottom:4px;">Story #5601</span>
+            Tech Report: Extending the Managed Land Proxy to corporate and product-level greenhouse gas accounting has far-reaching consequences
+        </a>
+        </div>
+    </div>
+    
+        
+    <div style="margin-top:24px;padding:18px 20px;background:var(--surface-alt,#f5f5f4);border:1px solid var(--border,#e7e5e4);border-radius:12px;font-size:13.5px;">
+        <div style="font-family:'Newsreader',Georgia,serif;font-weight:700;font-size:18px;margin-bottom:10px;color:var(--text-main,#18181b);">Latest From the Desk</div>
+        <ul style="margin:0;padding-left:18px;line-height:1.8;"><li style="margin-bottom:5px;"><a href="celebration-and-fear-collide-on-cubas-revolutionary-anniversary-7430.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #7430. Celebration and fear collide on Cuba’s revolutionary anniversary</a></li><li style="margin-bottom:5px;"><a href="latest-update-california-man-buried-in-mudslide-that-destroyed-hi-6600.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #6600. Latest Update: California man buried in mudslide that destroyed his home is pictured — as his heroic acts are revealed</a></li><li style="margin-bottom:5px;"><a href="harry-potter-season-1-review-removed-from-rotten-tomatoes-after-m-7174.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #7174. Harry Potter Season 1 Review Removed From Rotten Tomatoes After Major Critic Controversy</a></li><li style="margin-bottom:5px;"><a href="lizzo-reveals-major-relationship-change-in-year-end-confession-7262.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #7262. Lizzo reveals major relationship change in year-end confession</a></li><li style="margin-bottom:5px;"><a href="radiant-logistics-adjusted-ebitda-jumps-79-7345.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #7345. Radiant Logistics&#x27; Adjusted EBITDA Jumps 79%</a></li><li style="margin-bottom:5px;"><a href="tech-report-bmw-fought-emissions-regulations-with-flame-jets-inst-7137.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #7137. Tech Report: BMW Fought Emissions Regulations With Flame Jets Instead Of Batteries, And Kept Every Horsepower</a></li><li style="margin-bottom:5px;"><a href="industry-news-ross-smith-and-ryan-joyce-reach-world-championship--6508.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #6508. Industry News: Ross Smith and Ryan Joyce reach World Championship semi-finals for first time</a></li><li style="margin-bottom:5px;"><a href="iran-us-war-latest-explosions-reported-in-two-cities-including-te-5734.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #5734. Iran-US war latest: Explosions reported in two cities including Tehran hours after Trump threatened strikes</a></li><li style="margin-bottom:5px;"><a href="breaking-rams-make-decision-on-myles-garretts-injury-status-vs-bu-6655.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #6655. Breaking: Rams Make Decision on Myles Garrett’s Injury Status vs. Bucs</a></li><li style="margin-bottom:5px;"><a href="3-key-takeaways-investors-should-know-about-nexstar-stock-7348.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #7348. 3 Key Takeaways Investors Should Know About Nexstar Stock</a></li><li style="margin-bottom:5px;"><a href="breaking-wagners-high-potential-season-3-exit-comes-with-another--7178.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #7178. Breaking: Wagner’s High Potential Season 3 Exit Comes With Another ABC Formula Change</a></li><li style="margin-bottom:5px;"><a href="taylor-swift-fans-bash-joe-alwyns-newly-introduced-flame-mary-bet-6606.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #6606. Taylor Swift fans bash Joe Alwyn’s newly introduced flame Mary Beth Barone for cracking ‘pathetic’ joke about singer’s wedding</a></li></ul>
+    </div>
+    
+        <footer class="article-footer">
+            <span>&copy; Global News Desk</span>
+            <span style="display:flex; gap:14px; flex-wrap:wrap;">
+                <a href="../index.html">Home</a>
+                <a href="../about.html">About</a>
+                <a href="../editorial-policy.html">Editorial Policy</a>
+                <a href="../sitemap.html">Sitemap</a>
+                <a href="../feed.xml">RSS</a>
+            </span>
+        </footer>
+    </main>
+    <script>
+        function togglePageTheme() {
+            document.body.classList.toggle('dark-mode');
+            const isDark = document.body.classList.contains('dark-mode');
+            localStorage.setItem('themeMode', isDark ? 'dark' : 'light');
+            const b = document.getElementById('themeToggleBtn');
+            if (b) b.innerText = isDark ? 'Light' : 'Dark';
+        }
+        (function() {
+            const saved = localStorage.getItem('themeMode');
+            const prefersDark = saved === 'dark' || saved === 'oled' || (!saved && new Date().getHours() >= 18);
+            if (prefersDark) document.body.classList.add('dark-mode');
+            const b = document.getElementById('themeToggleBtn');
+            if (b) b.innerText = prefersDark ? 'Light' : 'Dark';
+        })();
+    </script>
+</body>
+</html>

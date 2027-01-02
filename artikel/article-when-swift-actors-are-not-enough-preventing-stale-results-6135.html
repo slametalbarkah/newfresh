@@ -1,0 +1,462 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="content-language" content="en">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Article: When Swift Actors Are Not Enough: Preventing Stale Results and Cancellation Races</title>
+    <meta name="description" content="InfoQ Homepage Articles When Swift Actors Are Not Enough: Preventing Stale Results and Cancellation Races. Dec 30, 2026 19 min read. Consider the following">
+    <meta name="keywords" content="article, swift, actors, enough, preventing, stale">
+    <link rel="canonical" href="https://slametalbarkah.github.io/newfresh/artikel/article-when-swift-actors-are-not-enough-preventing-stale-results-6135.html">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,500;6..72,600;6..72,700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <meta property="og:locale" content="en_US">
+    <meta property="og:title" content="Article: When Swift Actors Are Not Enough: Preventing Stale Results and Cancellation Races">
+    <meta property="og:description" content="InfoQ Homepage Articles When Swift Actors Are Not Enough: Preventing Stale Results and Cancellation Races. Dec 30, 2026 19 min read. Consider the following">
+    <meta property="og:image" content="https://res.infoq.com/articles/swift-concurrency-stale-results-cancellation-races/en/headerimage/swift-concurrency-stale-results-cancellation-races-header-1797933465394.jpg">
+    <meta property="og:url" content="https://slametalbarkah.github.io/newfresh/artikel/article-when-swift-actors-are-not-enough-preventing-stale-results-6135.html">
+    <meta property="og:type" content="article">
+    <meta property="og:updated_time" content="2027-01-02T06:06:34+07:00">
+    <meta name="pubdate" content="2026-12-30T16:00:00+07:00">
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "NewsArticle", "headline": "Article: When Swift Actors Are Not Enough: Preventing Stale Results and Cancellation Races", "image": ["https://res.infoq.com/articles/swift-concurrency-stale-results-cancellation-races/en/headerimage/swift-concurrency-stale-results-cancellation-races-header-1797933465394.jpg"], "datePublished": "2026-12-30T16:00:00+07:00", "dateModified": "2027-01-02T06:06:34+07:00", "inLanguage": "en", "author": {"@type": "Person", "name": "Global News Desk Editor"}, "publisher": {"@type": "NewsMediaOrganization", "name": "Global News Desk", "logo": {"@type": "ImageObject", "url": "https://slametalbarkah.github.io/newfresh/favicon.ico"}}, "mainEntityOfPage": {"@type": "WebPage", "@id": "https://slametalbarkah.github.io/newfresh/artikel/article-when-swift-actors-are-not-enough-preventing-stale-results-6135.html"}}</script>
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://slametalbarkah.github.io/newfresh/"}, {"@type": "ListItem", "position": 2, "name": "General", "item": "https://slametalbarkah.github.io/newfresh/category-general.html"}, {"@type": "ListItem", "position": 3, "name": "Article: When Swift Actors Are Not Enough: Preventing Stale Results and Cancellation Races", "item": "https://slametalbarkah.github.io/newfresh/artikel/article-when-swift-actors-are-not-enough-preventing-stale-results-6135.html"}]}</script>
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is the main update regarding Article: When Swift Actors Are Not Enough: Preventing Stale Results and Cancella?", "acceptedAnswer": {"@type": "Answer", "text": "InfoQ Homepage\nArticles\nWhen Swift Actors Are Not Enough: Preventing Stale Results and Cancellation Races."}}, {"@type": "Question", "name": "What are the key details about Article: When Swift Actors Are Not Enough: Preventing Stale Results and Cancella?", "acceptedAnswer": {"@type": "Answer", "text": "Dec 30, 2026\n\t\t\t\t\t\t\t\t\n\t\t\t\t\t\t\t\t\n\t\t\t\t\t\t\t\t\n\t\t\t\t\t\t\t\t\t\n\t\t\t\t\t\t\t\t\t19\n\t\t\t\t\t\t\t\t\tmin read."}}]}</script>
+    <meta property="article:section" content="General">
+    <meta property="article:published_time" content="2026-12-30T16:00:00+07:00">
+    <meta property="article:modified_time" content="2027-01-02T06:06:34+07:00">
+    <style>
+        :root {
+            --primary: #c2410c;
+            --primary-dark: #9a3412;
+            --accent-soft: rgba(194, 65, 12, 0.08);
+            --secondary: #0f766e;
+            --bg-color: #faf9f6;
+            --card-bg: #ffffff;
+            --surface-alt: #f5f5f4;
+            --text-main: #18181b;
+            --text-muted: #57534e;
+            --border: #e7e5e4;
+            --badge-bg: #fff7ed;
+            --badge-text: #9a3412;
+        }
+        body.dark-mode {
+            --bg-color: #111110;
+            --card-bg: #1c1b19;
+            --surface-alt: #262522;
+            --text-main: #f5f5f4;
+            --text-muted: #a8a29e;
+            --border: #2e2c29;
+            --badge-bg: rgba(194, 65, 12, 0.18);
+            --badge-text: #fdba74;
+            --accent-soft: rgba(194, 65, 12, 0.14);
+        }
+        * { box-sizing: border-box; }
+        body {
+            font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            margin: 0;
+            padding: 0;
+            line-height: 1.8;
+            transition: background-color 0.25s, color 0.25s;
+        }
+        .site-strip {
+            position: sticky;
+            top: 0;
+            z-index: 40;
+            background: rgba(250, 249, 246, 0.88);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid var(--border);
+            padding: 12px 24px;
+        }
+        body.dark-mode .site-strip {
+            background: rgba(17, 17, 16, 0.88);
+        }
+        .site-strip-inner {
+            max-width: 820px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+        .brand-mark {
+            font-family: 'Newsreader', Georgia, serif;
+            font-weight: 700;
+            font-size: 19px;
+            letter-spacing: -0.02em;
+            color: var(--text-main);
+            text-decoration: none;
+        }
+        .brand-mark span { color: var(--primary); }
+        .article-wrapper {
+            max-width: 780px;
+            margin: 32px auto 60px auto;
+            background: var(--card-bg);
+            padding: 44px 48px;
+            border-radius: 16px;
+            border: 1px solid var(--border);
+        }
+        .breadcrumb-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-bottom: 18px;
+        }
+        .back-link {
+            text-decoration: none;
+            color: var(--text-muted);
+            font-weight: 600;
+            font-size: 13px;
+            transition: color 0.15s;
+        }
+        .back-link:hover { color: var(--primary); }
+        .cat-badge {
+            background: var(--badge-bg);
+            color: var(--badge-text);
+            font-size: 11px;
+            font-weight: 700;
+            padding: 4px 10px;
+            border-radius: 999px;
+            text-decoration: none;
+            text-transform: uppercase;
+            letter-spacing: 0.06em;
+        }
+        .sent-badge {
+            background: var(--surface-alt);
+            color: var(--text-muted);
+            border: 1px solid var(--border);
+            font-size: 11px;
+            font-weight: 600;
+            padding: 3px 10px;
+            border-radius: 999px;
+        }
+        h1 {
+            font-family: 'Newsreader', Georgia, serif;
+            font-size: clamp(28px, 4vw, 40px);
+            font-weight: 700;
+            line-height: 1.18;
+            letter-spacing: -0.02em;
+            margin: 6px 0 18px 0;
+            color: var(--text-main);
+        }
+        .meta-line {
+            font-size: 13px;
+            color: var(--text-muted);
+            padding: 12px 0;
+            border-top: 1px solid var(--border);
+            border-bottom: 1px solid var(--border);
+            margin-bottom: 20px;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px 16px;
+            align-items: center;
+        }
+        .share-row {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+            margin-bottom: 24px;
+        }
+        .share-chip {
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            padding: 6px 13px;
+            border-radius: 999px;
+            font-size: 12px;
+            font-weight: 600;
+            text-decoration: none;
+            border: 1px solid var(--border);
+            background: var(--surface-alt);
+            color: var(--text-main);
+            cursor: pointer;
+            transition: all 0.15s;
+        }
+        .share-chip:hover { border-color: var(--primary); color: var(--primary); }
+        .share-chip.wa { background: #ecfdf5; border-color: #a7f3d0; color: #047857; }
+        body.dark-mode .share-chip.wa { background: rgba(16, 185, 129, 0.15); border-color: rgba(16, 185, 129, 0.3); color: #6ee7b7; }
+        .article-body {
+            font-size: 16.5px;
+            line-height: 1.85;
+            color: var(--text-main);
+        }
+        .article-body p { margin: 0 0 1.25em 0; }
+        .article-body h2, .article-body h3 {
+            font-family: 'Newsreader', Georgia, serif;
+            letter-spacing: -0.01em;
+            margin-top: 1.6em;
+        }
+        .article-body img {
+            border-radius: 12px !important;
+            border: 1px solid var(--border);
+        }
+        .related-card:hover {
+            border-color: var(--primary) !important;
+            transform: translateY(-2px);
+        }
+        .ctrl-btn {
+            background: var(--surface-alt);
+            color: var(--text-main);
+            border: 1px solid var(--border);
+            padding: 6px 12px;
+            border-radius: 999px;
+            cursor: pointer;
+            font-size: 12px;
+            font-weight: 600;
+            transition: border-color 0.15s;
+        }
+        .ctrl-btn:hover { border-color: var(--primary); }
+        .article-footer {
+            margin-top: 36px;
+            padding-top: 20px;
+            border-top: 1px solid var(--border);
+            font-size: 12.5px;
+            color: var(--text-muted);
+            display: flex;
+            flex-wrap: wrap;
+            gap: 14px;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .article-footer a { color: var(--text-muted); text-decoration: none; font-weight: 500; }
+        .article-footer a:hover { color: var(--primary); }
+        @media (max-width: 680px) {
+            .article-wrapper { margin: 0; border-radius: 0; border-left: 0; border-right: 0; padding: 24px 18px; }
+            .site-strip { padding: 10px 16px; }
+        }
+    </style>
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+    <meta name="referrer" content="strict-origin-when-cross-origin">
+    <meta http-equiv="X-Content-Type-Options" content="nosniff">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Article: When Swift Actors Are Not Enough: Preventing Stale Results and Cancellation Races">
+    <meta name="twitter:description" content="InfoQ Homepage Articles When Swift Actors Are Not Enough: Preventing Stale Results and Cancellation Races. Dec 30, 2026 19 min read. Consider the following">
+    <meta name="twitter:image" content="https://res.infoq.com/articles/swift-concurrency-stale-results-cancellation-races/en/headerimage/swift-concurrency-stale-results-cancellation-races-header-1797933465394.jpg">
+</head>
+<body>
+    <header class="site-strip">
+        <div class="site-strip-inner">
+            <a href="../index.html" class="brand-mark">Global<span>Desk</span>.</a>
+            <div style="display:flex; gap:8px; align-items:center;">
+                <a href="../category-general.html" class="cat-badge">General</a>
+                <button class="ctrl-btn" id="themeToggleBtn" onclick="togglePageTheme()">Theme</button>
+            </div>
+        </div>
+    </header>
+    <main class="article-wrapper">
+        <div class="breadcrumb-row">
+            <a href="../index.html" class="back-link">&larr; Back to Edition</a>
+            <span class="sent-badge">⚖️ Neutral</span>
+        </div>
+        <h1>Article: When Swift Actors Are Not Enough: Preventing Stale Results and Cancellation Races</h1>
+        <div class="meta-line">
+            <span>By <strong>Infoq</strong></span>
+            <span><time datetime="2026-12-30T16:00:00+07:00">30 Dec 2026, 16:00 (2 days ago)</time></span>
+            <span>17 min read</span>
+            <span>3362 words</span>
+            <span>📚 Deep Dive</span>
+            <span>🟡 Moderate</span>
+        </div>
+        <div class="share-row">
+            <a href="https://api.whatsapp.com/send?text=Article: When Swift Actors Are Not Enough: Preventing Stale Results and Cancellation Races%20https://slametalbarkah.github.io/newfresh/artikel/article-when-swift-actors-are-not-enough-preventing-stale-results-6135.html" target="_blank" rel="noopener" class="share-chip wa">WhatsApp</a>
+            <a href="https://twitter.com/intent/tweet?text=Article: When Swift Actors Are Not Enough: Preventing Stale Results and Cancellation Races&url=https://slametalbarkah.github.io/newfresh/artikel/article-when-swift-actors-are-not-enough-preventing-stale-results-6135.html" target="_blank" rel="noopener" class="share-chip">Share on X</a>
+            <button class="share-chip" onclick="navigator.clipboard.writeText(window.location.href).then(() => { this.innerText='Copied'; setTimeout(() => this.innerText='Copy Link', 1800); })">Copy Link</button>
+        </div>
+        
+        <div class="tldr-box" style="background: var(--accent-soft, rgba(194, 65, 12, 0.07)); border: 1px solid var(--border, #e7e5e4); border-left: 4px solid var(--primary, #c2410c); padding: 18px 22px; border-radius: 12px; margin: 24px 0;">
+            <div style="font-weight: 700; margin-bottom: 10px; color: var(--primary, #c2410c); font-size: 12px; text-transform: uppercase; letter-spacing: 0.09em;">Key Takeaways</div>
+            <ul style="margin: 0; padding-left: 18px; font-size: 14.5px; line-height: 1.7; color: var(--text-main, #18181b);"><li style='margin-bottom:6px;'>InfoQ Homepage
+Articles
+When Swift Actors Are Not Enough: Preventing Stale Results and Cancellation Races.</li><li style='margin-bottom:6px;'>Dec 30, 2026
+								
+								
+								
+									
+									19
+									min read.</li><li style='margin-bottom:6px;'>A customer opens their account’s dashboard.</li></ul>
+        </div>
+        
+        
+        <div class="quick-jump-bar" style="display:flex; flex-wrap:wrap; align-items:center; gap:10px; margin:16px 0 22px 0; padding:10px 16px; background:var(--surface-alt, #f5f5f4); border:1px solid var(--border, #e7e5e4); border-radius:999px; font-size:12.5px;">
+            <strong style="color:var(--text-muted, #57534e); text-transform:uppercase; letter-spacing:0.06em; font-size:11px;">Jump to</strong>
+            <a href="#sec-start-6135"  style="color:var(--primary, #c2410c); text-decoration:none; font-weight:600;">01 Overview</a>
+            <span style="color:var(--border, #d6d3d1);">/</span>
+            <a href="#sec-mid-6135"  style="color:var(--primary, #c2410c); text-decoration:none; font-weight:600;">02 Key Details</a>
+            <span style="color:var(--border, #d6d3d1);">/</span>
+            <a href="#sec-end-6135"  style="color:var(--primary, #c2410c); text-decoration:none; font-weight:600;">03 Closing</a>
+        </div>
+        
+<div style="text-align:center; margin-bottom:20px;"><img decoding="async" alt="Article: When Swift Actors Are Not Enough: Preventing Stale Results and Cancellation Races" loading="lazy" src="https://res.infoq.com/articles/swift-concurrency-stale-results-cancellation-races/en/headerimage/swift-concurrency-stale-results-cancellation-races-header-1797933465394.jpg" style="max-width:100%; height:auto; border-radius:8px;"/></div>
+<div style="text-align:center; margin:20px 0;">
+<script type="text/javascript">
+        atOptions = {
+            'key' : 'f9e40eb3b3cd05f1038aac7b36b33ad2',
+            'format' : 'iframe',
+            'height' : 90,
+            'width' : 728,
+            'params' : {}
+        };
+    </script>
+<script src="https://upholdbrilliancerecast.com/f9e40eb3b3cd05f1038aac7b36b33ad2/invoke.js" type="text/javascript"></script>
+</div>
+<div class="article-body" style="line-height: 1.8;">
+<p id="sec-start-6135">InfoQ Homepage
+Articles
+When Swift Actors Are Not Enough: Preventing Stale Results and Cancellation Races.</p>
+<p>Dec 30, 2026
+								
+								
+								
+									
+									19
+									min read.</p>
+<p>Consider the following scenario. A customer opens their account’s dashboard. Let’s assume that the account summary and recent-activity panel both need the same account snapshot. The app starts one request and waits for the server response to share it with both views. Say that before the server responds, the customer signs out and starts a newly introduced session and then a late response from the earlier session arrives. Every action or entity in this sequence can be actor-isolated, and every value crossing an isolation boundary can conform to Sendable, but the application can still display the wrong session's data if it accepts that late response. The missing decision is whether the late operation still has authority to revision the current state.</p>
+<p>Throughout this article, I will use this scenario to examine three contracts helpful to address this decision. Isolation determines who may access mutable state. Lifetime determines who owns an operation and who may stop it. Commit authority determines whether its result still belongs to the current request and session. A design needs all three before a successful network response becomes a valid UI enhancement. The companion project contains the standalone Swift source and a synthetic transport used in the examples below.</p>
+<p>A Swift version number alone does not tell you where an async function will run. Swift 6 language mode enables data-race safety checking, while Swift 6.2 introduced approachable concurrency, with additional controls for default isolation and the behavior of nonisolated asynchronous functions. Readers should enable these settings to run the sample with the same setup and experiment with it to see whether it applies to their project.</p>
+<p>Equal Experts helps organizations harness AI, modernize technology, and build better software through expert engineering, collaboration, and innovative delivery practices. Learn more.</p>
+<p>It has been revealed that the companion project uses a Swift 6.2-or-newer compiler and Swift 6 language mode. It enables nonisolated default isolation and Swift’s NonisolatedNonsendingByDefault feature flag. Validation used Apple Swift 6.3.3. UI state is explicitly @MainActor. Here, the repository is the actor that shares account requests and keeps track of which screens are waiting for each result; it does not store account data. If your app target instead defaults unannotated declarations to MainActor, review its isolation settings before reusing this code.</p>
+<p>It has been revealed that with the upcoming feature enabled, a nonisolated async function generally stays on its caller's actor. Moving, e.g., an expensive parsing task into a plain async helper therefore does not establish an execution boundary. You can use the @concurrent attribute to force a switch away from the caller's actor. However, it does not grant a dedicated thread, create a task, or make synchronous work preemptible.</p>
+<p>Code example 1 performs decoding outside the caller's actor and checks cancellation around the synchronous operation.</p>
+<p>AccountSnapshot is a Codable, Sendable value containing an account identifier, revision, and synthetic items. Each invocation creates its own decoder. Cancellation can be observed before and after decoding. It cannot interrupt the decoder halfway through, so large payloads may require incremental processing with additional cancellation checkpoints.</p>
+<p>Swift runs concurrent tasks on a shared pool of threads. Tasks should pause while waiting so those threads can run other work. A legacy call that blocks a thread needs an async adapter or a separately managed way to run blocking work. Putting it behind @concurrent does not change that behavior. Swift’s cooperative executor relies on tasks making forward progress. If a task blocks a thread while waiting for work that needs the same pool, the system can stall.</p>
+<p>Industry observers note that for the dashboard, I would decide which component is responsible for each piece of shared state. In this example, the main actor manages the screen’s state, and the repository actor manages shared in-flight requests. Keep those roles clear in the module structure, as making every service class an actor would add complexity without helping.</p>
+<p>The session identity contains a user or account ID and a fresh epoch, represented by a UUID. A new authentication session gets a new epoch even when the same person signs in again. The epoch is a local freshness marker, not a credential or an authorization mechanism.</p>
+<p>In a recent development, in the sample code, the repository uses a request key to decide whether two callers can share the same in-flight task. Here, the key is just the account ID because every request uses the same endpoint and options. In a real app, include any input that could change the response or who can access it, such as the tenant, search query, currency, or locale. Requests with different keys shouldn’t share a task, even if they return the same kind of value. In the sample, the account ID and the returned AccountSnapshot are passed between the repository actor and the main actor, so they need to conform to Sendable. However, you do not make a reference graph immutable by merely naming the protocol. Swift's sending parameters address a different situation: transferring a disconnected value to another isolation region without retaining conflicting access. That is useful for selected adapters, but it is not a replacement for deliberately shareable domain values.</p>
+<p>Industry observers note that an actor serializes access to its isolated state, but an asynchronous method can asynchronously suspend and allow another operation to run. If a method assumes its state hasn’t changed while it was suspended, it should check that state again when it resumes. The actor model does not make an entire async method a transaction, nor should code depend on FIFO execution of actor messages.</p>
+<p>Consider a repository that stores an in-flight task under account A and removes it when the task completes. When the app handles the session change, the repository can clear the old entry so a new request for account A can start. If the old task later executes unconditional cleanup, it can remove the replacement task. If the repository is implemented as a dictionary protected by an actor, it is still vulnerable to this logical error.</p>
+<p>Using two identifiers solves different parts of the problem. The session epoch determines whether a result belongs to the current authentication session. A flight UUID identifies the exact producer registered in the request table. Comparing both prevents an old producer from completing or clearing a later one, including a replacement created within the same session.</p>
+<p>Industry observers note that the distinction resembles version validation in optimistic concurrency control: compute outside the protected turn, then accept the result only while the version it depends on remains valid. This is an analogy for local state management, not a distributed transaction guarantee.</p>
+<p>In a recent development, request coalescing means several callers await one producer. That immediately raises a cancellation question. If screen A disappears while screen B still needs the same response, cancelling A should not cancel B's work.</p>
+<p>In our example scenario, the session repository keeps each shared request running, even if one screen stops waiting for it. A screen owns only its subscription to the result. If the last screen cancels, the producer continues until completion or session invalidation, allowing a later screen to join it. This choice spends some resources on potentially unused work. An app can choose to cancel the request when the last screen stops waiting, but then it must handle races with a replacement request and with the original request finishing.</p>
+<p>It has been revealed that simply awaiting a shared task's value is insufficient when the caller must stop waiting promptly on cancellation. In the sample app, the repository stores a checked continuation for each caller waiting on the shared request. Cancellation removes and resumes that waiter's continuation, but it does not cancel the producer.</p>
+<p>Recent findings suggest that code example 2 is the repository's public entry point. The register function validates cancellation and session identity, joins an existing flight or creates one, and stores the waiter before yielding control. Its full implementation is in the companion app’s source.</p>
+<p>Industry observers note that the cancellation handler is synchronous and can run concurrently with the operation. Its short task transfers cleanup to the repository actor; cleanup latency therefore includes actor scheduling. Registration checks Task.isCancelled inside the actor turn. If cancellation occurred before registration, the waiter is rejected immediately; if it arrives during registration, the queued cleanup removes the newly stored waiter.</p>
+<p>Industry observers note that the checks after resumption matter too. A continuation can be resumed successfully just before the session changes or cancellation is requested. Resumption makes the caller runnable; it does not mean the caller has already executed its next instruction. The method validates again before returning a successful value.</p>
+<p>Checked continuations detect misuse, but they do not supply a correct cancellation protocol. The repository must ensure completion, cancellation, and session replacement cannot each resume the same waiter.</p>
+<p>Sources indicate that the state machine implemented by the repository has a small set of transitions. Registration adds a waiter to one flight. Caller cancellation removes that waiter. Producer completion removes the entire flight before resuming the remaining waiters. Session replacement removes all flights before releasing their waiters. These transitions run in actor-isolated synchronous methods with no suspension between checking ownership and removing it.</p>
+<p>It has been revealed that code example 3 makes removal the decision point. If cancellation or completion has already removed a waiter’s continuation, a later cleanup finds nothing to remove and returns without resuming it again.</p>
+<p>It has been revealed that in the code above, completion and cancellation cannot both resume the same waiter. The repository removes a waiter’s continuation before resuming it, and actor isolation makes those removal steps run one at a time. If registration fails, the continuation is resumed without being stored. This prevents a waiter from being resumed twice through these paths. It does not guarantee when a waiter will resume, as that depends on the request completing, the caller cancelling, or the session shutting down.</p>
+<p>Code example 4 invalidates the old session's work synchronously within the repository.</p>
+<p>Industry observers note that this method requests producer cancellation and immediately releases callers. It does not wait for noncooperative transport work to stop. A late result is rejected by finish, so logical invalidation does not depend on physical termination.</p>
+<p id="sec-mid-6135">The repository must have an explicit application owner that calls this method at sign-out or when the current session is replaced. Dropping a reference is not a shutdown protocol. The sample app limits how many shared requests can run at once. This prevents a surge of different requests from creating too many producer tasks; when the limit is reached, the app returns a typed overload error. Retired producers can remain alive after invalidation if their loader ignores cancellation; transport-level limits and shutdown behavior are still necessary.</p>
+<p>Repository validation alone cannot establish UI freshness. A valid snapshot can return while the user begins a different request on the main actor. The dashboard screen needs its own request identity.</p>
+<p>Recent findings suggest that to handle this, the dashboard model creates a new UUID for each refresh. Success and failure both check the request’s identity before modifying the visible state. A typed state enum keeps loading, loaded, and failed states mutually exclusive. All of this is reflected in code example 5, which belongs to the @MainActor dashboard class.</p>
+<p>It has been revealed that an unconditional defer { isLoading = false } could cause a UI bug. An old request could finish while a newer request is loading and clear the newer request’s loading indicator. Before clearing the loading indicator, check that the request is still current, using the same check performed before displaying the result.</p>
+<p>Sources indicate that task ownership and actor isolation are separate: the dashboard is @MainActor, but refresh doesn’t create a separate task, so its caller controls the task’s lifetime. As calling an async method does not itself create an unstructured task, SwiftUI view can call it from a task tied to the view and request identity; likewise, a UIKit coordinator can store and cancel the task it creates.</p>
+<p>A session transition requires coordination across the two actors. When the user signs out or switches accounts, the app should clear the dashboard’s displayed data and mark its current request as stale. It should then wait for the repository to switch to the new session before starting the next load. Otherwise there is an interval in which an old result could publish into a UI that still considers it current. Transitions themselves need serialization or a transition identity so overlapping sign-in flows cannot admit the wrong session.</p>
+<p>In a recent development, request UUIDs express which local intent wins. They do not establish server freshness. When a backend returns versioned snapshots, the application must also define its server-revision policy, because a more recent request can still receive an older server replica's response.</p>
+<p>A dashboard may fan out across accounts or independent sections. Task groups provide lifetime structure, but adding every item to a group immediately can create more active work than the system or backend should accept.</p>
+<p>It has been revealed that code example 6 seeds at most limit children and add one replacement when a result arrives. Each child returns its input index so completion order does not change presentation order.</p>
+<p>The bound applies to active operation calls within this invocation. The implementation retains the input and result arrays, so total storage remains proportional to input size. Successful completion fills every result slot exactly once, which justifies the final unwrap.</p>
+<p>In a recent development, A child error observed by group.next() exits the throwing group, cancels remaining children, and waits for their completion. Cancellation is cooperative. The explicit checks prevent continued replenishment after the parent observes cancellation, but cannot preempt synchronous work or undo completed side effects. Structured task-group lifetime and cancellation semantics are documented in Swift's structured concurrency proposal.</p>
+<p>In a recent development, per-call limits also multiply: ten screens each using a limit of four can admit forty operations. The repository's active-flight cap supplies a second boundary for shared account loads. A process-wide resource limit needs a shared admission policy whose permit covers the actual operation lifetime, including cleanup. That policy should define fairness, cancellation of queued callers, and whether interactive requests take precedence over prefetching.</p>
+<p>In a recent development, A task-group timeout may not make the function return on time. Even after Swift cancels the slower task, the task group waits for that task to finish before it can return. If a dependency ignores cancellation, elapsed time can exceed the nominal timeout. Where available, use a deadline the network client can enforce, and carry one overall time budget for the request and its retries through the whole operation. This prevents each retry from getting a fresh timeout.</p>
+<p>Retries consume that same time budget. The operation's owner should decide retry count, backoff, and overload handling, rather than allowing multiple layers to retry independently. Sharing one request can work well for reads, such as loading account data. Payments and other financial changes need extra care because a timeout does not tell the app whether the server completed them. Cancellation cannot establish whether a server committed a request; as a consequence, mutating operations need server-side idempotency and reconciliation rules.</p>
+<p>According to recent reports, event streams require a separate explicit policy. A newest-value buffer can suit a replaceable dashboard’s state, where the latest complete snapshot supersedes earlier snapshots. However, dropping, for example, an intermediate payment-status transition may be unacceptable. A bounded AsyncStream buffer limits retained elements, but its synchronous yield does not suspend a producer to provide demand-based backpressure. In sum, choose buffering, dropping, or an acknowledgement protocol according to the event's meaning.</p>
+<p>The continuation registry in this article is for a one-result operation. It should not be reused unchanged as a broadcast stream or a general callback bridge. When connecting an older callback-based API to async/await, the adapter must handle callbacks that arrive immediately or more than once. If cancellation occurs before the cancellation handle is set, the adapter must remember it and stop the underlying operation once the handle becomes available.</p>
+<p>Concurrency tests should control when dependencies finish. The companion's ControlledLoader records calls and suspends them on checked continuations. Tests release those continuations explicitly, including after cancellation. They wait for observable state changes with a bounded deadline rather than using a sleep to guess which task has run.</p>
+<p>Code example 7 forces the old session’s result to arrive after the replacement flight has started.</p>
+<p>It has been revealed that executing this test is stronger than asserting that a cancellation was requested. Its loader intentionally ignores cancellation, allowing the obsolete result to reach the repository. It verifies both that the result is discarded and that the replacement waiter's registration remains intact.</p>
+<p>The companion app checks these contracts across twelve scenario groups: shared-producer coalescing with independent caller cancellation; session invalidation; replacement-flight identity; retry after failure; admission and response validation; continuation of work after the last waiter leaves; stale UI publication; bounded concurrency and stable ordering; cancellation during replenishment; boundary cases including empty and optional results; cancellation before registration; and an obsolete UI failure arriving after a newer success.</p>
+<p>Recent findings suggest that the original manuscript reports that all twelve scenario groups passed local testing with Swift 6 language checking, the NonisolatedNonsendingByDefault feature, and warnings treated as errors. These results were not independently rerun for this version.The standalone Swift implementation in the companion project also passed compiler type checking for an arm64 iOS 17 simulator target using the installed iOS 26.5 SDK. The tests use simulated dependencies on macOS. They do not measure iPhone performance, cover every possible task schedule, or show that a real production app uses this design.</p>
+<p>Sources indicate that further integration testing should cover the real transport's cancellation behavior, credential capture, account switching, background transitions, and payload sizes. For the reference design, a loader receives the captured session identity; an adapter must not silently replace it with whatever credentials happen to be current after suspension.</p>
+<p>It has been revealed that observability should make architectural failures distinguishable. I would track producer starts, caller joins, caller cancellations, overload rejections, and discarded late completions. A discard counter confirms that an invalidation path was exercised; it does not by itself indicate a defect.</p>
+<p>Useful performance measurements include visible-load latency, time from caller cancellation to waiter release, the lifetime of cancelled producers, and main-actor occupancy around decoding and presentation. Measure a stated workload on representative devices and report sample size, distribution, and build settings before drawing a performance conclusion.</p>
+<p>A joined-request ratio can describe coalescing under that workload, but must distinguish warm-cache hits from shared in-flight work. This sample intentionally has no persistent response cache. Adding one introduces a separate freshness policy, cache keys, storage bounds, and invalidation rules.</p>
+<p>According to recent reports, trace identifiers should connect a screen request to a flight and session epoch without logging credentials or customer payloads. Shared work can have several requesting screens, so a single inherited task-local trace is not necessarily sufficient to describe all its callers.</p>
+<p>For an existing application, I would begin with one bounded feature and make its UI isolation and transport contracts explicit. Next, replace shared mutable payloads with suitable boundary values, introduce the repository's ownership policy, and add adversarial tests before expanding the design to other features.</p>
+<p>Sources indicate that changing default isolation is a module-level decision with consequences for protocol conformances and execution behavior. Treat a successful build as evidence of the compiler-checked guarantees, then review logical state transitions separately. Avoid using @unchecked Sendable, nonisolated(unsafe), or a detached task merely to remove a diagnostic; any required escape hatch needs an independently justified synchronization contract.</p>
+<p>The reference architecture's central rule is that a completion may publish only while it still owns the state it intends to change. Actor isolation makes that rule enforceable within each owner. Session epochs, flight identities, and UI request identities carry it across suspension and lifecycle changes. The resulting design gives reviewers concrete invariants to challenge and tests concrete failure sequences to reproduce.</p>
+<p id="sec-end-6135">A round-up of last week’s content on InfoQ sent out every Tuesday. Join a community of over 250,000 senior developers. View an example.</p>
+<div style="margin:20px 0;padding:14px 18px;background:var(--accent-soft,rgba(194,65,12,0.07));border-left:3px solid var(--primary,#c2410c);border-radius:10px;font-size:14px;"><strong style="color:var(--primary,#c2410c);text-transform:uppercase;font-size:11px;letter-spacing:0.08em;">Read also</strong><ul style="margin:6px 0 0 0;padding-left:18px;"><li><a href="latest-update-article-building-a-self-service-performance-testing-6117.html" style="color:var(--primary,#2563eb);font-weight:600;text-decoration:none;">Latest Update: Article: Building a Self-Service Performance Testing Platform</a></li><li><a href="new-dune-film-to-be-released-in-china-despite-cancellation-of-pre-4148.html" style="color:var(--primary,#2563eb);font-weight:600;text-decoration:none;">New Dune film to be released in China despite cancellation of premiere</a></li></ul></div>
+<p style="margin-top: 25px;">
+<a href="https://www.infoq.com/articles/swift-concurrency-stale-results-cancellation-races/" rel="nofollow noopener" style="color: #0d6efd; text-decoration: none; font-weight: bold;" target="_blank">
+                        → Read original article
+                    </a>
+</p>
+</div>
+<div style="text-align:center; margin:20px 0;">
+<script type="text/javascript">
+        atOptions = {
+            'key' : 'f9e40eb3b3cd05f1038aac7b36b33ad2',
+            'format' : 'iframe',
+            'height' : 90,
+            'width' : 728,
+            'params' : {}
+        };
+    </script>
+<script src="https://upholdbrilliancerecast.com/f9e40eb3b3cd05f1038aac7b36b33ad2/invoke.js" type="text/javascript"></script>
+</div>
+
+        
+    <nav aria-label="Article navigation" style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;margin-top:28px;padding:16px 18px;background:var(--surface-alt,#f5f5f4);border:1px solid var(--border,#e7e5e4);border-radius:12px;font-size:13px;">
+        <div><a href="the-ai-accidents-waiting-to-happen-6670.html" style="color:var(--primary,#2563eb);text-decoration:none;font-weight:600;">&larr; Newer: #6670. The AI Accidents Waiting to Happen</a></div>
+        <div><a href="industry-news-latest-sunrises-late-december-and-early-january-3717.html" style="color:var(--primary,#2563eb);text-decoration:none;font-weight:600;">Older: #3717. Industry News: Latest sunrises late December and early  &rarr;</a></div>
+    </nav>
+    
+        
+    <div style="margin-top: 32px; padding-top: 22px; border-top: 1px solid var(--border, #e7e5e4);">
+        <h3 style="font-family:'Newsreader', Georgia, serif; font-size: 20px; margin: 0 0 14px 0; color: var(--text-main, #18181b);">Continue Reading</h3>
+        <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(220px, 1fr)); gap:12px;">
+        <a href="latest-update-examples-of-ai-discovering-simpler-or-more-elegant--7398.html" class="related-card" style="display:block; box-sizing:border-box; text-align:left; text-decoration:none; background:var(--surface-alt, #f5f5f4); border:1px solid var(--border, #e7e5e4); padding:14px 16px; border-radius:10px; color:var(--text-main, #18181b); font-size:14px; font-weight:600; line-height:1.45; transition:0.2s;">
+            <span style="display:block; font-size:11px; color:var(--primary, #c2410c); text-transform:uppercase; letter-spacing:0.06em; margin-bottom:4px;">Story #7398</span>
+            Latest Update: Examples of AI discovering simpler or more elegant proofs of known mathematical results
+        </a>
+        
+        <a href="the-results-of-the-2026-developer-survey-are-here-7037.html" class="related-card" style="display:block; box-sizing:border-box; text-align:left; text-decoration:none; background:var(--surface-alt, #f5f5f4); border:1px solid var(--border, #e7e5e4); padding:14px 16px; border-radius:10px; color:var(--text-main, #18181b); font-size:14px; font-weight:600; line-height:1.45; transition:0.2s;">
+            <span style="display:block; font-size:11px; color:var(--primary, #c2410c); text-transform:uppercase; letter-spacing:0.06em; margin-bottom:4px;">Story #7037</span>
+            The results of the 2026 Developer Survey are here!
+        </a>
+        
+        <a href="innocn-ga27s1q-review-a-cheap-oled-monitor-that-isnt-cheap-enough-6903.html" class="related-card" style="display:block; box-sizing:border-box; text-align:left; text-decoration:none; background:var(--surface-alt, #f5f5f4); border:1px solid var(--border, #e7e5e4); padding:14px 16px; border-radius:10px; color:var(--text-main, #18181b); font-size:14px; font-weight:600; line-height:1.45; transition:0.2s;">
+            <span style="display:block; font-size:11px; color:var(--primary, #c2410c); text-transform:uppercase; letter-spacing:0.06em; margin-bottom:4px;">Story #6903</span>
+            Innocn GA27S1Q review: A cheap OLED monitor that isn’t cheap enough
+        </a>
+        
+        <a href="mistral-thinks-its-newly-introduced-open-weight-ai-models-are-che-6840.html" class="related-card" style="display:block; box-sizing:border-box; text-align:left; text-decoration:none; background:var(--surface-alt, #f5f5f4); border:1px solid var(--border, #e7e5e4); padding:14px 16px; border-radius:10px; color:var(--text-main, #18181b); font-size:14px; font-weight:600; line-height:1.45; transition:0.2s;">
+            <span style="display:block; font-size:11px; color:var(--primary, #c2410c); text-transform:uppercase; letter-spacing:0.06em; margin-bottom:4px;">Story #6840</span>
+            Mistral Thinks Its Newly introduced Open-Weight AI Models Are Cheap Enough to Leapfrog China’s
+        </a>
+        </div>
+    </div>
+    
+        
+    <div style="margin-top:24px;padding:18px 20px;background:var(--surface-alt,#f5f5f4);border:1px solid var(--border,#e7e5e4);border-radius:12px;font-size:13.5px;">
+        <div style="font-family:'Newsreader',Georgia,serif;font-weight:700;font-size:18px;margin-bottom:10px;color:var(--text-main,#18181b);">Latest From the Desk</div>
+        <ul style="margin:0;padding-left:18px;line-height:1.8;"><li style="margin-bottom:5px;"><a href="celebration-and-fear-collide-on-cubas-revolutionary-anniversary-7430.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #7430. Celebration and fear collide on Cuba’s revolutionary anniversary</a></li><li style="margin-bottom:5px;"><a href="latest-update-california-man-buried-in-mudslide-that-destroyed-hi-6600.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #6600. Latest Update: California man buried in mudslide that destroyed his home is pictured — as his heroic acts are revealed</a></li><li style="margin-bottom:5px;"><a href="harry-potter-season-1-review-removed-from-rotten-tomatoes-after-m-7174.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #7174. Harry Potter Season 1 Review Removed From Rotten Tomatoes After Major Critic Controversy</a></li><li style="margin-bottom:5px;"><a href="lizzo-reveals-major-relationship-change-in-year-end-confession-7262.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #7262. Lizzo reveals major relationship change in year-end confession</a></li><li style="margin-bottom:5px;"><a href="radiant-logistics-adjusted-ebitda-jumps-79-7345.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #7345. Radiant Logistics&#x27; Adjusted EBITDA Jumps 79%</a></li><li style="margin-bottom:5px;"><a href="tech-report-bmw-fought-emissions-regulations-with-flame-jets-inst-7137.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #7137. Tech Report: BMW Fought Emissions Regulations With Flame Jets Instead Of Batteries, And Kept Every Horsepower</a></li><li style="margin-bottom:5px;"><a href="industry-news-ross-smith-and-ryan-joyce-reach-world-championship--6508.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #6508. Industry News: Ross Smith and Ryan Joyce reach World Championship semi-finals for first time</a></li><li style="margin-bottom:5px;"><a href="iran-us-war-latest-explosions-reported-in-two-cities-including-te-5734.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #5734. Iran-US war latest: Explosions reported in two cities including Tehran hours after Trump threatened strikes</a></li><li style="margin-bottom:5px;"><a href="breaking-rams-make-decision-on-myles-garretts-injury-status-vs-bu-6655.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #6655. Breaking: Rams Make Decision on Myles Garrett’s Injury Status vs. Bucs</a></li><li style="margin-bottom:5px;"><a href="3-key-takeaways-investors-should-know-about-nexstar-stock-7348.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #7348. 3 Key Takeaways Investors Should Know About Nexstar Stock</a></li><li style="margin-bottom:5px;"><a href="breaking-wagners-high-potential-season-3-exit-comes-with-another--7178.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #7178. Breaking: Wagner’s High Potential Season 3 Exit Comes With Another ABC Formula Change</a></li><li style="margin-bottom:5px;"><a href="taylor-swift-fans-bash-joe-alwyns-newly-introduced-flame-mary-bet-6606.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #6606. Taylor Swift fans bash Joe Alwyn’s newly introduced flame Mary Beth Barone for cracking ‘pathetic’ joke about singer’s wedding</a></li></ul>
+    </div>
+    
+        <footer class="article-footer">
+            <span>&copy; Global News Desk</span>
+            <span style="display:flex; gap:14px; flex-wrap:wrap;">
+                <a href="../index.html">Home</a>
+                <a href="../about.html">About</a>
+                <a href="../editorial-policy.html">Editorial Policy</a>
+                <a href="../sitemap.html">Sitemap</a>
+                <a href="../feed.xml">RSS</a>
+            </span>
+        </footer>
+    </main>
+    <script>
+        function togglePageTheme() {
+            document.body.classList.toggle('dark-mode');
+            const isDark = document.body.classList.contains('dark-mode');
+            localStorage.setItem('themeMode', isDark ? 'dark' : 'light');
+            const b = document.getElementById('themeToggleBtn');
+            if (b) b.innerText = isDark ? 'Light' : 'Dark';
+        }
+        (function() {
+            const saved = localStorage.getItem('themeMode');
+            const prefersDark = saved === 'dark' || saved === 'oled' || (!saved && new Date().getHours() >= 18);
+            if (prefersDark) document.body.classList.add('dark-mode');
+            const b = document.getElementById('themeToggleBtn');
+            if (b) b.innerText = prefersDark ? 'Light' : 'Dark';
+        })();
+    </script>
+</body>
+</html>

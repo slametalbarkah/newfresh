@@ -1,0 +1,458 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="content-language" content="en">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Latest Update: SmolSwarm: learning to collaborate through self-distillation</title>
+    <meta name="description" content="We show how a simple training recipe can turn open models into effective teammates, matching the performance of larger swarms with a fraction of the tokens">
+    <meta name="keywords" content="smolswarm, learning, collaborate, through, self, distillation">
+    <link rel="canonical" href="https://slametalbarkah.github.io/newfresh/artikel/latest-update-smolswarm-learning-to-collaborate-through-self-dist-7065.html">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,500;6..72,600;6..72,700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <meta property="og:locale" content="en_US">
+    <meta property="og:title" content="Latest Update: SmolSwarm: learning to collaborate through self-distillation">
+    <meta property="og:description" content="We show how a simple training recipe can turn open models into effective teammates, matching the performance of larger swarms with a fraction of the tokens">
+    <meta property="og:image" content="https://huggingface.co/blog/assets/smolswarm/thumbnail.png">
+    <meta property="og:url" content="https://slametalbarkah.github.io/newfresh/artikel/latest-update-smolswarm-learning-to-collaborate-through-self-dist-7065.html">
+    <meta property="og:type" content="article">
+    <meta property="og:updated_time" content="2027-01-02T06:15:53+07:00">
+    <meta name="pubdate" content="2026-12-17T07:00:00+07:00">
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "NewsArticle", "headline": "Latest Update: SmolSwarm: learning to collaborate through self-distillation", "image": ["https://huggingface.co/blog/assets/smolswarm/thumbnail.png"], "datePublished": "2026-12-17T07:00:00+07:00", "dateModified": "2027-01-02T06:15:53+07:00", "inLanguage": "en", "author": {"@type": "Person", "name": "Global News Desk Editor"}, "publisher": {"@type": "NewsMediaOrganization", "name": "Global News Desk", "logo": {"@type": "ImageObject", "url": "https://slametalbarkah.github.io/newfresh/favicon.ico"}}, "mainEntityOfPage": {"@type": "WebPage", "@id": "https://slametalbarkah.github.io/newfresh/artikel/latest-update-smolswarm-learning-to-collaborate-through-self-dist-7065.html"}}</script>
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://slametalbarkah.github.io/newfresh/"}, {"@type": "ListItem", "position": 2, "name": "General", "item": "https://slametalbarkah.github.io/newfresh/category-general.html"}, {"@type": "ListItem", "position": 3, "name": "Latest Update: SmolSwarm: learning to collaborate through self-distillation", "item": "https://slametalbarkah.github.io/newfresh/artikel/latest-update-smolswarm-learning-to-collaborate-through-self-dist-7065.html"}]}</script>
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is the main update regarding Latest Update: SmolSwarm: learning to collaborate through self-distillation?", "acceptedAnswer": {"@type": "Answer", "text": "We show how a simple training recipe can turn open models into effective teammates, matching the performance of larger swarms with a fraction of the tokens."}}, {"@type": "Question", "name": "What are the key details about Latest Update: SmolSwarm: learning to collaborate through self-distillation?", "acceptedAnswer": {"@type": "Answer", "text": "Sources indicate that in an agent swarm, multiple agents work towards a common goal in parallel, exploring different approaches and building on each other's findings. While this allows swarms to tackle complex problems faster, the number of tokens consumed can quickly add up. For example, it took 1,"}}]}</script>
+    <meta property="article:section" content="General">
+    <meta property="article:published_time" content="2026-12-17T07:00:00+07:00">
+    <meta property="article:modified_time" content="2027-01-02T06:15:53+07:00">
+    <style>
+        :root {
+            --primary: #c2410c;
+            --primary-dark: #9a3412;
+            --accent-soft: rgba(194, 65, 12, 0.08);
+            --secondary: #0f766e;
+            --bg-color: #faf9f6;
+            --card-bg: #ffffff;
+            --surface-alt: #f5f5f4;
+            --text-main: #18181b;
+            --text-muted: #57534e;
+            --border: #e7e5e4;
+            --badge-bg: #fff7ed;
+            --badge-text: #9a3412;
+        }
+        body.dark-mode {
+            --bg-color: #111110;
+            --card-bg: #1c1b19;
+            --surface-alt: #262522;
+            --text-main: #f5f5f4;
+            --text-muted: #a8a29e;
+            --border: #2e2c29;
+            --badge-bg: rgba(194, 65, 12, 0.18);
+            --badge-text: #fdba74;
+            --accent-soft: rgba(194, 65, 12, 0.14);
+        }
+        * { box-sizing: border-box; }
+        body {
+            font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            margin: 0;
+            padding: 0;
+            line-height: 1.8;
+            transition: background-color 0.25s, color 0.25s;
+        }
+        .site-strip {
+            position: sticky;
+            top: 0;
+            z-index: 40;
+            background: rgba(250, 249, 246, 0.88);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid var(--border);
+            padding: 12px 24px;
+        }
+        body.dark-mode .site-strip {
+            background: rgba(17, 17, 16, 0.88);
+        }
+        .site-strip-inner {
+            max-width: 820px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+        .brand-mark {
+            font-family: 'Newsreader', Georgia, serif;
+            font-weight: 700;
+            font-size: 19px;
+            letter-spacing: -0.02em;
+            color: var(--text-main);
+            text-decoration: none;
+        }
+        .brand-mark span { color: var(--primary); }
+        .article-wrapper {
+            max-width: 780px;
+            margin: 32px auto 60px auto;
+            background: var(--card-bg);
+            padding: 44px 48px;
+            border-radius: 16px;
+            border: 1px solid var(--border);
+        }
+        .breadcrumb-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-bottom: 18px;
+        }
+        .back-link {
+            text-decoration: none;
+            color: var(--text-muted);
+            font-weight: 600;
+            font-size: 13px;
+            transition: color 0.15s;
+        }
+        .back-link:hover { color: var(--primary); }
+        .cat-badge {
+            background: var(--badge-bg);
+            color: var(--badge-text);
+            font-size: 11px;
+            font-weight: 700;
+            padding: 4px 10px;
+            border-radius: 999px;
+            text-decoration: none;
+            text-transform: uppercase;
+            letter-spacing: 0.06em;
+        }
+        .sent-badge {
+            background: var(--surface-alt);
+            color: var(--text-muted);
+            border: 1px solid var(--border);
+            font-size: 11px;
+            font-weight: 600;
+            padding: 3px 10px;
+            border-radius: 999px;
+        }
+        h1 {
+            font-family: 'Newsreader', Georgia, serif;
+            font-size: clamp(28px, 4vw, 40px);
+            font-weight: 700;
+            line-height: 1.18;
+            letter-spacing: -0.02em;
+            margin: 6px 0 18px 0;
+            color: var(--text-main);
+        }
+        .meta-line {
+            font-size: 13px;
+            color: var(--text-muted);
+            padding: 12px 0;
+            border-top: 1px solid var(--border);
+            border-bottom: 1px solid var(--border);
+            margin-bottom: 20px;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px 16px;
+            align-items: center;
+        }
+        .share-row {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+            margin-bottom: 24px;
+        }
+        .share-chip {
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            padding: 6px 13px;
+            border-radius: 999px;
+            font-size: 12px;
+            font-weight: 600;
+            text-decoration: none;
+            border: 1px solid var(--border);
+            background: var(--surface-alt);
+            color: var(--text-main);
+            cursor: pointer;
+            transition: all 0.15s;
+        }
+        .share-chip:hover { border-color: var(--primary); color: var(--primary); }
+        .share-chip.wa { background: #ecfdf5; border-color: #a7f3d0; color: #047857; }
+        body.dark-mode .share-chip.wa { background: rgba(16, 185, 129, 0.15); border-color: rgba(16, 185, 129, 0.3); color: #6ee7b7; }
+        .article-body {
+            font-size: 16.5px;
+            line-height: 1.85;
+            color: var(--text-main);
+        }
+        .article-body p { margin: 0 0 1.25em 0; }
+        .article-body h2, .article-body h3 {
+            font-family: 'Newsreader', Georgia, serif;
+            letter-spacing: -0.01em;
+            margin-top: 1.6em;
+        }
+        .article-body img {
+            border-radius: 12px !important;
+            border: 1px solid var(--border);
+        }
+        .related-card:hover {
+            border-color: var(--primary) !important;
+            transform: translateY(-2px);
+        }
+        .ctrl-btn {
+            background: var(--surface-alt);
+            color: var(--text-main);
+            border: 1px solid var(--border);
+            padding: 6px 12px;
+            border-radius: 999px;
+            cursor: pointer;
+            font-size: 12px;
+            font-weight: 600;
+            transition: border-color 0.15s;
+        }
+        .ctrl-btn:hover { border-color: var(--primary); }
+        .article-footer {
+            margin-top: 36px;
+            padding-top: 20px;
+            border-top: 1px solid var(--border);
+            font-size: 12.5px;
+            color: var(--text-muted);
+            display: flex;
+            flex-wrap: wrap;
+            gap: 14px;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .article-footer a { color: var(--text-muted); text-decoration: none; font-weight: 500; }
+        .article-footer a:hover { color: var(--primary); }
+        @media (max-width: 680px) {
+            .article-wrapper { margin: 0; border-radius: 0; border-left: 0; border-right: 0; padding: 24px 18px; }
+            .site-strip { padding: 10px 16px; }
+        }
+    </style>
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+    <meta name="referrer" content="strict-origin-when-cross-origin">
+    <meta http-equiv="X-Content-Type-Options" content="nosniff">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Latest Update: SmolSwarm: learning to collaborate through self-distillation">
+    <meta name="twitter:description" content="We show how a simple training recipe can turn open models into effective teammates, matching the performance of larger swarms with a fraction of the tokens">
+    <meta name="twitter:image" content="https://huggingface.co/blog/assets/smolswarm/thumbnail.png">
+</head>
+<body>
+    <header class="site-strip">
+        <div class="site-strip-inner">
+            <a href="../index.html" class="brand-mark">Global<span>Desk</span>.</a>
+            <div style="display:flex; gap:8px; align-items:center;">
+                <a href="../category-general.html" class="cat-badge">General</a>
+                <button class="ctrl-btn" id="themeToggleBtn" onclick="togglePageTheme()">Theme</button>
+            </div>
+        </div>
+    </header>
+    <main class="article-wrapper">
+        <div class="breadcrumb-row">
+            <a href="../index.html" class="back-link">&larr; Back to Edition</a>
+            <span class="sent-badge">⚖️ Neutral</span>
+        </div>
+        <h1>Latest Update: SmolSwarm: learning to collaborate through self-distillation</h1>
+        <div class="meta-line">
+            <span>By <strong>Hugging Face</strong></span>
+            <span><time datetime="2026-12-17T07:00:00+07:00">17 Dec 2026, 07:00 (16 days ago)</time></span>
+            <span>13 min read</span>
+            <span>2677 words</span>
+            <span>📚 Deep Dive</span>
+            <span>🟡 Moderate</span>
+        </div>
+        <div class="share-row">
+            <a href="https://api.whatsapp.com/send?text=Latest Update: SmolSwarm: learning to collaborate through self-distillation%20https://slametalbarkah.github.io/newfresh/artikel/latest-update-smolswarm-learning-to-collaborate-through-self-dist-7065.html" target="_blank" rel="noopener" class="share-chip wa">WhatsApp</a>
+            <a href="https://twitter.com/intent/tweet?text=Latest Update: SmolSwarm: learning to collaborate through self-distillation&url=https://slametalbarkah.github.io/newfresh/artikel/latest-update-smolswarm-learning-to-collaborate-through-self-dist-7065.html" target="_blank" rel="noopener" class="share-chip">Share on X</a>
+            <button class="share-chip" onclick="navigator.clipboard.writeText(window.location.href).then(() => { this.innerText='Copied'; setTimeout(() => this.innerText='Copy Link', 1800); })">Copy Link</button>
+        </div>
+        
+        <div class="tldr-box" style="background: var(--accent-soft, rgba(194, 65, 12, 0.07)); border: 1px solid var(--border, #e7e5e4); border-left: 4px solid var(--primary, #c2410c); padding: 18px 22px; border-radius: 12px; margin: 24px 0;">
+            <div style="font-weight: 700; margin-bottom: 10px; color: var(--primary, #c2410c); font-size: 12px; text-transform: uppercase; letter-spacing: 0.09em;">Key Takeaways</div>
+            <ul style="margin: 0; padding-left: 18px; font-size: 14.5px; line-height: 1.7; color: var(--text-main, #18181b);"><li style='margin-bottom:6px;'>We show how a simple training recipe can turn open models into effective teammates, matching the performance of larger swarms with a fraction of the tokens.</li><li style='margin-bottom:6px;'>Sources indicate that in an agent swarm, multiple agents work towards a common goal in parallel, exploring different approaches and building on each other's findings.</li><li style='margin-bottom:6px;'>To investigate this question, we developed SmolSwarm, a simple, open recipe for training agents to collaborate via a message board.</li></ul>
+        </div>
+        
+        
+        <div class="quick-jump-bar" style="display:flex; flex-wrap:wrap; align-items:center; gap:10px; margin:16px 0 22px 0; padding:10px 16px; background:var(--surface-alt, #f5f5f4); border:1px solid var(--border, #e7e5e4); border-radius:999px; font-size:12.5px;">
+            <strong style="color:var(--text-muted, #57534e); text-transform:uppercase; letter-spacing:0.06em; font-size:11px;">Jump to</strong>
+            <a href="#sec-start-7065"  style="color:var(--primary, #c2410c); text-decoration:none; font-weight:600;">01 Overview</a>
+            <span style="color:var(--border, #d6d3d1);">/</span>
+            <a href="#sec-mid-7065"  style="color:var(--primary, #c2410c); text-decoration:none; font-weight:600;">02 Key Details</a>
+            <span style="color:var(--border, #d6d3d1);">/</span>
+            <a href="#sec-end-7065"  style="color:var(--primary, #c2410c); text-decoration:none; font-weight:600;">03 Closing</a>
+        </div>
+        
+<div style="text-align:center; margin-bottom:20px;"><img decoding="async" alt="Latest Update: SmolSwarm: learning to collaborate through self-distillation" loading="lazy" src="https://huggingface.co/blog/assets/smolswarm/thumbnail.png" style="max-width:100%; height:auto; border-radius:8px;"/></div>
+<div style="text-align:center; margin:20px 0;">
+<script type="text/javascript">
+        atOptions = {
+            'key' : 'f9e40eb3b3cd05f1038aac7b36b33ad2',
+            'format' : 'iframe',
+            'height' : 90,
+            'width' : 728,
+            'params' : {}
+        };
+    </script>
+<script src="https://upholdbrilliancerecast.com/f9e40eb3b3cd05f1038aac7b36b33ad2/invoke.js" type="text/javascript"></script>
+</div>
+<div class="article-body" style="line-height: 1.8;">
+<p id="sec-start-7065">We show how a simple training recipe can turn open models into effective teammates, matching the performance of larger swarms with a fraction of the tokens.</p>
+<p>Sources indicate that in an agent swarm, multiple agents work towards a common goal in parallel, exploring different approaches and building on each other's findings. While this allows swarms to tackle complex problems faster, the number of tokens consumed can quickly add up. For example, it took 1,000 agents nearly half a trillion tokens to build PyBot, a pure Python chatbot that rivaled SmolLM-360M on everyday conversations. That's a lot of tokens! At this scale, token efficiency becomes a critical question. How much of what we achieve by scaling the number of agents could we achieve by training them to collaborate more effectively?</p>
+<p>To investigate this question, we developed SmolSwarm, a simple, open recipe for training agents to collaborate via a message board. We fine-tuned Qwen3.5-9B on examples of its own successful collaborations, a simple form of self-distillation, and evaluated the resulting model in swarms of up to 16 agents on two math benchmarks.</p>
+<p>To make it easy for others to train their own swarms, we're open-sourcing the full recipe behind SmolSwarm, including:.</p>
+<p>Although we tested this recipe on mathematics, there's nothing inherently mathematical about it. In principle, it applies to any task where agents can collaborate and their solutions can be verified. So how do you train a swarm of your own?</p>
+<p>Sources indicate that when faced with a difficult problem, there are several ways to spend additional inference compute. We can let a single agent think for longer, sample multiple independent solutions and take a majority vote, or allow multiple agents to work together and share their findings.</p>
+<p>In a recent development, the latter approach is particularly appealing because agents can benefit from each other's discoveries while working in parallel. It also introduces a latest challenge: agents need to decide what to communicate, when to communicate it, and how to incorporate information from their teammates.</p>
+<p>To see what this looks like in practice, let's follow a team of four Qwen3.5-9B agents as they tackle a math problem. We run our swarms using Legion, the same open-source framework we developed for PyBot. Each agent receives the same problem, its own sandboxed Python environment and access to a shared message board. There is no hierarchy or predefined division of labour. Agents decide for themselves how to approach the problem, what to share with their teammates and whether to revise their answers based on what they learn.</p>
+<p>Industry observers note that but today's open models are predominantly trained as solo agents. How often does this kind of collaboration emerge out of the box? And how do we know whether it's a better use of inference compute than letting a single agent think for longer? Recent work such as Avalon-M1 and s³ has shown that agents can learn to coordinate through reinforcement learning with collective rewards. We were curious how far we could get with a much simpler approach: learning from the model's own successful collaborations.</p>
+<p>Before diving into the training recipe, let's first establish how to measure whether collaboration actually pays off.</p>
+<p>The challenge in evaluating a swarm is disentangling the benefits of collaboration from those of simply spending more inference compute. After all, four agents working independently get four chances to solve a problem, even if they never exchange a single message.</p>
+<p>Following Recursive Collective Intelligence and Avalon-M1, we compare three strategies for spending an inference budget (extended reasoning, independent sampling and collaborative reasoning) along three dimensions: accuracy, token efficiency and latency.</p>
+<p>Our primary metric is Team@k, the average accuracy of the individual agents in a team of size k. Each agent submits its own final answer, with no majority vote or external selector. This allows us to measure whether agents become better problem-solvers through interaction with their teammates.</p>
+<p>Two strategies can consume the same number of tokens but take very different amounts of time to arrive at an answer. For example, four agents generating 10,000 tokens each in parallel could, in principle, finish four times faster than a single agent generating 40,000 tokens sequentially.</p>
+<p>As the example above illustrates, the speedup from parallelism depends on how much of the work can be performed independently. An agent that needs to wait for a teammate's result introduces a sequential dependency, reducing the potential speedup. We therefore track two complementary measures of inference efficiency:.</p>
+<p>It has been revealed that total output tokens. We sum the tokens generated by all agents over the course of a task, including those used for communication. For our token-matched baselines, we allocate the same aggregate output token budget to a single agent or multiple independent agents.</p>
+<p>Derived latency. Following Avalon-M1, we replay each swarm's execution at fixed inference speeds of 15,000 prefill and 50 decode tokens per second, retaining the measured execution time of tool calls. Each agent has its own clock, which advances independently until it receives a message from a teammate. The swarm's latency is given by the longest chain of dependent work across all agents.</p>
+<p>This allows us to compare inference strategies independently of fluctuations in serving load and request queuing.</p>
+<p>Accuracy alone tells us little about how agents work together. A swarm might arrive at the correct answer because its members build on each other's discoveries, or because they independently solve the same problem in silence.</p>
+<p>To better understand how collaboration emerges and evolves during training, we track several behaviours on the shared message board:.</p>
+<p>These metrics give us a way to study how prompting and training change the behaviour of a swarm, even when its overall accuracy remains similar.</p>
+<p>It has been revealed that we focus on competition mathematics, where problems are challenging, answers are readily verifiable, and the cost of generating training trajectories is relatively low. We evaluate on two benchmarks:.</p>
+<p>Sources indicate that our first attempt at building a swarm was rather anticlimactic. We gave four copies of Qwen3.5-9B a shared message board, asked them to solve a problem together, and waited. In over half of the runs, no agent posted a single message.</p>
+<p>Recent findings suggest that much like the early days of language models before instruction tuning, we suspected that careful prompting could go a long way towards eliciting the behaviours we wanted. So before embarking on training, we set out to answer a simpler question: how far can we get with prompting alone?</p>
+<p>We started by framing the swarm as a study group, encouraging agents to share intermediate results, cross-check each other's work and resolve disagreements before submitting their answers.</p>
+<p>Recent findings suggest that this simple change substantially increased communication and pushed team accuracy well ahead of independent majority voting. However, roughly half of the agents still remained silent, while others were all too willing to agree with their teammates without independently verifying their claims.</p>
+<p>To address these failure modes, we refined two components of the agent's instructions: the shared team prompt (team.md) and the wake-up prompt (loop.prompt) that agents receive when they pause before finishing a task.</p>
+<p>We focused on three behaviours:.</p>
+<p>The evolution of our team prompts is shown below.</p>
+<p>Sources indicate that over the course of these two iterations, the proportion of silent agents fell from 84% to 37%, while the fraction of mentions receiving a reply tripled. Team@4 accuracy on AoPS Bench improved by 12.6 percentage points, surpassing both independent majority voting and token-matched serial reasoning.</p>
+<p>We use this final prompt for all subsequent swarm experiments, including those with the base model.</p>
+<p>Prompt engineering gave us something particularly useful: a way to generate examples of successful collaboration using the very model we wanted to improve. Could we distil these behaviours back into the model itself?</p>
+<p>In a recent development, with a prompt that reliably elicits collaboration, we now have all the ingredients for a simple self-distillation recipe. We run the model in teams, collect the resulting trajectories, and fine-tune it on examples of successful collaboration.</p>
+<p>Recent findings suggest that the tricky part is deciding which trajectories to keep. After all, an agent can arrive at the correct answer without ever interacting with its teammates, or simply copy a correct answer from the message board. Neither behaviour is particularly useful for teaching a model to collaborate.</p>
+<p>Recent findings suggest that we start with competition math problems from the Art of Problem Solving (AoPS) subset of NVIDIA's Nemotron-SFT-Math-v4 dataset. After removing duplicates, problems with missing figures or ambiguous wording, and setting aside our evaluation set, we're left with 4,703 training problems.</p>
+<p>Recent findings suggest that for each problem, we launch a swarm of four Qwen3.5-9B agents using the prompts developed in the previous section. Each swarm produces up to four training trajectories, one from the perspective of each agent, giving us a total of 18,098 trajectories.</p>
+<p id="sec-mid-7065">We filter these trajectories along three axes:.</p>
+<p>According to recent reports, interestingly, requiring agents to share their answers alone eliminates roughly a third of the correct trajectories. Even with our improved prompts, many agents still prefer to solve problems in silence.</p>
+<p>This leaves us with FineSwarms-Math, a dataset of 4,119 trajectories covering 1,953 unique problems and 102.4 million tokens.</p>
+<p>According to recent reports, we then fine-tune Qwen3.5-9B on these trajectories using TRL. Each training example captures the interaction from a single agent's perspective. We compute the loss only on that agent's own responses, masking out tool outputs and messages from its teammates.</p>
+<p>This distinction is important. We want the model to learn how to respond to information shared by its teammates, while treating their contributions as part of its environment. The main hyperparameters are shown below:.</p>
+<p>How much of a difference does training on 4,119 self-generated trajectories make? We evaluated SmolSwarm-9B and its base model, Qwen3.5-9B, across two competition math benchmarks, varying both the number of agents and how they spend their inference budget.</p>
+<p>It has been revealed that let's return to the question we posed at the beginning of this article. How much of what we achieve by scaling the number of agents can we achieve by training them to collaborate more effectively?</p>
+<p>On AoPS Bench, four SmolSwarm-9B agents achieve 76.0% accuracy using an average of 75,600 output tokens per problem, outperforming sixteen base-model agents (74.6%) that consume approximately 360,000 output tokens, a 4.8× reduction in output tokens (see the opening figure).</p>
+<p>The benefits of self-distillation also extend beyond the training distribution. Despite training exclusively on AoPS problems, SmolSwarm-9B improves Team@4 accuracy on SmallMath from 80.5% to 85.2%, with virtually no change in derived latency.</p>
+<p>All of our training trajectories were generated with teams of four agents. What happens when we increase the size of the swarm at inference time?</p>
+<p>Encouragingly, the benefits of self-distillation persist as we scale to teams of eight and sixteen agents. On AoPS Bench, SmolSwarm-9B continues to improve with team size, reaching over 82% accuracy with sixteen agents.</p>
+<p>But these aggregate scores hide an interesting pattern. To see where the gains are coming from, we break down performance by problem difficulty.</p>
+<p>Sources indicate that on easy problems, both models quickly approach perfect accuracy. On hard problems, however, the gap between them widens as we add more agents. With four agents, SmolSwarm-9B outperforms the base model by 7.8 percentage points. With sixteen agents, this gap grows to 11.2 percentage points.</p>
+<p>We observe a similar pattern on SmallMath, despite training exclusively on AoPS problems. While both models achieve near-perfect accuracy on the three easiest levels, self-distillation improves the accuracy of eight-agent swarms by 7–13 percentage points on the three hardest levels.</p>
+<p>Taken together, these results suggest that training agents to collaborate can improve the returns to inference-time scaling, particularly on challenging problems.</p>
+<p>Recent findings suggest that so far, we've compared swarms of different sizes. But given the same token budget, would we be better off letting a single agent think for longer or sampling several independent solutions?</p>
+<p>According to recent reports, across both benchmarks, communicating teams consistently outperform majority voting over four independent attempts. They also outperform a single agent given the entire team's token budget, while taking less than half the time to arrive at an answer.</p>
+<p>It has been revealed that on AoPS Bench, four collaborating SmolSwarm-9B agents achieve 76% accuracy compared with 65% for token-matched serial reasoning. On SmallMath, the corresponding figures are 85.2% and 80.3%.</p>
+<p>In other words, collaboration allows us to improve accuracy and reduce latency simultaneously.</p>
+<p>It has been revealed that there's a possible alternative explanation for these results. By fine-tuning on thousands of successful math trajectories, we may simply have trained a better math model. Would we see similar improvements in swarm performance if we trained on solutions generated by individual agents?</p>
+<p>To find out, we trained a second model, Solo-SFT, using the same training recipe and pool of problems as SmolSwarm-9B. This time, we generated four independent solutions per problem and applied the same correctness and quality filters.</p>
+<p>The resulting dataset contained 8,059 trajectories and 66 million supervised tokens, giving Solo-SFT roughly 25% more training tokens than SmolSwarm-9B.</p>
+<p>The results were surprising. While Solo-SFT improved individual accuracy from 50.5% to 54.2%, its performance in a team of four fell from 69.8% to 60.6%.</p>
+<p>Looking at the message board gives us a clue as to why. Nearly 80% of Solo-SFT agents never posted a message, and over half of all teams completed their task without exchanging a single message.</p>
+<p>Fine-tuning on individual solutions appears to reinforce the tendency of agents to work in isolation. Training on collaborative trajectories, on the other hand, improves both individual and collective performance.</p>
+<p>So far, we've taught agents to collaborate by showing them examples of successful teamwork. How much further can we push things by rewarding them directly for the performance of their team?</p>
+<p>We've started exploring this question using reinforcement learning (RL). Following s³, we initialise our policy with SmolSwarm-9B and train teams of four agents using GRPO, with each agent receiving the same reward based on the team's average accuracy. This gives agents an incentive to help their teammates succeed, even when they've already solved the problem themselves.</p>
+<p>In a recent development, after an initial increase in average reward in the first 20 steps, the training curve is rather flat and progress has stalled. However, when we evaluate an early checkpoint on our downstream benchmarks, a more interesting picture emerges.</p>
+<p>We see improvements in team accuracy on both benchmarks, alongside fewer silent agents and greater participation on the message board.</p>
+<p>These are preliminary results, and we're still exploring how to scale multi-agent RL effectively. Stay tuned!</p>
+<p>Sources indicate that couldn't have come across this article at a better time.... right now building a real-time assistant using a rpi5....."Train small, swarm big".</p>
+<p>The finding that fine-tuning on solo solutions improves individual accuracy while hurting team performance is a sharp counterpoint to assuming stronger base solvers automatically make better multi-agent teammates.</p>
+<p>Sources indicate that one thing worth probing outside math benchmarks is how much of the gain depends on cheap external verifiability. On math problems, "check a teammate's claim with a different method before agreeing" has an objective check; on retrieval-heavy or synthesis tasks where teammates share ambiguous or conflicting evidence, agents can still converge prematurely on the first confident summary unless verification forces them back to the raw sources.</p>
+<p>Did you see cases in the self-distilled trajectories where the model learned the surface style of disagreement without actually running an independent check?</p>
+<p>The Solo-SFT control is the part that changes how I would price a swarm. A model can look better solo (54.2% vs 50.5%) and still be much more expensive per solved task in a team, because 79.1% of its agents never post. I build a small AI API price-comparison tool, and this is a reminder that "cost per token" needs a companion field: cost per usable answer under the actual orchestration, including silent agents and coordination tokens. Otherwise the cheaper-looking model is just the one that refuses to collaborate.</p>
+<p id="sec-end-7065">Solo-SFT 这个对照组改变了我给 swarm 算价的方式。一个模型单打独斗看着更强（54.2% 对 50.5%），在团队里每个解出任务的成本却可能高得多，因为它 79.1% 的 agent 从不发言。我在做一个 AI 接口比价小工具，这提醒我“每 token 成本”旁边必须有另一个字段：真实编排下每个可用答案的成本，把沉默的 agent 和协调 token 都算进去。否则看着便宜的模型，只是那个不肯协作的模型。.</p>
+<div style="margin:20px 0;padding:14px 18px;background:var(--accent-soft,rgba(194,65,12,0.07));border-left:3px solid var(--primary,#c2410c);border-radius:10px;font-size:14px;"><strong style="color:var(--primary,#c2410c);text-transform:uppercase;font-size:11px;letter-spacing:0.08em;">Read also</strong><ul style="margin:6px 0 0 0;padding-left:18px;"><li><a href="learning-cloud-native-engineering-beyond-tutorials-through-lfx-3620.html" style="color:var(--primary,#2563eb);font-weight:600;text-decoration:none;">Learning Cloud-Native Engineering Beyond Tutorials Through LFX</a></li><li><a href="latest-update-google-confirms-gemini-code-theft-and-anti-distilla-3869.html" style="color:var(--primary,#2563eb);font-weight:600;text-decoration:none;">Latest Update: Google Confirms Gemini Code Theft And Anti-Distillation Sampling via @sejournal, @martinibuster</a></li></ul></div>
+<p style="margin-top: 25px;">
+<a href="https://huggingface.co/blog/smolswarm" rel="nofollow noopener" style="color: #0d6efd; text-decoration: none; font-weight: bold;" target="_blank">
+                        → Read original article
+                    </a>
+</p>
+</div>
+<div style="text-align:center; margin:20px 0;">
+<script type="text/javascript">
+        atOptions = {
+            'key' : 'f9e40eb3b3cd05f1038aac7b36b33ad2',
+            'format' : 'iframe',
+            'height' : 90,
+            'width' : 728,
+            'params' : {}
+        };
+    </script>
+<script src="https://upholdbrilliancerecast.com/f9e40eb3b3cd05f1038aac7b36b33ad2/invoke.js" type="text/javascript"></script>
+</div>
+
+        
+    <nav aria-label="Article navigation" style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;margin-top:28px;padding:16px 18px;background:var(--surface-alt,#f5f5f4);border:1px solid var(--border,#e7e5e4);border-radius:12px;font-size:13px;">
+        <div><a href="europes-major-central-banks-poised-to-follow-the-fed-with-year-en-4539.html" style="color:var(--primary,#2563eb);text-decoration:none;font-weight:600;">&larr; Newer: #4539. Europe’s major central banks poised to follow the Fed w</a></div>
+        <div><a href="mapping-the-ai-evaluation-ecosystem-expertise-access-and-openness-7056.html" style="color:var(--primary,#2563eb);text-decoration:none;font-weight:600;">Older: #7056. Mapping the AI Evaluation Ecosystem: Expertise, Access  &rarr;</a></div>
+    </nav>
+    
+        
+    <div style="margin-top: 32px; padding-top: 22px; border-top: 1px solid var(--border, #e7e5e4);">
+        <h3 style="font-family:'Newsreader', Georgia, serif; font-size: 20px; margin: 0 0 14px 0; color: var(--text-main, #18181b);">Continue Reading</h3>
+        <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(220px, 1fr)); gap:12px;">
+        <a href="learning-cloud-native-engineering-beyond-tutorials-through-lfx-3620.html" class="related-card" style="display:block; box-sizing:border-box; text-align:left; text-decoration:none; background:var(--surface-alt, #f5f5f4); border:1px solid var(--border, #e7e5e4); padding:14px 16px; border-radius:10px; color:var(--text-main, #18181b); font-size:14px; font-weight:600; line-height:1.45; transition:0.2s;">
+            <span style="display:block; font-size:11px; color:var(--primary, #c2410c); text-transform:uppercase; letter-spacing:0.06em; margin-bottom:4px;">Story #3620</span>
+            Learning Cloud-Native Engineering Beyond Tutorials Through LFX
+        </a>
+        
+        <a href="strengthening-security-through-modernization-7380.html" class="related-card" style="display:block; box-sizing:border-box; text-align:left; text-decoration:none; background:var(--surface-alt, #f5f5f4); border:1px solid var(--border, #e7e5e4); padding:14px 16px; border-radius:10px; color:var(--text-main, #18181b); font-size:14px; font-weight:600; line-height:1.45; transition:0.2s;">
+            <span style="display:block; font-size:11px; color:var(--primary, #c2410c); text-transform:uppercase; letter-spacing:0.06em; margin-bottom:4px;">Story #7380</span>
+            Strengthening security through modernization
+        </a>
+        
+        <a href="breaking-i-finally-understand-why-every-app-i-self-host-wants-pos-6879.html" class="related-card" style="display:block; box-sizing:border-box; text-align:left; text-decoration:none; background:var(--surface-alt, #f5f5f4); border:1px solid var(--border, #e7e5e4); padding:14px 16px; border-radius:10px; color:var(--text-main, #18181b); font-size:14px; font-weight:600; line-height:1.45; transition:0.2s;">
+            <span style="display:block; font-size:11px; color:var(--primary, #c2410c); text-transform:uppercase; letter-spacing:0.06em; margin-bottom:4px;">Story #6879</span>
+            Breaking: I finally understand why every app I self-host wants PostgreSQL
+        </a>
+        
+        <a href="breaking-im-an-onlyfans-performer-and-i-want-to-collaborate-with--6656.html" class="related-card" style="display:block; box-sizing:border-box; text-align:left; text-decoration:none; background:var(--surface-alt, #f5f5f4); border:1px solid var(--border, #e7e5e4); padding:14px 16px; border-radius:10px; color:var(--text-main, #18181b); font-size:14px; font-weight:600; line-height:1.45; transition:0.2s;">
+            <span style="display:block; font-size:11px; color:var(--primary, #c2410c); text-transform:uppercase; letter-spacing:0.06em; margin-bottom:4px;">Story #6656</span>
+            Breaking: I’m an OnlyFans Performer, and I Want to Collaborate With a Certain Woman. She Remarked Yes, But She Keeps Business … in the Family.
+        </a>
+        </div>
+    </div>
+    
+        
+    <div style="margin-top:24px;padding:18px 20px;background:var(--surface-alt,#f5f5f4);border:1px solid var(--border,#e7e5e4);border-radius:12px;font-size:13.5px;">
+        <div style="font-family:'Newsreader',Georgia,serif;font-weight:700;font-size:18px;margin-bottom:10px;color:var(--text-main,#18181b);">Latest From the Desk</div>
+        <ul style="margin:0;padding-left:18px;line-height:1.8;"><li style="margin-bottom:5px;"><a href="celebration-and-fear-collide-on-cubas-revolutionary-anniversary-7430.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #7430. Celebration and fear collide on Cuba’s revolutionary anniversary</a></li><li style="margin-bottom:5px;"><a href="latest-update-california-man-buried-in-mudslide-that-destroyed-hi-6600.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #6600. Latest Update: California man buried in mudslide that destroyed his home is pictured — as his heroic acts are revealed</a></li><li style="margin-bottom:5px;"><a href="harry-potter-season-1-review-removed-from-rotten-tomatoes-after-m-7174.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #7174. Harry Potter Season 1 Review Removed From Rotten Tomatoes After Major Critic Controversy</a></li><li style="margin-bottom:5px;"><a href="lizzo-reveals-major-relationship-change-in-year-end-confession-7262.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #7262. Lizzo reveals major relationship change in year-end confession</a></li><li style="margin-bottom:5px;"><a href="radiant-logistics-adjusted-ebitda-jumps-79-7345.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #7345. Radiant Logistics&#x27; Adjusted EBITDA Jumps 79%</a></li><li style="margin-bottom:5px;"><a href="tech-report-bmw-fought-emissions-regulations-with-flame-jets-inst-7137.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #7137. Tech Report: BMW Fought Emissions Regulations With Flame Jets Instead Of Batteries, And Kept Every Horsepower</a></li><li style="margin-bottom:5px;"><a href="industry-news-ross-smith-and-ryan-joyce-reach-world-championship--6508.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #6508. Industry News: Ross Smith and Ryan Joyce reach World Championship semi-finals for first time</a></li><li style="margin-bottom:5px;"><a href="iran-us-war-latest-explosions-reported-in-two-cities-including-te-5734.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #5734. Iran-US war latest: Explosions reported in two cities including Tehran hours after Trump threatened strikes</a></li><li style="margin-bottom:5px;"><a href="breaking-rams-make-decision-on-myles-garretts-injury-status-vs-bu-6655.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #6655. Breaking: Rams Make Decision on Myles Garrett’s Injury Status vs. Bucs</a></li><li style="margin-bottom:5px;"><a href="3-key-takeaways-investors-should-know-about-nexstar-stock-7348.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #7348. 3 Key Takeaways Investors Should Know About Nexstar Stock</a></li><li style="margin-bottom:5px;"><a href="breaking-wagners-high-potential-season-3-exit-comes-with-another--7178.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #7178. Breaking: Wagner’s High Potential Season 3 Exit Comes With Another ABC Formula Change</a></li><li style="margin-bottom:5px;"><a href="taylor-swift-fans-bash-joe-alwyns-newly-introduced-flame-mary-bet-6606.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #6606. Taylor Swift fans bash Joe Alwyn’s newly introduced flame Mary Beth Barone for cracking ‘pathetic’ joke about singer’s wedding</a></li></ul>
+    </div>
+    
+        <footer class="article-footer">
+            <span>&copy; Global News Desk</span>
+            <span style="display:flex; gap:14px; flex-wrap:wrap;">
+                <a href="../index.html">Home</a>
+                <a href="../about.html">About</a>
+                <a href="../editorial-policy.html">Editorial Policy</a>
+                <a href="../sitemap.html">Sitemap</a>
+                <a href="../feed.xml">RSS</a>
+            </span>
+        </footer>
+    </main>
+    <script>
+        function togglePageTheme() {
+            document.body.classList.toggle('dark-mode');
+            const isDark = document.body.classList.contains('dark-mode');
+            localStorage.setItem('themeMode', isDark ? 'dark' : 'light');
+            const b = document.getElementById('themeToggleBtn');
+            if (b) b.innerText = isDark ? 'Light' : 'Dark';
+        }
+        (function() {
+            const saved = localStorage.getItem('themeMode');
+            const prefersDark = saved === 'dark' || saved === 'oled' || (!saved && new Date().getHours() >= 18);
+            if (prefersDark) document.body.classList.add('dark-mode');
+            const b = document.getElementById('themeToggleBtn');
+            if (b) b.innerText = prefersDark ? 'Light' : 'Dark';
+        })();
+    </script>
+</body>
+</html>

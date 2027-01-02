@@ -1,0 +1,433 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="content-language" content="en">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Building A Personal Cross-Browser Testing Checklist From Hard-Won Mistakes</title>
+    <meta name="description" content="It has been revealed that naima Nasrullah works in product marketing at TestMu AI, where she manages and markets Real Time Testing through blogs and produc">
+    <meta name="keywords" content="building, personal, cross, browser, testing, checklist">
+    <link rel="canonical" href="https://slametalbarkah.github.io/newfresh/artikel/building-a-personal-cross-browser-testing-checklist-from-hard-won-7100.html">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,500;6..72,600;6..72,700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <meta property="og:locale" content="en_US">
+    <meta property="og:title" content="Building A Personal Cross-Browser Testing Checklist From Hard-Won Mistakes">
+    <meta property="og:description" content="It has been revealed that naima Nasrullah works in product marketing at TestMu AI, where she manages and markets Real Time Testing through blogs and produc">
+    <meta property="og:image" content="https://files.smashing.media/articles/building-personal-cross-browser-testing-checklist/building-personal-cross-browser-testing-checklist.jpg">
+    <meta property="og:url" content="https://slametalbarkah.github.io/newfresh/artikel/building-a-personal-cross-browser-testing-checklist-from-hard-won-7100.html">
+    <meta property="og:type" content="article">
+    <meta property="og:updated_time" content="2027-01-02T06:15:56+07:00">
+    <meta name="pubdate" content="2026-12-01T17:00:00+07:00">
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "NewsArticle", "headline": "Building A Personal Cross-Browser Testing Checklist From Hard-Won Mistakes", "image": ["https://files.smashing.media/articles/building-personal-cross-browser-testing-checklist/building-personal-cross-browser-testing-checklist.jpg"], "datePublished": "2026-12-01T17:00:00+07:00", "dateModified": "2027-01-02T06:15:56+07:00", "inLanguage": "en", "author": {"@type": "Person", "name": "Global News Desk Editor"}, "publisher": {"@type": "NewsMediaOrganization", "name": "Global News Desk", "logo": {"@type": "ImageObject", "url": "https://slametalbarkah.github.io/newfresh/favicon.ico"}}, "mainEntityOfPage": {"@type": "WebPage", "@id": "https://slametalbarkah.github.io/newfresh/artikel/building-a-personal-cross-browser-testing-checklist-from-hard-won-7100.html"}}</script>
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://slametalbarkah.github.io/newfresh/"}, {"@type": "ListItem", "position": 2, "name": "General", "item": "https://slametalbarkah.github.io/newfresh/category-general.html"}, {"@type": "ListItem", "position": 3, "name": "Building A Personal Cross-Browser Testing Checklist From Hard-Won Mistakes", "item": "https://slametalbarkah.github.io/newfresh/artikel/building-a-personal-cross-browser-testing-checklist-from-hard-won-7100.html"}]}</script>
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is the main update regarding Building A Personal Cross-Browser Testing Checklist From Hard-Won Mistakes?", "acceptedAnswer": {"@type": "Answer", "text": "It has been revealed that naima Nasrullah works in product marketing at TestMu AI, where she manages and markets Real Time Testing through blogs and product videos on social media. She …\nMore about\nNaima ↬."}}, {"@type": "Question", "name": "What are the key details about Building A Personal Cross-Browser Testing Checklist From Hard-Won Mistakes?", "acceptedAnswer": {"@type": "Answer", "text": "This article has been kindly supported by our dear friends at TestMu AI, who help teams automate, scale, and ship quality software faster, end to end. Thank you!"}}]}</script>
+    <meta property="article:section" content="General">
+    <meta property="article:published_time" content="2026-12-01T17:00:00+07:00">
+    <meta property="article:modified_time" content="2027-01-02T06:15:56+07:00">
+    <style>
+        :root {
+            --primary: #c2410c;
+            --primary-dark: #9a3412;
+            --accent-soft: rgba(194, 65, 12, 0.08);
+            --secondary: #0f766e;
+            --bg-color: #faf9f6;
+            --card-bg: #ffffff;
+            --surface-alt: #f5f5f4;
+            --text-main: #18181b;
+            --text-muted: #57534e;
+            --border: #e7e5e4;
+            --badge-bg: #fff7ed;
+            --badge-text: #9a3412;
+        }
+        body.dark-mode {
+            --bg-color: #111110;
+            --card-bg: #1c1b19;
+            --surface-alt: #262522;
+            --text-main: #f5f5f4;
+            --text-muted: #a8a29e;
+            --border: #2e2c29;
+            --badge-bg: rgba(194, 65, 12, 0.18);
+            --badge-text: #fdba74;
+            --accent-soft: rgba(194, 65, 12, 0.14);
+        }
+        * { box-sizing: border-box; }
+        body {
+            font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            margin: 0;
+            padding: 0;
+            line-height: 1.8;
+            transition: background-color 0.25s, color 0.25s;
+        }
+        .site-strip {
+            position: sticky;
+            top: 0;
+            z-index: 40;
+            background: rgba(250, 249, 246, 0.88);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid var(--border);
+            padding: 12px 24px;
+        }
+        body.dark-mode .site-strip {
+            background: rgba(17, 17, 16, 0.88);
+        }
+        .site-strip-inner {
+            max-width: 820px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+        .brand-mark {
+            font-family: 'Newsreader', Georgia, serif;
+            font-weight: 700;
+            font-size: 19px;
+            letter-spacing: -0.02em;
+            color: var(--text-main);
+            text-decoration: none;
+        }
+        .brand-mark span { color: var(--primary); }
+        .article-wrapper {
+            max-width: 780px;
+            margin: 32px auto 60px auto;
+            background: var(--card-bg);
+            padding: 44px 48px;
+            border-radius: 16px;
+            border: 1px solid var(--border);
+        }
+        .breadcrumb-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-bottom: 18px;
+        }
+        .back-link {
+            text-decoration: none;
+            color: var(--text-muted);
+            font-weight: 600;
+            font-size: 13px;
+            transition: color 0.15s;
+        }
+        .back-link:hover { color: var(--primary); }
+        .cat-badge {
+            background: var(--badge-bg);
+            color: var(--badge-text);
+            font-size: 11px;
+            font-weight: 700;
+            padding: 4px 10px;
+            border-radius: 999px;
+            text-decoration: none;
+            text-transform: uppercase;
+            letter-spacing: 0.06em;
+        }
+        .sent-badge {
+            background: var(--surface-alt);
+            color: var(--text-muted);
+            border: 1px solid var(--border);
+            font-size: 11px;
+            font-weight: 600;
+            padding: 3px 10px;
+            border-radius: 999px;
+        }
+        h1 {
+            font-family: 'Newsreader', Georgia, serif;
+            font-size: clamp(28px, 4vw, 40px);
+            font-weight: 700;
+            line-height: 1.18;
+            letter-spacing: -0.02em;
+            margin: 6px 0 18px 0;
+            color: var(--text-main);
+        }
+        .meta-line {
+            font-size: 13px;
+            color: var(--text-muted);
+            padding: 12px 0;
+            border-top: 1px solid var(--border);
+            border-bottom: 1px solid var(--border);
+            margin-bottom: 20px;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px 16px;
+            align-items: center;
+        }
+        .share-row {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+            margin-bottom: 24px;
+        }
+        .share-chip {
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            padding: 6px 13px;
+            border-radius: 999px;
+            font-size: 12px;
+            font-weight: 600;
+            text-decoration: none;
+            border: 1px solid var(--border);
+            background: var(--surface-alt);
+            color: var(--text-main);
+            cursor: pointer;
+            transition: all 0.15s;
+        }
+        .share-chip:hover { border-color: var(--primary); color: var(--primary); }
+        .share-chip.wa { background: #ecfdf5; border-color: #a7f3d0; color: #047857; }
+        body.dark-mode .share-chip.wa { background: rgba(16, 185, 129, 0.15); border-color: rgba(16, 185, 129, 0.3); color: #6ee7b7; }
+        .article-body {
+            font-size: 16.5px;
+            line-height: 1.85;
+            color: var(--text-main);
+        }
+        .article-body p { margin: 0 0 1.25em 0; }
+        .article-body h2, .article-body h3 {
+            font-family: 'Newsreader', Georgia, serif;
+            letter-spacing: -0.01em;
+            margin-top: 1.6em;
+        }
+        .article-body img {
+            border-radius: 12px !important;
+            border: 1px solid var(--border);
+        }
+        .related-card:hover {
+            border-color: var(--primary) !important;
+            transform: translateY(-2px);
+        }
+        .ctrl-btn {
+            background: var(--surface-alt);
+            color: var(--text-main);
+            border: 1px solid var(--border);
+            padding: 6px 12px;
+            border-radius: 999px;
+            cursor: pointer;
+            font-size: 12px;
+            font-weight: 600;
+            transition: border-color 0.15s;
+        }
+        .ctrl-btn:hover { border-color: var(--primary); }
+        .article-footer {
+            margin-top: 36px;
+            padding-top: 20px;
+            border-top: 1px solid var(--border);
+            font-size: 12.5px;
+            color: var(--text-muted);
+            display: flex;
+            flex-wrap: wrap;
+            gap: 14px;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .article-footer a { color: var(--text-muted); text-decoration: none; font-weight: 500; }
+        .article-footer a:hover { color: var(--primary); }
+        @media (max-width: 680px) {
+            .article-wrapper { margin: 0; border-radius: 0; border-left: 0; border-right: 0; padding: 24px 18px; }
+            .site-strip { padding: 10px 16px; }
+        }
+    </style>
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+    <meta name="referrer" content="strict-origin-when-cross-origin">
+    <meta http-equiv="X-Content-Type-Options" content="nosniff">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Building A Personal Cross-Browser Testing Checklist From Hard-Won Mistakes">
+    <meta name="twitter:description" content="It has been revealed that naima Nasrullah works in product marketing at TestMu AI, where she manages and markets Real Time Testing through blogs and produc">
+    <meta name="twitter:image" content="https://files.smashing.media/articles/building-personal-cross-browser-testing-checklist/building-personal-cross-browser-testing-checklist.jpg">
+</head>
+<body>
+    <header class="site-strip">
+        <div class="site-strip-inner">
+            <a href="../index.html" class="brand-mark">Global<span>Desk</span>.</a>
+            <div style="display:flex; gap:8px; align-items:center;">
+                <a href="../category-general.html" class="cat-badge">General</a>
+                <button class="ctrl-btn" id="themeToggleBtn" onclick="togglePageTheme()">Theme</button>
+            </div>
+        </div>
+    </header>
+    <main class="article-wrapper">
+        <div class="breadcrumb-row">
+            <a href="../index.html" class="back-link">&larr; Back to Edition</a>
+            <span class="sent-badge">⚖️ Neutral</span>
+        </div>
+        <h1>Building A Personal Cross-Browser Testing Checklist From Hard-Won Mistakes</h1>
+        <div class="meta-line">
+            <span>By <strong>Smashingmagazine</strong></span>
+            <span><time datetime="2026-12-01T17:00:00+07:00">01 Dec 2026, 17:00 (31 days ago)</time></span>
+            <span>14 min read</span>
+            <span>2784 words</span>
+            <span>📚 Deep Dive</span>
+            <span>🟡 Moderate</span>
+        </div>
+        <div class="share-row">
+            <a href="https://api.whatsapp.com/send?text=Building A Personal Cross-Browser Testing Checklist From Hard-Won Mistakes%20https://slametalbarkah.github.io/newfresh/artikel/building-a-personal-cross-browser-testing-checklist-from-hard-won-7100.html" target="_blank" rel="noopener" class="share-chip wa">WhatsApp</a>
+            <a href="https://twitter.com/intent/tweet?text=Building A Personal Cross-Browser Testing Checklist From Hard-Won Mistakes&url=https://slametalbarkah.github.io/newfresh/artikel/building-a-personal-cross-browser-testing-checklist-from-hard-won-7100.html" target="_blank" rel="noopener" class="share-chip">Share on X</a>
+            <button class="share-chip" onclick="navigator.clipboard.writeText(window.location.href).then(() => { this.innerText='Copied'; setTimeout(() => this.innerText='Copy Link', 1800); })">Copy Link</button>
+        </div>
+        
+        <div class="tldr-box" style="background: var(--accent-soft, rgba(194, 65, 12, 0.07)); border: 1px solid var(--border, #e7e5e4); border-left: 4px solid var(--primary, #c2410c); padding: 18px 22px; border-radius: 12px; margin: 24px 0;">
+            <div style="font-weight: 700; margin-bottom: 10px; color: var(--primary, #c2410c); font-size: 12px; text-transform: uppercase; letter-spacing: 0.09em;">Key Takeaways</div>
+            <ul style="margin: 0; padding-left: 18px; font-size: 14.5px; line-height: 1.7; color: var(--text-main, #18181b);"><li style='margin-bottom:6px;'>It has been revealed that naima Nasrullah works in product marketing at TestMu AI, where she manages and markets Real Time Testing through blogs and product videos on social media.</li><li style='margin-bottom:6px;'>Weekly tips on front-end & UX.Trusted by 182,000+ folks.</li><li style='margin-bottom:6px;'>This article has been kindly supported by our dear friends at TestMu AI, who help teams automate, scale, and ship quality software faster, end to end.</li></ul>
+        </div>
+        
+        
+        <div class="quick-jump-bar" style="display:flex; flex-wrap:wrap; align-items:center; gap:10px; margin:16px 0 22px 0; padding:10px 16px; background:var(--surface-alt, #f5f5f4); border:1px solid var(--border, #e7e5e4); border-radius:999px; font-size:12.5px;">
+            <strong style="color:var(--text-muted, #57534e); text-transform:uppercase; letter-spacing:0.06em; font-size:11px;">Jump to</strong>
+            <a href="#sec-start-7100"  style="color:var(--primary, #c2410c); text-decoration:none; font-weight:600;">01 Overview</a>
+            <span style="color:var(--border, #d6d3d1);">/</span>
+            <a href="#sec-mid-7100"  style="color:var(--primary, #c2410c); text-decoration:none; font-weight:600;">02 Key Details</a>
+            <span style="color:var(--border, #d6d3d1);">/</span>
+            <a href="#sec-end-7100"  style="color:var(--primary, #c2410c); text-decoration:none; font-weight:600;">03 Closing</a>
+        </div>
+        
+<div style="text-align:center; margin-bottom:20px;"><img decoding="async" alt="Building A Personal Cross-Browser Testing Checklist From Hard-Won Mistakes" loading="lazy" src="https://files.smashing.media/articles/building-personal-cross-browser-testing-checklist/building-personal-cross-browser-testing-checklist.jpg" style="max-width:100%; height:auto; border-radius:8px;"/></div>
+<div style="text-align:center; margin:20px 0;">
+<script type="text/javascript">
+        atOptions = {
+            'key' : 'f9e40eb3b3cd05f1038aac7b36b33ad2',
+            'format' : 'iframe',
+            'height' : 90,
+            'width' : 728,
+            'params' : {}
+        };
+    </script>
+<script src="https://upholdbrilliancerecast.com/f9e40eb3b3cd05f1038aac7b36b33ad2/invoke.js" type="text/javascript"></script>
+</div>
+<div class="article-body" style="line-height: 1.8;">
+<p id="sec-start-7100">It has been revealed that naima Nasrullah works in product marketing at TestMu AI, where she manages and markets Real Time Testing through blogs and product videos on social media. She …
+More about
+Naima ↬.</p>
+<p>Weekly tips on front-end &amp; UX.Trusted by 182,000+ folks.</p>
+<p>This article has been kindly supported by our dear friends at TestMu AI, who help teams automate, scale, and ship quality software faster, end to end. Thank you!</p>
+<p>Pass the string "10-03-2024" to fresh Date(), and the answer is browser-dependent. Chrome, Edge, and Firefox all return 3rd October 2024 with no warning. Safari returns Invalid Date. A user in Berlin who entered the 10th of March has the wrong booking in three browsers, and the form will simply not submit in the fourth. Neither of those results looks like a browser bug until a support ticket comes in.</p>
+<p>In a recent development, I ran that line (along with a few dozen others) in Chrome, Edge, Firefox, and Safari on desktop and in Safari and Chrome on a real iPhone and a real Pixel using the TestMu AI grid. The majority of the differences we’ve found are minor and are already documented somewhere. All of them are completely invisible if you’re only testing in the browser that you develop in.</p>
+<p>This article turns that into a cross-browser testing checklist, shows you how to automate it, and covers what’s worked and what hasn’t for teams that do these checks on every release.</p>
+<p>Industry observers note that A cross-browser testing checklist is the set of checks you do prior to release to ensure the site works and looks correct in the browsers, devices, and OS’s that your owners have. Most of the checklists you’ll see out there stop at the broad categories, of course: validate the HTML, check the fonts, check the layout, check the forms. Those are all perfectly valid as headings, but none of them actually tell you what to look at or what a failed check looks like.</p>
+<p>In a recent development, the checklists that catch bugs are written in a different way. Each entry has a browser/device, a condition, and a result you can see. “Review responsiveness” becomes “On a real iPhone, the checkout button stays on screen whilst the Safari toolbar is expanded”. Those sorts of entries are generally the result of a bug that’s actually hit a user at some point. That’s why a checklist built from your own past failures is going to be far sharper than a generic one.</p>
+<p>Every result in this section is from the same probe, run on the TestMu AI grid in Chrome 158, Edge 158 and Firefox 160 on Windows 11, Safari 26.4 on macOS, Safari 18.6 on an iPhone 16, Safari 26.2 on an iPhone 17 and Chrome 149 on a Pixel 9. It was run twice and produced the same results each time; the iPhone 17 was only part of the second run.</p>
+<p>ECMAScript defines one date string format (a simplified ISO 8601 format such as 2024-03-10T14:30:00Z). For everything else, MDN’s Date.parse reference is very straightforward: “Other formats are implementation-defined and may not work in all browsers.” The probe returned:.</p>
+<p>It has been revealed that the space-separated format in the second row is the one that the older checklists warn about, and it no longer fails. WebKit relaxed its parser in 2022 (bug 235468), and Safari 16 and onwards accept it. The formats that still break are the European ones: "10.03.2024" (the usual way of writing a date in Germany) is October 3rd in Chromium and Firefox and invalid in Safari, whereas "10/03/2024" is October 3rd in all browsers with no error.</p>
+<p>In a recent development, on phones, vh is measured against the largest possible viewport with the browser toolbar retracted. The CSS Values 4 draft states that content sized in that way “could be hidden behind such interfaces when they are expanded”. On a freshly loaded page with the toolbar visible, the gap was:.</p>
+<p>Recent findings suggest that A 56px “Buy now” bar pinned to the bottom of a 100vh section is either partially or completely hidden on all three devices until you scroll. 100svh and 100dvh match the visible height on all phones, and web.dev has support listed since Safari 15.4, Chrome 108, and Firefox 101. There was no difference at all on the desktop browsers, which is how this bug got through a design review.</p>
+<p>It has been revealed that viewport units are sized as if scrollbars don’t exist, so where scrollbars take up space, 100vw is wider than the page. Chrome and Edge on Windows 11 both reported a 15px scrollbar, and in each case a 100vw element caused the page to scroll sideways by exactly 15px. Firefox on Windows 11 reported a 0px scrollbar, and so did every browser on macOS, so a reviewer on a MacBook with default settings never sees the bug.</p>
+<p>The portable fix is simply width: 100% on an element within a full-width parent. Chrome 145 and later will subtract the scrollbar from 100vw when the root element has scrollbar-gutter: stable or overflow-y: scroll (as per the CSS Values 4 draft), though Firefox and Safari have not yet shipped that.</p>
+<p>Chrome’s device mode changes the viewport, the pixel ratio, touch input, and the user-agent string. Chrome’s own documentation refers to it as “a first-order approximation” of a mobile device. The page still renders in Blink. On iPhone, every browser (Chrome and Firefox included) is required to use WebKit under App Store Review Guideline 2.5.6. The only exception is where Apple grants an alternative engine entitlement (right now in the EU (iOS 17.4 and later) and Japan (iOS 26.2 and later)).</p>
+<p>In a recent development, the difference is in the feature set. Safari 18.6 on the iPhone 16 had nothing at all in the way of the Navigation API, no CSS anchor positioning, no field sizing, and no way of reporting LCP or INP. Safari 26.2 on the iPhone 17 had all five. Chrome in device mode reports all of them as available (as it’s Chrome), whereas Safari only updates with iOS, so anyone still on iOS 18 is still on Safari 18.</p>
+<p>User agent strings are pretty much dead. Chrome 158 just reports Chrome/158.0.0.0, and the Pixel 9 reports Android 10. K is both of them - frozen by Chrome’s user agent reduction. Safari is frozen as well — Safari 26.4 on macOS Tahoe is still reporting Mac OS X 10_15_7, and Safari 26.2 on iOS 26 is still reporting iPhone OS 18_7.</p>
+<p>navigator.userAgentData (the structured replacement) only existed in Chrome and Edge and was undefined in Firefox and both versions of Safari. Safari was also missing the APIs that the others had: requestIdleCallback and scheduler were absent in Safari 26.4 and on both iPhones and present in Chrome, Edge, and Firefox. Code that calls either of those without a check will throw an error in Safari and will work in all the other browsers.</p>
+<p>The Chrome UX Report ‘is’ Chrome numbers, as it reflects how real-world Chrome users experience popular web destinations. In our runs, only the Chromium browsers exposed the layout shift entries that CLS is derived from. LCP and the Event Timing data that goes into INP were present in Firefox 160 and Safari 26.x and were missing from Safari 18.6, which is consistent with web.dev’s note that both of those metrics were available to all engines with Safari 26.2 in December 2025.</p>
+<p>It has been revealed that this supersedes the “load handling across browsers” entries in the older checklists. Server load is unaffected by the browser; it’s what each browser allows you to measure that’s the issue.</p>
+<p>The items listed above plus a few that don’t need a story make up the initial checklist. Add a row each time a cross-browser bug makes it into production.</p>
+<p id="sec-mid-7100">In a recent development, the input zoom threshold comes straight out of WebKit’s source (scales focused inputs against a 16pt standard font size on iPhone). 200% is the figure from WCAG success criterion 1.4.4, which states that text “can be resized without assistive technology up to 200% without loss of content or functionality”. For autoplay, Chrome’s policy is “Muted autoplay is always allowed,” and WebKit’s iOS policy is that a video will be paused if it is unmuted without a user gesture.</p>
+<p>It has been revealed that some of the items on the older checklists simply don’t find anything anymore. The X-UA-Compatible meta tag only ever had any effect on Internet Explorer (which Microsoft retired on 15th June 2022), and MDN now states that “user agents now ignore this pragma”. Flash is likewise gone, with Adobe ceasing to support Flash Player on 31st December 2020 and blocking Flash content on 12th January 2021.</p>
+<p>According to recent reports, the bit about browsers handling broken HTML in different ways is also obsolete. The HTML spec “defines the parsing rules for HTML documents whether or not they’re syntactically correct,” and Chrome, Firefox, and Safari all implement that parsing algorithm, so an unclosed tag will result in the same DOM in each of them. Keep validation in the build for the errors it does catch and just log that under code quality.</p>
+<p>The single most transferable lesson from our customer stories is tiering. The teams have worked out which of their checks run on every commit and which are happy to wait until the nightly run. That’s the lesson from the TestMu AI case studies that they’ve published.</p>
+<p>Dashlane’s quality engineering team of 40 engineers had built their own test infrastructure, and maintaining that “took a huge amount of time and effort,” as per the Dashlane case study. Their pipeline runs smoke tests on every commit, regression tests on every merge to master, and multi-browser tests in their nightly builds. After moving that pipeline over to HyperExecute, they went from 70 tests taking around 80 seconds to 40 seconds, and their flaky failures from infrastructure are down to almost zero.</p>
+<p>Industry observers note that the same split applies to a checklist. The overflow and date assertions finish in a matter of seconds, so they can run on every commit, whereas the real device and visual checks are better suited to a nightly run.</p>
+<p>Adding browsers created a whole new problem at Locusnine (an IT services firm in Pune). Prior to that, you’d just check a script in Safari, and that meant setting up a whole machine. Once they’d expanded their coverage, it was “a whole host of different combinations of browsers running tests, each with its own test data set”, which massively slowed down regression testing (Locusnine case study). They still managed to cut the time and money spent on cross-browser testing by 50%, and QA automation engineer Jayesh Motwani said the number of browser-specific challenges they found was “an eye-opener”.</p>
+<p>The fix we’d recommend is a single set of fixtures with the browser as the only variable. A failure in Safari would then be down to something specific to Safari, and you could compare it line by line against the Chrome pass.</p>
+<p>In a recent development, at Snap One, their tests on the prior setup were failing inconsistently even when no code changes had been made (Snap One case study). They used TestMu AI Test Insights to identify which of the tests were flaky and then performed root cause analysis to determine why. They also added real iPhone 15 devices, which helped to reduce the device-specific concerns on iOS 17. A simple retry would have turned all of those failures green without any of them being explained.</p>
+<p>KAYAK ran device labs in a number of locations, which resulted in connectivity issues, node failures, and unpredictable downtime for both their mobile and automation testing (KAYAK case study). Having moved over to TestMu AI’s real devices, they’ve added SmartUI visual regression and have now captured over 15k screenshots across platforms.</p>
+<p>Industry observers note that lots of teams are still in the same position as KAYAK was. In TestMu AI’s Future of QA survey of 1,615 respondents, 81.1% remarked they test on fewer than 10 devices, and 25% of the companies said they test their apps in browser mobile viewports. A viewport in a desktop browser will show neither of the phone-only results above (the 100vh gap or the APIs missing from Safari).</p>
+<p>The vast majority of the rows in the checklist just amount to a statement that a script can make, so automation is pretty much a case of working out in which browsers each assertion runs and how often.</p>
+<p>The horizontal scroll row is a good first test. It’s a single line of JavaScript and only fails in the browsers that have the bug. The script below runs it in parallel in Chrome, Edge, and Firefox on Windows 11 and in Safari on macOS using Selenium and the TestMu AI grid:.</p>
+<p>Recent findings suggest that on the Selenium Playground page, all four browsers pass. Add a single  to that page, and the run fails in Chrome and Edge (both reporting ‘scrolls sideways by 15px’) with Firefox and Safari still passing. A designer looking at that page on a MacBook would have approved it.</p>
+<p>It has been revealed that the other rows are identical in translation. The pinned button row becomes button.getBoundingClientRect().bottom &lt;= window.innerHeight on a real phone. The feature detection row becomes one CI job in a browser that doesn’t have the API, so the fallback path runs at least once per build.</p>
+<p>Date parsing requires one further step, as unit tests typically run in Node and Node uses V8 (the same engine as Chrome). In Node 22, upcoming Date("10-03-2024") will return 3rd October just as it does in Chrome, so a suite that only runs in Node will never see Safari’s Invalid Date. You need to run your date handling tests in real browsers too (Safari included).</p>
+<p>Screenshot comparison catches the layout rows, but only when you’re comparing each browser against its own approved screenshot. A pixel diff of Chrome on Windows against Safari on Mac will pick up almost every line of text as the two browsers render fonts and anti-aliasing in very different ways.</p>
+<p>Sources indicate that smartUI’s Smart Ignore mode filters out that rendering noise before the diff gets to the reviewer, and its layout comparison is actually a comparison of the layout structure across browsers rather than a pixel-by-pixel comparison. KAYAK and Dashlane from the stories above both run SmartUI as part of their regression suites.</p>
+<p>Only a few rows actually need a real phone (the viewport-height checks, the iOS Safari API checks, and anything at all to do with the on-screen keyboard or the toolbar). For those, you need to run on real devices on at least two iOS major versions, as Safari comes with the OS, and our iOS 18 and iOS 26 iPhones diverged on 5 of the APIs I checked. TestMu AI has 50,000+ real devices for those rows and 3,000+ browser and OS combinations for the desktop ones.</p>
+<p>Recent findings suggest that browserVersion: 'latest' maps to the most recent stable release (which is how our runs ended up on Chrome 158, Firefox 160, and Safari 26.4 with no changes to the script). A nightly run against ‘latest’ will pick up a newly introduced browser release in the week that it ships. The grid also includes Chrome Beta for those who want to be warned before a release goes stable. Each session can record video, console logs, and network logs so a failure from a scheduled run comes with the browser, the OS, and the evidence.</p>
+<p>Industry observers note that if the product you test includes an AI agent that takes real actions, Agent Assurance covers that part. It derives test scenarios from your code or docs, runs the agent for real, and grades each run on what the agent changed rather than on what it reported doing. Together, TestMu AI’s agents cover the rest of the SDLC as well, from test planning and authoring through automation, infrastructure, execution, root cause analysis, and reporting.</p>
+<p>Start with your own bug tracker. Pull the last five cross-browser bugs that reached users, write each one as a row with a browser, a condition, and a result someone can observe, then add the rows from the table above that apply to your stack.</p>
+<p id="sec-end-7100">Automate the cheapest row first, usually the horizontal-scroll assertion, and run it on every commit in Chrome and Edge on Windows, Firefox, and Safari. The phone rows need real hardware, and TestMu AI runs the same scripts across 3,000+ browser and OS combinations and 50,000+ real devices, so every result in this article can be reproduced from one test suite.</p>
+<div style="margin:20px 0;padding:14px 18px;background:var(--accent-soft,rgba(194,65,12,0.07));border-left:3px solid var(--primary,#c2410c);border-radius:10px;font-size:14px;"><strong style="color:var(--primary,#c2410c);text-transform:uppercase;font-size:11px;letter-spacing:0.08em;">Read also</strong><ul style="margin:6px 0 0 0;padding-left:18px;"><li><a href="latest-update-article-building-a-self-service-performance-testing-6117.html" style="color:var(--primary,#2563eb);font-weight:600;text-decoration:none;">Latest Update: Article: Building a Self-Service Performance Testing Platform</a></li><li><a href="what-to-watch-in-2027-europes-housing-crisis-building-more-wont-b-3077.html" style="color:var(--primary,#2563eb);font-weight:600;text-decoration:none;">[What to watch in 2027] Europe’s housing crisis – building more won’t be enough, and it will feed into next year’s elections</a></li></ul></div>
+<p style="margin-top: 25px;">
+<a href="https://smashingmagazine.com/2026/12/building-personal-cross-browser-testing-checklist/" rel="nofollow noopener" style="color: #0d6efd; text-decoration: none; font-weight: bold;" target="_blank">
+                        → Read original article
+                    </a>
+</p>
+</div>
+<div style="text-align:center; margin:20px 0;">
+<script type="text/javascript">
+        atOptions = {
+            'key' : 'f9e40eb3b3cd05f1038aac7b36b33ad2',
+            'format' : 'iframe',
+            'height' : 90,
+            'width' : 728,
+            'params' : {}
+        };
+    </script>
+<script src="https://upholdbrilliancerecast.com/f9e40eb3b3cd05f1038aac7b36b33ad2/invoke.js" type="text/javascript"></script>
+</div>
+
+        
+    <nav aria-label="Article navigation" style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;margin-top:28px;padding:16px 18px;background:var(--surface-alt,#f5f5f4);border:1px solid var(--border,#e7e5e4);border-radius:12px;font-size:13px;">
+        <div><a href="apple-tv-plus-winter-watch-guide-what-to-stream-now-save-for-chri-6898.html" style="color:var(--primary,#2563eb);text-decoration:none;font-weight:600;">&larr; Newer: #6898. Apple TV Plus winter watch guide — what to stream now, </a></div>
+        <div><a href="install-ubuntu-on-nvidia-rtx-spark-5590.html" style="color:var(--primary,#2563eb);text-decoration:none;font-weight:600;">Older: #5590. Install Ubuntu on NVIDIA RTX Spark &rarr;</a></div>
+    </nav>
+    
+        
+    <div style="margin-top: 32px; padding-top: 22px; border-top: 1px solid var(--border, #e7e5e4);">
+        <h3 style="font-family:'Newsreader', Georgia, serif; font-size: 20px; margin: 0 0 14px 0; color: var(--text-main, #18181b);">Continue Reading</h3>
+        <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(220px, 1fr)); gap:12px;">
+        <a href="latest-update-article-building-a-self-service-performance-testing-6117.html" class="related-card" style="display:block; box-sizing:border-box; text-align:left; text-decoration:none; background:var(--surface-alt, #f5f5f4); border:1px solid var(--border, #e7e5e4); padding:14px 16px; border-radius:10px; color:var(--text-main, #18181b); font-size:14px; font-weight:600; line-height:1.45; transition:0.2s;">
+            <span style="display:block; font-size:11px; color:var(--primary, #c2410c); text-transform:uppercase; letter-spacing:0.06em; margin-bottom:4px;">Story #6117</span>
+            Latest Update: Article: Building a Self-Service Performance Testing Platform
+        </a>
+        
+        <a href="building-and-testing-a-windows-app-without-leaving-fedora-3587.html" class="related-card" style="display:block; box-sizing:border-box; text-align:left; text-decoration:none; background:var(--surface-alt, #f5f5f4); border:1px solid var(--border, #e7e5e4); padding:14px 16px; border-radius:10px; color:var(--text-main, #18181b); font-size:14px; font-weight:600; line-height:1.45; transition:0.2s;">
+            <span style="display:block; font-size:11px; color:var(--primary, #c2410c); text-transform:uppercase; letter-spacing:0.06em; margin-bottom:4px;">Story #3587</span>
+            Building and testing a Windows app without leaving Fedora
+        </a>
+        
+        <a href="what-to-watch-in-2027-europes-housing-crisis-building-more-wont-b-3077.html" class="related-card" style="display:block; box-sizing:border-box; text-align:left; text-decoration:none; background:var(--surface-alt, #f5f5f4); border:1px solid var(--border, #e7e5e4); padding:14px 16px; border-radius:10px; color:var(--text-main, #18181b); font-size:14px; font-weight:600; line-height:1.45; transition:0.2s;">
+            <span style="display:block; font-size:11px; color:var(--primary, #c2410c); text-transform:uppercase; letter-spacing:0.06em; margin-bottom:4px;">Story #3077</span>
+            [What to watch in 2027] Europe’s housing crisis – building more won’t be enough, and it will feed into next year’s elections
+        </a>
+        
+        <a href="industry-news-fighting-spirit-proteas-carry-hard-won-confidence-i-2815.html" class="related-card" style="display:block; box-sizing:border-box; text-align:left; text-decoration:none; background:var(--surface-alt, #f5f5f4); border:1px solid var(--border, #e7e5e4); padding:14px 16px; border-radius:10px; color:var(--text-main, #18181b); font-size:14px; font-weight:600; line-height:1.45; transition:0.2s;">
+            <span style="display:block; font-size:11px; color:var(--primary, #c2410c); text-transform:uppercase; letter-spacing:0.06em; margin-bottom:4px;">Story #2815</span>
+            Industry News: FIGHTING SPIRIT: Proteas carry hard-won confidence into next Test after showing character under pressure
+        </a>
+        </div>
+    </div>
+    
+        
+    <div style="margin-top:24px;padding:18px 20px;background:var(--surface-alt,#f5f5f4);border:1px solid var(--border,#e7e5e4);border-radius:12px;font-size:13.5px;">
+        <div style="font-family:'Newsreader',Georgia,serif;font-weight:700;font-size:18px;margin-bottom:10px;color:var(--text-main,#18181b);">Latest From the Desk</div>
+        <ul style="margin:0;padding-left:18px;line-height:1.8;"><li style="margin-bottom:5px;"><a href="celebration-and-fear-collide-on-cubas-revolutionary-anniversary-7430.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #7430. Celebration and fear collide on Cuba’s revolutionary anniversary</a></li><li style="margin-bottom:5px;"><a href="latest-update-california-man-buried-in-mudslide-that-destroyed-hi-6600.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #6600. Latest Update: California man buried in mudslide that destroyed his home is pictured — as his heroic acts are revealed</a></li><li style="margin-bottom:5px;"><a href="harry-potter-season-1-review-removed-from-rotten-tomatoes-after-m-7174.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #7174. Harry Potter Season 1 Review Removed From Rotten Tomatoes After Major Critic Controversy</a></li><li style="margin-bottom:5px;"><a href="lizzo-reveals-major-relationship-change-in-year-end-confession-7262.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #7262. Lizzo reveals major relationship change in year-end confession</a></li><li style="margin-bottom:5px;"><a href="radiant-logistics-adjusted-ebitda-jumps-79-7345.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #7345. Radiant Logistics&#x27; Adjusted EBITDA Jumps 79%</a></li><li style="margin-bottom:5px;"><a href="tech-report-bmw-fought-emissions-regulations-with-flame-jets-inst-7137.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #7137. Tech Report: BMW Fought Emissions Regulations With Flame Jets Instead Of Batteries, And Kept Every Horsepower</a></li><li style="margin-bottom:5px;"><a href="industry-news-ross-smith-and-ryan-joyce-reach-world-championship--6508.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #6508. Industry News: Ross Smith and Ryan Joyce reach World Championship semi-finals for first time</a></li><li style="margin-bottom:5px;"><a href="iran-us-war-latest-explosions-reported-in-two-cities-including-te-5734.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #5734. Iran-US war latest: Explosions reported in two cities including Tehran hours after Trump threatened strikes</a></li><li style="margin-bottom:5px;"><a href="breaking-rams-make-decision-on-myles-garretts-injury-status-vs-bu-6655.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #6655. Breaking: Rams Make Decision on Myles Garrett’s Injury Status vs. Bucs</a></li><li style="margin-bottom:5px;"><a href="3-key-takeaways-investors-should-know-about-nexstar-stock-7348.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #7348. 3 Key Takeaways Investors Should Know About Nexstar Stock</a></li><li style="margin-bottom:5px;"><a href="breaking-wagners-high-potential-season-3-exit-comes-with-another--7178.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #7178. Breaking: Wagner’s High Potential Season 3 Exit Comes With Another ABC Formula Change</a></li><li style="margin-bottom:5px;"><a href="taylor-swift-fans-bash-joe-alwyns-newly-introduced-flame-mary-bet-6606.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #6606. Taylor Swift fans bash Joe Alwyn’s newly introduced flame Mary Beth Barone for cracking ‘pathetic’ joke about singer’s wedding</a></li></ul>
+    </div>
+    
+        <footer class="article-footer">
+            <span>&copy; Global News Desk</span>
+            <span style="display:flex; gap:14px; flex-wrap:wrap;">
+                <a href="../index.html">Home</a>
+                <a href="../about.html">About</a>
+                <a href="../editorial-policy.html">Editorial Policy</a>
+                <a href="../sitemap.html">Sitemap</a>
+                <a href="../feed.xml">RSS</a>
+            </span>
+        </footer>
+    </main>
+    <script>
+        function togglePageTheme() {
+            document.body.classList.toggle('dark-mode');
+            const isDark = document.body.classList.contains('dark-mode');
+            localStorage.setItem('themeMode', isDark ? 'dark' : 'light');
+            const b = document.getElementById('themeToggleBtn');
+            if (b) b.innerText = isDark ? 'Light' : 'Dark';
+        }
+        (function() {
+            const saved = localStorage.getItem('themeMode');
+            const prefersDark = saved === 'dark' || saved === 'oled' || (!saved && new Date().getHours() >= 18);
+            if (prefersDark) document.body.classList.add('dark-mode');
+            const b = document.getElementById('themeToggleBtn');
+            if (b) b.innerText = prefersDark ? 'Light' : 'Dark';
+        })();
+    </script>
+</body>
+</html>

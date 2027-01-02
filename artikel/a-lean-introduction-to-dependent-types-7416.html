@@ -1,0 +1,560 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="content-language" content="en">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>A Lean introduction to dependent types</title>
+    <meta name="description" content="It has been revealed that this post is a brief introduction to dependent types, using Lean 4. This topic is very deep, and the goal of the post is just to ">
+    <meta name="keywords" content="lean, introduction, dependent, types">
+    <link rel="canonical" href="https://slametalbarkah.github.io/newfresh/artikel/a-lean-introduction-to-dependent-types-7416.html">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,500;6..72,600;6..72,700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <meta property="og:locale" content="en_US">
+    <meta property="og:title" content="A Lean introduction to dependent types">
+    <meta property="og:description" content="It has been revealed that this post is a brief introduction to dependent types, using Lean 4. This topic is very deep, and the goal of the post is just to ">
+    <meta property="og:image" content="https://via.placeholder.com/640x360/c2410c/faf9f6?text=Global+News+Desk">
+    <meta property="og:url" content="https://slametalbarkah.github.io/newfresh/artikel/a-lean-introduction-to-dependent-types-7416.html">
+    <meta property="og:type" content="article">
+    <meta property="og:updated_time" content="2027-01-02T06:44:45+07:00">
+    <meta name="pubdate" content="2027-01-02T04:08:58+07:00">
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "NewsArticle", "headline": "A Lean introduction to dependent types", "image": ["https://via.placeholder.com/640x360/c2410c/faf9f6?text=Global+News+Desk"], "datePublished": "2027-01-02T04:08:58+07:00", "dateModified": "2027-01-02T06:44:45+07:00", "inLanguage": "en", "author": {"@type": "Person", "name": "Global News Desk Editor"}, "publisher": {"@type": "NewsMediaOrganization", "name": "Global News Desk", "logo": {"@type": "ImageObject", "url": "https://slametalbarkah.github.io/newfresh/favicon.ico"}}, "mainEntityOfPage": {"@type": "WebPage", "@id": "https://slametalbarkah.github.io/newfresh/artikel/a-lean-introduction-to-dependent-types-7416.html"}}</script>
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://slametalbarkah.github.io/newfresh/"}, {"@type": "ListItem", "position": 2, "name": "General", "item": "https://slametalbarkah.github.io/newfresh/category-general.html"}, {"@type": "ListItem", "position": 3, "name": "A Lean introduction to dependent types", "item": "https://slametalbarkah.github.io/newfresh/artikel/a-lean-introduction-to-dependent-types-7416.html"}]}</script>
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is the main update regarding A Lean introduction to dependent types?", "acceptedAnswer": {"@type": "Answer", "text": "It has been revealed that this post is a brief introduction to dependent types,\nusing Lean 4. This topic is very deep, and the goal of the\npost is just to provide a brief taste with a bit of motivation for why such\ncapabilities are useful. I hope to elaborate on these subjects much more in\nfuture po"}}, {"@type": "Question", "name": "What are the key details about A Lean introduction to dependent types?", "acceptedAnswer": {"@type": "Answer", "text": "According to recent reports, suppose we want to zip two sequences together. This is a very common\noperation; for example, in Python:."}}]}</script>
+    <meta property="article:section" content="General">
+    <meta property="article:published_time" content="2027-01-02T04:08:58+07:00">
+    <meta property="article:modified_time" content="2027-01-02T06:44:45+07:00">
+    <style>
+        :root {
+            --primary: #c2410c;
+            --primary-dark: #9a3412;
+            --accent-soft: rgba(194, 65, 12, 0.08);
+            --secondary: #0f766e;
+            --bg-color: #faf9f6;
+            --card-bg: #ffffff;
+            --surface-alt: #f5f5f4;
+            --text-main: #18181b;
+            --text-muted: #57534e;
+            --border: #e7e5e4;
+            --badge-bg: #fff7ed;
+            --badge-text: #9a3412;
+        }
+        body.dark-mode {
+            --bg-color: #111110;
+            --card-bg: #1c1b19;
+            --surface-alt: #262522;
+            --text-main: #f5f5f4;
+            --text-muted: #a8a29e;
+            --border: #2e2c29;
+            --badge-bg: rgba(194, 65, 12, 0.18);
+            --badge-text: #fdba74;
+            --accent-soft: rgba(194, 65, 12, 0.14);
+        }
+        * { box-sizing: border-box; }
+        body {
+            font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            margin: 0;
+            padding: 0;
+            line-height: 1.8;
+            transition: background-color 0.25s, color 0.25s;
+        }
+        .site-strip {
+            position: sticky;
+            top: 0;
+            z-index: 40;
+            background: rgba(250, 249, 246, 0.88);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid var(--border);
+            padding: 12px 24px;
+        }
+        body.dark-mode .site-strip {
+            background: rgba(17, 17, 16, 0.88);
+        }
+        .site-strip-inner {
+            max-width: 820px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+        .brand-mark {
+            font-family: 'Newsreader', Georgia, serif;
+            font-weight: 700;
+            font-size: 19px;
+            letter-spacing: -0.02em;
+            color: var(--text-main);
+            text-decoration: none;
+        }
+        .brand-mark span { color: var(--primary); }
+        .article-wrapper {
+            max-width: 780px;
+            margin: 32px auto 60px auto;
+            background: var(--card-bg);
+            padding: 44px 48px;
+            border-radius: 16px;
+            border: 1px solid var(--border);
+        }
+        .breadcrumb-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-bottom: 18px;
+        }
+        .back-link {
+            text-decoration: none;
+            color: var(--text-muted);
+            font-weight: 600;
+            font-size: 13px;
+            transition: color 0.15s;
+        }
+        .back-link:hover { color: var(--primary); }
+        .cat-badge {
+            background: var(--badge-bg);
+            color: var(--badge-text);
+            font-size: 11px;
+            font-weight: 700;
+            padding: 4px 10px;
+            border-radius: 999px;
+            text-decoration: none;
+            text-transform: uppercase;
+            letter-spacing: 0.06em;
+        }
+        .sent-badge {
+            background: var(--surface-alt);
+            color: var(--text-muted);
+            border: 1px solid var(--border);
+            font-size: 11px;
+            font-weight: 600;
+            padding: 3px 10px;
+            border-radius: 999px;
+        }
+        h1 {
+            font-family: 'Newsreader', Georgia, serif;
+            font-size: clamp(28px, 4vw, 40px);
+            font-weight: 700;
+            line-height: 1.18;
+            letter-spacing: -0.02em;
+            margin: 6px 0 18px 0;
+            color: var(--text-main);
+        }
+        .meta-line {
+            font-size: 13px;
+            color: var(--text-muted);
+            padding: 12px 0;
+            border-top: 1px solid var(--border);
+            border-bottom: 1px solid var(--border);
+            margin-bottom: 20px;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px 16px;
+            align-items: center;
+        }
+        .share-row {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+            margin-bottom: 24px;
+        }
+        .share-chip {
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            padding: 6px 13px;
+            border-radius: 999px;
+            font-size: 12px;
+            font-weight: 600;
+            text-decoration: none;
+            border: 1px solid var(--border);
+            background: var(--surface-alt);
+            color: var(--text-main);
+            cursor: pointer;
+            transition: all 0.15s;
+        }
+        .share-chip:hover { border-color: var(--primary); color: var(--primary); }
+        .share-chip.wa { background: #ecfdf5; border-color: #a7f3d0; color: #047857; }
+        body.dark-mode .share-chip.wa { background: rgba(16, 185, 129, 0.15); border-color: rgba(16, 185, 129, 0.3); color: #6ee7b7; }
+        .article-body {
+            font-size: 16.5px;
+            line-height: 1.85;
+            color: var(--text-main);
+        }
+        .article-body p { margin: 0 0 1.25em 0; }
+        .article-body h2, .article-body h3 {
+            font-family: 'Newsreader', Georgia, serif;
+            letter-spacing: -0.01em;
+            margin-top: 1.6em;
+        }
+        .article-body img {
+            border-radius: 12px !important;
+            border: 1px solid var(--border);
+        }
+        .related-card:hover {
+            border-color: var(--primary) !important;
+            transform: translateY(-2px);
+        }
+        .ctrl-btn {
+            background: var(--surface-alt);
+            color: var(--text-main);
+            border: 1px solid var(--border);
+            padding: 6px 12px;
+            border-radius: 999px;
+            cursor: pointer;
+            font-size: 12px;
+            font-weight: 600;
+            transition: border-color 0.15s;
+        }
+        .ctrl-btn:hover { border-color: var(--primary); }
+        .article-footer {
+            margin-top: 36px;
+            padding-top: 20px;
+            border-top: 1px solid var(--border);
+            font-size: 12.5px;
+            color: var(--text-muted);
+            display: flex;
+            flex-wrap: wrap;
+            gap: 14px;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .article-footer a { color: var(--text-muted); text-decoration: none; font-weight: 500; }
+        .article-footer a:hover { color: var(--primary); }
+        @media (max-width: 680px) {
+            .article-wrapper { margin: 0; border-radius: 0; border-left: 0; border-right: 0; padding: 24px 18px; }
+            .site-strip { padding: 10px 16px; }
+        }
+    </style>
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+    <meta name="referrer" content="strict-origin-when-cross-origin">
+    <meta http-equiv="X-Content-Type-Options" content="nosniff">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="A Lean introduction to dependent types">
+    <meta name="twitter:description" content="It has been revealed that this post is a brief introduction to dependent types, using Lean 4. This topic is very deep, and the goal of the post is just to ">
+    <meta name="twitter:image" content="https://via.placeholder.com/640x360/c2410c/faf9f6?text=Global+News+Desk">
+</head>
+<body>
+    <header class="site-strip">
+        <div class="site-strip-inner">
+            <a href="../index.html" class="brand-mark">Global<span>Desk</span>.</a>
+            <div style="display:flex; gap:8px; align-items:center;">
+                <a href="../category-general.html" class="cat-badge">General</a>
+                <button class="ctrl-btn" id="themeToggleBtn" onclick="togglePageTheme()">Theme</button>
+            </div>
+        </div>
+    </header>
+    <main class="article-wrapper">
+        <div class="breadcrumb-row">
+            <a href="../index.html" class="back-link">&larr; Back to Edition</a>
+            <span class="sent-badge">⚖️ Neutral</span>
+        </div>
+        <h1>A Lean introduction to dependent types</h1>
+        <div class="meta-line">
+            <span>By <strong>Thegreenplace</strong></span>
+            <span><time datetime="2027-01-02T04:08:58+07:00">02 Jan 2027, 04:08 (3 hours ago)</time></span>
+            <span>9 min read</span>
+            <span>1823 words</span>
+            <span>📚 Deep Dive</span>
+            <span>🟡 Moderate</span>
+        </div>
+        <div class="share-row">
+            <a href="https://api.whatsapp.com/send?text=A Lean introduction to dependent types%20https://slametalbarkah.github.io/newfresh/artikel/a-lean-introduction-to-dependent-types-7416.html" target="_blank" rel="noopener" class="share-chip wa">WhatsApp</a>
+            <a href="https://twitter.com/intent/tweet?text=A Lean introduction to dependent types&url=https://slametalbarkah.github.io/newfresh/artikel/a-lean-introduction-to-dependent-types-7416.html" target="_blank" rel="noopener" class="share-chip">Share on X</a>
+            <button class="share-chip" onclick="navigator.clipboard.writeText(window.location.href).then(() => { this.innerText='Copied'; setTimeout(() => this.innerText='Copy Link', 1800); })">Copy Link</button>
+        </div>
+        
+        <div class="tldr-box" style="background: var(--accent-soft, rgba(194, 65, 12, 0.07)); border: 1px solid var(--border, #e7e5e4); border-left: 4px solid var(--primary, #c2410c); padding: 18px 22px; border-radius: 12px; margin: 24px 0;">
+            <div style="font-weight: 700; margin-bottom: 10px; color: var(--primary, #c2410c); font-size: 12px; text-transform: uppercase; letter-spacing: 0.09em;">Key Takeaways</div>
+            <ul style="margin: 0; padding-left: 18px; font-size: 14.5px; line-height: 1.7; color: var(--text-main, #18181b);"><li style='margin-bottom:6px;'>It has been revealed that this post is a brief introduction to dependent types,
+using Lean 4.</li><li style='margin-bottom:6px;'>According to recent reports, suppose we want to zip two sequences together.</li><li style='margin-bottom:6px;'>Industry observers note that seeing this, an experienced programmer will immediately wonder "what happens
+if the two sequences have different lengths?"; according to the
+Python documentation,
+this is detected at run-time and the behavior can be controlled with
+a named parameter.</li></ul>
+        </div>
+        
+        
+        <div class="quick-jump-bar" style="display:flex; flex-wrap:wrap; align-items:center; gap:10px; margin:16px 0 22px 0; padding:10px 16px; background:var(--surface-alt, #f5f5f4); border:1px solid var(--border, #e7e5e4); border-radius:999px; font-size:12.5px;">
+            <strong style="color:var(--text-muted, #57534e); text-transform:uppercase; letter-spacing:0.06em; font-size:11px;">Jump to</strong>
+            <a href="#sec-start-7416"  style="color:var(--primary, #c2410c); text-decoration:none; font-weight:600;">01 Overview</a>
+            <span style="color:var(--border, #d6d3d1);">/</span>
+            <a href="#sec-mid-7416"  style="color:var(--primary, #c2410c); text-decoration:none; font-weight:600;">02 Key Details</a>
+            <span style="color:var(--border, #d6d3d1);">/</span>
+            <a href="#sec-end-7416"  style="color:var(--primary, #c2410c); text-decoration:none; font-weight:600;">03 Closing</a>
+        </div>
+        
+<div style="text-align:center; margin-bottom:20px;"><img decoding="async" alt="A Lean introduction to dependent types" loading="lazy" src="https://via.placeholder.com/640x360/c2410c/faf9f6?text=Global+News+Desk" style="max-width:100%; height:auto; border-radius:8px;"/></div>
+<div style="text-align:center; margin:20px 0;">
+<script type="text/javascript">
+        atOptions = {
+            'key' : 'f9e40eb3b3cd05f1038aac7b36b33ad2',
+            'format' : 'iframe',
+            'height' : 90,
+            'width' : 728,
+            'params' : {}
+        };
+    </script>
+<script src="https://upholdbrilliancerecast.com/f9e40eb3b3cd05f1038aac7b36b33ad2/invoke.js" type="text/javascript"></script>
+</div>
+<div class="article-body" style="line-height: 1.8;">
+<p id="sec-start-7416">It has been revealed that this post is a brief introduction to dependent types,
+using Lean 4. This topic is very deep, and the goal of the
+post is just to provide a brief taste with a bit of motivation for why such
+capabilities are useful. I hope to elaborate on these subjects much more in
+future posts.</p>
+<p>According to recent reports, suppose we want to zip two sequences together. This is a very common
+operation; for example, in Python:.</p>
+<p>Industry observers note that seeing this, an experienced programmer will immediately wonder "what happens
+if the two sequences have different lengths?"; according to the
+Python documentation,
+this is detected at run-time and the behavior can be controlled with
+a named parameter. By default, the length is trimmed to the shorter sequence:.</p>
+<p>But when strict=True is passed, an exception is raised instead:.</p>
+<p>There's also a third variant of this behavior: itertools.zip_longest can
+be used to pad the shorter sequence with a configurable value until it matches
+the length of the longer sequence.</p>
+<p>Sources indicate that python is a dynamically typed language in which these semantics are to be
+expected. Let's talk about something more strict now: Rust.</p>
+<p>Rust's standard zip behaves like Python's default, trimming to the shorter
+input:.</p>
+<p>For stricter behavior, we can reach for the popular itertools crate:.</p>
+<p>But what if we want to reject such mismatches earlier? Can we somehow encode
+the size of the sequence in the type, so that the type checker can help us
+reject invalid zip calls?</p>
+<p>Let's begin by defining a fresh type Vect: a list whose length is part of
+its type:.</p>
+<p>According to recent reports, the Vect type is parameterized by Î± - the type of its element, and
+a Nat representing its length. For example, here's a function that creates
+a Vect by replicating n instances of the value x:.</p>
+<p>We'll also add a function that makes Vects easier to print out using
+Lean's #eval directive:.</p>
+<p>Now we can implement a zip function; let's make it a bit more generic,
+taking any function to apply to each pair of elements from the input Vects:.</p>
+<p>Here, zipWith enforces - at compile time - that the two input Vects
+have the same length n and - moreover - guarantees that the returned
+vector also has the same length:.</p>
+<p>But if we try to zip two Vects with different lengths, we get a type error
+at compile time:.</p>
+<p>These examples demonstrate Lean's dependent typing: types can depend on
+values. Here, the vector types appearing in function signatures depend on the
+length n.</p>
+<p>Hold on, you may be thinking, doesn't Rust enable the same capability with
+its const generics? We can write:.</p>
+<p>This works - the shared N in zip_with enforces input lengths and
+preserves that length in the output. However, it also requires N to be
+a compile-time constant, whereas in Lean, n does not have to be known at
+compile time. Consider:.</p>
+<p>Sources indicate that note that in makePairs, n is a regular argument. It's not a compile
+time constant. We can write a program like this one:.</p>
+<p>n is taken from the run-time argument of the program, and yet it
+can be passed to makePairs to generate a Vect (Nat Ã Nat) n, etc.</p>
+<p>To further consider what dependent types are capable of in the context of our
+Vect type, consider this function:.</p>
+<p>It takes each element of xs and emits it twice:.</p>
+<p>Note that the computed length of the returned Vect is 2 * n. Doing
+arithmetic on values in types is supported! Now Lean knows that the length
+of the Vect returned by duplicate is twice the length of the input
+Vect:.</p>
+<p>Let's look at a more advanced example now. Suppose we want to have an inner
+layer of some library where out-of-bounds access on a Vect is impossible;
+not just behaving safely (by raising an error or returning none), but
+actually impossible to represent. We can write the following function to
+obtain an element from a Vect:.</p>
+<p>It has been revealed that here, h is a proof for the proposition that i &lt; n, meaning that
+the access is in-bounds. Whenever getAt is invoked, this proof has to
+be provided. Then, getAt will never perform an out-of-bounds access. Consider something like:.</p>
+<p>Sources indicate that names and scores are kept in two parallel Vects with the same length. This function then performs a single run-time check that i &lt; n and returns
+none if not. If this condition is true, getAt can be invoked with
+h as proof, and we know that getAt never performs an out of bounds
+access. This lets us layer our code:.</p>
+<p>Sources indicate that note that propositions and their proofs are erased [1] during compilation in Lean
+- they have no run-time representation. Once the type checker is satisfied,
+these constructs have finished their jobs. The run-time check in lookupScore
+remains, and its presence makes it possible for the type checker to assume i &lt;
+n inside the then branch.</p>
+<p id="sec-mid-7416">Lean 4 already has a type like our Vect that's implemented more efficiently:.</p>
+<p>The Vector is an Array, with a proof that its size is equal to the
+type parameter n. In Lean, the type toArray.size = n is a (dependent)
+proposition, and whenever a Vector is constructed, it has to be passed
+a proof that the size of the given array is equal to n. For example,
+when constructed with the #v[] macro, this is provided automatically:.</p>
+<p>Which is equivalent to this, more explicit construction:.</p>
+<p>It has been revealed that here the internal array is initialized, and the proof is done by rfl, which
+is Lean's "reflexivity" proof tactic. Since #[1, 2, 3] has compile-time
+known size 3, the proof needs to show that 3 = 3, which rfl can do.</p>
+<p>Vector already has a zipWith method, so we can do:.</p>
+<p>And zipping Vectors of different sizes will be rejected at compile time. Types like Vector can be useful in many contexts; for example, when dealing
+with binary data they can represent buffers of fixed lengths:.</p>
+<p>The indexed accesses bytes[0] and bytes[1] are proven correct by Lean
+at compile-time, expanding to a getElem that's similar to the getAt
+we've defined before. Here's a sketch (though the details inside Lean are a bit
+more involved due to implementing common interfaces):.</p>
+<p>In the case of our readU16BE function, Lean automatically proves that
+indices 0 and 1 are within bounds of Vector UInt8 2, so no explicit proofs
+are required.</p>
+<p>You could plausibly claim that in the previous example, typically the binary
+protocol is known at compile time; therefore, the same functionality
+(compile-time checking of bounds) could be accomplished by languages with
+advanced generics capabilities [2].</p>
+<p>So let's see something much more involved and interesting. We can define a
+Matrix type using Vector, employing dependent types to represent the
+matrix dimensions:.</p>
+<p>As with Vector earlier, rows and cols need not be compile-time
+constants: they can come run-time user input, and Lean can still enforce
+relationships between these dimensions through the function signatures. For
+example, matrix multiplication:.</p>
+<p>Recent findings suggest that the types encode the invariant of matrix multiplication, multiplying a
+m1 x n1 matrix by a m2 x n2 only works if n1 == m2, and the
+resulting dimensions are m1 x n2. Lean has a library called
+hex-matrix that implements
+exactly this (as well as other familiar matrix operations, like transposes,
+matrix-vector products and so on). The accompanying code sample
+for this post shows some examples of using it.</p>
+<p>It has been revealed that but there's more. The nullspace (a.k.a. "Kernel")
+of a matrix is the vector subspace of all the vectors that give 0 when
+left-multiplied by that matrix [3]. The dimension of the nullspace (number of
+basis vectors required to span it) for a matrix M with m rows and n
+columns is:.</p>
+<p>A Lean function to compute the basis for the nullspace of a given matrix can be
+expressed as:.</p>
+<p>Note that the return type is a Vector of Vectors, and its size is
+computed from the value parameter cols but also from the actual input
+M! This would be extremely challenging to accomplish in a language that
+doesn't have dependent types.</p>
+<p>This is not magic, however. The hex-row-reduce library,
+where this functionality is implemented, carries a proof that for any
+matrix M, the returned Vector has the appropriate length.</p>
+<p>The proofs establishing these properties are erased during compilation, so they
+introduce no run-time proof processing overhead. Computing the nullspace itself
+still happens at run time.</p>
+<p>All the code samples for this post, in full, runnable files are
+available on GitHub.</p>
+<p>Recent findings suggest that A key insight closely related to the inner workings of Lean is the
+Curry-Howard Correspondence,
+also known as "propositions as types". It connects mathematical logic with
+computation in general and type checking specifically.</p>
+<p>The most basic example to think about is:.</p>
+<p>Going slightly further, the logical conjunction \land is equivalent to
+a product type (like a structure or a tuple), while the logical disjunction
+\lor is equivalent to a sum type (like an enumeration). Here's an
+example of a logic theorem expressed and proven in Lean:.</p>
+<p>Since the function can be type-checked to verify its signature is correct,
+Lean considers this a proof of the theorem and_left.</p>
+<p>If you've encountered the adage that in some programming languages with strong,
+static typing "if the code compiles, it's probably correct" [4], the idea is
+related, but taken much further. By supporting dependent types, Lean
+extends the mathematical correspondence from simple propositional logic to
+first-order logic which includes quantifiers like \forall and
+\exists. For example, a trivial theorem stating that for every
+natural n, there exists a vector of natural numbers of length n:.</p>
+<p>Here, Nonempty (Vector Nat n) says that the type Vector Nat n has at
+least one value implementing it.</p>
+<p>It has been revealed that the theorem is proved by providing a function / program that takes n,
+creates a Vector of length n by using replicate, and then supplies
+this vector as a witness to Nonempty. This function can prove the
+property for any n, therefore the theorem works â n.</p>
+<p>As a somewhat more advanced example of these concepts in action, look back
+at the vectorGetElem function shown before. It takes a proof of i &lt; n,
+transforms it to a proof of i &lt; xs.toArray.size and uses that to invoke
+getElem, which itself requires a proof that the index is within the array
+bounds.</p>
+<p>Industry observers note that the Curry-Howard correspondence is a deep subject - many articles and several
+books have been written about it; Lean synthesizes decades of research, so it's
+difficult to cover in an introductory blog post. If you're interested, the
+semi-official book Theorem Proving in Lean 4 has a chapter on
+Propositions and Proofs that
+covers this material in more depth.</p>
+<p id="sec-end-7416">For comments, please send me
+ an email.</p>
+<div style="margin:20px 0;padding:14px 18px;background:var(--accent-soft,rgba(194,65,12,0.07));border-left:3px solid var(--primary,#c2410c);border-radius:10px;font-size:14px;"><strong style="color:var(--primary,#c2410c);text-transform:uppercase;font-size:11px;letter-spacing:0.08em;">Read also</strong><ul style="margin:6px 0 0 0;padding-left:18px;"><li><a href="softformance-7-lean-canvas-examples-for-ai-saas-and-small-busines-7426.html" style="color:var(--primary,#2563eb);font-weight:600;text-decoration:none;">SoftFormance: 7 Lean Canvas Examples for AI, SaaS and Small Business (2027)</a></li><li><a href="breaking-show-hn-lean-files-behind-a-claimed-rh-proof-in-an-18m-l-7414.html" style="color:var(--primary,#2563eb);font-weight:600;text-decoration:none;">Breaking: Show HN: Lean files behind a claimed RH proof in an 18M-line repo</a></li></ul></div>
+<p style="margin-top: 25px;">
+<a href="https://eli.thegreenplace.net/2026/a-lean-introduction-to-dependent-types/" rel="nofollow noopener" style="color: #0d6efd; text-decoration: none; font-weight: bold;" target="_blank">
+                        → Read original article
+                    </a>
+</p>
+</div>
+<div style="text-align:center; margin:20px 0;">
+<script type="text/javascript">
+        atOptions = {
+            'key' : 'f9e40eb3b3cd05f1038aac7b36b33ad2',
+            'format' : 'iframe',
+            'height' : 90,
+            'width' : 728,
+            'params' : {}
+        };
+    </script>
+<script src="https://upholdbrilliancerecast.com/f9e40eb3b3cd05f1038aac7b36b33ad2/invoke.js" type="text/javascript"></script>
+</div>
+
+        
+    <nav aria-label="Article navigation" style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;margin-top:28px;padding:16px 18px;background:var(--surface-alt,#f5f5f4);border:1px solid var(--border,#e7e5e4);border-radius:12px;font-size:13px;">
+        <div><a href="show-hn-rowfox-catch-wrong-rows-in-csv-exports-even-when-totals-m-7421.html" style="color:var(--primary,#2563eb);text-decoration:none;font-weight:600;">&larr; Newer: #7421. Show HN: Rowfox – Catch wrong rows in CSV exports even </a></div>
+        <div><a href="tech-report-plaud-says-a-hacker-may-have-accessed-your-private-re-5933.html" style="color:var(--primary,#2563eb);text-decoration:none;font-weight:600;">Older: #5933. Tech Report: Plaud says a hacker may have accessed your &rarr;</a></div>
+    </nav>
+    
+        
+    <div style="margin-top: 32px; padding-top: 22px; border-top: 1px solid var(--border, #e7e5e4);">
+        <h3 style="font-family:'Newsreader', Georgia, serif; font-size: 20px; margin: 0 0 14px 0; color: var(--text-main, #18181b);">Continue Reading</h3>
+        <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(220px, 1fr)); gap:12px;">
+        <a href="softformance-7-lean-canvas-examples-for-ai-saas-and-small-busines-7426.html" class="related-card" style="display:block; box-sizing:border-box; text-align:left; text-decoration:none; background:var(--surface-alt, #f5f5f4); border:1px solid var(--border, #e7e5e4); padding:14px 16px; border-radius:10px; color:var(--text-main, #18181b); font-size:14px; font-weight:600; line-height:1.45; transition:0.2s;">
+            <span style="display:block; font-size:11px; color:var(--primary, #c2410c); text-transform:uppercase; letter-spacing:0.06em; margin-bottom:4px;">Story #7426</span>
+            SoftFormance: 7 Lean Canvas Examples for AI, SaaS and Small Business (2027)
+        </a>
+        
+        <a href="breaking-show-hn-lean-files-behind-a-claimed-rh-proof-in-an-18m-l-7414.html" class="related-card" style="display:block; box-sizing:border-box; text-align:left; text-decoration:none; background:var(--surface-alt, #f5f5f4); border:1px solid var(--border, #e7e5e4); padding:14px 16px; border-radius:10px; color:var(--text-main, #18181b); font-size:14px; font-weight:600; line-height:1.45; transition:0.2s;">
+            <span style="display:block; font-size:11px; color:var(--primary, #c2410c); text-transform:uppercase; letter-spacing:0.06em; margin-bottom:4px;">Story #7414</span>
+            Breaking: Show HN: Lean files behind a claimed RH proof in an 18M-line repo
+        </a>
+        
+        <a href="for-the-first-time-scientists-pinpoint-two-types-of-brain-cells-l-7107.html" class="related-card" style="display:block; box-sizing:border-box; text-align:left; text-decoration:none; background:var(--surface-alt, #f5f5f4); border:1px solid var(--border, #e7e5e4); padding:14px 16px; border-radius:10px; color:var(--text-main, #18181b); font-size:14px; font-weight:600; line-height:1.45; transition:0.2s;">
+            <span style="display:block; font-size:11px; color:var(--primary, #c2410c); text-transform:uppercase; letter-spacing:0.06em; margin-bottom:4px;">Story #7107</span>
+            For the first time, scientists pinpoint two types of brain cells linked to depression
+        </a>
+        
+        <a href="show-hn-creating-lean-proofs-for-more-minor-theories-with-public--4003.html" class="related-card" style="display:block; box-sizing:border-box; text-align:left; text-decoration:none; background:var(--surface-alt, #f5f5f4); border:1px solid var(--border, #e7e5e4); padding:14px 16px; border-radius:10px; color:var(--text-main, #18181b); font-size:14px; font-weight:600; line-height:1.45; transition:0.2s;">
+            <span style="display:block; font-size:11px; color:var(--primary, #c2410c); text-transform:uppercase; letter-spacing:0.06em; margin-bottom:4px;">Story #4003</span>
+            Show HN: Creating lean proofs for more minor theories with public agents
+        </a>
+        </div>
+    </div>
+    
+        
+    <div style="margin-top:24px;padding:18px 20px;background:var(--surface-alt,#f5f5f4);border:1px solid var(--border,#e7e5e4);border-radius:12px;font-size:13.5px;">
+        <div style="font-family:'Newsreader',Georgia,serif;font-weight:700;font-size:18px;margin-bottom:10px;color:var(--text-main,#18181b);">Latest From the Desk</div>
+        <ul style="margin:0;padding-left:18px;line-height:1.8;"><li style="margin-bottom:5px;"><a href="celebration-and-fear-collide-on-cubas-revolutionary-anniversary-7430.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #7430. Celebration and fear collide on Cuba’s revolutionary anniversary</a></li><li style="margin-bottom:5px;"><a href="latest-update-california-man-buried-in-mudslide-that-destroyed-hi-6600.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #6600. Latest Update: California man buried in mudslide that destroyed his home is pictured — as his heroic acts are revealed</a></li><li style="margin-bottom:5px;"><a href="harry-potter-season-1-review-removed-from-rotten-tomatoes-after-m-7174.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #7174. Harry Potter Season 1 Review Removed From Rotten Tomatoes After Major Critic Controversy</a></li><li style="margin-bottom:5px;"><a href="lizzo-reveals-major-relationship-change-in-year-end-confession-7262.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #7262. Lizzo reveals major relationship change in year-end confession</a></li><li style="margin-bottom:5px;"><a href="radiant-logistics-adjusted-ebitda-jumps-79-7345.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #7345. Radiant Logistics&#x27; Adjusted EBITDA Jumps 79%</a></li><li style="margin-bottom:5px;"><a href="tech-report-bmw-fought-emissions-regulations-with-flame-jets-inst-7137.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #7137. Tech Report: BMW Fought Emissions Regulations With Flame Jets Instead Of Batteries, And Kept Every Horsepower</a></li><li style="margin-bottom:5px;"><a href="industry-news-ross-smith-and-ryan-joyce-reach-world-championship--6508.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #6508. Industry News: Ross Smith and Ryan Joyce reach World Championship semi-finals for first time</a></li><li style="margin-bottom:5px;"><a href="iran-us-war-latest-explosions-reported-in-two-cities-including-te-5734.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #5734. Iran-US war latest: Explosions reported in two cities including Tehran hours after Trump threatened strikes</a></li><li style="margin-bottom:5px;"><a href="breaking-rams-make-decision-on-myles-garretts-injury-status-vs-bu-6655.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #6655. Breaking: Rams Make Decision on Myles Garrett’s Injury Status vs. Bucs</a></li><li style="margin-bottom:5px;"><a href="3-key-takeaways-investors-should-know-about-nexstar-stock-7348.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #7348. 3 Key Takeaways Investors Should Know About Nexstar Stock</a></li><li style="margin-bottom:5px;"><a href="breaking-wagners-high-potential-season-3-exit-comes-with-another--7178.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #7178. Breaking: Wagner’s High Potential Season 3 Exit Comes With Another ABC Formula Change</a></li><li style="margin-bottom:5px;"><a href="taylor-swift-fans-bash-joe-alwyns-newly-introduced-flame-mary-bet-6606.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #6606. Taylor Swift fans bash Joe Alwyn’s newly introduced flame Mary Beth Barone for cracking ‘pathetic’ joke about singer’s wedding</a></li></ul>
+    </div>
+    
+        <footer class="article-footer">
+            <span>&copy; Global News Desk</span>
+            <span style="display:flex; gap:14px; flex-wrap:wrap;">
+                <a href="../index.html">Home</a>
+                <a href="../about.html">About</a>
+                <a href="../editorial-policy.html">Editorial Policy</a>
+                <a href="../sitemap.html">Sitemap</a>
+                <a href="../feed.xml">RSS</a>
+            </span>
+        </footer>
+    </main>
+    <script>
+        function togglePageTheme() {
+            document.body.classList.toggle('dark-mode');
+            const isDark = document.body.classList.contains('dark-mode');
+            localStorage.setItem('themeMode', isDark ? 'dark' : 'light');
+            const b = document.getElementById('themeToggleBtn');
+            if (b) b.innerText = isDark ? 'Light' : 'Dark';
+        }
+        (function() {
+            const saved = localStorage.getItem('themeMode');
+            const prefersDark = saved === 'dark' || saved === 'oled' || (!saved && new Date().getHours() >= 18);
+            if (prefersDark) document.body.classList.add('dark-mode');
+            const b = document.getElementById('themeToggleBtn');
+            if (b) b.innerText = prefersDark ? 'Light' : 'Dark';
+        })();
+    </script>
+</body>
+</html>
