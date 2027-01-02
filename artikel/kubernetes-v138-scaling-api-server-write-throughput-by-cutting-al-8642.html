@@ -1,0 +1,421 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="content-language" content="en">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kubernetes v1.38: Scaling API Server Write Throughput by Cutting Allocations</title>
+    <meta name="description" content="According to recent reports, whenever a large Kubernetes cluster slows down, etcd usually takes the blame. This however has not been the case for many year">
+    <meta name="keywords" content="kubernetes, scaling, server, write, throughput, cutting">
+    <link rel="canonical" href="https://slametalbarkah.github.io/newfresh/artikel/kubernetes-v138-scaling-api-server-write-throughput-by-cutting-al-8642.html">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,500;6..72,600;6..72,700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <meta property="og:locale" content="en_US">
+    <meta property="og:title" content="Kubernetes v1.38: Scaling API Server Write Throughput by Cutting Allocations">
+    <meta property="og:description" content="According to recent reports, whenever a large Kubernetes cluster slows down, etcd usually takes the blame. This however has not been the case for many year">
+    <meta property="og:image" content="https://via.placeholder.com/640x360/c2410c/faf9f6?text=Global+News+Desk">
+    <meta property="og:url" content="https://slametalbarkah.github.io/newfresh/artikel/kubernetes-v138-scaling-api-server-write-throughput-by-cutting-al-8642.html">
+    <meta property="og:type" content="article">
+    <meta property="og:updated_time" content="2027-01-02T11:42:05+07:00">
+    <meta name="pubdate" content="2026-12-30T01:30:00+07:00">
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "NewsArticle", "headline": "Kubernetes v1.38: Scaling API Server Write Throughput by Cutting Allocations", "image": ["https://via.placeholder.com/640x360/c2410c/faf9f6?text=Global+News+Desk"], "datePublished": "2026-12-30T01:30:00+07:00", "dateModified": "2027-01-02T11:42:05+07:00", "inLanguage": "en", "author": {"@type": "Person", "name": "Global News Desk Editor"}, "publisher": {"@type": "NewsMediaOrganization", "name": "Global News Desk", "logo": {"@type": "ImageObject", "url": "https://slametalbarkah.github.io/newfresh/favicon.ico"}}, "mainEntityOfPage": {"@type": "WebPage", "@id": "https://slametalbarkah.github.io/newfresh/artikel/kubernetes-v138-scaling-api-server-write-throughput-by-cutting-al-8642.html"}}</script>
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://slametalbarkah.github.io/newfresh/"}, {"@type": "ListItem", "position": 2, "name": "General", "item": "https://slametalbarkah.github.io/newfresh/category-general.html"}, {"@type": "ListItem", "position": 3, "name": "Kubernetes v1.38: Scaling API Server Write Throughput by Cutting Allocations", "item": "https://slametalbarkah.github.io/newfresh/artikel/kubernetes-v138-scaling-api-server-write-throughput-by-cutting-al-8642.html"}]}</script>
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is the main update regarding Kubernetes v1.38: Scaling API Server Write Throughput by Cutting Allocations?", "acceptedAnswer": {"@type": "Answer", "text": "According to recent reports, whenever a large Kubernetes cluster slows down, etcd usually takes the blame. This however has not been the case for many years as Kubernetes stopped requesting multi-gigabyte unpaginated reads from etcd. Closing this gap exposed a very different bottleneck. With enough "}}, {"@type": "Question", "name": "What are the key details about Kubernetes v1.38: Scaling API Server Write Throughput by Cutting Allocations?", "acceptedAnswer": {"@type": "Answer", "text": "Kubernetes v1.38 begins a community-wide push across SIG API Machinery and SIG Scalability to measure and cut allocations on every request path. Since last release, contributors reduced overall per-request bytes allocated by 30%, with update and patch allocations down 40% and watch allocations down "}}]}</script>
+    <meta property="article:section" content="General">
+    <meta property="article:published_time" content="2026-12-30T01:30:00+07:00">
+    <meta property="article:modified_time" content="2027-01-02T11:42:05+07:00">
+    <style>
+        :root {
+            --primary: #c2410c;
+            --primary-dark: #9a3412;
+            --accent-soft: rgba(194, 65, 12, 0.08);
+            --secondary: #0f766e;
+            --bg-color: #faf9f6;
+            --card-bg: #ffffff;
+            --surface-alt: #f5f5f4;
+            --text-main: #18181b;
+            --text-muted: #57534e;
+            --border: #e7e5e4;
+            --badge-bg: #fff7ed;
+            --badge-text: #9a3412;
+        }
+        body.dark-mode {
+            --bg-color: #111110;
+            --card-bg: #1c1b19;
+            --surface-alt: #262522;
+            --text-main: #f5f5f4;
+            --text-muted: #a8a29e;
+            --border: #2e2c29;
+            --badge-bg: rgba(194, 65, 12, 0.18);
+            --badge-text: #fdba74;
+            --accent-soft: rgba(194, 65, 12, 0.14);
+        }
+        * { box-sizing: border-box; }
+        body {
+            font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            margin: 0;
+            padding: 0;
+            line-height: 1.8;
+            transition: background-color 0.25s, color 0.25s;
+        }
+        .site-strip {
+            position: sticky;
+            top: 0;
+            z-index: 40;
+            background: rgba(250, 249, 246, 0.88);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid var(--border);
+            padding: 12px 24px;
+        }
+        body.dark-mode .site-strip {
+            background: rgba(17, 17, 16, 0.88);
+        }
+        .site-strip-inner {
+            max-width: 820px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+        .brand-mark {
+            font-family: 'Newsreader', Georgia, serif;
+            font-weight: 700;
+            font-size: 19px;
+            letter-spacing: -0.02em;
+            color: var(--text-main);
+            text-decoration: none;
+        }
+        .brand-mark span { color: var(--primary); }
+        .article-wrapper {
+            max-width: 780px;
+            margin: 32px auto 60px auto;
+            background: var(--card-bg);
+            padding: 44px 48px;
+            border-radius: 16px;
+            border: 1px solid var(--border);
+        }
+        .breadcrumb-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-bottom: 18px;
+        }
+        .back-link {
+            text-decoration: none;
+            color: var(--text-muted);
+            font-weight: 600;
+            font-size: 13px;
+            transition: color 0.15s;
+        }
+        .back-link:hover { color: var(--primary); }
+        .cat-badge {
+            background: var(--badge-bg);
+            color: var(--badge-text);
+            font-size: 11px;
+            font-weight: 700;
+            padding: 4px 10px;
+            border-radius: 999px;
+            text-decoration: none;
+            text-transform: uppercase;
+            letter-spacing: 0.06em;
+        }
+        .sent-badge {
+            background: var(--surface-alt);
+            color: var(--text-muted);
+            border: 1px solid var(--border);
+            font-size: 11px;
+            font-weight: 600;
+            padding: 3px 10px;
+            border-radius: 999px;
+        }
+        h1 {
+            font-family: 'Newsreader', Georgia, serif;
+            font-size: clamp(28px, 4vw, 40px);
+            font-weight: 700;
+            line-height: 1.18;
+            letter-spacing: -0.02em;
+            margin: 6px 0 18px 0;
+            color: var(--text-main);
+        }
+        .meta-line {
+            font-size: 13px;
+            color: var(--text-muted);
+            padding: 12px 0;
+            border-top: 1px solid var(--border);
+            border-bottom: 1px solid var(--border);
+            margin-bottom: 20px;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px 16px;
+            align-items: center;
+        }
+        .share-row {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+            margin-bottom: 24px;
+        }
+        .share-chip {
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            padding: 6px 13px;
+            border-radius: 999px;
+            font-size: 12px;
+            font-weight: 600;
+            text-decoration: none;
+            border: 1px solid var(--border);
+            background: var(--surface-alt);
+            color: var(--text-main);
+            cursor: pointer;
+            transition: all 0.15s;
+        }
+        .share-chip:hover { border-color: var(--primary); color: var(--primary); }
+        .share-chip.wa { background: #ecfdf5; border-color: #a7f3d0; color: #047857; }
+        body.dark-mode .share-chip.wa { background: rgba(16, 185, 129, 0.15); border-color: rgba(16, 185, 129, 0.3); color: #6ee7b7; }
+        .article-body {
+            font-size: 16.5px;
+            line-height: 1.85;
+            color: var(--text-main);
+        }
+        .article-body p { margin: 0 0 1.25em 0; }
+        .article-body h2, .article-body h3 {
+            font-family: 'Newsreader', Georgia, serif;
+            letter-spacing: -0.01em;
+            margin-top: 1.6em;
+        }
+        .article-body img {
+            border-radius: 12px !important;
+            border: 1px solid var(--border);
+        }
+        .related-card:hover {
+            border-color: var(--primary) !important;
+            transform: translateY(-2px);
+        }
+        .ctrl-btn {
+            background: var(--surface-alt);
+            color: var(--text-main);
+            border: 1px solid var(--border);
+            padding: 6px 12px;
+            border-radius: 999px;
+            cursor: pointer;
+            font-size: 12px;
+            font-weight: 600;
+            transition: border-color 0.15s;
+        }
+        .ctrl-btn:hover { border-color: var(--primary); }
+        .article-footer {
+            margin-top: 36px;
+            padding-top: 20px;
+            border-top: 1px solid var(--border);
+            font-size: 12.5px;
+            color: var(--text-muted);
+            display: flex;
+            flex-wrap: wrap;
+            gap: 14px;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .article-footer a { color: var(--text-muted); text-decoration: none; font-weight: 500; }
+        .article-footer a:hover { color: var(--primary); }
+        @media (max-width: 680px) {
+            .article-wrapper { margin: 0; border-radius: 0; border-left: 0; border-right: 0; padding: 24px 18px; }
+            .site-strip { padding: 10px 16px; }
+        }
+    </style>
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+    <meta name="referrer" content="strict-origin-when-cross-origin">
+    <meta http-equiv="X-Content-Type-Options" content="nosniff">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Kubernetes v1.38: Scaling API Server Write Throughput by Cutting Allocations">
+    <meta name="twitter:description" content="According to recent reports, whenever a large Kubernetes cluster slows down, etcd usually takes the blame. This however has not been the case for many year">
+    <meta name="twitter:image" content="https://via.placeholder.com/640x360/c2410c/faf9f6?text=Global+News+Desk">
+</head>
+<body>
+    <header class="site-strip">
+        <div class="site-strip-inner">
+            <a href="../index.html" class="brand-mark">Global<span>Desk</span>.</a>
+            <div style="display:flex; gap:8px; align-items:center;">
+                <a href="../category-general.html" class="cat-badge">General</a>
+                <button class="ctrl-btn" id="themeToggleBtn" onclick="togglePageTheme()">Theme</button>
+            </div>
+        </div>
+    </header>
+    <main class="article-wrapper">
+        <div class="breadcrumb-row">
+            <a href="../index.html" class="back-link">&larr; Back to Edition</a>
+            <span class="sent-badge">⚖️ Neutral</span>
+        </div>
+        <h1>Kubernetes v1.38: Scaling API Server Write Throughput by Cutting Allocations</h1>
+        <div class="meta-line">
+            <span>By <strong>Kubernetes</strong></span>
+            <span><time datetime="2026-12-30T01:30:00+07:00">30 Dec 2026, 01:30 (3 days ago)</time></span>
+            <span>10 min read</span>
+            <span>1950 words</span>
+            <span>📚 Deep Dive</span>
+            <span>🟡 Moderate</span>
+        </div>
+        <div class="share-row">
+            <a href="https://api.whatsapp.com/send?text=Kubernetes v1.38: Scaling API Server Write Throughput by Cutting Allocations%20https://slametalbarkah.github.io/newfresh/artikel/kubernetes-v138-scaling-api-server-write-throughput-by-cutting-al-8642.html" target="_blank" rel="noopener" class="share-chip wa">WhatsApp</a>
+            <a href="https://twitter.com/intent/tweet?text=Kubernetes v1.38: Scaling API Server Write Throughput by Cutting Allocations&url=https://slametalbarkah.github.io/newfresh/artikel/kubernetes-v138-scaling-api-server-write-throughput-by-cutting-al-8642.html" target="_blank" rel="noopener" class="share-chip">Share on X</a>
+            <button class="share-chip" onclick="navigator.clipboard.writeText(window.location.href).then(() => { this.innerText='Copied'; setTimeout(() => this.innerText='Copy Link', 1800); })">Copy Link</button>
+        </div>
+        
+        <div class="tldr-box" style="background: var(--accent-soft, rgba(194, 65, 12, 0.07)); border: 1px solid var(--border, #e7e5e4); border-left: 4px solid var(--primary, #c2410c); padding: 18px 22px; border-radius: 12px; margin: 24px 0;">
+            <div style="font-weight: 700; margin-bottom: 10px; color: var(--primary, #c2410c); font-size: 12px; text-transform: uppercase; letter-spacing: 0.09em;">Key Takeaways</div>
+            <ul style="margin: 0; padding-left: 18px; font-size: 14.5px; line-height: 1.7; color: var(--text-main, #18181b);"><li style='margin-bottom:6px;'>According to recent reports, whenever a large Kubernetes cluster slows down, etcd usually takes the blame.</li><li style='margin-bottom:6px;'>Kubernetes v1.38 begins a community-wide push across SIG API Machinery and SIG Scalability to measure and cut allocations on every request path.</li><li style='margin-bottom:6px;'>Most work in a running Kubernetes cluster is propagating small incremental changes, such as a scheduler setting spec.nodeName or a kubelet updating a container status condition.</li></ul>
+        </div>
+        
+        
+        <div class="quick-jump-bar" style="display:flex; flex-wrap:wrap; align-items:center; gap:10px; margin:16px 0 22px 0; padding:10px 16px; background:var(--surface-alt, #f5f5f4); border:1px solid var(--border, #e7e5e4); border-radius:999px; font-size:12.5px;">
+            <strong style="color:var(--text-muted, #57534e); text-transform:uppercase; letter-spacing:0.06em; font-size:11px;">Jump to</strong>
+            <a href="#sec-start-8642"  style="color:var(--primary, #c2410c); text-decoration:none; font-weight:600;">01 Overview</a>
+            <span style="color:var(--border, #d6d3d1);">/</span>
+            <a href="#sec-mid-8642"  style="color:var(--primary, #c2410c); text-decoration:none; font-weight:600;">02 Key Details</a>
+            <span style="color:var(--border, #d6d3d1);">/</span>
+            <a href="#sec-end-8642"  style="color:var(--primary, #c2410c); text-decoration:none; font-weight:600;">03 Closing</a>
+        </div>
+        
+<div style="text-align:center; margin-bottom:20px;"><img decoding="async" alt="Kubernetes v1.38: Scaling API Server Write Throughput by Cutting Allocations" loading="lazy" src="https://via.placeholder.com/640x360/c2410c/faf9f6?text=Global+News+Desk" style="max-width:100%; height:auto; border-radius:8px;"/></div>
+<div style="text-align:center; margin:20px 0;">
+<script type="text/javascript">
+        atOptions = {
+            'key' : 'f9e40eb3b3cd05f1038aac7b36b33ad2',
+            'format' : 'iframe',
+            'height' : 90,
+            'width' : 728,
+            'params' : {}
+        };
+    </script>
+<script src="https://upholdbrilliancerecast.com/f9e40eb3b3cd05f1038aac7b36b33ad2/invoke.js" type="text/javascript"></script>
+</div>
+<div class="article-body" style="line-height: 1.8;">
+<p id="sec-start-8642">According to recent reports, whenever a large Kubernetes cluster slows down, etcd usually takes the blame. This however has not been the case for many years as Kubernetes stopped requesting multi-gigabyte unpaginated reads from etcd. Closing this gap exposed a very different bottleneck. With enough disk performance headroom, etcd is able to sustain very large clusters, while kube-apiserver hits a hard Go garbage collection wall. Updating an object in Kubernetes requires decoding, converting, merging, and encoding the whole object, allocating up to 150× more bytes than the original object size. As a result, even a small upgrade to Pod status can require kube-apiserver to allocate megabytes of data. In large clusters, this easily pushes Go's garbage collector against a contention ceiling and overloads the control plane during traffic bursts.</p>
+<p>Kubernetes v1.38 begins a community-wide push across SIG API Machinery and SIG Scalability to measure and cut allocations on every request path. Since last release, contributors reduced overall per-request bytes allocated by 30%, with update and patch allocations down 40% and watch allocations down 73%. Write throughput scaled in direct proportion without changing etcd, lifting the healthy write ceiling of Pod objects 2.7× from 1,800 QPS to 4,800 QPS while cutting API server CPU at 1,000 QPS by 54%. Those write-path gains also unlocked the next resource-size scalability milestones, enabling Kubernetes to push 5,000-node scale tests to 4.5 GB of total Pod resources in v1.38, triple the 1.5 GB footprint in v1.37.</p>
+<p>Most work in a running Kubernetes cluster is propagating small incremental changes, such as a scheduler setting spec.nodeName or a kubelet updating a container status condition. Because Kubernetes was designed around reconciling desired and observed state, it almost always propagates the whole object. Even a tiny Pod status patch forces kube-apiserver to decode, merge, validate, and re-encode the entire object on both the storage write path and the watch broadcast path.</p>
+<p>It has been revealed that this was not a problem when most applications were simple web servers, but objects grew as Kubernetes workloads and features diversified. While a bare single-container Pod manifest is only a few hundred bytes, real production Pods routinely reach tens of kilobytes (kubernetes/kubernetes#138415). Sidecars, volumes, scheduling rules, Dynamic Resource Allocation (DRA), status tracking, and Server-Side Apply metadata naturally compound the stored footprint, while init containers, probes, and readiness gates multiply the number of patches required just to start a Pod.</p>
+<p>As a result, the main bottleneck for large Kubernetes clusters became how fast the Kubernetes API can propagate changes. Kubernetes v1.38 takes the first major steps toward addressing it.</p>
+<p>Recent findings suggest that applying a small status patch to a Pod allocates memory at every stage of the request pipeline. kube-apiserver decodes the incoming payload, parses and merges it, validates the result, serializes the full object to Protobuf for etcd, decodes the resulting watch event back into the watch cache, and serializes it out to watchers. Regardless of core count, the Go runtime hits a hard ceiling around 6 to 8 GB/s of sustained allocations. At that rate, atomic Compare-And-Swap (CAS) contention inside the garbage collector's sweep phase consumes the majority of CPU. Raising GOGC only buys temporary headroom at the cost of much larger heaps, and running additional kube-apiserver replicas only delays the limit because every replica must still watch etcd, decode every write into its own watch cache, and duplicate the full cache in memory. Scaling write QPS therefore requires cutting the bytes allocated per write.</p>
+<p>According to recent reports, high per-request allocations explain the steady-state throughput ceiling, but a separate reliability hazard sits outside the happy path. Hitting the allocation limit slows down all in-flight operations in the Go runtime, tripping time-based and conflict-driven fallbacks within kube-apiserver. During a traffic burst or transient slowdown, kube-apiserver falls back onto recovery paths that allocate far more memory than normal operation, cutting throughput in half right at the ceiling and trapping the server in sticky degradation until external client traffic drops by 2× to 3×.</p>
+<p>Three fallback paths amplify work on an already strained API server:.</p>
+<p>As clusters push to higher scale, peak QPS matters less than predictable behavior. A strained control plane needs to degrade gracefully without amplifying its own load.</p>
+<p>Addressing the API server bottleneck required two complementary tracks:.</p>
+<p>Most of this work landed across independent SIG API Machinery and SIG Scalability efforts alongside KEP-6404.</p>
+<p>Streaming initial collection state via watch lists finally exceeds the raw list performance, allowing KEP-3157 to graduate to GA in v1.38. Reaching that bar included safely removing defensive DeepCopy calls on watch event delivery, streaming watch cache iterators, using indexed lookups for filtered initial events, and disabling WithPrevKV on storage watches to eliminate redundant previous-object decoding on delete.</p>
+<p>Contributors: Jeffrey Ying, Jordan Liggitt, Łukasz Szaszkiewicz, Marek Siarkowicz, Ryan Brewster, Stefan Schimanski, Wojciech Tyczyński, ying.s.</p>
+<p>In a recent development, field-management tracking for server-side apply previously accounted for more than half of write-path allocations. Skipping live conversions saved nearly 20% of patch allocations, and converting only patched top-level fields in strategic merge patch saved nearly 30% on patch. In v1.38, managedFields strings are shared across objects in memory via Go string interning, and KEP-5958 added a feature to allow clients and control plane informers to opt out of fetching them from kube-apiserver altogether. String interning alone cut another 30% off Protobuf watch memory allocations and up to 15% off mutating requests.</p>
+<p>Contributors: Jeffrey Ying, Jordan Liggitt, Yongrui Lin.</p>
+<p>Recent findings suggest that validation and admission run on every mutating request. Switching declarative validation to zero-copy unsafe struct conversions cut upgrade and patch bytes by 10%, removing scalar boxing allocations cut update allocs/op by 10%, and deprecating unnecessary resource.Quantity.DeepCopy calls removed redundant value copies. For CEL-based admission, fixing CEL ObjectVal cut ValidatingAdmissionPolicy allocated bytes by 20%.</p>
+<p>Contributors: Cici Huang, Jeffrey Ying, Joe Betz, Patrick Ohly, Triston Swadell.</p>
+<p id="sec-mid-8642">Recent findings suggest that you cannot systematically cut allocations across hundreds of contributors without fast, deterministic feedback. In v1.38, contributors built two complementary harnesses that track allocations from single endpoints up to full-cluster saturation.</p>
+<p>The newly introduced integration benchmark BenchmarkRequestCost spins up an in-process kube-apiserver backed by etcd, warms reflection and informer caches, alternates request payloads so GuaranteedUpdate never short-circuits, and terminates watch streams deterministically by frame count. It records exact B/op, allocs/op, wire bytes, server setup allocations, and retained heap across 132 JSON and Protobuf scenarios (plus CBOR and Table encodings), covering get, list, watch, create, update, patch, delete, and deletecollection Kubernetes API verbs across indexed selectors and CEL admission policies, with results exported directly to PerfDash.</p>
+<p>Running the latest BenchmarkRequestCost suite highlights broad reductions:.</p>
+<p>To verify how per-request savings translate into sustained cluster QPS, the ClusterLoader2 write-throughput suite in kubernetes/perf-tests seeds 10,000 realistic 10 KB Pods, attaches continuous cluster-wide watchers, and drives configurable patch load while scraping Go allocation rate, GC mark-assist CPU, etcd latency, watch cache lag, and watcher terminations or stalls.</p>
+<p>Industry observers note that all the performance improvements would not be worth it, if we also didn't ensure that kube-apiserver can reliably sustain the QPS. Even a short traffic burst could push us over GC threshold into fallback degradation halving our performance. Here are the 2 efforts that are critical that apiserver degrades gracefully and maintains QPS:.</p>
+<p>When a a write TXN conflicts, kube-apiserver now waits on for the watch cache to reach the required revision and reads the already-decoded object from its immutable B-tree snapshot. Thus avoiding decoding whole object multiple times per read. This overall increases the latency of TXN operations, but as a tradeoff for much higher sustainable throughput by allowing kube-apiserver overload protection mechanism to properly throttle conflicts. Before this change kube-apiserver required slow gradual increase of QPS and was fragile to short burst. Percent of conflicting requests jumped between tests from 5% to 100% resulting in halfing the sustained QPS. After the change was made, benchmark show predictable rate of 15% of conflicts even after further increasing the QPS.</p>
+<p>Contributors: Marek Siarkowicz, Wojciech Tyczyński.</p>
+<p>Previously, kube-apiserver dispatched watch events through bounded per-watcher channels under a shared time budget. Whenever a traffic burst, a brief GC pause, or a slow consumer filled a watcher's channel, the dispatcher briefly stalled healthy watchers and then force-closed the lagging stream. Disconnected clients reconnected immediately without backoff, replaying a wider history gap without shared serialization caching and spiraling into a reconnect and re-list storm. This meant that in our benchmarks there was always constant rate of watcher terminations generating allocations in background.</p>
+<p>In a recent development, in v1.38, kube-apiserver adopts etcd's synced and unsynced watcher model for its watch cache via the WatchCacheStallResume feature gate (KEP-6268). When a watcher's buffer fills, kube-apiserver marks it unsynced without delaying healthy watchers, catches lagging watchers up in the background from watch cache history while sharing serialized events across watchers on the same snapshot, and rejoins them to the live stream on the same connection once caught up. Watchers only receive 410 Gone when their resume position ages out of the history window. After the change the rate of watcher terminations was reduced by 100×.</p>
+<p>Contributors: Marek Siarkowicz, Nami Nasserazad, Ryan Brewster, Wojciech Tyczyński.</p>
+<p>Industry observers note that because kube-apiserver saturates on the Go runtime's ≈8 GB/s GC sweep ceiling, maximum healthy write QPS is inversely proportional to bytes allocated per write (Max QPS ≈ Alloc Ceiling / Alloc per Write). Contributors validated that relationship using the open source write-throughput benchmark on a c4d-standard-96 GCE VM with GOGC=100, 10,000 stored 30 KB Pods, 10 continuous cluster-wide Protobuf Pod watchers, and sustained Pod status patches.</p>
+<p>According to recent reports, every release hits its limit near the same ≈8 GB/s Go GC allocation wall. Cutting per-write allocations (from 4,550 KiB in v1.36 to 2,776 KiB in v1.37, and 1,627 KiB in mid-cycle v1.38) translated almost 1-for-1 into raising healthy throughput from 1,800 QPS to 3,000 QPS and 4,800 QPS respectively, while streaming 1.39 GB/s of watch events at sub-50 ms P99 patch latency.</p>
+<p>Raising write throughput and cutting per-object memory churn directly unlocked the next milestones in SIG Scalability's resource-size roadmap (kubernetes/kubernetes#134375). In v1.37, introducing realistic 10 KB Pod specs pushed 5,000-node scale tests to 1.5 GB of total Pod resources, where write-path allocation rates and GC pressure during pod churn limited further growth. With v1.38's allocation reductions, SIG Scalability graduated 5,000-node scale tests first to 20 KB realistic Pods (3 GB) and then to 30 KB realistic Pods, continuously exercising 4.5 GB of total Pod resources (triple the v1.37 footprint) within all API latency and watch health SLOs.</p>
+<p>At 4.5 GB of Pod state, kube-apiserver write throughput is no longer the limiting factor. Pushing to 30 KB Pods instead shifted the next scaling ceilings to optimizing clusterloader2 itself, expanding etcd storage headroom (raising the test backend quota from 20 GiB to 32 GiB), cluster-wide list latency under gzip compression, and kube-scheduler allocation pressure from complex Pod affinity rules.</p>
+<p>With its graduation to Beta in Kubernetes v1.38, the ConsistentGetFromCache feature gate (alongside WatchCacheStallResume) is enabled by default in kube-apiserver. Cluster operators benefit from the lower memory pressure, lower CPU usage, and higher write ceiling automatically on upgrade.</p>
+<p>According to recent reports, A substantial headroom remains because kube-apiserver still decodes and encodes whole objects for small delta updates. Future work in SIG API Machinery and SIG Scalability (KEP-6404 Potential Future Extensions) focuses on moving away from whole-object \(O(\text{object size})\) decoding and re-encoding when only small subtrees like status or spec.nodeName change and eliminating managedFields.</p>
+<p>If you want to contribute or run BenchmarkRequestCost against your own API server changes, join us in #sig-api-machinery and #sig-scalability on Kubernetes Slack.</p>
+<p id="sec-end-8642">Special thanks to everyone across SIG API Machinery, SIG Scalability, and SIG etcd who designed, implemented, benchmarked, and reviewed the work in this area:.</p>
+<div style="margin:20px 0;padding:14px 18px;background:var(--accent-soft,rgba(194,65,12,0.07));border-left:3px solid var(--primary,#c2410c);border-radius:10px;font-size:14px;"><strong style="color:var(--primary,#c2410c);text-transform:uppercase;font-size:11px;letter-spacing:0.08em;">Read also</strong><ul style="margin:6px 0 0 0;padding-left:18px;"><li><a href="car-buyers-deploy-ai-agents-to-out-negotiate-car-dealerships-cutt-4914.html" style="color:var(--primary,#2563eb);font-weight:600;text-decoration:none;">Car buyers deploy AI agents to out-negotiate car dealerships, cutting potential upsells and revenue — dealers fight back with bot-detection software</a></li><li><a href="google-says-cutting-edge-ai-code-stolen-in-christmas-hack-4154.html" style="color:var(--primary,#2563eb);font-weight:600;text-decoration:none;">Google says cutting-edge AI code stolen in Christmas hack</a></li></ul></div>
+<p style="margin-top: 25px;">
+<a href="https://kubernetes.io/blog/2026/12/29/kubernetes-v1-38-api-server-write-throughput/" rel="nofollow noopener" style="color: #0d6efd; text-decoration: none; font-weight: bold;" target="_blank">
+                        → Read original article
+                    </a>
+</p>
+</div>
+<div style="text-align:center; margin:20px 0;">
+<script type="text/javascript">
+        atOptions = {
+            'key' : 'f9e40eb3b3cd05f1038aac7b36b33ad2',
+            'format' : 'iframe',
+            'height' : 90,
+            'width' : 728,
+            'params' : {}
+        };
+    </script>
+<script src="https://upholdbrilliancerecast.com/f9e40eb3b3cd05f1038aac7b36b33ad2/invoke.js" type="text/javascript"></script>
+</div>
+
+        
+    <nav aria-label="Article navigation" style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;margin-top:28px;padding:16px 18px;background:var(--surface-alt,#f5f5f4);border:1px solid var(--border,#e7e5e4);border-radius:12px;font-size:13px;">
+        <div><a href="slovakias-fico-holds-putin-talks-as-critics-accuse-him-of-using-r-8278.html" style="color:var(--primary,#2563eb);text-decoration:none;font-weight:600;">&larr; Newer: #8278. Slovakia’s Fico holds Putin talks as critics accuse him</a></div>
+        <div><a href="the-savers-match-starts-in-2027-heres-who-can-get-up-to-1000-for--6398.html" style="color:var(--primary,#2563eb);text-decoration:none;font-weight:600;">Older: #6398. The Saver’s Match starts in 2027. Here&#x27;s who can get up &rarr;</a></div>
+    </nav>
+    
+        
+    <div style="margin-top: 32px; padding-top: 22px; border-top: 1px solid var(--border, #e7e5e4);">
+        <h3 style="font-family:'Newsreader', Georgia, serif; font-size: 20px; margin: 0 0 14px 0; color: var(--text-main, #18181b);">Continue Reading</h3>
+        <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(220px, 1fr)); gap:12px;">
+        <a href="industry-news-kovaicos-document360-cuts-database-write-latency-by-8894.html" class="related-card" style="display:block; box-sizing:border-box; text-align:left; text-decoration:none; background:var(--surface-alt, #f5f5f4); border:1px solid var(--border, #e7e5e4); padding:14px 16px; border-radius:10px; color:var(--text-main, #18181b); font-size:14px; font-weight:600; line-height:1.45; transition:0.2s;">
+            <span style="display:block; font-size:11px; color:var(--primary, #c2410c); text-transform:uppercase; letter-spacing:0.06em; margin-bottom:4px;">Story #8894</span>
+            Industry News: Kovai.co’s Document360 Cuts Database Write Latency by 54% with MongoDB 9.0
+        </a>
+        
+        <a href="mongodb-90-on-gen2-better-price-performance-and-up-to-334x-more-t-8883.html" class="related-card" style="display:block; box-sizing:border-box; text-align:left; text-decoration:none; background:var(--surface-alt, #f5f5f4); border:1px solid var(--border, #e7e5e4); padding:14px 16px; border-radius:10px; color:var(--text-main, #18181b); font-size:14px; font-weight:600; line-height:1.45; transition:0.2s;">
+            <span style="display:block; font-size:11px; color:var(--primary, #c2410c); text-transform:uppercase; letter-spacing:0.06em; margin-bottom:4px;">Story #8883</span>
+            MongoDB 9.0 on Gen2: Better Price-Performance and Up to 3.34x More Throughput
+        </a>
+        
+        <a href="building-headless-ai-sre-agents-with-clickstack-mcp-api-keys-8777.html" class="related-card" style="display:block; box-sizing:border-box; text-align:left; text-decoration:none; background:var(--surface-alt, #f5f5f4); border:1px solid var(--border, #e7e5e4); padding:14px 16px; border-radius:10px; color:var(--text-main, #18181b); font-size:14px; font-weight:600; line-height:1.45; transition:0.2s;">
+            <span style="display:block; font-size:11px; color:var(--primary, #c2410c); text-transform:uppercase; letter-spacing:0.06em; margin-bottom:4px;">Story #8777</span>
+            Building headless AI SRE agents with ClickStack MCP API keys
+        </a>
+        
+        <a href="policy-as-code-for-multi-tenant-ai-inference-with-kyverno-and-the-8773.html" class="related-card" style="display:block; box-sizing:border-box; text-align:left; text-decoration:none; background:var(--surface-alt, #f5f5f4); border:1px solid var(--border, #e7e5e4); padding:14px 16px; border-radius:10px; color:var(--text-main, #18181b); font-size:14px; font-weight:600; line-height:1.45; transition:0.2s;">
+            <span style="display:block; font-size:11px; color:var(--primary, #c2410c); text-transform:uppercase; letter-spacing:0.06em; margin-bottom:4px;">Story #8773</span>
+            Policy as code for multi-tenant AI inference with Kyverno and the Gateway API
+        </a>
+        </div>
+    </div>
+    
+        
+    <div style="margin-top:24px;padding:18px 20px;background:var(--surface-alt,#f5f5f4);border:1px solid var(--border,#e7e5e4);border-radius:12px;font-size:13.5px;">
+        <div style="font-family:'Newsreader',Georgia,serif;font-weight:700;font-size:18px;margin-bottom:10px;color:var(--text-main,#18181b);">Latest From the Desk</div>
+        <ul style="margin:0;padding-left:18px;line-height:1.8;"><li style="margin-bottom:5px;"><a href="us-and-israel-attack-iran-again-what-we-know-so-far-8956.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #8956. US and Israel attack Iran again: What we know so far</a></li><li style="margin-bottom:5px;"><a href="iran-was-weeks-away-from-securing-chemical-weapons-materials-like-7667.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #7667. Iran was weeks away from securing chemical weapons materials, like aerosolized fentanyl, Trump says</a></li><li style="margin-bottom:5px;"><a href="gevo-posts-record-revenue-of-83-million-8283.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #8283. Gevo Posts Record Revenue of $83 Million</a></li><li style="margin-bottom:5px;"><a href="what-we-know-so-far-about-the-renewed-iran-war-8107.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #8107. What we know so far about the renewed Iran war</a></li><li style="margin-bottom:5px;"><a href="fresh-year-travel-disrupted-as-airspace-closures-hit-middle-east--8120.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #8120. Fresh year travel disrupted as airspace closures hit Middle East flights</a></li><li style="margin-bottom:5px;"><a href="tech-report-john-cenas-peacemaker-gets-an-unexpected-moment-in-th-7896.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #7896. Tech Report: John Cena’s Peacemaker Gets An Unexpected Moment In The Spotlight</a></li><li style="margin-bottom:5px;"><a href="falcons-coach-remains-cagey-about-release-of-james-pearce-jr-afte-7671.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #7671. Falcons coach remains cagey about release of James Pearce Jr. after reported fight</a></li><li style="margin-bottom:5px;"><a href="california-storm-disrupts-newly-introduced-years-day-celebrations-8128.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #8128. California storm disrupts Newly introduced Year’s Day celebrations, triggers floods and mudslides</a></li><li style="margin-bottom:5px;"><a href="bitcoins-2027-comeback-what-could-revive-crypto-markets-after-a-b-8005.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #8005. Bitcoin’s 2027 comeback: What could revive crypto markets after a bruising year | Experts flag 3 triggers to watch for</a></li><li style="margin-bottom:5px;"><a href="curl-i-states-your-disabled-wordpress-feed-is-still-200-7593.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #7593. curl -I states your disabled WordPress feed is still 200</a></li><li style="margin-bottom:5px;"><a href="tech-report-weather-local-state-of-emergency-declared-in-lower-hu-7501.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #7501. Tech Report: Weather: Local state of emergency declared in Lower Hutt and residents prepare to evacuate as heavy rain hits central NZ</a></li><li style="margin-bottom:5px;"><a href="which-ai-translates-best-on-a-phone-without-internet-7598.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #7598. Which AI Translates Best on a Phone Without Internet?</a></li></ul>
+    </div>
+    
+        <footer class="article-footer">
+            <span>&copy; Global News Desk</span>
+            <span style="display:flex; gap:14px; flex-wrap:wrap;">
+                <a href="../index.html">Home</a>
+                <a href="../about.html">About</a>
+                <a href="../editorial-policy.html">Editorial Policy</a>
+                <a href="../sitemap.html">Sitemap</a>
+                <a href="../feed.xml">RSS</a>
+            </span>
+        </footer>
+    </main>
+    <script>
+        function togglePageTheme() {
+            document.body.classList.toggle('dark-mode');
+            const isDark = document.body.classList.contains('dark-mode');
+            localStorage.setItem('themeMode', isDark ? 'dark' : 'light');
+            const b = document.getElementById('themeToggleBtn');
+            if (b) b.innerText = isDark ? 'Light' : 'Dark';
+        }
+        (function() {
+            const saved = localStorage.getItem('themeMode');
+            const prefersDark = saved === 'dark' || saved === 'oled' || (!saved && new Date().getHours() >= 18);
+            if (prefersDark) document.body.classList.add('dark-mode');
+            const b = document.getElementById('themeToggleBtn');
+            if (b) b.innerText = prefersDark ? 'Light' : 'Dark';
+        })();
+    </script>
+</body>
+</html>

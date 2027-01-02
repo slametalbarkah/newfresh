@@ -1,0 +1,417 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="content-language" content="en">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Why Your Backups Are Too Big: A Practical Guide to Content-Defined Chunking</title>
+    <meta name="description" content="You change one line in a large file. Your “incremental” backup re-uploads the whole thing anyway. It has been revealed that nine times out of ten, it’s not">
+    <meta name="keywords" content="backups, practical, guide, content, defined, chunking">
+    <link rel="canonical" href="https://slametalbarkah.github.io/newfresh/artikel/why-your-backups-are-too-big-a-practical-guide-to-content-defined-8734.html">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,500;6..72,600;6..72,700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <meta property="og:locale" content="en_US">
+    <meta property="og:title" content="Why Your Backups Are Too Big: A Practical Guide to Content-Defined Chunking">
+    <meta property="og:description" content="You change one line in a large file. Your “incremental” backup re-uploads the whole thing anyway. It has been revealed that nine times out of ten, it’s not">
+    <meta property="og:image" content="https://www.linux.com/wp-content/uploads/2026/08/plakar-chunking-1-1024x836.png">
+    <meta property="og:url" content="https://slametalbarkah.github.io/newfresh/artikel/why-your-backups-are-too-big-a-practical-guide-to-content-defined-8734.html">
+    <meta property="og:type" content="article">
+    <meta property="og:updated_time" content="2027-01-02T11:43:28+07:00">
+    <meta name="pubdate" content="2026-08-27T02:50:59+07:00">
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "NewsArticle", "headline": "Why Your Backups Are Too Big: A Practical Guide to Content-Defined Chunking", "image": ["https://www.linux.com/wp-content/uploads/2026/08/plakar-chunking-1-1024x836.png"], "datePublished": "2026-08-27T02:50:59+07:00", "dateModified": "2027-01-02T11:43:28+07:00", "inLanguage": "en", "author": {"@type": "Person", "name": "Global News Desk Editor"}, "publisher": {"@type": "NewsMediaOrganization", "name": "Global News Desk", "logo": {"@type": "ImageObject", "url": "https://slametalbarkah.github.io/newfresh/favicon.ico"}}, "mainEntityOfPage": {"@type": "WebPage", "@id": "https://slametalbarkah.github.io/newfresh/artikel/why-your-backups-are-too-big-a-practical-guide-to-content-defined-8734.html"}}</script>
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://slametalbarkah.github.io/newfresh/"}, {"@type": "ListItem", "position": 2, "name": "General", "item": "https://slametalbarkah.github.io/newfresh/category-general.html"}, {"@type": "ListItem", "position": 3, "name": "Why Your Backups Are Too Big: A Practical Guide to Content-Defined Chunking", "item": "https://slametalbarkah.github.io/newfresh/artikel/why-your-backups-are-too-big-a-practical-guide-to-content-defined-8734.html"}]}</script>
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is the main update regarding Why Your Backups Are Too Big: A Practical Guide to Content-Defined Chunking?", "acceptedAnswer": {"@type": "Answer", "text": "You change one line in a large file. Your “incremental” backup re-uploads the whole thing anyway."}}, {"@type": "Question", "name": "What are the key details about Why Your Backups Are Too Big: A Practical Guide to Content-Defined Chunking?", "acceptedAnswer": {"@type": "Answer", "text": "It has been revealed that nine times out of ten, it’s not the network, and it’s not your storage backend. It’s the algorithm deciding where to cut your data into pieces."}}]}</script>
+    <meta property="article:section" content="General">
+    <meta property="article:published_time" content="2026-08-27T02:50:59+07:00">
+    <meta property="article:modified_time" content="2027-01-02T11:43:28+07:00">
+    <style>
+        :root {
+            --primary: #c2410c;
+            --primary-dark: #9a3412;
+            --accent-soft: rgba(194, 65, 12, 0.08);
+            --secondary: #0f766e;
+            --bg-color: #faf9f6;
+            --card-bg: #ffffff;
+            --surface-alt: #f5f5f4;
+            --text-main: #18181b;
+            --text-muted: #57534e;
+            --border: #e7e5e4;
+            --badge-bg: #fff7ed;
+            --badge-text: #9a3412;
+        }
+        body.dark-mode {
+            --bg-color: #111110;
+            --card-bg: #1c1b19;
+            --surface-alt: #262522;
+            --text-main: #f5f5f4;
+            --text-muted: #a8a29e;
+            --border: #2e2c29;
+            --badge-bg: rgba(194, 65, 12, 0.18);
+            --badge-text: #fdba74;
+            --accent-soft: rgba(194, 65, 12, 0.14);
+        }
+        * { box-sizing: border-box; }
+        body {
+            font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            margin: 0;
+            padding: 0;
+            line-height: 1.8;
+            transition: background-color 0.25s, color 0.25s;
+        }
+        .site-strip {
+            position: sticky;
+            top: 0;
+            z-index: 40;
+            background: rgba(250, 249, 246, 0.88);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid var(--border);
+            padding: 12px 24px;
+        }
+        body.dark-mode .site-strip {
+            background: rgba(17, 17, 16, 0.88);
+        }
+        .site-strip-inner {
+            max-width: 820px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+        .brand-mark {
+            font-family: 'Newsreader', Georgia, serif;
+            font-weight: 700;
+            font-size: 19px;
+            letter-spacing: -0.02em;
+            color: var(--text-main);
+            text-decoration: none;
+        }
+        .brand-mark span { color: var(--primary); }
+        .article-wrapper {
+            max-width: 780px;
+            margin: 32px auto 60px auto;
+            background: var(--card-bg);
+            padding: 44px 48px;
+            border-radius: 16px;
+            border: 1px solid var(--border);
+        }
+        .breadcrumb-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-bottom: 18px;
+        }
+        .back-link {
+            text-decoration: none;
+            color: var(--text-muted);
+            font-weight: 600;
+            font-size: 13px;
+            transition: color 0.15s;
+        }
+        .back-link:hover { color: var(--primary); }
+        .cat-badge {
+            background: var(--badge-bg);
+            color: var(--badge-text);
+            font-size: 11px;
+            font-weight: 700;
+            padding: 4px 10px;
+            border-radius: 999px;
+            text-decoration: none;
+            text-transform: uppercase;
+            letter-spacing: 0.06em;
+        }
+        .sent-badge {
+            background: var(--surface-alt);
+            color: var(--text-muted);
+            border: 1px solid var(--border);
+            font-size: 11px;
+            font-weight: 600;
+            padding: 3px 10px;
+            border-radius: 999px;
+        }
+        h1 {
+            font-family: 'Newsreader', Georgia, serif;
+            font-size: clamp(28px, 4vw, 40px);
+            font-weight: 700;
+            line-height: 1.18;
+            letter-spacing: -0.02em;
+            margin: 6px 0 18px 0;
+            color: var(--text-main);
+        }
+        .meta-line {
+            font-size: 13px;
+            color: var(--text-muted);
+            padding: 12px 0;
+            border-top: 1px solid var(--border);
+            border-bottom: 1px solid var(--border);
+            margin-bottom: 20px;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px 16px;
+            align-items: center;
+        }
+        .share-row {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+            margin-bottom: 24px;
+        }
+        .share-chip {
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            padding: 6px 13px;
+            border-radius: 999px;
+            font-size: 12px;
+            font-weight: 600;
+            text-decoration: none;
+            border: 1px solid var(--border);
+            background: var(--surface-alt);
+            color: var(--text-main);
+            cursor: pointer;
+            transition: all 0.15s;
+        }
+        .share-chip:hover { border-color: var(--primary); color: var(--primary); }
+        .share-chip.wa { background: #ecfdf5; border-color: #a7f3d0; color: #047857; }
+        body.dark-mode .share-chip.wa { background: rgba(16, 185, 129, 0.15); border-color: rgba(16, 185, 129, 0.3); color: #6ee7b7; }
+        .article-body {
+            font-size: 16.5px;
+            line-height: 1.85;
+            color: var(--text-main);
+        }
+        .article-body p { margin: 0 0 1.25em 0; }
+        .article-body h2, .article-body h3 {
+            font-family: 'Newsreader', Georgia, serif;
+            letter-spacing: -0.01em;
+            margin-top: 1.6em;
+        }
+        .article-body img {
+            border-radius: 12px !important;
+            border: 1px solid var(--border);
+        }
+        .related-card:hover {
+            border-color: var(--primary) !important;
+            transform: translateY(-2px);
+        }
+        .ctrl-btn {
+            background: var(--surface-alt);
+            color: var(--text-main);
+            border: 1px solid var(--border);
+            padding: 6px 12px;
+            border-radius: 999px;
+            cursor: pointer;
+            font-size: 12px;
+            font-weight: 600;
+            transition: border-color 0.15s;
+        }
+        .ctrl-btn:hover { border-color: var(--primary); }
+        .article-footer {
+            margin-top: 36px;
+            padding-top: 20px;
+            border-top: 1px solid var(--border);
+            font-size: 12.5px;
+            color: var(--text-muted);
+            display: flex;
+            flex-wrap: wrap;
+            gap: 14px;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .article-footer a { color: var(--text-muted); text-decoration: none; font-weight: 500; }
+        .article-footer a:hover { color: var(--primary); }
+        @media (max-width: 680px) {
+            .article-wrapper { margin: 0; border-radius: 0; border-left: 0; border-right: 0; padding: 24px 18px; }
+            .site-strip { padding: 10px 16px; }
+        }
+    </style>
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+    <meta name="referrer" content="strict-origin-when-cross-origin">
+    <meta http-equiv="X-Content-Type-Options" content="nosniff">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Why Your Backups Are Too Big: A Practical Guide to Content-Defined Chunking">
+    <meta name="twitter:description" content="You change one line in a large file. Your “incremental” backup re-uploads the whole thing anyway. It has been revealed that nine times out of ten, it’s not">
+    <meta name="twitter:image" content="https://www.linux.com/wp-content/uploads/2026/08/plakar-chunking-1-1024x836.png">
+</head>
+<body>
+    <header class="site-strip">
+        <div class="site-strip-inner">
+            <a href="../index.html" class="brand-mark">Global<span>Desk</span>.</a>
+            <div style="display:flex; gap:8px; align-items:center;">
+                <a href="../category-general.html" class="cat-badge">General</a>
+                <button class="ctrl-btn" id="themeToggleBtn" onclick="togglePageTheme()">Theme</button>
+            </div>
+        </div>
+    </header>
+    <main class="article-wrapper">
+        <div class="breadcrumb-row">
+            <a href="../index.html" class="back-link">&larr; Back to Edition</a>
+            <span class="sent-badge">⚖️ Neutral</span>
+        </div>
+        <h1>Why Your Backups Are Too Big: A Practical Guide to Content-Defined Chunking</h1>
+        <div class="meta-line">
+            <span>By <strong>Linux</strong></span>
+            <span><time datetime="2026-08-27T02:50:59+07:00">27 Aug 2026, 02:50 (128 days ago)</time></span>
+            <span>6 min read</span>
+            <span>1299 words</span>
+            <span>📚 Deep Dive</span>
+            <span>🟡 Moderate</span>
+        </div>
+        <div class="share-row">
+            <a href="https://api.whatsapp.com/send?text=Why Your Backups Are Too Big: A Practical Guide to Content-Defined Chunking%20https://slametalbarkah.github.io/newfresh/artikel/why-your-backups-are-too-big-a-practical-guide-to-content-defined-8734.html" target="_blank" rel="noopener" class="share-chip wa">WhatsApp</a>
+            <a href="https://twitter.com/intent/tweet?text=Why Your Backups Are Too Big: A Practical Guide to Content-Defined Chunking&url=https://slametalbarkah.github.io/newfresh/artikel/why-your-backups-are-too-big-a-practical-guide-to-content-defined-8734.html" target="_blank" rel="noopener" class="share-chip">Share on X</a>
+            <button class="share-chip" onclick="navigator.clipboard.writeText(window.location.href).then(() => { this.innerText='Copied'; setTimeout(() => this.innerText='Copy Link', 1800); })">Copy Link</button>
+        </div>
+        
+        <div class="tldr-box" style="background: var(--accent-soft, rgba(194, 65, 12, 0.07)); border: 1px solid var(--border, #e7e5e4); border-left: 4px solid var(--primary, #c2410c); padding: 18px 22px; border-radius: 12px; margin: 24px 0;">
+            <div style="font-weight: 700; margin-bottom: 10px; color: var(--primary, #c2410c); font-size: 12px; text-transform: uppercase; letter-spacing: 0.09em;">Key Takeaways</div>
+            <ul style="margin: 0; padding-left: 18px; font-size: 14.5px; line-height: 1.7; color: var(--text-main, #18181b);"><li style='margin-bottom:6px;'>You change one line in a large file.</li><li style='margin-bottom:6px;'>It has been revealed that nine times out of ten, it’s not the network, and it’s not your storage backend.</li><li style='margin-bottom:6px;'>Every deduplication system works the same way: split data into pieces, hash each piece, keep one copy per distinct hash.</li></ul>
+        </div>
+        
+        
+        <div class="quick-jump-bar" style="display:flex; flex-wrap:wrap; align-items:center; gap:10px; margin:16px 0 22px 0; padding:10px 16px; background:var(--surface-alt, #f5f5f4); border:1px solid var(--border, #e7e5e4); border-radius:999px; font-size:12.5px;">
+            <strong style="color:var(--text-muted, #57534e); text-transform:uppercase; letter-spacing:0.06em; font-size:11px;">Jump to</strong>
+            <a href="#sec-start-8734"  style="color:var(--primary, #c2410c); text-decoration:none; font-weight:600;">01 Overview</a>
+            <span style="color:var(--border, #d6d3d1);">/</span>
+            <a href="#sec-mid-8734"  style="color:var(--primary, #c2410c); text-decoration:none; font-weight:600;">02 Key Details</a>
+            <span style="color:var(--border, #d6d3d1);">/</span>
+            <a href="#sec-end-8734"  style="color:var(--primary, #c2410c); text-decoration:none; font-weight:600;">03 Closing</a>
+        </div>
+        
+<div style="text-align:center; margin-bottom:20px;"><img decoding="async" alt="Why Your Backups Are Too Big: A Practical Guide to Content-Defined Chunking" loading="lazy" src="https://www.linux.com/wp-content/uploads/2026/08/plakar-chunking-1-1024x836.png" style="max-width:100%; height:auto; border-radius:8px;"/></div>
+<div style="text-align:center; margin:20px 0;">
+<script type="text/javascript">
+        atOptions = {
+            'key' : 'f9e40eb3b3cd05f1038aac7b36b33ad2',
+            'format' : 'iframe',
+            'height' : 90,
+            'width' : 728,
+            'params' : {}
+        };
+    </script>
+<script src="https://upholdbrilliancerecast.com/f9e40eb3b3cd05f1038aac7b36b33ad2/invoke.js" type="text/javascript"></script>
+</div>
+<div class="article-body" style="line-height: 1.8;">
+<p id="sec-start-8734">You change one line in a large file. Your “incremental” backup re-uploads the whole thing anyway.</p>
+<p>It has been revealed that nine times out of ten, it’s not the network, and it’s not your storage backend. It’s the algorithm deciding where to cut your data into pieces.</p>
+<p>Every deduplication system works the same way: split data into pieces, hash each piece, keep one copy per distinct hash. A piece is named after its own content, so two identical pieces are, by definition, the same piece. Snapshot a filesystem today and again tomorrow, and if most of the data hasn’t changed, most pieces are already in the store. The second snapshot costs you almost nothing.</p>
+<p>That’s not a nice-to-have. A backup that actually survives an incident needs to be encrypted, frequent, immutable, replicated and verified, and each of those requirements multiplies what you store. When deduplication is weak, those multipliers stack until backing up everything becomes unaffordable, and teams quietly retreat to backing up only what they call “critical.” Good deduplication is what makes backing up everything affordable again.</p>
+<p>And all of it rests on one assumption: unchanged data should yield unchanged pieces.</p>
+<p>It has been revealed that the obvious way to split a file is to cut every N bytes. It’s fast. It also wrecks deduplication the moment you touch the file.</p>
+<p>In a recent development, add one byte near the front and every boundary after it slides over by one. Nothing lines up with where it used to be, so every hash downstream is “newly introduced,” so the store treats the entire rest of the file as fresh data. Edit one line in a 40 GB file and you re-upload close to 40 GB of it. Nothing meaningful changed, only the offsets did, and fixed-size boundaries are glued to offsets.</p>
+<p>Content-Defined Chunking (CDC) picks boundaries based on what the data is, not where it happens to sit.</p>
+<p>Slide a small window over the byte stream and keep a rolling hash, cheap enough to revision incrementally that the whole scan stays linear, then cut a boundary wherever that hash matches an agreed pattern.</p>
+<p>Now insert a byte. The boundaries right around the edit shift. But once the window slides past the change, the hash sequence goes back to matching what it was before, and the boundaries fall back into place on their own. One piece changes. Everything else deduplicates cleanly against the previous snapshot. That self-resynchronizing behaviour is the whole point of CDC.</p>
+<p>There’s more than one way to build a rolling hash and a cut rule.</p>
+<p>Rabin fingerprinting is the textbook original, correct but slow and allocation-heavy by today’s standards. FastCDC swapped the polynomial hash for a much cheaper Gear hash and normalized the chunk-size distribution, and it became the field’s workhorse. UltraCDC trades a bit of speed for fewer, larger chunks. JC is a newer design that turns out to be strikingly fast. There are also keyed variants, where the hash table is seeded from a secret so two different stores cut the same data at different points, which matters if you care about not leaking which chunks you hold.</p>
+<p>In a recent development, we benchmarked these in go-cdc-chunkers, the open-source chunking library behind our backup engine, Plakar, on 1 GiB of random data, the worst case since there’s no structure to exploit. JC hits 3747 MB/s, comfortably ahead of the Gear-based FastCDC variants. Rabin runs about 7.5x slower and allocates roughly 3.3 MB per operation versus a few KB for the others, which on a busy host is the difference between a run you notice and one you don’t. Full benchmarks and charts are published separately.</p>
+<p>Here’s the part that gets too little respect.</p>
+<p>It has been revealed that give it enough time and “FastCDC” stops meaning one thing. Every implementation picks up small departures from the paper: a mask off by a bit, a window starting a byte early, a threshold nudged for taste. Harmless for a benchmark. For a storage system it’s a slow-motion disaster, because boundaries are part of your data’s identity. Change how you cut and yesterday’s pieces stop matching today’s, so deduplication degrades with no error and no warning. The store just grows faster than it should.</p>
+<p id="sec-mid-8734">Recent findings suggest that the fix is to publish spec-faithful, explicitly versioned variants and treat the version number as a promise: a given version cuts a given input the same way, on any machine, forever. Improvements ship under a fresh name people adopt on purpose, so nothing re-cuts existing data out from under anyone. Versioning also buys you cross-language conformance vectors, published inputs with expected boundaries that any implementation, in any language, can check itself against, byte for byte. That’s what turns “spec-faithful” from a claim into something you can actually test.</p>
+<p>So whatever you pick, hold out for two things: a pinned, versioned spec of exactly how boundaries get computed, and published test vectors you can verify yourself. Speed is negotiable. Determinism isn’t.</p>
+<p>According to recent reports, go-cdc-chunkers is open source for the same reason all of Plakar is. Backup is a trust problem before it is a technical one: you hand one system the single copy of your data meant to survive everything else, yet with most products you cannot read the code, review the cryptography, or verify the recovery path until the day you need it. Open source is the only honest answer I know, and it is the one I took from years on OpenSMTPD and OpenBSD: formats outlive vendors, a backup you cannot open in ten years is not a backup, and the community that reads the code is part of the security model.</p>
+<p>According to recent reports, to see the deduplication effect directly, you can reproduce the experiment with an open source backup implementation that uses CDC. The following example uses Plakar.”.</p>
+<p>Sources indicate that on macOS, brew install plakarkorp/tap/plakar; on any platform with Go 1.23.3 or newer, go install github.com/PlakarKorp/plakar@latest. Prebuilt binaries, apt and AUR packages for every platform are on the download page.</p>
+<p>In a recent development, create a local store (Plakar calls it a Kloset). It will prompt for a passphrase, since everything is encrypted before it touches disk:.</p>
+<p>plakar at $HOME/backups backup $HOME/Documents.</p>
+<p>The last line of the output tells you what happened:.</p>
+<p>info: backup: created unsigned snapshot dd62691d of size 6.4 KiB in 125ms (wrote 577 KiB).</p>
+<p>Two numbers matter there: the logical size of what you backed up, and the bytes actually written to the store. Now the part that demonstrates CDC working. Change one file, add a paragraph to a document, then run the exact same backup command again. You get a new, self-contained snapshot, but the bytes written the second time are a small fraction of the first, because every chunk that did not change was already in the store and is simply referenced rather than rewritten. Insert a few bytes at the top of a large file and the diagram above becomes concrete: the chunks after the edit resynchronise and deduplicate against the first snapshot instead of being stored again.</p>
+<p>You can list snapshots, verify one is intact, then restore it somewhere else:.</p>
+<p>plakar at $HOME/backups check dd62691d.</p>
+<p>plakar at $HOME/backups restore -to $HOME/restored dd62691d.</p>
+<p>If you would rather look before installing anything, a public instance of the web UI runs at https://demo.plakar.io with real backups to browse.</p>
+<p>It’s all open source: the chunking library is go-cdc-chunkers and the backup engine is Plakar, with the full v1.1.0 benchmarks published for anyone who wants to reproduce them.</p>
+<p id="sec-end-8734">Gilles Chehade is a long-time OpenBSD developer and the co-founding CTO of PlakarKorp. He created Plakar.io as a personal tool in 2015 before turning it into an open backup platform that gives security and infrastructure teams “resilience as code.”.</p>
+<div style="margin:20px 0;padding:14px 18px;background:var(--accent-soft,rgba(194,65,12,0.07));border-left:3px solid var(--primary,#c2410c);border-radius:10px;font-size:14px;"><strong style="color:var(--primary,#c2410c);text-transform:uppercase;font-size:11px;letter-spacing:0.08em;">Read also</strong><ul style="margin:6px 0 0 0;padding-left:18px;"><li><a href="a-guide-to-congress-major-intends-for-big-tech-8385.html" style="color:var(--primary,#2563eb);font-weight:600;text-decoration:none;">A guide to Congress’ major intends for Big Tech</a></li><li><a href="kim-kardashian-hires-team-of-digital-content-removal-specialists-7277.html" style="color:var(--primary,#2563eb);font-weight:600;text-decoration:none;">Kim Kardashian hires team of digital content removal specialists?</a></li></ul></div>
+<p style="margin-top: 25px;">
+<a href="https://www.linux.com/contributed/why-your-backups-are-too-big-a-practical-guide-to-content-defined-chunking/" rel="nofollow noopener" style="color: #0d6efd; text-decoration: none; font-weight: bold;" target="_blank">
+                        → Read original article
+                    </a>
+</p>
+</div>
+<div style="text-align:center; margin:20px 0;">
+<script type="text/javascript">
+        atOptions = {
+            'key' : 'f9e40eb3b3cd05f1038aac7b36b33ad2',
+            'format' : 'iframe',
+            'height' : 90,
+            'width' : 728,
+            'params' : {}
+        };
+    </script>
+<script src="https://upholdbrilliancerecast.com/f9e40eb3b3cd05f1038aac7b36b33ad2/invoke.js" type="text/javascript"></script>
+</div>
+
+        
+    <nav aria-label="Article navigation" style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;margin-top:28px;padding:16px 18px;background:var(--surface-alt,#f5f5f4);border:1px solid var(--border,#e7e5e4);border-radius:12px;font-size:13px;">
+        <div><a href="a-recursive-overlap-construction-of-finite-bernoullisum-laws-and--5619.html" style="color:var(--primary,#2563eb);text-decoration:none;font-weight:600;">&larr; Newer: #5619. A recursive overlap construction of finite Bernoulli‐su</a></div>
+        <div><a href="industry-news-meta-touted-its-teen-safety-tool-what-it-didnt-ment-7998.html" style="color:var(--primary,#2563eb);text-decoration:none;font-weight:600;">Older: #7998. Industry News: Meta touted its teen safety tool. What i &rarr;</a></div>
+    </nav>
+    
+        
+    <div style="margin-top: 32px; padding-top: 22px; border-top: 1px solid var(--border, #e7e5e4);">
+        <h3 style="font-family:'Newsreader', Georgia, serif; font-size: 20px; margin: 0 0 14px 0; color: var(--text-main, #18181b);">Continue Reading</h3>
+        <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(220px, 1fr)); gap:12px;">
+        <a href="a-guide-to-congress-major-intends-for-big-tech-8385.html" class="related-card" style="display:block; box-sizing:border-box; text-align:left; text-decoration:none; background:var(--surface-alt, #f5f5f4); border:1px solid var(--border, #e7e5e4); padding:14px 16px; border-radius:10px; color:var(--text-main, #18181b); font-size:14px; font-weight:600; line-height:1.45; transition:0.2s;">
+            <span style="display:block; font-size:11px; color:var(--primary, #c2410c); text-transform:uppercase; letter-spacing:0.06em; margin-bottom:4px;">Story #8385</span>
+            A guide to Congress’ major intends for Big Tech
+        </a>
+        
+        <a href="tech-report-visible-planets-and-night-sky-guide-for-january-8825.html" class="related-card" style="display:block; box-sizing:border-box; text-align:left; text-decoration:none; background:var(--surface-alt, #f5f5f4); border:1px solid var(--border, #e7e5e4); padding:14px 16px; border-radius:10px; color:var(--text-main, #18181b); font-size:14px; font-weight:600; line-height:1.45; transition:0.2s;">
+            <span style="display:block; font-size:11px; color:var(--primary, #c2410c); text-transform:uppercase; letter-spacing:0.06em; margin-bottom:4px;">Story #8825</span>
+            Tech Report: Visible planets and night sky guide for January
+        </a>
+        
+        <a href="tech-report-react-19-upgrade-guide-8711.html" class="related-card" style="display:block; box-sizing:border-box; text-align:left; text-decoration:none; background:var(--surface-alt, #f5f5f4); border:1px solid var(--border, #e7e5e4); padding:14px 16px; border-radius:10px; color:var(--text-main, #18181b); font-size:14px; font-weight:600; line-height:1.45; transition:0.2s;">
+            <span style="display:block; font-size:11px; color:var(--primary, #c2410c); text-transform:uppercase; letter-spacing:0.06em; margin-bottom:4px;">Story #8711</span>
+            Tech Report: React 19 Upgrade Guide
+        </a>
+        
+        <a href="big-walk-used-ai-to-fix-a-bug-now-the-indie-gaming-world-is-havin-8517.html" class="related-card" style="display:block; box-sizing:border-box; text-align:left; text-decoration:none; background:var(--surface-alt, #f5f5f4); border:1px solid var(--border, #e7e5e4); padding:14px 16px; border-radius:10px; color:var(--text-main, #18181b); font-size:14px; font-weight:600; line-height:1.45; transition:0.2s;">
+            <span style="display:block; font-size:11px; color:var(--primary, #c2410c); text-transform:uppercase; letter-spacing:0.06em; margin-bottom:4px;">Story #8517</span>
+            Big Walk used AI to fix a bug. Now the indie gaming world is having a reckoning.
+        </a>
+        </div>
+    </div>
+    
+        
+    <div style="margin-top:24px;padding:18px 20px;background:var(--surface-alt,#f5f5f4);border:1px solid var(--border,#e7e5e4);border-radius:12px;font-size:13.5px;">
+        <div style="font-family:'Newsreader',Georgia,serif;font-weight:700;font-size:18px;margin-bottom:10px;color:var(--text-main,#18181b);">Latest From the Desk</div>
+        <ul style="margin:0;padding-left:18px;line-height:1.8;"><li style="margin-bottom:5px;"><a href="us-and-israel-attack-iran-again-what-we-know-so-far-8956.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #8956. US and Israel attack Iran again: What we know so far</a></li><li style="margin-bottom:5px;"><a href="iran-was-weeks-away-from-securing-chemical-weapons-materials-like-7667.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #7667. Iran was weeks away from securing chemical weapons materials, like aerosolized fentanyl, Trump says</a></li><li style="margin-bottom:5px;"><a href="gevo-posts-record-revenue-of-83-million-8283.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #8283. Gevo Posts Record Revenue of $83 Million</a></li><li style="margin-bottom:5px;"><a href="what-we-know-so-far-about-the-renewed-iran-war-8107.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #8107. What we know so far about the renewed Iran war</a></li><li style="margin-bottom:5px;"><a href="fresh-year-travel-disrupted-as-airspace-closures-hit-middle-east--8120.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #8120. Fresh year travel disrupted as airspace closures hit Middle East flights</a></li><li style="margin-bottom:5px;"><a href="tech-report-john-cenas-peacemaker-gets-an-unexpected-moment-in-th-7896.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #7896. Tech Report: John Cena’s Peacemaker Gets An Unexpected Moment In The Spotlight</a></li><li style="margin-bottom:5px;"><a href="falcons-coach-remains-cagey-about-release-of-james-pearce-jr-afte-7671.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #7671. Falcons coach remains cagey about release of James Pearce Jr. after reported fight</a></li><li style="margin-bottom:5px;"><a href="california-storm-disrupts-newly-introduced-years-day-celebrations-8128.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #8128. California storm disrupts Newly introduced Year’s Day celebrations, triggers floods and mudslides</a></li><li style="margin-bottom:5px;"><a href="bitcoins-2027-comeback-what-could-revive-crypto-markets-after-a-b-8005.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #8005. Bitcoin’s 2027 comeback: What could revive crypto markets after a bruising year | Experts flag 3 triggers to watch for</a></li><li style="margin-bottom:5px;"><a href="curl-i-states-your-disabled-wordpress-feed-is-still-200-7593.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #7593. curl -I states your disabled WordPress feed is still 200</a></li><li style="margin-bottom:5px;"><a href="tech-report-weather-local-state-of-emergency-declared-in-lower-hu-7501.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #7501. Tech Report: Weather: Local state of emergency declared in Lower Hutt and residents prepare to evacuate as heavy rain hits central NZ</a></li><li style="margin-bottom:5px;"><a href="which-ai-translates-best-on-a-phone-without-internet-7598.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #7598. Which AI Translates Best on a Phone Without Internet?</a></li></ul>
+    </div>
+    
+        <footer class="article-footer">
+            <span>&copy; Global News Desk</span>
+            <span style="display:flex; gap:14px; flex-wrap:wrap;">
+                <a href="../index.html">Home</a>
+                <a href="../about.html">About</a>
+                <a href="../editorial-policy.html">Editorial Policy</a>
+                <a href="../sitemap.html">Sitemap</a>
+                <a href="../feed.xml">RSS</a>
+            </span>
+        </footer>
+    </main>
+    <script>
+        function togglePageTheme() {
+            document.body.classList.toggle('dark-mode');
+            const isDark = document.body.classList.contains('dark-mode');
+            localStorage.setItem('themeMode', isDark ? 'dark' : 'light');
+            const b = document.getElementById('themeToggleBtn');
+            if (b) b.innerText = isDark ? 'Light' : 'Dark';
+        }
+        (function() {
+            const saved = localStorage.getItem('themeMode');
+            const prefersDark = saved === 'dark' || saved === 'oled' || (!saved && new Date().getHours() >= 18);
+            if (prefersDark) document.body.classList.add('dark-mode');
+            const b = document.getElementById('themeToggleBtn');
+            if (b) b.innerText = prefersDark ? 'Light' : 'Dark';
+        })();
+    </script>
+</body>
+</html>

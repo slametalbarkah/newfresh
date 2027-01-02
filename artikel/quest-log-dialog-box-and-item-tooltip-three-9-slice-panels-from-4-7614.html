@@ -1,0 +1,400 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="content-language" content="en">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quest Log, Dialog Box and Item Tooltip: Three 9-Slice Panels From 40 Pixel UI Parts</title>
+    <meta name="description" content="It has been revealed that A quest log, a parchment dialog box and a tooltip beside a hovered slot are the panels a player reads every turn. All three are r">
+    <meta name="keywords" content="quest, dialog, item, tooltip, three, slice">
+    <link rel="canonical" href="https://slametalbarkah.github.io/newfresh/artikel/quest-log-dialog-box-and-item-tooltip-three-9-slice-panels-from-4-7614.html">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,500;6..72,600;6..72,700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <meta property="og:locale" content="en_US">
+    <meta property="og:title" content="Quest Log, Dialog Box and Item Tooltip: Three 9-Slice Panels From 40 Pixel UI Parts">
+    <meta property="og:description" content="It has been revealed that A quest log, a parchment dialog box and a tooltip beside a hovered slot are the panels a player reads every turn. All three are r">
+    <meta property="og:image" content="https://media2.dev.to/dynamic/image/width=1200,height=627,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fimg.itch.zone%2FaW1hZ2UvNTcxNTk0MS8zNDU2NzA5MC5wbmc%3D%2Foriginal%2F8L%252B%252BxF.png">
+    <meta property="og:url" content="https://slametalbarkah.github.io/newfresh/artikel/quest-log-dialog-box-and-item-tooltip-three-9-slice-panels-from-4-7614.html">
+    <meta property="og:type" content="article">
+    <meta property="og:updated_time" content="2027-01-02T11:20:26+07:00">
+    <meta name="pubdate" content="2027-01-02T11:12:25+07:00">
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "NewsArticle", "headline": "Quest Log, Dialog Box and Item Tooltip: Three 9-Slice Panels From 40 Pixel UI Parts", "image": ["https://media2.dev.to/dynamic/image/width=1200,height=627,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fimg.itch.zone%2FaW1hZ2UvNTcxNTk0MS8zNDU2NzA5MC5wbmc%3D%2Foriginal%2F8L%252B%252BxF.png"], "datePublished": "2027-01-02T11:12:25+07:00", "dateModified": "2027-01-02T11:20:26+07:00", "inLanguage": "en", "author": {"@type": "Person", "name": "Global News Desk Editor"}, "publisher": {"@type": "NewsMediaOrganization", "name": "Global News Desk", "logo": {"@type": "ImageObject", "url": "https://slametalbarkah.github.io/newfresh/favicon.ico"}}, "mainEntityOfPage": {"@type": "WebPage", "@id": "https://slametalbarkah.github.io/newfresh/artikel/quest-log-dialog-box-and-item-tooltip-three-9-slice-panels-from-4-7614.html"}}</script>
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://slametalbarkah.github.io/newfresh/"}, {"@type": "ListItem", "position": 2, "name": "Gadgets", "item": "https://slametalbarkah.github.io/newfresh/category-gadgets.html"}, {"@type": "ListItem", "position": 3, "name": "Quest Log, Dialog Box and Item Tooltip: Three 9-Slice Panels From 40 Pixel UI Parts", "item": "https://slametalbarkah.github.io/newfresh/artikel/quest-log-dialog-box-and-item-tooltip-three-9-slice-panels-from-4-7614.html"}]}</script>
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is the main update regarding Quest Log, Dialog Box and Item Tooltip: Three 9-Slice Panels From 40 Pixel UI Pa?", "acceptedAnswer": {"@type": "Answer", "text": "It has been revealed that A quest log, a parchment dialog box and a tooltip beside a hovered slot are the panels a player reads every turn. All three are rectangles of unknown size with a fixed pixel border — the job 9-slice was built for."}}, {"@type": "Question", "name": "What are the key details about Quest Log, Dialog Box and Item Tooltip: Three 9-Slice Panels From 40 Pixel UI Pa?", "acceptedAnswer": {"@type": "Answer", "text": "The Cozy Pixel RPG UI & Inventory Kit has 40 UI parts and 133 icons on the 24-colour Cozy Hearth palette, drawn procedurally in Python and Pillow, no generative AI. Every part stores its rectangle and margins in ui/ui_metadata.json. Below: the numbers, a JSON layout block and Godot 4 code that build"}}]}</script>
+    <meta property="article:section" content="Gadgets">
+    <meta property="article:published_time" content="2027-01-02T11:12:25+07:00">
+    <meta property="article:modified_time" content="2027-01-02T11:20:26+07:00">
+    <style>
+        :root {
+            --primary: #c2410c;
+            --primary-dark: #9a3412;
+            --accent-soft: rgba(194, 65, 12, 0.08);
+            --secondary: #0f766e;
+            --bg-color: #faf9f6;
+            --card-bg: #ffffff;
+            --surface-alt: #f5f5f4;
+            --text-main: #18181b;
+            --text-muted: #57534e;
+            --border: #e7e5e4;
+            --badge-bg: #fff7ed;
+            --badge-text: #9a3412;
+        }
+        body.dark-mode {
+            --bg-color: #111110;
+            --card-bg: #1c1b19;
+            --surface-alt: #262522;
+            --text-main: #f5f5f4;
+            --text-muted: #a8a29e;
+            --border: #2e2c29;
+            --badge-bg: rgba(194, 65, 12, 0.18);
+            --badge-text: #fdba74;
+            --accent-soft: rgba(194, 65, 12, 0.14);
+        }
+        * { box-sizing: border-box; }
+        body {
+            font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            margin: 0;
+            padding: 0;
+            line-height: 1.8;
+            transition: background-color 0.25s, color 0.25s;
+        }
+        .site-strip {
+            position: sticky;
+            top: 0;
+            z-index: 40;
+            background: rgba(250, 249, 246, 0.88);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid var(--border);
+            padding: 12px 24px;
+        }
+        body.dark-mode .site-strip {
+            background: rgba(17, 17, 16, 0.88);
+        }
+        .site-strip-inner {
+            max-width: 820px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+        .brand-mark {
+            font-family: 'Newsreader', Georgia, serif;
+            font-weight: 700;
+            font-size: 19px;
+            letter-spacing: -0.02em;
+            color: var(--text-main);
+            text-decoration: none;
+        }
+        .brand-mark span { color: var(--primary); }
+        .article-wrapper {
+            max-width: 780px;
+            margin: 32px auto 60px auto;
+            background: var(--card-bg);
+            padding: 44px 48px;
+            border-radius: 16px;
+            border: 1px solid var(--border);
+        }
+        .breadcrumb-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-bottom: 18px;
+        }
+        .back-link {
+            text-decoration: none;
+            color: var(--text-muted);
+            font-weight: 600;
+            font-size: 13px;
+            transition: color 0.15s;
+        }
+        .back-link:hover { color: var(--primary); }
+        .cat-badge {
+            background: var(--badge-bg);
+            color: var(--badge-text);
+            font-size: 11px;
+            font-weight: 700;
+            padding: 4px 10px;
+            border-radius: 999px;
+            text-decoration: none;
+            text-transform: uppercase;
+            letter-spacing: 0.06em;
+        }
+        .sent-badge {
+            background: var(--surface-alt);
+            color: var(--text-muted);
+            border: 1px solid var(--border);
+            font-size: 11px;
+            font-weight: 600;
+            padding: 3px 10px;
+            border-radius: 999px;
+        }
+        h1 {
+            font-family: 'Newsreader', Georgia, serif;
+            font-size: clamp(28px, 4vw, 40px);
+            font-weight: 700;
+            line-height: 1.18;
+            letter-spacing: -0.02em;
+            margin: 6px 0 18px 0;
+            color: var(--text-main);
+        }
+        .meta-line {
+            font-size: 13px;
+            color: var(--text-muted);
+            padding: 12px 0;
+            border-top: 1px solid var(--border);
+            border-bottom: 1px solid var(--border);
+            margin-bottom: 20px;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px 16px;
+            align-items: center;
+        }
+        .share-row {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+            margin-bottom: 24px;
+        }
+        .share-chip {
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            padding: 6px 13px;
+            border-radius: 999px;
+            font-size: 12px;
+            font-weight: 600;
+            text-decoration: none;
+            border: 1px solid var(--border);
+            background: var(--surface-alt);
+            color: var(--text-main);
+            cursor: pointer;
+            transition: all 0.15s;
+        }
+        .share-chip:hover { border-color: var(--primary); color: var(--primary); }
+        .share-chip.wa { background: #ecfdf5; border-color: #a7f3d0; color: #047857; }
+        body.dark-mode .share-chip.wa { background: rgba(16, 185, 129, 0.15); border-color: rgba(16, 185, 129, 0.3); color: #6ee7b7; }
+        .article-body {
+            font-size: 16.5px;
+            line-height: 1.85;
+            color: var(--text-main);
+        }
+        .article-body p { margin: 0 0 1.25em 0; }
+        .article-body h2, .article-body h3 {
+            font-family: 'Newsreader', Georgia, serif;
+            letter-spacing: -0.01em;
+            margin-top: 1.6em;
+        }
+        .article-body img {
+            border-radius: 12px !important;
+            border: 1px solid var(--border);
+        }
+        .related-card:hover {
+            border-color: var(--primary) !important;
+            transform: translateY(-2px);
+        }
+        .ctrl-btn {
+            background: var(--surface-alt);
+            color: var(--text-main);
+            border: 1px solid var(--border);
+            padding: 6px 12px;
+            border-radius: 999px;
+            cursor: pointer;
+            font-size: 12px;
+            font-weight: 600;
+            transition: border-color 0.15s;
+        }
+        .ctrl-btn:hover { border-color: var(--primary); }
+        .article-footer {
+            margin-top: 36px;
+            padding-top: 20px;
+            border-top: 1px solid var(--border);
+            font-size: 12.5px;
+            color: var(--text-muted);
+            display: flex;
+            flex-wrap: wrap;
+            gap: 14px;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .article-footer a { color: var(--text-muted); text-decoration: none; font-weight: 500; }
+        .article-footer a:hover { color: var(--primary); }
+        @media (max-width: 680px) {
+            .article-wrapper { margin: 0; border-radius: 0; border-left: 0; border-right: 0; padding: 24px 18px; }
+            .site-strip { padding: 10px 16px; }
+        }
+    </style>
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+    <meta name="referrer" content="strict-origin-when-cross-origin">
+    <meta http-equiv="X-Content-Type-Options" content="nosniff">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Quest Log, Dialog Box and Item Tooltip: Three 9-Slice Panels From 40 Pixel UI Parts">
+    <meta name="twitter:description" content="It has been revealed that A quest log, a parchment dialog box and a tooltip beside a hovered slot are the panels a player reads every turn. All three are r">
+    <meta name="twitter:image" content="https://media2.dev.to/dynamic/image/width=1200,height=627,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fimg.itch.zone%2FaW1hZ2UvNTcxNTk0MS8zNDU2NzA5MC5wbmc%3D%2Foriginal%2F8L%252B%252BxF.png">
+</head>
+<body>
+    <header class="site-strip">
+        <div class="site-strip-inner">
+            <a href="../index.html" class="brand-mark">Global<span>Desk</span>.</a>
+            <div style="display:flex; gap:8px; align-items:center;">
+                <a href="../category-gadgets.html" class="cat-badge">Gadgets</a>
+                <button class="ctrl-btn" id="themeToggleBtn" onclick="togglePageTheme()">Theme</button>
+            </div>
+        </div>
+    </header>
+    <main class="article-wrapper">
+        <div class="breadcrumb-row">
+            <a href="../index.html" class="back-link">&larr; Back to Edition</a>
+            <span class="sent-badge">⚖️ Neutral</span>
+        </div>
+        <h1>Quest Log, Dialog Box and Item Tooltip: Three 9-Slice Panels From 40 Pixel UI Parts</h1>
+        <div class="meta-line">
+            <span>By <strong>Dev</strong></span>
+            <span><time datetime="2027-01-02T11:12:25+07:00">02 Jan 2027, 11:12 (1 hour ago)</time></span>
+            <span>3 min read</span>
+            <span>686 words</span>
+            <span>📚 Deep Dive</span>
+            <span>🟡 Moderate</span>
+        </div>
+        <div class="share-row">
+            <a href="https://api.whatsapp.com/send?text=Quest Log, Dialog Box and Item Tooltip: Three 9-Slice Panels From 40 Pixel UI Parts%20https://slametalbarkah.github.io/newfresh/artikel/quest-log-dialog-box-and-item-tooltip-three-9-slice-panels-from-4-7614.html" target="_blank" rel="noopener" class="share-chip wa">WhatsApp</a>
+            <a href="https://twitter.com/intent/tweet?text=Quest Log, Dialog Box and Item Tooltip: Three 9-Slice Panels From 40 Pixel UI Parts&url=https://slametalbarkah.github.io/newfresh/artikel/quest-log-dialog-box-and-item-tooltip-three-9-slice-panels-from-4-7614.html" target="_blank" rel="noopener" class="share-chip">Share on X</a>
+            <button class="share-chip" onclick="navigator.clipboard.writeText(window.location.href).then(() => { this.innerText='Copied'; setTimeout(() => this.innerText='Copy Link', 1800); })">Copy Link</button>
+        </div>
+        
+        <div class="tldr-box" style="background: var(--accent-soft, rgba(194, 65, 12, 0.07)); border: 1px solid var(--border, #e7e5e4); border-left: 4px solid var(--primary, #c2410c); padding: 18px 22px; border-radius: 12px; margin: 24px 0;">
+            <div style="font-weight: 700; margin-bottom: 10px; color: var(--primary, #c2410c); font-size: 12px; text-transform: uppercase; letter-spacing: 0.09em;">Key Takeaways</div>
+            <ul style="margin: 0; padding-left: 18px; font-size: 14.5px; line-height: 1.7; color: var(--text-main, #18181b);"><li style='margin-bottom:6px;'>It has been revealed that A quest log, a parchment dialog box and a tooltip beside a hovered slot are the panels a player reads every turn.</li><li style='margin-bottom:6px;'>The Cozy Pixel RPG UI & Inventory Kit has 40 UI parts and 133 icons on the 24-colour Cozy Hearth palette, drawn procedurally in Python and Pillow, no generative AI.</li><li style='margin-bottom:6px;'>Disclosure: these are my own products on itch.io.</li></ul>
+        </div>
+        
+        
+        <div class="quick-jump-bar" style="display:flex; flex-wrap:wrap; align-items:center; gap:10px; margin:16px 0 22px 0; padding:10px 16px; background:var(--surface-alt, #f5f5f4); border:1px solid var(--border, #e7e5e4); border-radius:999px; font-size:12.5px;">
+            <strong style="color:var(--text-muted, #57534e); text-transform:uppercase; letter-spacing:0.06em; font-size:11px;">Jump to</strong>
+            <a href="#sec-start-7614"  style="color:var(--primary, #c2410c); text-decoration:none; font-weight:600;">01 Overview</a>
+            <span style="color:var(--border, #d6d3d1);">/</span>
+            <a href="#sec-mid-7614"  style="color:var(--primary, #c2410c); text-decoration:none; font-weight:600;">02 Key Details</a>
+            <span style="color:var(--border, #d6d3d1);">/</span>
+            <a href="#sec-end-7614"  style="color:var(--primary, #c2410c); text-decoration:none; font-weight:600;">03 Closing</a>
+        </div>
+        
+<div style="text-align:center; margin-bottom:20px;"><img decoding="async" alt="Quest Log, Dialog Box and Item Tooltip: Three 9-Slice Panels From 40 Pixel UI Parts" loading="lazy" src="https://media2.dev.to/dynamic/image/width=1200,height=627,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fimg.itch.zone%2FaW1hZ2UvNTcxNTk0MS8zNDU2NzA5MC5wbmc%3D%2Foriginal%2F8L%252B%252BxF.png" style="max-width:100%; height:auto; border-radius:8px;"/></div>
+<div style="text-align:center; margin:20px 0;">
+<script type="text/javascript">
+        atOptions = {
+            'key' : 'f9e40eb3b3cd05f1038aac7b36b33ad2',
+            'format' : 'iframe',
+            'height' : 90,
+            'width' : 728,
+            'params' : {}
+        };
+    </script>
+<script src="https://upholdbrilliancerecast.com/f9e40eb3b3cd05f1038aac7b36b33ad2/invoke.js" type="text/javascript"></script>
+</div>
+<div class="article-body" style="line-height: 1.8;">
+<p id="sec-start-7614">It has been revealed that A quest log, a parchment dialog box and a tooltip beside a hovered slot are the panels a player reads every turn. All three are rectangles of unknown size with a fixed pixel border — the job 9-slice was built for.</p>
+<p>The Cozy Pixel RPG UI &amp; Inventory Kit has 40 UI parts and 133 icons on the 24-colour Cozy Hearth palette, drawn procedurally in Python and Pillow, no generative AI. Every part stores its rectangle and margins in ui/ui_metadata.json. Below: the numbers, a JSON layout block and Godot 4 code that builds the panels with NinePatchRect. Coordinates are 1× on a 640×360 canvas drawn at 2×.</p>
+<p>Disclosure: these are my own products on itch.io. No affiliate links in this post.</p>
+<p>Sources indicate that A 9-slice frame keeps its corners at pixel size and stretches only edges and centre. Margins are stored as nineSlice: {left, right, top, bottom} in pixels, so a frame's minimum draw size is left + right by top + bottom.</p>
+<p>Industry observers note that the quest log is a panel_frame stretched to 348×228 at (24, 70). Two 104×24 tabs ride its top edge: tab_active at (40, 60) and tab_inactive at (148, 60). Inside, a 16×16 close_button sits at (346, 80), a 32×8 divider tiles across 316 px at (40, 100), and rows start at (40, 110) on a 26 px pitch.</p>
+<p>It has been revealed that each row has a checkbox at x = 40 (checkbox_on / checkbox_off), a 16×16 icon at x = 62 (book_sage, wheat, chest, key_gold), and star slots at x = 322 and x = 340 (star_full for main quests, star_empty for side quests). Four rows end at y = 214, leaving room for a 260×16 bar_frame at (40, 252), filled from bar_fill_xp at +4, +4 with width round((barWidth - 8) × ratio) — at 60%, 151 px.</p>
+<p>Values from ui_metadata.json: rectangles are [x, y, w, h] on ui_sheet.png, m is the nine-slice [left, right, top, bottom].</p>
+<p id="sec-mid-7614">A NinePatchRect needs a region on the sheet, four patch margins, a size and a position. One helper does that for every part; zero margins turn the same node into a plain 16×16 sprite for checkboxes and stars.</p>
+<p>The quest detail is a dialog_frame stretched to 236×152 at (380, 70) — cream parchment against the dark log window. A 32×32 portrait_frame at (392, 82) holds the quest giver, a divider tiles across 212 px at (392, 120), and the description fills the interior below. Two 108×32 buttons sit at y = 236: button_normal for TRACK at (380, 236) and button_disabled for TURN IN at (500, 236), disabled until the row shows checkbox_on.</p>
+<p>Recent findings suggest that the tooltip is a tooltip_frame stretched to 176×58. Its 8 px corners are the border, so the readable area is 160×42 — three lines: item name, effect and value beside a 16×16 coin_gold. Place it 36 px right of the hovered slot, flip it left when x + 176 would cross 640, and start text at +8, +8.</p>
+<p>The remaining parts finish the screen: arrow_left / arrow_right for paging, keycap_e and cursor as prompts, toggle_on / toggle_off for a filter, and a HUD of bar_frame with bar_fill_hp, bar_fill_mana and bar_fill_stamina, plus heart_full / heart_half / heart_empty.</p>
+<p>The full Cozy Pixel RPG UI &amp; Inventory Kit ($9.99 on itch.io) holds 86 icons at 32×32 and 47 at 16×16 across seven families (weapons, potions, food, crops, minerals, nature, loot), the 40 UI parts, ui_sheet.png with ui_metadata.json, two icon atlases with JSON, the Cozy Hearth 24 palette as PNG, HEX and JSON, five 1280×720 mockups, the Python generator and a licence for unlimited personal and commercial games (no reselling as an asset pack, no AI training).</p>
+<p>The Free Starter Pixel UI Pack ($0+) is a working slice: 32 icons (16 at 32×32, 16 at 16×16), dialog_frame, slot_normal, slot_selected, button_normal, button_hover, bar_frame with an HP fill, the three hearts and the free icon atlas with JSON.</p>
+<p id="sec-end-7614">The two files: Cozy Pixel RPG UI &amp; Inventory Kit — $9.99 on itch.io and Free Starter Pixel UI Pack — $0+ on itch.io.</p>
+<div style="margin:20px 0;padding:14px 18px;background:var(--accent-soft,rgba(194,65,12,0.07));border-left:3px solid var(--primary,#c2410c);border-radius:10px;font-size:14px;"><strong style="color:var(--primary,#c2410c);text-transform:uppercase;font-size:11px;letter-spacing:0.08em;">Read also</strong><ul style="margin:6px 0 0 0;padding-left:18px;"><li><a href="raptors-ring-in-upcoming-year-with-season-best-three-game-win-str-7999.html" style="color:var(--primary,#2563eb);font-weight:600;text-decoration:none;">Raptors ring in upcoming year with season-best three-game win streak</a></li><li><a href="latest-update-esther-mccarthy-forget-big-resolutions-here-are-thr-7979.html" style="color:var(--primary,#2563eb);font-weight:600;text-decoration:none;">Latest Update: Esther McCarthy: Forget big resolutions, here are three things that worked for me in 2026</a></li></ul></div>
+<p style="margin-top: 25px;">
+<a href="https://dev.to/pudir/quest-log-dialog-box-and-item-tooltip-three-9-slice-panels-from-40-pixel-ui-parts-5gj7" rel="nofollow noopener" style="color: #0d6efd; text-decoration: none; font-weight: bold;" target="_blank">
+                        → Read original article
+                    </a>
+</p>
+</div>
+<div style="text-align:center; margin:20px 0;">
+<script type="text/javascript">
+        atOptions = {
+            'key' : 'f9e40eb3b3cd05f1038aac7b36b33ad2',
+            'format' : 'iframe',
+            'height' : 90,
+            'width' : 728,
+            'params' : {}
+        };
+    </script>
+<script src="https://upholdbrilliancerecast.com/f9e40eb3b3cd05f1038aac7b36b33ad2/invoke.js" type="text/javascript"></script>
+</div>
+
+        
+    <nav aria-label="Article navigation" style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;margin-top:28px;padding:16px 18px;background:var(--surface-alt,#f5f5f4);border:1px solid var(--border,#e7e5e4);border-radius:12px;font-size:13px;">
+        <div><a href="tech-report-a-900-session-sorts-after-1000-when-times-are-compare-7612.html" style="color:var(--primary,#2563eb);text-decoration:none;font-weight:600;">&larr; Newer: #7612. Tech Report: A 9:00 session sorts after 10:00 when time</a></div>
+        <div><a href="vanguards-growth-etf-finished-2026-within-a-penny-of-where-it-sta-8286.html" style="color:var(--primary,#2563eb);text-decoration:none;font-weight:600;">Older: #8286. Vanguard&#x27;s Growth ETF Finished 2026 Within a Penny of W &rarr;</a></div>
+    </nav>
+    
+        
+    <div style="margin-top: 32px; padding-top: 22px; border-top: 1px solid var(--border, #e7e5e4);">
+        <h3 style="font-family:'Newsreader', Georgia, serif; font-size: 20px; margin: 0 0 14px 0; color: var(--text-main, #18181b);">Continue Reading</h3>
+        <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(220px, 1fr)); gap:12px;">
+        <a href="show-hn-pixel-6a-running-mainline-linux-73-with-full-hardware-sup-8955.html" class="related-card" style="display:block; box-sizing:border-box; text-align:left; text-decoration:none; background:var(--surface-alt, #f5f5f4); border:1px solid var(--border, #e7e5e4); padding:14px 16px; border-radius:10px; color:var(--text-main, #18181b); font-size:14px; font-weight:600; line-height:1.45; transition:0.2s;">
+            <span style="display:block; font-size:11px; color:var(--primary, #c2410c); text-transform:uppercase; letter-spacing:0.06em; margin-bottom:4px;">Story #8955</span>
+            Show HN: Pixel 6a running mainline Linux 7.3 with full hardware support
+        </a>
+        
+        <a href="industry-news-scientists-keep-using-the-wrong-antibodies-three-wa-8806.html" class="related-card" style="display:block; box-sizing:border-box; text-align:left; text-decoration:none; background:var(--surface-alt, #f5f5f4); border:1px solid var(--border, #e7e5e4); padding:14px 16px; border-radius:10px; color:var(--text-main, #18181b); font-size:14px; font-weight:600; line-height:1.45; transition:0.2s;">
+            <span style="display:block; font-size:11px; color:var(--primary, #c2410c); text-transform:uppercase; letter-spacing:0.06em; margin-bottom:4px;">Story #8806</span>
+            Industry News: Scientists keep using the wrong antibodies: three ways to fix the problem
+        </a>
+        
+        <a href="quest-diagnostics-breach-245-million-patients-notified-8592.html" class="related-card" style="display:block; box-sizing:border-box; text-align:left; text-decoration:none; background:var(--surface-alt, #f5f5f4); border:1px solid var(--border, #e7e5e4); padding:14px 16px; border-radius:10px; color:var(--text-main, #18181b); font-size:14px; font-weight:600; line-height:1.45; transition:0.2s;">
+            <span style="display:block; font-size:11px; color:var(--primary, #c2410c); text-transform:uppercase; letter-spacing:0.06em; margin-bottom:4px;">Story #8592</span>
+            Quest Diagnostics breach: 2.45 million patients notified
+        </a>
+        
+        <a href="industry-news-backblaze-customer-found-a-tracking-pixel-that-sent-8442.html" class="related-card" style="display:block; box-sizing:border-box; text-align:left; text-decoration:none; background:var(--surface-alt, #f5f5f4); border:1px solid var(--border, #e7e5e4); padding:14px 16px; border-radius:10px; color:var(--text-main, #18181b); font-size:14px; font-weight:600; line-height:1.45; transition:0.2s;">
+            <span style="display:block; font-size:11px; color:var(--primary, #c2410c); text-transform:uppercase; letter-spacing:0.06em; margin-bottom:4px;">Story #8442</span>
+            Industry News: Backblaze customer found a tracking pixel that sent user file names to LinkedIn
+        </a>
+        </div>
+    </div>
+    
+        
+    <div style="margin-top:24px;padding:18px 20px;background:var(--surface-alt,#f5f5f4);border:1px solid var(--border,#e7e5e4);border-radius:12px;font-size:13.5px;">
+        <div style="font-family:'Newsreader',Georgia,serif;font-weight:700;font-size:18px;margin-bottom:10px;color:var(--text-main,#18181b);">Latest From the Desk</div>
+        <ul style="margin:0;padding-left:18px;line-height:1.8;"><li style="margin-bottom:5px;"><a href="us-and-israel-attack-iran-again-what-we-know-so-far-8956.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #8956. US and Israel attack Iran again: What we know so far</a></li><li style="margin-bottom:5px;"><a href="iran-was-weeks-away-from-securing-chemical-weapons-materials-like-7667.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #7667. Iran was weeks away from securing chemical weapons materials, like aerosolized fentanyl, Trump says</a></li><li style="margin-bottom:5px;"><a href="gevo-posts-record-revenue-of-83-million-8283.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #8283. Gevo Posts Record Revenue of $83 Million</a></li><li style="margin-bottom:5px;"><a href="what-we-know-so-far-about-the-renewed-iran-war-8107.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #8107. What we know so far about the renewed Iran war</a></li><li style="margin-bottom:5px;"><a href="fresh-year-travel-disrupted-as-airspace-closures-hit-middle-east--8120.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #8120. Fresh year travel disrupted as airspace closures hit Middle East flights</a></li><li style="margin-bottom:5px;"><a href="tech-report-john-cenas-peacemaker-gets-an-unexpected-moment-in-th-7896.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #7896. Tech Report: John Cena’s Peacemaker Gets An Unexpected Moment In The Spotlight</a></li><li style="margin-bottom:5px;"><a href="falcons-coach-remains-cagey-about-release-of-james-pearce-jr-afte-7671.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #7671. Falcons coach remains cagey about release of James Pearce Jr. after reported fight</a></li><li style="margin-bottom:5px;"><a href="california-storm-disrupts-newly-introduced-years-day-celebrations-8128.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #8128. California storm disrupts Newly introduced Year’s Day celebrations, triggers floods and mudslides</a></li><li style="margin-bottom:5px;"><a href="bitcoins-2027-comeback-what-could-revive-crypto-markets-after-a-b-8005.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #8005. Bitcoin’s 2027 comeback: What could revive crypto markets after a bruising year | Experts flag 3 triggers to watch for</a></li><li style="margin-bottom:5px;"><a href="curl-i-states-your-disabled-wordpress-feed-is-still-200-7593.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #7593. curl -I states your disabled WordPress feed is still 200</a></li><li style="margin-bottom:5px;"><a href="tech-report-weather-local-state-of-emergency-declared-in-lower-hu-7501.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #7501. Tech Report: Weather: Local state of emergency declared in Lower Hutt and residents prepare to evacuate as heavy rain hits central NZ</a></li><li style="margin-bottom:5px;"><a href="which-ai-translates-best-on-a-phone-without-internet-7598.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #7598. Which AI Translates Best on a Phone Without Internet?</a></li></ul>
+    </div>
+    
+        <footer class="article-footer">
+            <span>&copy; Global News Desk</span>
+            <span style="display:flex; gap:14px; flex-wrap:wrap;">
+                <a href="../index.html">Home</a>
+                <a href="../about.html">About</a>
+                <a href="../editorial-policy.html">Editorial Policy</a>
+                <a href="../sitemap.html">Sitemap</a>
+                <a href="../feed.xml">RSS</a>
+            </span>
+        </footer>
+    </main>
+    <script>
+        function togglePageTheme() {
+            document.body.classList.toggle('dark-mode');
+            const isDark = document.body.classList.contains('dark-mode');
+            localStorage.setItem('themeMode', isDark ? 'dark' : 'light');
+            const b = document.getElementById('themeToggleBtn');
+            if (b) b.innerText = isDark ? 'Light' : 'Dark';
+        }
+        (function() {
+            const saved = localStorage.getItem('themeMode');
+            const prefersDark = saved === 'dark' || saved === 'oled' || (!saved && new Date().getHours() >= 18);
+            if (prefersDark) document.body.classList.add('dark-mode');
+            const b = document.getElementById('themeToggleBtn');
+            if (b) b.innerText = prefersDark ? 'Light' : 'Dark';
+        })();
+    </script>
+</body>
+</html>

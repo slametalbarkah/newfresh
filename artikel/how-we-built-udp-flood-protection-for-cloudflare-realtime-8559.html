@@ -1,0 +1,420 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="content-language" content="en">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>How we built UDP flood protection for Cloudflare Realtime</title>
+    <meta name="description" content="According to recent reports, cloudflare RealtimeÂ is a toolkit that lets developers build highly performant, worldwide real-time products. This post is rel">
+    <meta name="keywords" content="built, flood, protection, cloudflare, realtime">
+    <link rel="canonical" href="https://slametalbarkah.github.io/newfresh/artikel/how-we-built-udp-flood-protection-for-cloudflare-realtime-8559.html">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,500;6..72,600;6..72,700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <meta property="og:locale" content="en_US">
+    <meta property="og:title" content="How we built UDP flood protection for Cloudflare Realtime">
+    <meta property="og:description" content="According to recent reports, cloudflare RealtimeÂ is a toolkit that lets developers build highly performant, worldwide real-time products. This post is rel">
+    <meta property="og:image" content="https://blog.cloudflare.com/_emdash/api/media/file/01MAFFRPR2K4WF7WW1R77VWVXS.png">
+    <meta property="og:url" content="https://slametalbarkah.github.io/newfresh/artikel/how-we-built-udp-flood-protection-for-cloudflare-realtime-8559.html">
+    <meta property="og:type" content="article">
+    <meta property="og:updated_time" content="2027-01-02T11:41:55+07:00">
+    <meta name="pubdate" content="2026-12-23T01:28:16+07:00">
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "NewsArticle", "headline": "How we built UDP flood protection for Cloudflare Realtime", "image": ["https://blog.cloudflare.com/_emdash/api/media/file/01MAFFRPR2K4WF7WW1R77VWVXS.png"], "datePublished": "2026-12-23T01:28:16+07:00", "dateModified": "2027-01-02T11:41:55+07:00", "inLanguage": "en", "author": {"@type": "Person", "name": "Global News Desk Editor"}, "publisher": {"@type": "NewsMediaOrganization", "name": "Global News Desk", "logo": {"@type": "ImageObject", "url": "https://slametalbarkah.github.io/newfresh/favicon.ico"}}, "mainEntityOfPage": {"@type": "WebPage", "@id": "https://slametalbarkah.github.io/newfresh/artikel/how-we-built-udp-flood-protection-for-cloudflare-realtime-8559.html"}}</script>
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://slametalbarkah.github.io/newfresh/"}, {"@type": "ListItem", "position": 2, "name": "General", "item": "https://slametalbarkah.github.io/newfresh/category-general.html"}, {"@type": "ListItem", "position": 3, "name": "How we built UDP flood protection for Cloudflare Realtime", "item": "https://slametalbarkah.github.io/newfresh/artikel/how-we-built-udp-flood-protection-for-cloudflare-realtime-8559.html"}]}</script>
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is the main update regarding How we built UDP flood protection for Cloudflare Realtime?", "acceptedAnswer": {"@type": "Answer", "text": "According to recent reports, cloudflare RealtimeÂ is a toolkit that lets developers build highly performant, worldwide real-time products. This post is related to two of the underlying services:Â The first isÂ stun.cloudflare.com,Â which is open to anyone on the Internet, andÂ tells you the source I"}}, {"@type": "Question", "name": "What are the key details about How we built UDP flood protection for Cloudflare Realtime?", "acceptedAnswer": {"@type": "Answer", "text": "Both services are the most performant on the market, but they need to be resilient, not just fast. To protect them, we built a network filter that drops traffic from very high-rate sources without adding any latency to other people relying on these services. Building a protection suitable for real-t"}}]}</script>
+    <meta property="article:section" content="General">
+    <meta property="article:published_time" content="2026-12-23T01:28:16+07:00">
+    <meta property="article:modified_time" content="2027-01-02T11:41:55+07:00">
+    <style>
+        :root {
+            --primary: #c2410c;
+            --primary-dark: #9a3412;
+            --accent-soft: rgba(194, 65, 12, 0.08);
+            --secondary: #0f766e;
+            --bg-color: #faf9f6;
+            --card-bg: #ffffff;
+            --surface-alt: #f5f5f4;
+            --text-main: #18181b;
+            --text-muted: #57534e;
+            --border: #e7e5e4;
+            --badge-bg: #fff7ed;
+            --badge-text: #9a3412;
+        }
+        body.dark-mode {
+            --bg-color: #111110;
+            --card-bg: #1c1b19;
+            --surface-alt: #262522;
+            --text-main: #f5f5f4;
+            --text-muted: #a8a29e;
+            --border: #2e2c29;
+            --badge-bg: rgba(194, 65, 12, 0.18);
+            --badge-text: #fdba74;
+            --accent-soft: rgba(194, 65, 12, 0.14);
+        }
+        * { box-sizing: border-box; }
+        body {
+            font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            margin: 0;
+            padding: 0;
+            line-height: 1.8;
+            transition: background-color 0.25s, color 0.25s;
+        }
+        .site-strip {
+            position: sticky;
+            top: 0;
+            z-index: 40;
+            background: rgba(250, 249, 246, 0.88);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid var(--border);
+            padding: 12px 24px;
+        }
+        body.dark-mode .site-strip {
+            background: rgba(17, 17, 16, 0.88);
+        }
+        .site-strip-inner {
+            max-width: 820px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+        .brand-mark {
+            font-family: 'Newsreader', Georgia, serif;
+            font-weight: 700;
+            font-size: 19px;
+            letter-spacing: -0.02em;
+            color: var(--text-main);
+            text-decoration: none;
+        }
+        .brand-mark span { color: var(--primary); }
+        .article-wrapper {
+            max-width: 780px;
+            margin: 32px auto 60px auto;
+            background: var(--card-bg);
+            padding: 44px 48px;
+            border-radius: 16px;
+            border: 1px solid var(--border);
+        }
+        .breadcrumb-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-bottom: 18px;
+        }
+        .back-link {
+            text-decoration: none;
+            color: var(--text-muted);
+            font-weight: 600;
+            font-size: 13px;
+            transition: color 0.15s;
+        }
+        .back-link:hover { color: var(--primary); }
+        .cat-badge {
+            background: var(--badge-bg);
+            color: var(--badge-text);
+            font-size: 11px;
+            font-weight: 700;
+            padding: 4px 10px;
+            border-radius: 999px;
+            text-decoration: none;
+            text-transform: uppercase;
+            letter-spacing: 0.06em;
+        }
+        .sent-badge {
+            background: var(--surface-alt);
+            color: var(--text-muted);
+            border: 1px solid var(--border);
+            font-size: 11px;
+            font-weight: 600;
+            padding: 3px 10px;
+            border-radius: 999px;
+        }
+        h1 {
+            font-family: 'Newsreader', Georgia, serif;
+            font-size: clamp(28px, 4vw, 40px);
+            font-weight: 700;
+            line-height: 1.18;
+            letter-spacing: -0.02em;
+            margin: 6px 0 18px 0;
+            color: var(--text-main);
+        }
+        .meta-line {
+            font-size: 13px;
+            color: var(--text-muted);
+            padding: 12px 0;
+            border-top: 1px solid var(--border);
+            border-bottom: 1px solid var(--border);
+            margin-bottom: 20px;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px 16px;
+            align-items: center;
+        }
+        .share-row {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+            margin-bottom: 24px;
+        }
+        .share-chip {
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            padding: 6px 13px;
+            border-radius: 999px;
+            font-size: 12px;
+            font-weight: 600;
+            text-decoration: none;
+            border: 1px solid var(--border);
+            background: var(--surface-alt);
+            color: var(--text-main);
+            cursor: pointer;
+            transition: all 0.15s;
+        }
+        .share-chip:hover { border-color: var(--primary); color: var(--primary); }
+        .share-chip.wa { background: #ecfdf5; border-color: #a7f3d0; color: #047857; }
+        body.dark-mode .share-chip.wa { background: rgba(16, 185, 129, 0.15); border-color: rgba(16, 185, 129, 0.3); color: #6ee7b7; }
+        .article-body {
+            font-size: 16.5px;
+            line-height: 1.85;
+            color: var(--text-main);
+        }
+        .article-body p { margin: 0 0 1.25em 0; }
+        .article-body h2, .article-body h3 {
+            font-family: 'Newsreader', Georgia, serif;
+            letter-spacing: -0.01em;
+            margin-top: 1.6em;
+        }
+        .article-body img {
+            border-radius: 12px !important;
+            border: 1px solid var(--border);
+        }
+        .related-card:hover {
+            border-color: var(--primary) !important;
+            transform: translateY(-2px);
+        }
+        .ctrl-btn {
+            background: var(--surface-alt);
+            color: var(--text-main);
+            border: 1px solid var(--border);
+            padding: 6px 12px;
+            border-radius: 999px;
+            cursor: pointer;
+            font-size: 12px;
+            font-weight: 600;
+            transition: border-color 0.15s;
+        }
+        .ctrl-btn:hover { border-color: var(--primary); }
+        .article-footer {
+            margin-top: 36px;
+            padding-top: 20px;
+            border-top: 1px solid var(--border);
+            font-size: 12.5px;
+            color: var(--text-muted);
+            display: flex;
+            flex-wrap: wrap;
+            gap: 14px;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .article-footer a { color: var(--text-muted); text-decoration: none; font-weight: 500; }
+        .article-footer a:hover { color: var(--primary); }
+        @media (max-width: 680px) {
+            .article-wrapper { margin: 0; border-radius: 0; border-left: 0; border-right: 0; padding: 24px 18px; }
+            .site-strip { padding: 10px 16px; }
+        }
+    </style>
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+    <meta name="referrer" content="strict-origin-when-cross-origin">
+    <meta http-equiv="X-Content-Type-Options" content="nosniff">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="How we built UDP flood protection for Cloudflare Realtime">
+    <meta name="twitter:description" content="According to recent reports, cloudflare RealtimeÂ is a toolkit that lets developers build highly performant, worldwide real-time products. This post is rel">
+    <meta name="twitter:image" content="https://blog.cloudflare.com/_emdash/api/media/file/01MAFFRPR2K4WF7WW1R77VWVXS.png">
+</head>
+<body>
+    <header class="site-strip">
+        <div class="site-strip-inner">
+            <a href="../index.html" class="brand-mark">Global<span>Desk</span>.</a>
+            <div style="display:flex; gap:8px; align-items:center;">
+                <a href="../category-general.html" class="cat-badge">General</a>
+                <button class="ctrl-btn" id="themeToggleBtn" onclick="togglePageTheme()">Theme</button>
+            </div>
+        </div>
+    </header>
+    <main class="article-wrapper">
+        <div class="breadcrumb-row">
+            <a href="../index.html" class="back-link">&larr; Back to Edition</a>
+            <span class="sent-badge">⚖️ Neutral</span>
+        </div>
+        <h1>How we built UDP flood protection for Cloudflare Realtime</h1>
+        <div class="meta-line">
+            <span>By <strong>Cloudflare</strong></span>
+            <span><time datetime="2026-12-23T01:28:16+07:00">23 Dec 2026, 01:28 (10 days ago)</time></span>
+            <span>13 min read</span>
+            <span>2520 words</span>
+            <span>📚 Deep Dive</span>
+            <span>🟡 Moderate</span>
+        </div>
+        <div class="share-row">
+            <a href="https://api.whatsapp.com/send?text=How we built UDP flood protection for Cloudflare Realtime%20https://slametalbarkah.github.io/newfresh/artikel/how-we-built-udp-flood-protection-for-cloudflare-realtime-8559.html" target="_blank" rel="noopener" class="share-chip wa">WhatsApp</a>
+            <a href="https://twitter.com/intent/tweet?text=How we built UDP flood protection for Cloudflare Realtime&url=https://slametalbarkah.github.io/newfresh/artikel/how-we-built-udp-flood-protection-for-cloudflare-realtime-8559.html" target="_blank" rel="noopener" class="share-chip">Share on X</a>
+            <button class="share-chip" onclick="navigator.clipboard.writeText(window.location.href).then(() => { this.innerText='Copied'; setTimeout(() => this.innerText='Copy Link', 1800); })">Copy Link</button>
+        </div>
+        
+        <div class="tldr-box" style="background: var(--accent-soft, rgba(194, 65, 12, 0.07)); border: 1px solid var(--border, #e7e5e4); border-left: 4px solid var(--primary, #c2410c); padding: 18px 22px; border-radius: 12px; margin: 24px 0;">
+            <div style="font-weight: 700; margin-bottom: 10px; color: var(--primary, #c2410c); font-size: 12px; text-transform: uppercase; letter-spacing: 0.09em;">Key Takeaways</div>
+            <ul style="margin: 0; padding-left: 18px; font-size: 14.5px; line-height: 1.7; color: var(--text-main, #18181b);"><li style='margin-bottom:6px;'>According to recent reports, cloudflare RealtimeÂ is a toolkit that lets developers build highly performant, worldwide real-time products.</li><li style='margin-bottom:6px;'>Both services are the most performant on the market, but they need to be resilient, not just fast.</li><li style='margin-bottom:6px;'>The first time I suffered from one was when I was 15 years old, playing Call of Duty.</li></ul>
+        </div>
+        
+        
+        <div class="quick-jump-bar" style="display:flex; flex-wrap:wrap; align-items:center; gap:10px; margin:16px 0 22px 0; padding:10px 16px; background:var(--surface-alt, #f5f5f4); border:1px solid var(--border, #e7e5e4); border-radius:999px; font-size:12.5px;">
+            <strong style="color:var(--text-muted, #57534e); text-transform:uppercase; letter-spacing:0.06em; font-size:11px;">Jump to</strong>
+            <a href="#sec-start-8559"  style="color:var(--primary, #c2410c); text-decoration:none; font-weight:600;">01 Overview</a>
+            <span style="color:var(--border, #d6d3d1);">/</span>
+            <a href="#sec-mid-8559"  style="color:var(--primary, #c2410c); text-decoration:none; font-weight:600;">02 Key Details</a>
+            <span style="color:var(--border, #d6d3d1);">/</span>
+            <a href="#sec-end-8559"  style="color:var(--primary, #c2410c); text-decoration:none; font-weight:600;">03 Closing</a>
+        </div>
+        
+<div style="text-align:center; margin-bottom:20px;"><img decoding="async" alt="How we built UDP flood protection for Cloudflare Realtime" loading="lazy" src="https://blog.cloudflare.com/_emdash/api/media/file/01MAFFRPR2K4WF7WW1R77VWVXS.png" style="max-width:100%; height:auto; border-radius:8px;"/></div>
+<div style="text-align:center; margin:20px 0;">
+<script type="text/javascript">
+        atOptions = {
+            'key' : 'f9e40eb3b3cd05f1038aac7b36b33ad2',
+            'format' : 'iframe',
+            'height' : 90,
+            'width' : 728,
+            'params' : {}
+        };
+    </script>
+<script src="https://upholdbrilliancerecast.com/f9e40eb3b3cd05f1038aac7b36b33ad2/invoke.js" type="text/javascript"></script>
+</div>
+<div class="article-body" style="line-height: 1.8;">
+<p id="sec-start-8559">According to recent reports, cloudflare RealtimeÂ is a toolkit that lets developers build highly performant, worldwide real-time products. This post is related to two of the underlying services:Â The first isÂ stun.cloudflare.com,Â which is open to anyone on the Internet, andÂ tells you the source IP address and port observed by the STUN server. If another peer canât reach it, we provide a second service, turn.cloudflare.com, that relays data from one peer to the other. TURN isÂ also reachable worldwide, but requires authentication.</p>
+<p>Both services are the most performant on the market, but they need to be resilient, not just fast. To protect them, we built a network filter that drops traffic from very high-rate sources without adding any latency to other people relying on these services. Building a protection suitable for real-time products is challenging, since it must not introduce any latency for users.Â.</p>
+<p>Hereâs how we built UDP protection for Realtime.</p>
+<p>DoS attacks can be nasty. The first time I suffered from one was when I was 15 years old, playing Call of Duty. For some reason, someone from the opposite team held a grudge against me. The guy managed to find my IP address and flood it with tens of thousands of packets per second, which was more than enough to bring my poor Wi-Fi down, my router overwhelmed by all this incoming traffic.Â FastÂ forward a few years, real-time products like multiplayer games or media servers are often targeted by such attacks because, contrary to classic HTTP traffic, real-time streaming involves ingesting and forwarding a really high throughput of traffic with as little latency as possible and most often uses UDP as itsÂ first-class citizen transport protocol. (See this article for more details about UDP-based DoS attacks.)Our edge network is a natural fit for distributed media, which led us to introduce Cloudflare Realtime. Common uses for itÂ are video conferencing, video game networking, or cloud gaming (my favorite demo is our cloud gaming one).Â Owners connect to the nearest point of presence from amongÂ Cloudflareâs data centers in more than 335 citiesÂ around the world. Then, media segments travel between them over Cloudflare's backbone, not the public Internet. Our network is built for fast node-to-node data exchange, so traffic relayed between peers moves with very little added latency. At the time of writing, Cloudflare Realtime's average time to first byte is 4.2 ms between two peers, according to iceperf.com.</p>
+<p>CloudflareâsÂ TURN service reached general availability in 2024 andÂ has been battle-tested in production for a few years now.Â Today, this service relays traffic for many millions of concurrent gaming, video conferencing, and telephony users.Â Our STUN server can be used by anyone, without authentication, as a public service like our 1.1.1.1 DNS resolver.</p>
+<p>Sources indicate that this article will break down how we managed to make Cloudflare Realtime even stronger against UDP DoS attacks by using eBPF, a powerful Linux technology. We'll also cover the engineering challenges of building low-level protection at the edge.</p>
+<p>Before going deeper into the DoS protection itself, we need to introduce a family of network and media protocols called WebRTC. Feel free to skip this section if you are already familiar with these protocols.</p>
+<p>WebRTC is a Web API in your browser and a setÂ of protocols enabling browsers to send/receive audio, video, and any form of data in real time without aÂ plugin. This standard relies on peer-to-peer connections for low-latency interactions. This is where two protocols, STUN and TURN, come into play. STUNÂ stands for Session Traversal Utilities for NAT, and is a protocol that helps people discover their own IP address, similar to a mirror. A STUN client sends a request to a STUN server called a "binding request" and the server answers with a "binding response," which contains the IP and port from where the binding request was sent.</p>
+<p>A computer doesn't necessarily know its "public IP address" because it often sits behind a "NAT" (Network Address Translation).Â There are 3.7 billion public IPv4 addresses available in the world, which is not enough for every device connected to the Internet, so, to solve this concern, network engineers built NATs, which are devices that translate local IP addresses to public IP addresses. This way, multiple devices can share a few public IP addresses to access the Internet.Â STUN just returns the IP address where you can be reached by other people on the Internet, possibly to establish a peer-to-peer connection.</p>
+<p>But sometimes, this connection fails. Some NATs don't allow inbound traffic from IP addresses thatÂ don't have an established connection with a device sitting behind the NAT,Â have other complex behaviors that NAT manufacturers introduced, or simply have firewalls that block the connection.</p>
+<p>Therefore, the IETF designed a latest protocol called TURN (Traversal Using Relays around NAT), which extends STUN. TURN requires clients to authenticate, but its main purpose is to make communication possible when a direct connection between peers fails. TURN servers act as relays, so peers do not need to connect to each other directly. Instead, they send traffic to a reachable TURN server, which forwards the packets to the other peer.</p>
+<p>To use a TURN server, a client sends an Allocate request. If the request succeeds, the server reserves an allocation: a relayed transport address (a public IP address and port) on the server that is leased to the client for a limited time. When this relayed path is used, all traffic between the two peers, including media packets, goes through the TURN server, which forwards it to the other peer. TURN servers must also be publicly reachable, which is why Cloudflare provides the public endpoint turn.cloudflare.com.</p>
+<p>It has been revealed that TURN servers, especially with the kind of traffic we are dealing with, are very I/O intensive and need to be able to relay traffic as fast as possible to have the best quality of transmission possible. Just like 1.1.1.1, turn.cloudflare.comÂ uses anycastÂ so people connect to the closest data center among the 335+ available and send packets from one peer to the other through our network.</p>
+<p>Industry observers note that their public nature can make TURN servers targets for attack, and Cloudflare experienced one such UDP flood burst in 2025. In that case, we detected an glitch and raised an incident after video communication using TURN was being throttled. On our side we could see that there were a lot of packets being dropped, as if the connections of our customers were hitting a network throughput threshold. Our own DoS protection resulted in packet loss as if our service was under a DoS attack.</p>
+<p>The root cause was not from our media services themselves, but the architecture of our edge servers. Every Cloudflare edge service sits under a DoS protection called denial of service daemon (DoSD). UDP services such as our STUN and TURN servers are protected by a generic protection that defines a maximum number of packets per second that the service can answer. Without such protection, malicious hackers could attempt to use our infrastructure to attack other servers. These types of attacks are called "amplification attacks." Our STUN server amplification factor is a ratio of 1.5, meaning that a binding answer issued by stun.cloudflare.comÂ is 50% bigger than the request. If an attacker spoofs the IP of a victim, they can flood this target with massive traffic coming from Cloudflare's infrastructure. To mitigate this, the DoS team built a threshold, dropping egress packets if the limit is crossed.</p>
+<p>However, this simple protection has a major flaw: the rate limit budget is shared by every source, meaning that a single end userÂ with enough power can hit this limit, affecting every other person using Cloudflare Realtime.</p>
+<p>We increased the generic UDPÂ limit to leave more headroom for legitimate traffic, but this incident made us realize that we needed a better fix for UDP floods.Â Realtime needed a smarter, protocol-specific protection against DoS attacks.</p>
+<p id="sec-mid-8559">According to recent reports, STUN and TURN mainly run over UDP, although both also support TCP, and TLS over TCP, as fallbacks. The default port for STUN and TURN is 3478 (5349 for TLS), and restrictive firewalls often block these ports. To get around this, TURN servers are often also reachable on port 443, the HTTPS port, because firewalls almost never block it. In practice, Cloudflare's public TURN server, turn.cloudflare.com, listens on both port 3478 and port 443. Internet scanners swiftly find these open ports and send large amounts of traffic to our servers that is neither valid STUN nor valid TURN. Attackers can also try to flood these servers with random UDP packets, since both ports accept UDP. To defend against this, we first built a custom packet filter.</p>
+<p>The goal of this filter was to separate real user traffic from random packets that people send to fuzz publicly available Internet services or to run basic DoS attacks. The basic way to do so is to check that a packet follows the structure of a STUN/TURN message.</p>
+<p>It has been revealed that if incoming packets don't fit the structure above, the traffic from this source is most likely not STUN/TURN, so the packets can just be dropped. However,Â we still had a problem. Our goal was to make sure that packets get dropped as soon as possible in the Cloudflare infrastructure, in order to minimize resource consumption.</p>
+<p>According to recent reports, cloudflare really likes eBPF. Extended Berkeley Packet Filter is a Linux kernel technology thatÂ lets you run sandboxed hooks straight from the kernel. For example, you can filter traffic as soon as it goes through the network interface of our servers with eXpress data path, orÂ XDP. Our edge infrastructure uses it extensively: we load balance traffic between servers in the same data center with Unimog, we built a super socket called tubularÂ with it, and we already filter DNS traffic at the resolver level thanks to eBPF.</p>
+<p>XDP would be the perfect hook for the job because our hardware infrastructure supports it and it has the best performance of all the packet filtering techniques available with eBPF.Â Check our previous post on benchmarking the different packet filtersÂ that eBPF provides. But in our case, XDP is not the best option.</p>
+<p>It has been revealed that to understand why, letâs look atÂ the life of a request in Cloudflare's edge servers. A packet sent to turn.cloudflare.comÂ isÂ routed to the closest Cloudflare data center using anycast, then isÂ load balanced thanks to Unimog, then isÂ routed to the correct socket thanks to the Linux routing mechanism, and finallyÂ reaches our media servers through a tubularÂ socket.</p>
+<p>Sources indicate that we cannot use XDP to filter STUN/TURN packets since this would involve filtering the packet before the Linux routingÂ mechanism. Thus, it would callÂ our packet filter on every single packetÂ going through the network interface, which is fairly dangerous.Â Any processing ahead of routing sits on the critical path for every packet, so it adds latency to all traffic bound for Cloudflare's edge: on the order of nanoseconds, but nanoseconds matter at this level. TheÂ only choice we have at this point is to use a hook that is called after Linux routing at the socket level. This is why we used the socket filter BPF hook. This hook is called right after Linux routes a packet to a socket, just before the packet reaches userspace. There, the eBPF program can decide to drop the packet or let it go as described before.</p>
+<p>It has been revealed that making sure that packets are well formatted in STUN is pretty straightforward since it is a stateless protocol. You just have to make sure that the structure of the packet follows RFC 8489. However, TURN is a bit trickier since it is stateful. As described before, with TURN you are leasing a port and address on a server: an allocation. So, to make sure that packets are correct, you need to make sure that data is sent to an existing allocation and thus you need to keep track of them. The state of these allocations isÂ stored in the memory of the userspace TURN server, so we needed to find a way to let the eBPF program access this data.</p>
+<p>Recent findings suggest that in eBPF, you have data structures that let you exchange and persist data between the eBPF program and the userspace process that loads it. These data structures are called maps. Each time an allocation is created, updated, or deleted, the userspace replicates the state of the allocation in an eBPF map. This way, each time a media packet is sent through the TURN server, the eBPF packet filter can look up this map and make sure that the targeted allocation exists; otherwise, it drops the packet.</p>
+<p>Cool, we now have a packet filter that is ready to be deployed to all of our edge servers.Â But could an incident like the one in 2025 still occur after we rolled out this upcoming packet filter? Recall that the incident was caused by a shared DoS-protection limit on the egress path. During a traffic spike, the shared limit was exceeded, and packets were dropped. We added a per-end user rate limiter on every STUN/TURN request and dropped the noise from the traffic, which should reduce the load on the egress path.</p>
+<p>Recent findings suggest that our public STUN server, stun.cloudflare.com, received hundreds of thousands of invalid packets over a 72-hour period betweenÂ November 18 and 21, 2026. The usual is around 20,000Â invalid packetsÂ per second, so something strange was happening theseÂ days. Most likely someone trying to hammer the public STUN server with invalidÂ requests.</p>
+<p>It has been revealed that I checked our Grafana dashboards for our top detections of UDP DoS attacks to see if it was comparable to the chart earlier in this post from the 2025 incident. Â Here are the results:.</p>
+<p>As you can see, there are still some spikes showing UDP bursts, but nothing comparable to what happened during the 2025 incident. This shows that the eBPF DoS protection we implemented truly relieves some pressure on the egress path of bothÂ STUN and TURN services.</p>
+<p>Most of the technical ideas applied during this project came from our 2019 blog postÂ âCloudflare architecture and how BPF eats the worldâ (this is a hidden gem of our blog, I highly recommend reading it). Marek Majkowski concluded his article with this: Some say "software is eating the world," I would say that: "BPF is eating the software."Â This project reveals once again that this sentence is true. If you have to build some sort of DoS protection, itâs worth diving into the rabbit hole that is eBPF.</p>
+<p>It has been revealed that to learn more about Cloudflare Realtime, see the Realtime developer documentation. If you run STUN/TURN servers or other real-time UDP services, share the DoS mitigations that have worked for you in the Cloudflare CommunityÂ or on the Cloudflare Developers Discord.</p>
+<p>Weâll never share your email address.</p>
+<p id="sec-end-8559">Thanks for subscribing! You're all set to receive our newest blog posts.</p>
+<div style="margin:20px 0;padding:14px 18px;background:var(--accent-soft,rgba(194,65,12,0.07));border-left:3px solid var(--primary,#c2410c);border-radius:10px;font-size:14px;"><strong style="color:var(--primary,#c2410c);text-transform:uppercase;font-size:11px;letter-spacing:0.08em;">Read also</strong><ul style="margin:6px 0 0 0;padding-left:18px;"><li><a href="i-built-my-own-subscription-tracker-with-google-antigravity-i-nev-7588.html" style="color:var(--primary,#2563eb);font-weight:600;text-decoration:none;">I built my own subscription tracker with Google Antigravity; I never wrote a line of code</a></li><li><a href="latest-update-heartless-council-orders-son-to-rip-down-timber-hom-5863.html" style="color:var(--primary,#2563eb);font-weight:600;text-decoration:none;">Latest Update: Heartless council orders son to rip down timber home he built next to parents&#x27; remote farmhouse while he cares for sick 88-year-old father</a></li></ul></div>
+<p style="margin-top: 25px;">
+<a href="https://blog.cloudflare.com/dos-protection-stun-turn/" rel="nofollow noopener" style="color: #0d6efd; text-decoration: none; font-weight: bold;" target="_blank">
+                        → Read original article
+                    </a>
+</p>
+</div>
+<div style="text-align:center; margin:20px 0;">
+<script type="text/javascript">
+        atOptions = {
+            'key' : 'f9e40eb3b3cd05f1038aac7b36b33ad2',
+            'format' : 'iframe',
+            'height' : 90,
+            'width' : 728,
+            'params' : {}
+        };
+    </script>
+<script src="https://upholdbrilliancerecast.com/f9e40eb3b3cd05f1038aac7b36b33ad2/invoke.js" type="text/javascript"></script>
+</div>
+
+        
+    <nav aria-label="Article navigation" style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;margin-top:28px;padding:16px 18px;background:var(--surface-alt,#f5f5f4);border:1px solid var(--border,#e7e5e4);border-radius:12px;font-size:13px;">
+        <div><a href="source-of-mers-virus-cases-in-china-remains-unexplained-4220.html" style="color:var(--primary,#2563eb);text-decoration:none;font-weight:600;">&larr; Newer: #4220. Source of Mers virus cases in China remains unexplained</a></div>
+        <div><a href="the-rising-cost-of-securing-hyper-3962.html" style="color:var(--primary,#2563eb);text-decoration:none;font-weight:600;">Older: #3962. The Rising Cost of Securing hyper &rarr;</a></div>
+    </nav>
+    
+        
+    <div style="margin-top: 32px; padding-top: 22px; border-top: 1px solid var(--border, #e7e5e4);">
+        <h3 style="font-family:'Newsreader', Georgia, serif; font-size: 20px; margin: 0 0 14px 0; color: var(--text-main, #18181b);">Continue Reading</h3>
+        <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(220px, 1fr)); gap:12px;">
+        <a href="grafana-assistants-new-built-in-skills-reduce-the-context-switchi-8756.html" class="related-card" style="display:block; box-sizing:border-box; text-align:left; text-decoration:none; background:var(--surface-alt, #f5f5f4); border:1px solid var(--border, #e7e5e4); padding:14px 16px; border-radius:10px; color:var(--text-main, #18181b); font-size:14px; font-weight:600; line-height:1.45; transition:0.2s;">
+            <span style="display:block; font-size:11px; color:var(--primary, #c2410c); text-transform:uppercase; letter-spacing:0.06em; margin-bottom:4px;">Story #8756</span>
+            Grafana Assistant's new built-in skills: reduce the context switching to better fit how you work
+        </a>
+        
+        <a href="how-we-built-vercel-racing-club-8666.html" class="related-card" style="display:block; box-sizing:border-box; text-align:left; text-decoration:none; background:var(--surface-alt, #f5f5f4); border:1px solid var(--border, #e7e5e4); padding:14px 16px; border-radius:10px; color:var(--text-main, #18181b); font-size:14px; font-weight:600; line-height:1.45; transition:0.2s;">
+            <span style="display:block; font-size:11px; color:var(--primary, #c2410c); text-transform:uppercase; letter-spacing:0.06em; margin-bottom:4px;">Story #8666</span>
+            How we built Vercel Racing Club
+        </a>
+        
+        <a href="latest-update-goodbye-innerhtml-hello-sethtml-stronger-xss-protec-8649.html" class="related-card" style="display:block; box-sizing:border-box; text-align:left; text-decoration:none; background:var(--surface-alt, #f5f5f4); border:1px solid var(--border, #e7e5e4); padding:14px 16px; border-radius:10px; color:var(--text-main, #18181b); font-size:14px; font-weight:600; line-height:1.45; transition:0.2s;">
+            <span style="display:block; font-size:11px; color:var(--primary, #c2410c); text-transform:uppercase; letter-spacing:0.06em; margin-bottom:4px;">Story #8649</span>
+            Latest Update: Goodbye innerHTML, Hello setHTML: Stronger XSS Protection in Firefox 148
+        </a>
+        
+        <a href="latest-update-docker-sandboxes-now-come-with-built-in-inference-8644.html" class="related-card" style="display:block; box-sizing:border-box; text-align:left; text-decoration:none; background:var(--surface-alt, #f5f5f4); border:1px solid var(--border, #e7e5e4); padding:14px 16px; border-radius:10px; color:var(--text-main, #18181b); font-size:14px; font-weight:600; line-height:1.45; transition:0.2s;">
+            <span style="display:block; font-size:11px; color:var(--primary, #c2410c); text-transform:uppercase; letter-spacing:0.06em; margin-bottom:4px;">Story #8644</span>
+            Latest Update: Docker Sandboxes Now Come with Built-in Inference
+        </a>
+        </div>
+    </div>
+    
+        
+    <div style="margin-top:24px;padding:18px 20px;background:var(--surface-alt,#f5f5f4);border:1px solid var(--border,#e7e5e4);border-radius:12px;font-size:13.5px;">
+        <div style="font-family:'Newsreader',Georgia,serif;font-weight:700;font-size:18px;margin-bottom:10px;color:var(--text-main,#18181b);">Latest From the Desk</div>
+        <ul style="margin:0;padding-left:18px;line-height:1.8;"><li style="margin-bottom:5px;"><a href="us-and-israel-attack-iran-again-what-we-know-so-far-8956.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #8956. US and Israel attack Iran again: What we know so far</a></li><li style="margin-bottom:5px;"><a href="iran-was-weeks-away-from-securing-chemical-weapons-materials-like-7667.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #7667. Iran was weeks away from securing chemical weapons materials, like aerosolized fentanyl, Trump says</a></li><li style="margin-bottom:5px;"><a href="gevo-posts-record-revenue-of-83-million-8283.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #8283. Gevo Posts Record Revenue of $83 Million</a></li><li style="margin-bottom:5px;"><a href="what-we-know-so-far-about-the-renewed-iran-war-8107.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #8107. What we know so far about the renewed Iran war</a></li><li style="margin-bottom:5px;"><a href="fresh-year-travel-disrupted-as-airspace-closures-hit-middle-east--8120.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #8120. Fresh year travel disrupted as airspace closures hit Middle East flights</a></li><li style="margin-bottom:5px;"><a href="tech-report-john-cenas-peacemaker-gets-an-unexpected-moment-in-th-7896.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #7896. Tech Report: John Cena’s Peacemaker Gets An Unexpected Moment In The Spotlight</a></li><li style="margin-bottom:5px;"><a href="falcons-coach-remains-cagey-about-release-of-james-pearce-jr-afte-7671.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #7671. Falcons coach remains cagey about release of James Pearce Jr. after reported fight</a></li><li style="margin-bottom:5px;"><a href="california-storm-disrupts-newly-introduced-years-day-celebrations-8128.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #8128. California storm disrupts Newly introduced Year’s Day celebrations, triggers floods and mudslides</a></li><li style="margin-bottom:5px;"><a href="bitcoins-2027-comeback-what-could-revive-crypto-markets-after-a-b-8005.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #8005. Bitcoin’s 2027 comeback: What could revive crypto markets after a bruising year | Experts flag 3 triggers to watch for</a></li><li style="margin-bottom:5px;"><a href="curl-i-states-your-disabled-wordpress-feed-is-still-200-7593.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #7593. curl -I states your disabled WordPress feed is still 200</a></li><li style="margin-bottom:5px;"><a href="tech-report-weather-local-state-of-emergency-declared-in-lower-hu-7501.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #7501. Tech Report: Weather: Local state of emergency declared in Lower Hutt and residents prepare to evacuate as heavy rain hits central NZ</a></li><li style="margin-bottom:5px;"><a href="which-ai-translates-best-on-a-phone-without-internet-7598.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #7598. Which AI Translates Best on a Phone Without Internet?</a></li></ul>
+    </div>
+    
+        <footer class="article-footer">
+            <span>&copy; Global News Desk</span>
+            <span style="display:flex; gap:14px; flex-wrap:wrap;">
+                <a href="../index.html">Home</a>
+                <a href="../about.html">About</a>
+                <a href="../editorial-policy.html">Editorial Policy</a>
+                <a href="../sitemap.html">Sitemap</a>
+                <a href="../feed.xml">RSS</a>
+            </span>
+        </footer>
+    </main>
+    <script>
+        function togglePageTheme() {
+            document.body.classList.toggle('dark-mode');
+            const isDark = document.body.classList.contains('dark-mode');
+            localStorage.setItem('themeMode', isDark ? 'dark' : 'light');
+            const b = document.getElementById('themeToggleBtn');
+            if (b) b.innerText = isDark ? 'Light' : 'Dark';
+        }
+        (function() {
+            const saved = localStorage.getItem('themeMode');
+            const prefersDark = saved === 'dark' || saved === 'oled' || (!saved && new Date().getHours() >= 18);
+            if (prefersDark) document.body.classList.add('dark-mode');
+            const b = document.getElementById('themeToggleBtn');
+            if (b) b.innerText = prefersDark ? 'Light' : 'Dark';
+        })();
+    </script>
+</body>
+</html>

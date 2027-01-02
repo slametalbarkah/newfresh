@@ -1,0 +1,430 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="content-language" content="en">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>From Batch to Streaming: Reusing a Migration Methodology at Meta Scale</title>
+    <meta name="description" content="In our previous post, we shared how we migrated Meta’s data ingestion system to a upcoming architecture without disrupting the teams that rely on it. The m">
+    <meta name="keywords" content="batch, streaming, reusing, migration, methodology, meta">
+    <link rel="canonical" href="https://slametalbarkah.github.io/newfresh/artikel/from-batch-to-streaming-reusing-a-migration-methodology-at-meta-s-8563.html">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,500;6..72,600;6..72,700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <meta property="og:locale" content="en_US">
+    <meta property="og:title" content="From Batch to Streaming: Reusing a Migration Methodology at Meta Scale">
+    <meta property="og:description" content="In our previous post, we shared how we migrated Meta’s data ingestion system to a upcoming architecture without disrupting the teams that rely on it. The m">
+    <meta property="og:image" content="https://engineering.fb.com/wp-content/uploads/2026/12/From-Batch-to-Streaming-Meta.png">
+    <meta property="og:url" content="https://slametalbarkah.github.io/newfresh/artikel/from-batch-to-streaming-reusing-a-migration-methodology-at-meta-s-8563.html">
+    <meta property="og:type" content="article">
+    <meta property="og:updated_time" content="2027-01-02T11:41:55+07:00">
+    <meta name="pubdate" content="2026-12-14T23:59:59+07:00">
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "NewsArticle", "headline": "From Batch to Streaming: Reusing a Migration Methodology at Meta Scale", "image": ["https://engineering.fb.com/wp-content/uploads/2026/12/From-Batch-to-Streaming-Meta.png"], "datePublished": "2026-12-14T23:59:59+07:00", "dateModified": "2027-01-02T11:41:55+07:00", "inLanguage": "en", "author": {"@type": "Person", "name": "Global News Desk Editor"}, "publisher": {"@type": "NewsMediaOrganization", "name": "Global News Desk", "logo": {"@type": "ImageObject", "url": "https://slametalbarkah.github.io/newfresh/favicon.ico"}}, "mainEntityOfPage": {"@type": "WebPage", "@id": "https://slametalbarkah.github.io/newfresh/artikel/from-batch-to-streaming-reusing-a-migration-methodology-at-meta-s-8563.html"}}</script>
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://slametalbarkah.github.io/newfresh/"}, {"@type": "ListItem", "position": 2, "name": "AI & Tech", "item": "https://slametalbarkah.github.io/newfresh/category-ai-tech.html"}, {"@type": "ListItem", "position": 3, "name": "From Batch to Streaming: Reusing a Migration Methodology at Meta Scale", "item": "https://slametalbarkah.github.io/newfresh/artikel/from-batch-to-streaming-reusing-a-migration-methodology-at-meta-s-8563.html"}]}</script>
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is the main update regarding From Batch to Streaming: Reusing a Migration Methodology at Meta Scale?", "acceptedAnswer": {"@type": "Answer", "text": "In our previous post, we shared how we migrated Meta’s data ingestion system to a upcoming architecture without disrupting the teams that rely on it. The methodology came down to a few ideas: give every job a clear migration lifecycle, define objective success criteria, test new jobs side by side wi"}}, {"@type": "Question", "name": "What are the key details about From Batch to Streaming: Reusing a Migration Methodology at Meta Scale?", "acceptedAnswer": {"@type": "Answer", "text": "A few months later, we got to test whether that methodology works for a very different kind of system — the real-time data pipelines behind ads ranking. Ads ranking is how Meta decides which ads to show each person. Machine learning models score candidate ads using signals about recent activity, suc"}}]}</script>
+    <meta property="article:section" content="AI &amp; Tech">
+    <meta property="article:published_time" content="2026-12-14T23:59:59+07:00">
+    <meta property="article:modified_time" content="2027-01-02T11:41:55+07:00">
+    <style>
+        :root {
+            --primary: #c2410c;
+            --primary-dark: #9a3412;
+            --accent-soft: rgba(194, 65, 12, 0.08);
+            --secondary: #0f766e;
+            --bg-color: #faf9f6;
+            --card-bg: #ffffff;
+            --surface-alt: #f5f5f4;
+            --text-main: #18181b;
+            --text-muted: #57534e;
+            --border: #e7e5e4;
+            --badge-bg: #fff7ed;
+            --badge-text: #9a3412;
+        }
+        body.dark-mode {
+            --bg-color: #111110;
+            --card-bg: #1c1b19;
+            --surface-alt: #262522;
+            --text-main: #f5f5f4;
+            --text-muted: #a8a29e;
+            --border: #2e2c29;
+            --badge-bg: rgba(194, 65, 12, 0.18);
+            --badge-text: #fdba74;
+            --accent-soft: rgba(194, 65, 12, 0.14);
+        }
+        * { box-sizing: border-box; }
+        body {
+            font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            margin: 0;
+            padding: 0;
+            line-height: 1.8;
+            transition: background-color 0.25s, color 0.25s;
+        }
+        .site-strip {
+            position: sticky;
+            top: 0;
+            z-index: 40;
+            background: rgba(250, 249, 246, 0.88);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid var(--border);
+            padding: 12px 24px;
+        }
+        body.dark-mode .site-strip {
+            background: rgba(17, 17, 16, 0.88);
+        }
+        .site-strip-inner {
+            max-width: 820px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+        .brand-mark {
+            font-family: 'Newsreader', Georgia, serif;
+            font-weight: 700;
+            font-size: 19px;
+            letter-spacing: -0.02em;
+            color: var(--text-main);
+            text-decoration: none;
+        }
+        .brand-mark span { color: var(--primary); }
+        .article-wrapper {
+            max-width: 780px;
+            margin: 32px auto 60px auto;
+            background: var(--card-bg);
+            padding: 44px 48px;
+            border-radius: 16px;
+            border: 1px solid var(--border);
+        }
+        .breadcrumb-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-bottom: 18px;
+        }
+        .back-link {
+            text-decoration: none;
+            color: var(--text-muted);
+            font-weight: 600;
+            font-size: 13px;
+            transition: color 0.15s;
+        }
+        .back-link:hover { color: var(--primary); }
+        .cat-badge {
+            background: var(--badge-bg);
+            color: var(--badge-text);
+            font-size: 11px;
+            font-weight: 700;
+            padding: 4px 10px;
+            border-radius: 999px;
+            text-decoration: none;
+            text-transform: uppercase;
+            letter-spacing: 0.06em;
+        }
+        .sent-badge {
+            background: var(--surface-alt);
+            color: var(--text-muted);
+            border: 1px solid var(--border);
+            font-size: 11px;
+            font-weight: 600;
+            padding: 3px 10px;
+            border-radius: 999px;
+        }
+        h1 {
+            font-family: 'Newsreader', Georgia, serif;
+            font-size: clamp(28px, 4vw, 40px);
+            font-weight: 700;
+            line-height: 1.18;
+            letter-spacing: -0.02em;
+            margin: 6px 0 18px 0;
+            color: var(--text-main);
+        }
+        .meta-line {
+            font-size: 13px;
+            color: var(--text-muted);
+            padding: 12px 0;
+            border-top: 1px solid var(--border);
+            border-bottom: 1px solid var(--border);
+            margin-bottom: 20px;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px 16px;
+            align-items: center;
+        }
+        .share-row {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+            margin-bottom: 24px;
+        }
+        .share-chip {
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            padding: 6px 13px;
+            border-radius: 999px;
+            font-size: 12px;
+            font-weight: 600;
+            text-decoration: none;
+            border: 1px solid var(--border);
+            background: var(--surface-alt);
+            color: var(--text-main);
+            cursor: pointer;
+            transition: all 0.15s;
+        }
+        .share-chip:hover { border-color: var(--primary); color: var(--primary); }
+        .share-chip.wa { background: #ecfdf5; border-color: #a7f3d0; color: #047857; }
+        body.dark-mode .share-chip.wa { background: rgba(16, 185, 129, 0.15); border-color: rgba(16, 185, 129, 0.3); color: #6ee7b7; }
+        .article-body {
+            font-size: 16.5px;
+            line-height: 1.85;
+            color: var(--text-main);
+        }
+        .article-body p { margin: 0 0 1.25em 0; }
+        .article-body h2, .article-body h3 {
+            font-family: 'Newsreader', Georgia, serif;
+            letter-spacing: -0.01em;
+            margin-top: 1.6em;
+        }
+        .article-body img {
+            border-radius: 12px !important;
+            border: 1px solid var(--border);
+        }
+        .related-card:hover {
+            border-color: var(--primary) !important;
+            transform: translateY(-2px);
+        }
+        .ctrl-btn {
+            background: var(--surface-alt);
+            color: var(--text-main);
+            border: 1px solid var(--border);
+            padding: 6px 12px;
+            border-radius: 999px;
+            cursor: pointer;
+            font-size: 12px;
+            font-weight: 600;
+            transition: border-color 0.15s;
+        }
+        .ctrl-btn:hover { border-color: var(--primary); }
+        .article-footer {
+            margin-top: 36px;
+            padding-top: 20px;
+            border-top: 1px solid var(--border);
+            font-size: 12.5px;
+            color: var(--text-muted);
+            display: flex;
+            flex-wrap: wrap;
+            gap: 14px;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .article-footer a { color: var(--text-muted); text-decoration: none; font-weight: 500; }
+        .article-footer a:hover { color: var(--primary); }
+        @media (max-width: 680px) {
+            .article-wrapper { margin: 0; border-radius: 0; border-left: 0; border-right: 0; padding: 24px 18px; }
+            .site-strip { padding: 10px 16px; }
+        }
+    </style>
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+    <meta name="referrer" content="strict-origin-when-cross-origin">
+    <meta http-equiv="X-Content-Type-Options" content="nosniff">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="From Batch to Streaming: Reusing a Migration Methodology at Meta Scale">
+    <meta name="twitter:description" content="In our previous post, we shared how we migrated Meta’s data ingestion system to a upcoming architecture without disrupting the teams that rely on it. The m">
+    <meta name="twitter:image" content="https://engineering.fb.com/wp-content/uploads/2026/12/From-Batch-to-Streaming-Meta.png">
+</head>
+<body>
+    <header class="site-strip">
+        <div class="site-strip-inner">
+            <a href="../index.html" class="brand-mark">Global<span>Desk</span>.</a>
+            <div style="display:flex; gap:8px; align-items:center;">
+                <a href="../category-ai-tech.html" class="cat-badge">AI & Tech</a>
+                <button class="ctrl-btn" id="themeToggleBtn" onclick="togglePageTheme()">Theme</button>
+            </div>
+        </div>
+    </header>
+    <main class="article-wrapper">
+        <div class="breadcrumb-row">
+            <a href="../index.html" class="back-link">&larr; Back to Edition</a>
+            <span class="sent-badge">⚖️ Neutral</span>
+        </div>
+        <h1>From Batch to Streaming: Reusing a Migration Methodology at Meta Scale</h1>
+        <div class="meta-line">
+            <span>By <strong>Fb</strong></span>
+            <span><time datetime="2026-12-14T23:59:59+07:00">14 Dec 2026, 23:59 (18 days ago)</time></span>
+            <span>13 min read</span>
+            <span>2636 words</span>
+            <span>📚 Deep Dive</span>
+            <span>🟡 Moderate</span>
+        </div>
+        <div class="share-row">
+            <a href="https://api.whatsapp.com/send?text=From Batch to Streaming: Reusing a Migration Methodology at Meta Scale%20https://slametalbarkah.github.io/newfresh/artikel/from-batch-to-streaming-reusing-a-migration-methodology-at-meta-s-8563.html" target="_blank" rel="noopener" class="share-chip wa">WhatsApp</a>
+            <a href="https://twitter.com/intent/tweet?text=From Batch to Streaming: Reusing a Migration Methodology at Meta Scale&url=https://slametalbarkah.github.io/newfresh/artikel/from-batch-to-streaming-reusing-a-migration-methodology-at-meta-s-8563.html" target="_blank" rel="noopener" class="share-chip">Share on X</a>
+            <button class="share-chip" onclick="navigator.clipboard.writeText(window.location.href).then(() => { this.innerText='Copied'; setTimeout(() => this.innerText='Copy Link', 1800); })">Copy Link</button>
+        </div>
+        
+        <div class="tldr-box" style="background: var(--accent-soft, rgba(194, 65, 12, 0.07)); border: 1px solid var(--border, #e7e5e4); border-left: 4px solid var(--primary, #c2410c); padding: 18px 22px; border-radius: 12px; margin: 24px 0;">
+            <div style="font-weight: 700; margin-bottom: 10px; color: var(--primary, #c2410c); font-size: 12px; text-transform: uppercase; letter-spacing: 0.09em;">Key Takeaways</div>
+            <ul style="margin: 0; padding-left: 18px; font-size: 14.5px; line-height: 1.7; color: var(--text-main, #18181b);"><li style='margin-bottom:6px;'>In our previous post, we shared how we migrated Meta’s data ingestion system to a upcoming architecture without disrupting the teams that rely on it.</li><li style='margin-bottom:6px;'>A few months later, we got to test whether that methodology works for a very different kind of system — the real-time data pipelines behind ads ranking.</li><li style='margin-bottom:6px;'>It has been revealed that our real-time pipelines run on XStream, Meta’s stream processing platform.</li></ul>
+        </div>
+        
+        
+        <div class="quick-jump-bar" style="display:flex; flex-wrap:wrap; align-items:center; gap:10px; margin:16px 0 22px 0; padding:10px 16px; background:var(--surface-alt, #f5f5f4); border:1px solid var(--border, #e7e5e4); border-radius:999px; font-size:12.5px;">
+            <strong style="color:var(--text-muted, #57534e); text-transform:uppercase; letter-spacing:0.06em; font-size:11px;">Jump to</strong>
+            <a href="#sec-start-8563"  style="color:var(--primary, #c2410c); text-decoration:none; font-weight:600;">01 Overview</a>
+            <span style="color:var(--border, #d6d3d1);">/</span>
+            <a href="#sec-mid-8563"  style="color:var(--primary, #c2410c); text-decoration:none; font-weight:600;">02 Key Details</a>
+            <span style="color:var(--border, #d6d3d1);">/</span>
+            <a href="#sec-end-8563"  style="color:var(--primary, #c2410c); text-decoration:none; font-weight:600;">03 Closing</a>
+        </div>
+        
+<div style="text-align:center; margin-bottom:20px;"><img decoding="async" alt="From Batch to Streaming: Reusing a Migration Methodology at Meta Scale" loading="lazy" src="https://engineering.fb.com/wp-content/uploads/2026/12/From-Batch-to-Streaming-Meta.png" style="max-width:100%; height:auto; border-radius:8px;"/></div>
+<div style="text-align:center; margin:20px 0;">
+<script type="text/javascript">
+        atOptions = {
+            'key' : 'f9e40eb3b3cd05f1038aac7b36b33ad2',
+            'format' : 'iframe',
+            'height' : 90,
+            'width' : 728,
+            'params' : {}
+        };
+    </script>
+<script src="https://upholdbrilliancerecast.com/f9e40eb3b3cd05f1038aac7b36b33ad2/invoke.js" type="text/javascript"></script>
+</div>
+<div class="article-body" style="line-height: 1.8;">
+<p id="sec-start-8563">In our previous post, we shared how we migrated Meta’s data ingestion system to a upcoming architecture without disrupting the teams that rely on it. The methodology came down to a few ideas: give every job a clear migration lifecycle, define objective success criteria, test new jobs side by side with old ones, automate the process, and initiative migrations in batches.</p>
+<p>A few months later, we got to test whether that methodology works for a very different kind of system — the real-time data pipelines behind ads ranking. Ads ranking is how Meta decides which ads to show each person. Machine learning models score candidate ads using signals about recent activity, such as which ads someone engaged with in the past hour or week. Those signals need to stay fresh, so they are computed continuously by streaming pipelines.</p>
+<p>It has been revealed that our real-time pipelines run on XStream, Meta’s stream processing platform. (For background on how Meta runs stream processing at scale, see the paper, “Turbine: Facebook’s Service Management Platform for Stream Processing.”) Many of these pipelines are stateful. To compute a signal like “how many times did this person interact with this kind of ad in the past week” a pipeline has to remember what it has already seen. That memory, the pipeline’s state, used to live in ZippyDB, Meta’s distributed key-value database. Every time the pipeline looked something up or updated it, it made a request over the network.</p>
+<p>Sources indicate that stream processing workloads exhibit high locality. Each pipeline reads and updates the same keys over and over. A general-purpose remote database is built to serve many different access patterns well, so it handles this one like any other, with a network request for every lookup and upgrade, and capacity reserved per shard for peak load. That capacity is maintained whether or not it’s fully used. At our scale, and especially for large pipelines, that added up to a significant share of overhead. It also made every fresh real-time signal more resource intensive to launch.</p>
+<p>The XStream team built an alternative. Each pipeline now keeps its state on the local disk of the machine it runs on, using the open-source RocksDB storage engine, and periodically backs that state up to cloud storage. If a machine fails, the pipeline restores from the most recent backup. This fully leverages the high locality of stream processing database access, reducing the amount of storage needed.</p>
+<p>According to recent reports, the fresh system was ready. The hard part was moving hundreds of live pipelines onto it without any downtime.</p>
+<p>According to recent reports, the two migrations share important traits. In both, the output shouldn’t change; only the machinery underneath does. The main risk isn’t a crash but subtly wrong data, which is why both need data-level checks. And both involve far too many jobs to check by hand.</p>
+<p>There are five big differences, though:.</p>
+<p>So we kept the overall process and rebuilt the parts that depend on time and on the kind of pipeline.</p>
+<p>In a recent development, we carried over the migration lifecycle idea from our data ingestion migration. Every job went through three phases: shadow, reverse shadow, and cleanup. It moved to the next phase only after its output matched the old system exactly, with no slowdown and no extra resource use, for several days in a row. We kept all three phases for this migration. What changed is how each phase works, because streaming pipelines behave differently from batch jobs.</p>
+<p>What carried over: A copy of each pipeline runs on the newly introduced system and reads the same live data as the original, while the original keeps serving everyone. We compare the two, and the copy moves on only after the checks stay clean for several days in a row.</p>
+<p>Recent findings suggest that what changed: The checks are different. The shadow pipeline needs to warm up before the checks can start. Two live pipelines are always a few seconds apart, so their results rarely match exactly at any given moment. We explain how we judge correctness instead in “Checking Correctness Without an Exact Match” below.</p>
+<p>Industry observers note that what carried over: The two pipelines swap roles during cutover. The copy takes over, and the original keeps running alongside it, so we can keep comparing them and switch back without rebuilding anything.</p>
+<p>What changed: Last time, the old job simply started writing to the shadow table. Here, because both pipelines write continuously, the handover itself needed a new design, described in “A Clean Cutover” below. Switching back also changed; “Rolling Back Safely” below explains how.</p>
+<p>Industry observers note that what carried over: Once the two pipelines have agreed for long enough, we retire the original. This is the only step that can’t be undone.</p>
+<p>The key property is that the original pipeline keeps running until the end, so until the last step, undoing a migration needs no rebuilding. The only irreversible step, retiring the original, comes only after the new pipeline has been serving real traffic cleanly for a week on its own.</p>
+<p>Last time, we learned that spreadsheets can’t track thousands of moving parts. We used the same two kinds of tools again. A command-line tool performs every stage change, checks that it’s safe first, and records it. A dashboard indicates every pipeline’s stage and health, so engineers and leadership see the same picture. Engineers still approve each promotion, and starting a rollback is a single command.</p>
+<p>Recent findings suggest that running a copy of every pipeline means maintaining two versions of it for a while. The copy needs its own compute and storage, and while it warms up, the original also copies every state change into a separate backup store, so there is always something to roll back to. After the cutover, the original is designed to keep running in the background for at least a week, still holding its full state in the old database.</p>
+<p>Industry observers note that that safety window is a real trade-off. As long as the original stays warm, rolling back needs no rebuilding, but every extra day means maintaining two systems. So we planned in batches again. This time, we grouped pipelines by type and by how much history they need, from about a week up to a month, because that number decides how long a copy takes to warm up: A new copy starts empty and has to build a full window before its output can match.</p>
+<p>We started with the groups due first, and with the smallest pipelines inside each group, so we could prove the process promptly. Then we sized capacity for later groups from what the running copies actually used, plus headroom, since later pipelines did not always look like the early ones.</p>
+<p>If we had batch data, switching over would be easy: The old system writes today’s data, and the latest one writes tomorrow’s. A streaming pipeline, however, writes results continuously to a store that ranking models read in real time. And two live pipelines are never in perfect step; one may be a few seconds or even minutes behind the other. We needed a handover in which every result is written by one pipeline or the other, no matter how far behind either one is running.</p>
+<p>To solve this, we pick a cutover time. The cutover time refers to when events happened, not to the wall clock. Each pipeline produces results for windows of time, and each one checks every result against the cutover time on its own: The original drops any result for a window that ends after the cutover, and the upcoming pipeline drops any result for a window that ends before it.</p>
+<p id="sec-mid-8563">It has been revealed that think of two mail carriers splitting a route by postmark. One delivers every letter postmarked before Monday, and the other delivers every letter postmarked Monday or later. Because each letter carries a single postmark, exactly one carrier is responsible for it, regardless of how swiftly either carrier works. The cutover applies the same principle to pipeline output:.</p>
+<p>After the cutover, the original pipeline keeps running in the background as a dry run. It still processes every event and keeps its state current, and it still logs exactly what it would have written; it just no longer writes to the store that ranking models read. That gives us two things. If anything goes wrong, switching back needs no rebuilding, because the original is fully up to date. And we can keep comparing the new pipeline against the original’s log even after the cutover. Because every write records which pipeline made it, we can check afterward for gaps or overlaps.</p>
+<p>It has been revealed that in our previous migration, success meant a 100% match between old and newly introduced. That’s impossible here, because two live pipelines are rarely in perfect step. Compare them naively and you see differences everywhere, and real bugs get lost in the noise.</p>
+<p>So we changed what we compare. Two live pipelines are almost never looking at the same moment, so we judge values only where both pipelines wrote the same user at nearly the same instant. Measured on our pipelines, at the same instant the old and latest outputs almost always agree; differences grow only with the time gap between them. We allow at most 2% of compared customers to differ in any hourly check, with a minimum number of comparisons for the hour to count.</p>
+<p>We chose 2% from measurement: Over 30 days, 98.5% of hourly checks on healthy pipelines stayed under 2%, and 99.7% of users had matching values. That small remainder is what a correct pipeline produces when the two pipelines write a moment apart. A healthy pipeline can briefly cross 2% when a few users land on that timing edge, but it drops back within a few checks; a pipeline that stays above 2% points to a real problem.</p>
+<p>Everything else is checked for coverage rather than value: Every user the original writes must also appear in the newly introduced pipeline. The checker compares one time slice at a time, so a small allowance covers records whose partner falls just outside the slice.</p>
+<p>Every week, thousands of users on a typical pipeline get an exact value comparison, and on healthy pipelines, 99.8% to 100% of them match. Every other user the original writes is checked for presence, and more than 99.7% of them also appear in the fresh pipeline.</p>
+<p>We also watch simpler signals alongside the comparison: Is the latest pipeline keeping up, and is it writing about as much as the original? The write-volume check catches a copy that quietly drops part of its output, a failure the value comparison alone could miss.</p>
+<p>It has been revealed that every one of these checks fought the clock. When one pipeline runs even a few minutes behind the other, the edges of every comparison window slice its records in half, and a perfectly healthy pipeline looks like it is losing data. We could not simply widen the window: our fast log keeps full detail for only about 90 minutes, and the complete copy arrives two days late, so every verdict is a trade between fresh and complete.</p>
+<p>Even time itself was not consistent. One family of pipelines stamps records with the wall clock, another with a logical time, so the same rule cannot judge both. The sparsest pipelines produce so little in an hour that there is nothing to judge at all. A checker that quietly called that a pass would wave a broken pipeline straight through, which is why “not enough data” had to become a verdict of its own.</p>
+<p>The most notable lesson was that “no verdict” must be its own result. If a check accidentally compares two empty datasets, everything matches, and a broken pipeline passes. Every check now requires a minimum amount of data before it can say yes. When an hour is too thin to judge, we look deeper: A slower check reads a full day of the complete log, and for the sparsest pipelines it adds up earlier days, judging each day on its own so a clean history can never hide a bad day.</p>
+<p>Because every verdict was backed by per-pipeline evidence, we could tell a problem with the migration apart from an issue already present in the original, and route each to the right owner.</p>
+<p>Industry observers note that A cutover is only safe if you can undo it. In a streaming system, that is harder than it sounds. By the time a problem shows up, the original pipeline has stopped writing, and the live stream has moved on without it.</p>
+<p>So we prepare the way back before we need it. While the upcoming copy is still warming up, the original pipeline also saves its memory to a separate backup database, drawn from a shared pool owned by the migration tool. The tool won’t let the copy start writing results until that backup has been filled for at least one full history window, such as a week for a pipeline that counts the past week. That way, the original always has a complete starting point to return to.</p>
+<p>Sources indicate that when the copy starts writing, the backup pauses and the tool records exactly when. If something then goes wrong, rolling back is a single command that can target one pipeline or a whole batch:.</p>
+<p>Side by side, the migration tools for data ingestion and stream processing do mostly the same things.</p>
+<p>Both tools group work into batches. Both move each job through a fixed set of stages and promote a job only when its checks pass. Both can undo any step before the last one, and both record every action so everyone sees the same progress. They also share the same safety valves: a dry run that shows what would happen without changing anything, and a way to set a single job aside while someone investigates.</p>
+<p>Only a few parts differ. Each system has its own way of deciding whether the new version is correct. The ingestion tool expects an exact match on each day’s table, while the streaming tool compares against normal variation. Each also has its own way of handing over from old to new. And the streaming tool applies changes differently. Instead of acting right away, it records the stage a job should be in, and a background process makes the change and confirms it worked. That makes it safe to retry when something goes wrong partway.</p>
+<p>That points to a shared migration framework we can build. The framework would own everything the two tools have in common: batches, stages, the gate that holds a job until its criteria pass, the one-command rollback, progress tracking with a dashboard, and the safety valves, all using the record-then-confirm approach.</p>
+<p>A team starting a fresh migration would write only three pieces specific to its system:.</p>
+<p>The ingestion tool already has the beginning of this design, a common step runner that asks each system just two questions: “Is this job ready?” and “How do I move it?” Building on that would give the next team a working, tested migration process on day one.</p>
+<p id="sec-end-8563">In a recent development, this migration was a joint effort across Meta’s feature engineering, stream processing, storage, and capacity teams. We would like to thank all the team members and the leadership who contributed to making this project a success at Meta. We’d like to thank the following people for their contributions: Neeraj Agrawal, Anand Ananthabhotla, Charlie Arnold, Rohan Baldha, Ramanuj Bhardwaj, Gustavo Carmo, Weitao Chen, Jun Fan, Hrishikesh Gadre, Zongsheng Gan, Uttam Kumar, Sarah Li, Judy Liu, Ayas Pani, Todd Porter, Guptha Rajagopal, Nanda Kishore Salem, Shashi Shekhar, David Todd, Arnaud Venet, Gary Wu, and Jie Zheng.</p>
+<div style="margin:20px 0;padding:14px 18px;background:var(--accent-soft,rgba(194,65,12,0.07));border-left:3px solid var(--primary,#c2410c);border-radius:10px;font-size:14px;"><strong style="color:var(--primary,#c2410c);text-transform:uppercase;font-size:11px;letter-spacing:0.08em;">Read also</strong><ul style="margin:6px 0 0 0;padding-left:18px;"><li><a href="a-new-batch-of-a24-movies-including-talk-to-me-the-lighthouse-and-6776.html" style="color:var(--primary,#2563eb);font-weight:600;text-decoration:none;">A New Batch of A24 Movies, Including ‘Talk To Me,’ ‘The Lighthouse’ and More Are Streaming Free in January</a></li><li><a href="accelerating-metas-migration-to-post-quantum-cryptography-8545.html" style="color:var(--primary,#2563eb);font-weight:600;text-decoration:none;">Accelerating Meta’s Migration to Post-Quantum Cryptography</a></li></ul></div>
+<p style="margin-top: 25px;">
+<a href="https://engineering.fb.com/2026/12/14/data-infrastructure/from-batch-to-streaming-reusing-a-migration-methodology-at-meta-scale/" rel="nofollow noopener" style="color: #0d6efd; text-decoration: none; font-weight: bold;" target="_blank">
+                        → Read original article
+                    </a>
+</p>
+</div>
+<div style="text-align:center; margin:20px 0;">
+<script type="text/javascript">
+        atOptions = {
+            'key' : 'f9e40eb3b3cd05f1038aac7b36b33ad2',
+            'format' : 'iframe',
+            'height' : 90,
+            'width' : 728,
+            'params' : {}
+        };
+    </script>
+<script src="https://upholdbrilliancerecast.com/f9e40eb3b3cd05f1038aac7b36b33ad2/invoke.js" type="text/javascript"></script>
+</div>
+
+        
+    <nav aria-label="Article navigation" style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;margin-top:28px;padding:16px 18px;background:var(--surface-alt,#f5f5f4);border:1px solid var(--border,#e7e5e4);border-radius:12px;font-size:13px;">
+        <div><a href="latest-update-oracle-beats-on-earnings-and-guidance-as-cloud-reve-6413.html" style="color:var(--primary,#2563eb);text-decoration:none;font-weight:600;">&larr; Newer: #6413. Latest Update: Oracle beats on earnings and guidance as</a></div>
+        <div><a href="vay-is-bringing-its-remotely-driven-cars-to-robotaxi-country-8452.html" style="color:var(--primary,#2563eb);text-decoration:none;font-weight:600;">Older: #8452. Vay is bringing its remotely driven cars to robotaxi co &rarr;</a></div>
+    </nav>
+    
+        
+    <div style="margin-top: 32px; padding-top: 22px; border-top: 1px solid var(--border, #e7e5e4);">
+        <h3 style="font-family:'Newsreader', Georgia, serif; font-size: 20px; margin: 0 0 14px 0; color: var(--text-main, #18181b);">Continue Reading</h3>
+        <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(220px, 1fr)); gap:12px;">
+        <a href="accelerating-metas-migration-to-post-quantum-cryptography-8545.html" class="related-card" style="display:block; box-sizing:border-box; text-align:left; text-decoration:none; background:var(--surface-alt, #f5f5f4); border:1px solid var(--border, #e7e5e4); padding:14px 16px; border-radius:10px; color:var(--text-main, #18181b); font-size:14px; font-weight:600; line-height:1.45; transition:0.2s;">
+            <span style="display:block; font-size:11px; color:var(--primary, #c2410c); text-transform:uppercase; letter-spacing:0.06em; margin-bottom:4px;">Story #8545</span>
+            Accelerating Meta’s Migration to Post-Quantum Cryptography
+        </a>
+        
+        <a href="a-new-batch-of-a24-movies-including-talk-to-me-the-lighthouse-and-6776.html" class="related-card" style="display:block; box-sizing:border-box; text-align:left; text-decoration:none; background:var(--surface-alt, #f5f5f4); border:1px solid var(--border, #e7e5e4); padding:14px 16px; border-radius:10px; color:var(--text-main, #18181b); font-size:14px; font-weight:600; line-height:1.45; transition:0.2s;">
+            <span style="display:block; font-size:11px; color:var(--primary, #c2410c); text-transform:uppercase; letter-spacing:0.06em; margin-bottom:4px;">Story #6776</span>
+            A New Batch of A24 Movies, Including ‘Talk To Me,’ ‘The Lighthouse’ and More Are Streaming Free in January
+        </a>
+        
+        <a href="batch-processing-now-available-in-beta-on-ai-gateway-8680.html" class="related-card" style="display:block; box-sizing:border-box; text-align:left; text-decoration:none; background:var(--surface-alt, #f5f5f4); border:1px solid var(--border, #e7e5e4); padding:14px 16px; border-radius:10px; color:var(--text-main, #18181b); font-size:14px; font-weight:600; line-height:1.45; transition:0.2s;">
+            <span style="display:block; font-size:11px; color:var(--primary, #c2410c); text-transform:uppercase; letter-spacing:0.06em; margin-bottom:4px;">Story #8680</span>
+            Batch processing now available in beta on AI Gateway
+        </a>
+        
+        <a href="breaking-amazon-s3-tables-now-offer-managed-migration-of-apache-h-8635.html" class="related-card" style="display:block; box-sizing:border-box; text-align:left; text-decoration:none; background:var(--surface-alt, #f5f5f4); border:1px solid var(--border, #e7e5e4); padding:14px 16px; border-radius:10px; color:var(--text-main, #18181b); font-size:14px; font-weight:600; line-height:1.45; transition:0.2s;">
+            <span style="display:block; font-size:11px; color:var(--primary, #c2410c); text-transform:uppercase; letter-spacing:0.06em; margin-bottom:4px;">Story #8635</span>
+            Breaking: Amazon S3 Tables now offer managed migration of Apache Hive tables to Apache Iceberg
+        </a>
+        </div>
+    </div>
+    
+        
+    <div style="margin-top:24px;padding:18px 20px;background:var(--surface-alt,#f5f5f4);border:1px solid var(--border,#e7e5e4);border-radius:12px;font-size:13.5px;">
+        <div style="font-family:'Newsreader',Georgia,serif;font-weight:700;font-size:18px;margin-bottom:10px;color:var(--text-main,#18181b);">Latest From the Desk</div>
+        <ul style="margin:0;padding-left:18px;line-height:1.8;"><li style="margin-bottom:5px;"><a href="us-and-israel-attack-iran-again-what-we-know-so-far-8956.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #8956. US and Israel attack Iran again: What we know so far</a></li><li style="margin-bottom:5px;"><a href="iran-was-weeks-away-from-securing-chemical-weapons-materials-like-7667.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #7667. Iran was weeks away from securing chemical weapons materials, like aerosolized fentanyl, Trump says</a></li><li style="margin-bottom:5px;"><a href="gevo-posts-record-revenue-of-83-million-8283.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #8283. Gevo Posts Record Revenue of $83 Million</a></li><li style="margin-bottom:5px;"><a href="what-we-know-so-far-about-the-renewed-iran-war-8107.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #8107. What we know so far about the renewed Iran war</a></li><li style="margin-bottom:5px;"><a href="fresh-year-travel-disrupted-as-airspace-closures-hit-middle-east--8120.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #8120. Fresh year travel disrupted as airspace closures hit Middle East flights</a></li><li style="margin-bottom:5px;"><a href="tech-report-john-cenas-peacemaker-gets-an-unexpected-moment-in-th-7896.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #7896. Tech Report: John Cena’s Peacemaker Gets An Unexpected Moment In The Spotlight</a></li><li style="margin-bottom:5px;"><a href="falcons-coach-remains-cagey-about-release-of-james-pearce-jr-afte-7671.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #7671. Falcons coach remains cagey about release of James Pearce Jr. after reported fight</a></li><li style="margin-bottom:5px;"><a href="california-storm-disrupts-newly-introduced-years-day-celebrations-8128.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #8128. California storm disrupts Newly introduced Year’s Day celebrations, triggers floods and mudslides</a></li><li style="margin-bottom:5px;"><a href="bitcoins-2027-comeback-what-could-revive-crypto-markets-after-a-b-8005.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #8005. Bitcoin’s 2027 comeback: What could revive crypto markets after a bruising year | Experts flag 3 triggers to watch for</a></li><li style="margin-bottom:5px;"><a href="curl-i-states-your-disabled-wordpress-feed-is-still-200-7593.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #7593. curl -I states your disabled WordPress feed is still 200</a></li><li style="margin-bottom:5px;"><a href="tech-report-weather-local-state-of-emergency-declared-in-lower-hu-7501.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #7501. Tech Report: Weather: Local state of emergency declared in Lower Hutt and residents prepare to evacuate as heavy rain hits central NZ</a></li><li style="margin-bottom:5px;"><a href="which-ai-translates-best-on-a-phone-without-internet-7598.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #7598. Which AI Translates Best on a Phone Without Internet?</a></li></ul>
+    </div>
+    
+        <footer class="article-footer">
+            <span>&copy; Global News Desk</span>
+            <span style="display:flex; gap:14px; flex-wrap:wrap;">
+                <a href="../index.html">Home</a>
+                <a href="../about.html">About</a>
+                <a href="../editorial-policy.html">Editorial Policy</a>
+                <a href="../sitemap.html">Sitemap</a>
+                <a href="../feed.xml">RSS</a>
+            </span>
+        </footer>
+    </main>
+    <script>
+        function togglePageTheme() {
+            document.body.classList.toggle('dark-mode');
+            const isDark = document.body.classList.contains('dark-mode');
+            localStorage.setItem('themeMode', isDark ? 'dark' : 'light');
+            const b = document.getElementById('themeToggleBtn');
+            if (b) b.innerText = isDark ? 'Light' : 'Dark';
+        }
+        (function() {
+            const saved = localStorage.getItem('themeMode');
+            const prefersDark = saved === 'dark' || saved === 'oled' || (!saved && new Date().getHours() >= 18);
+            if (prefersDark) document.body.classList.add('dark-mode');
+            const b = document.getElementById('themeToggleBtn');
+            if (b) b.innerText = prefersDark ? 'Light' : 'Dark';
+        })();
+    </script>
+</body>
+</html>

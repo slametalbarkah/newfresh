@@ -1,0 +1,446 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="content-language" content="en">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Latest Update: How we built Intelligent UI in ChatGPT</title>
+    <meta name="description" content="By Andrew Chen and Ethan Kay, Members of Technical Staff. There’s almost no limit to the kinds of questions and tasks people bring to ChatGPT. In the four ">
+    <meta name="keywords" content="built, intelligent, chatgpt">
+    <link rel="canonical" href="https://slametalbarkah.github.io/newfresh/artikel/latest-update-how-we-built-intelligent-ui-in-chatgpt-7706.html">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,500;6..72,600;6..72,700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <meta property="og:locale" content="en_US">
+    <meta property="og:title" content="Latest Update: How we built Intelligent UI in ChatGPT">
+    <meta property="og:description" content="By Andrew Chen and Ethan Kay, Members of Technical Staff. There’s almost no limit to the kinds of questions and tasks people bring to ChatGPT. In the four ">
+    <meta property="og:image" content="https://images.ctfassets.net/kftzwdyauwt9/6bhvTXKW1JPm2mO2KzI88c/44a3409e56c69f6f31ed69781b376c3c/how-we-built-intelligent-ui-social.png?w=1600&h=900&fit=fill">
+    <meta property="og:url" content="https://slametalbarkah.github.io/newfresh/artikel/latest-update-how-we-built-intelligent-ui-in-chatgpt-7706.html">
+    <meta property="og:type" content="article">
+    <meta property="og:updated_time" content="2027-01-02T11:29:13+07:00">
+    <meta name="pubdate" content="2026-08-03T14:00:00+07:00">
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "NewsArticle", "headline": "Latest Update: How we built Intelligent UI in ChatGPT", "image": ["https://images.ctfassets.net/kftzwdyauwt9/6bhvTXKW1JPm2mO2KzI88c/44a3409e56c69f6f31ed69781b376c3c/how-we-built-intelligent-ui-social.png?w=1600&h=900&fit=fill"], "datePublished": "2026-08-03T14:00:00+07:00", "dateModified": "2027-01-02T11:29:13+07:00", "inLanguage": "en", "author": {"@type": "Person", "name": "Global News Desk Editor"}, "publisher": {"@type": "NewsMediaOrganization", "name": "Global News Desk", "logo": {"@type": "ImageObject", "url": "https://slametalbarkah.github.io/newfresh/favicon.ico"}}, "mainEntityOfPage": {"@type": "WebPage", "@id": "https://slametalbarkah.github.io/newfresh/artikel/latest-update-how-we-built-intelligent-ui-in-chatgpt-7706.html"}}</script>
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://slametalbarkah.github.io/newfresh/"}, {"@type": "ListItem", "position": 2, "name": "AI & Tech", "item": "https://slametalbarkah.github.io/newfresh/category-ai-tech.html"}, {"@type": "ListItem", "position": 3, "name": "Latest Update: How we built Intelligent UI in ChatGPT", "item": "https://slametalbarkah.github.io/newfresh/artikel/latest-update-how-we-built-intelligent-ui-in-chatgpt-7706.html"}]}</script>
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is the main update regarding Latest Update: How we built Intelligent UI in ChatGPT?", "acceptedAnswer": {"@type": "Answer", "text": "There’s almost no limit to the kinds of questions and tasks people bring to ChatGPT. In the four years since launching it, our models have become much more capable of answering questions and getting things done, mostly in text. Eventually, the answer format itself became a limit to tapping our model"}}, {"@type": "Question", "name": "What are the key details about Latest Update: How we built Intelligent UI in ChatGPT?", "acceptedAnswer": {"@type": "Answer", "text": "According to recent reports, to give ChatGPT expressive freedom while keeping the speed and native feel of chat, we built Intelligent UI, a system that allows ChatGPT to answer questions with a user interface designed just for that answer. In this post, we’ll explain how we built Intelligent UI by i"}}]}</script>
+    <meta property="article:section" content="AI &amp; Tech">
+    <meta property="article:published_time" content="2026-08-03T14:00:00+07:00">
+    <meta property="article:modified_time" content="2027-01-02T11:29:13+07:00">
+    <style>
+        :root {
+            --primary: #c2410c;
+            --primary-dark: #9a3412;
+            --accent-soft: rgba(194, 65, 12, 0.08);
+            --secondary: #0f766e;
+            --bg-color: #faf9f6;
+            --card-bg: #ffffff;
+            --surface-alt: #f5f5f4;
+            --text-main: #18181b;
+            --text-muted: #57534e;
+            --border: #e7e5e4;
+            --badge-bg: #fff7ed;
+            --badge-text: #9a3412;
+        }
+        body.dark-mode {
+            --bg-color: #111110;
+            --card-bg: #1c1b19;
+            --surface-alt: #262522;
+            --text-main: #f5f5f4;
+            --text-muted: #a8a29e;
+            --border: #2e2c29;
+            --badge-bg: rgba(194, 65, 12, 0.18);
+            --badge-text: #fdba74;
+            --accent-soft: rgba(194, 65, 12, 0.14);
+        }
+        * { box-sizing: border-box; }
+        body {
+            font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            margin: 0;
+            padding: 0;
+            line-height: 1.8;
+            transition: background-color 0.25s, color 0.25s;
+        }
+        .site-strip {
+            position: sticky;
+            top: 0;
+            z-index: 40;
+            background: rgba(250, 249, 246, 0.88);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid var(--border);
+            padding: 12px 24px;
+        }
+        body.dark-mode .site-strip {
+            background: rgba(17, 17, 16, 0.88);
+        }
+        .site-strip-inner {
+            max-width: 820px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+        .brand-mark {
+            font-family: 'Newsreader', Georgia, serif;
+            font-weight: 700;
+            font-size: 19px;
+            letter-spacing: -0.02em;
+            color: var(--text-main);
+            text-decoration: none;
+        }
+        .brand-mark span { color: var(--primary); }
+        .article-wrapper {
+            max-width: 780px;
+            margin: 32px auto 60px auto;
+            background: var(--card-bg);
+            padding: 44px 48px;
+            border-radius: 16px;
+            border: 1px solid var(--border);
+        }
+        .breadcrumb-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-bottom: 18px;
+        }
+        .back-link {
+            text-decoration: none;
+            color: var(--text-muted);
+            font-weight: 600;
+            font-size: 13px;
+            transition: color 0.15s;
+        }
+        .back-link:hover { color: var(--primary); }
+        .cat-badge {
+            background: var(--badge-bg);
+            color: var(--badge-text);
+            font-size: 11px;
+            font-weight: 700;
+            padding: 4px 10px;
+            border-radius: 999px;
+            text-decoration: none;
+            text-transform: uppercase;
+            letter-spacing: 0.06em;
+        }
+        .sent-badge {
+            background: var(--surface-alt);
+            color: var(--text-muted);
+            border: 1px solid var(--border);
+            font-size: 11px;
+            font-weight: 600;
+            padding: 3px 10px;
+            border-radius: 999px;
+        }
+        h1 {
+            font-family: 'Newsreader', Georgia, serif;
+            font-size: clamp(28px, 4vw, 40px);
+            font-weight: 700;
+            line-height: 1.18;
+            letter-spacing: -0.02em;
+            margin: 6px 0 18px 0;
+            color: var(--text-main);
+        }
+        .meta-line {
+            font-size: 13px;
+            color: var(--text-muted);
+            padding: 12px 0;
+            border-top: 1px solid var(--border);
+            border-bottom: 1px solid var(--border);
+            margin-bottom: 20px;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px 16px;
+            align-items: center;
+        }
+        .share-row {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+            margin-bottom: 24px;
+        }
+        .share-chip {
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            padding: 6px 13px;
+            border-radius: 999px;
+            font-size: 12px;
+            font-weight: 600;
+            text-decoration: none;
+            border: 1px solid var(--border);
+            background: var(--surface-alt);
+            color: var(--text-main);
+            cursor: pointer;
+            transition: all 0.15s;
+        }
+        .share-chip:hover { border-color: var(--primary); color: var(--primary); }
+        .share-chip.wa { background: #ecfdf5; border-color: #a7f3d0; color: #047857; }
+        body.dark-mode .share-chip.wa { background: rgba(16, 185, 129, 0.15); border-color: rgba(16, 185, 129, 0.3); color: #6ee7b7; }
+        .article-body {
+            font-size: 16.5px;
+            line-height: 1.85;
+            color: var(--text-main);
+        }
+        .article-body p { margin: 0 0 1.25em 0; }
+        .article-body h2, .article-body h3 {
+            font-family: 'Newsreader', Georgia, serif;
+            letter-spacing: -0.01em;
+            margin-top: 1.6em;
+        }
+        .article-body img {
+            border-radius: 12px !important;
+            border: 1px solid var(--border);
+        }
+        .related-card:hover {
+            border-color: var(--primary) !important;
+            transform: translateY(-2px);
+        }
+        .ctrl-btn {
+            background: var(--surface-alt);
+            color: var(--text-main);
+            border: 1px solid var(--border);
+            padding: 6px 12px;
+            border-radius: 999px;
+            cursor: pointer;
+            font-size: 12px;
+            font-weight: 600;
+            transition: border-color 0.15s;
+        }
+        .ctrl-btn:hover { border-color: var(--primary); }
+        .article-footer {
+            margin-top: 36px;
+            padding-top: 20px;
+            border-top: 1px solid var(--border);
+            font-size: 12.5px;
+            color: var(--text-muted);
+            display: flex;
+            flex-wrap: wrap;
+            gap: 14px;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .article-footer a { color: var(--text-muted); text-decoration: none; font-weight: 500; }
+        .article-footer a:hover { color: var(--primary); }
+        @media (max-width: 680px) {
+            .article-wrapper { margin: 0; border-radius: 0; border-left: 0; border-right: 0; padding: 24px 18px; }
+            .site-strip { padding: 10px 16px; }
+        }
+    </style>
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+    <meta name="referrer" content="strict-origin-when-cross-origin">
+    <meta http-equiv="X-Content-Type-Options" content="nosniff">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Latest Update: How we built Intelligent UI in ChatGPT">
+    <meta name="twitter:description" content="By Andrew Chen and Ethan Kay, Members of Technical Staff. There’s almost no limit to the kinds of questions and tasks people bring to ChatGPT. In the four ">
+    <meta name="twitter:image" content="https://images.ctfassets.net/kftzwdyauwt9/6bhvTXKW1JPm2mO2KzI88c/44a3409e56c69f6f31ed69781b376c3c/how-we-built-intelligent-ui-social.png?w=1600&h=900&fit=fill">
+</head>
+<body>
+    <header class="site-strip">
+        <div class="site-strip-inner">
+            <a href="../index.html" class="brand-mark">Global<span>Desk</span>.</a>
+            <div style="display:flex; gap:8px; align-items:center;">
+                <a href="../category-ai-tech.html" class="cat-badge">AI & Tech</a>
+                <button class="ctrl-btn" id="themeToggleBtn" onclick="togglePageTheme()">Theme</button>
+            </div>
+        </div>
+    </header>
+    <main class="article-wrapper">
+        <div class="breadcrumb-row">
+            <a href="../index.html" class="back-link">&larr; Back to Edition</a>
+            <span class="sent-badge">⚖️ Neutral</span>
+        </div>
+        <h1>Latest Update: How we built Intelligent UI in ChatGPT</h1>
+        <div class="meta-line">
+            <span>By <strong>Openai</strong></span>
+            <span><time datetime="2026-08-03T14:00:00+07:00">03 Aug 2026, 14:00 (151 days ago)</time></span>
+            <span>15 min read</span>
+            <span>3071 words</span>
+            <span>📚 Deep Dive</span>
+            <span>🟡 Moderate</span>
+        </div>
+        <div class="share-row">
+            <a href="https://api.whatsapp.com/send?text=Latest Update: How we built Intelligent UI in ChatGPT%20https://slametalbarkah.github.io/newfresh/artikel/latest-update-how-we-built-intelligent-ui-in-chatgpt-7706.html" target="_blank" rel="noopener" class="share-chip wa">WhatsApp</a>
+            <a href="https://twitter.com/intent/tweet?text=Latest Update: How we built Intelligent UI in ChatGPT&url=https://slametalbarkah.github.io/newfresh/artikel/latest-update-how-we-built-intelligent-ui-in-chatgpt-7706.html" target="_blank" rel="noopener" class="share-chip">Share on X</a>
+            <button class="share-chip" onclick="navigator.clipboard.writeText(window.location.href).then(() => { this.innerText='Copied'; setTimeout(() => this.innerText='Copy Link', 1800); })">Copy Link</button>
+        </div>
+        
+        <div class="tldr-box" style="background: var(--accent-soft, rgba(194, 65, 12, 0.07)); border: 1px solid var(--border, #e7e5e4); border-left: 4px solid var(--primary, #c2410c); padding: 18px 22px; border-radius: 12px; margin: 24px 0;">
+            <div style="font-weight: 700; margin-bottom: 10px; color: var(--primary, #c2410c); font-size: 12px; text-transform: uppercase; letter-spacing: 0.09em;">Key Takeaways</div>
+            <ul style="margin: 0; padding-left: 18px; font-size: 14.5px; line-height: 1.7; color: var(--text-main, #18181b);"><li style='margin-bottom:6px;'>By Andrew Chen and Ethan Kay, Members of Technical Staff.</li><li style='margin-bottom:6px;'>There’s almost no limit to the kinds of questions and tasks people bring to ChatGPT.</li><li style='margin-bottom:6px;'>According to recent reports, to give ChatGPT expressive freedom while keeping the speed and native feel of chat, we built Intelligent UI, a system that allows ChatGPT to answer questions with a user interface designed just for that answer.</li></ul>
+        </div>
+        
+        
+        <div class="quick-jump-bar" style="display:flex; flex-wrap:wrap; align-items:center; gap:10px; margin:16px 0 22px 0; padding:10px 16px; background:var(--surface-alt, #f5f5f4); border:1px solid var(--border, #e7e5e4); border-radius:999px; font-size:12.5px;">
+            <strong style="color:var(--text-muted, #57534e); text-transform:uppercase; letter-spacing:0.06em; font-size:11px;">Jump to</strong>
+            <a href="#sec-start-7706"  style="color:var(--primary, #c2410c); text-decoration:none; font-weight:600;">01 Overview</a>
+            <span style="color:var(--border, #d6d3d1);">/</span>
+            <a href="#sec-mid-7706"  style="color:var(--primary, #c2410c); text-decoration:none; font-weight:600;">02 Key Details</a>
+            <span style="color:var(--border, #d6d3d1);">/</span>
+            <a href="#sec-end-7706"  style="color:var(--primary, #c2410c); text-decoration:none; font-weight:600;">03 Closing</a>
+        </div>
+        
+<div style="text-align:center; margin-bottom:20px;"><img decoding="async" alt="Latest Update: How we built Intelligent UI in ChatGPT" loading="lazy" src="https://images.ctfassets.net/kftzwdyauwt9/6bhvTXKW1JPm2mO2KzI88c/44a3409e56c69f6f31ed69781b376c3c/how-we-built-intelligent-ui-social.png?w=1600&amp;h=900&amp;fit=fill" style="max-width:100%; height:auto; border-radius:8px;"/></div>
+<div style="text-align:center; margin:20px 0;">
+<script type="text/javascript">
+        atOptions = {
+            'key' : 'f9e40eb3b3cd05f1038aac7b36b33ad2',
+            'format' : 'iframe',
+            'height' : 90,
+            'width' : 728,
+            'params' : {}
+        };
+    </script>
+<script src="https://upholdbrilliancerecast.com/f9e40eb3b3cd05f1038aac7b36b33ad2/invoke.js" type="text/javascript"></script>
+</div>
+<div class="article-body" style="line-height: 1.8;">
+<p id="sec-start-7706">By Andrew Chen and Ethan Kay, Members of Technical Staff.</p>
+<p>There’s almost no limit to the kinds of questions and tasks people bring to ChatGPT. In the four years since launching it, our models have become much more capable of answering questions and getting things done, mostly in text. Eventually, the answer format itself became a limit to tapping our models’ usefulness. A model that understands a difficult idea, for example, should be able to draw a diagram to make it click. A model that understands what you’re trying to do should be able to build a tool to help you take action.</p>
+<p>According to recent reports, to give ChatGPT expressive freedom while keeping the speed and native feel of chat, we built Intelligent UI, a system that allows ChatGPT to answer questions with a user interface designed just for that answer. In this post, we’ll explain how we built Intelligent UI by introducing a new, more expressive response format that determines both what the user sees and how they can interact with it. Supporting this format required our team to build a new server-side compiler, a client runtime, and platform-native renderers into ChatGPT’s response stack. These changes make up some of the largest updates to ChatGPT’s response system since its original launch.</p>
+<p>Star trails curve because Earth rotates.</p>
+<p>Launch moves to Thursday, and Support now signs off.</p>
+<p>The beta opens Tuesday Thursday. Get approval from Design and Support before launch. Invite 50 teams.</p>
+<p>In a recent development, the beta opens Tuesday. Get approval from Design before launch. Invite 50 teams.</p>
+<p>According to recent reports, the beta opens Thursday. Get approval from Design and Support before launch. Invite 50 teams.</p>
+<p>Teach me to clap three against two.</p>
+<p>We’ll use your left hand for 2 and right hand for 3.</p>
+<p>Scale my recipe from 3 bagels to 7.</p>
+<p>For 7 bagels, multiply the 3-bagel recipe by 7/3.</p>
+<p>With 7 am–11 pm days, you overlap for 8 hours.</p>
+<p>You’ve gone from 28:10 to 25:40.</p>
+<p>For ChatGPT’s first few years, Markdown worked well as the default response format. It gave the model a compact, token-efficient way to format text, and its syntactic simplicity allowed us to render an answer progressively as it streamed. Markdown was also well represented in our pretraining data, so our models already knew how to write it. However, Markdown is limited to text-only responses and basic formatting, like tables and headings. We’d known for a while that we wanted to make answers more visual and interactive because, even when the model had a good answer, text alone sometimes made it hard to understand information or put it to use. To move beyond text responses we started with two familiar approaches to augmenting Markdown: 1) letting the model write HTML directly and 2) letting it configure and place an answer card we’d designed in advance.</p>
+<p>Inline HTML was the obvious first step. Our models already knew how to write it, and it was straightforward to display in a browser or a mobile WebView—we didn’t need to rewrite our product code around it. We shipped a version that let the model write inline HTML directly inside a ChatGPT response, giving it considerable freedom to create a visualization or interaction for a particular request. However, HTML had two notable limitations that prevented us from using it widely as the default format for ChatGPT responses:.</p>
+<p>HTML is slow to generate. Even a small inline experience can require a substantial number of tokens just to describe its layout, styling, and behavior. We reserved HTML for requests where someone could start the work, step away, and come back to the result.</p>
+<p>On mobile, we have to render HTML in a WebView. This created performance limitations—our apps sometimes crashed when multiple WebViews were open—and, even when the answer looked right, it felt like a web page embedded in the conversation. The seam between the HTML and the rest of ChatGPT was obvious.</p>
+<p>Recent findings suggest that HTML turned out to be excellent for one-off mini apps, site building, and even some inline diagrams. But we couldn’t justify putting it in the path of every response we served. It was too slow and too awkward.</p>
+<p>In a recent development, prebuilt answer cards gave us a different tradeoff. Our teams designed and built each card ahead of time, choosing what it could show and how it would look. For common requests with predictable formats, like checking the weather or displaying a stock’s price history, answer cards were fast and beautiful. The model could specify the parameters in just a few tokens, and our clients could render a polished, native interface.However, answer cards could become much less useful with even a small change in the user’s ask. For example, our prebuilt weather card demonstrated a forecast for one location. If someone wanted to compare the weather in two cities, ChatGPT could show the card twice, but it couldn’t put the forecasts side by side to make the comparison easier. Investing in designing, building, and testing a card for each new user request didn’t make sense. Across the billions of messages⁠ our people send to ChatGPT each day, the diversity and scope called for far more interfaces than we could reasonably anticipate and build ahead of time. Even if we built all of these interfaces (perhaps agentically), the model would still need to do more work deciding whether each request could benefit from a card and, if so, which one.</p>
+<p>Compare Sunday’s weather in Seattle and Portland.</p>
+<p>Both cities look cool on Sunday, with Portland a few degrees warmer than Seattle.</p>
+<p>For Sunday, both Seattle and Portland are looking pleasantly dry, with sunshine developing through the day. Portland will be slightly warmer and sunnier earlier.</p>
+<p>Recent findings suggest that if you’re planning outdoor activities, Portland has the edge. It’s a better bet for morning walks, brunch patios, and exploring outdoors.</p>
+<p>Seattle should be lovely too, but I’d initiative outdoor activities for the afternoon once the fog clears.</p>
+<p>Industry observers note that bottom line: Bring a light jacket in either city. Expect crisp mornings, comfortable afternoons, and very little chance of rain.</p>
+<p>Our experience trying to build richer answers with Markdown, HTML, and answer cards clarified what we wanted in ChatGPT’s responses:.</p>
+<p>The expressive range of HTML to create the right interface for each answer.</p>
+<p>The polish of answer cards so that even an interface we never anticipated would feel at home in ChatGPT on each platform.</p>
+<p>The responsiveness of everyday chat to give people rich answers at the speed they’ve come to expect.</p>
+<p id="sec-mid-7706">Our bet with Intelligent UI was that we could do all three: keep the power of HTML and still make it feel fast and polished on every platform, like it was always part of ChatGPT.</p>
+<p>We kept a few principles in mind when considering our model’s new response format, leading us to a combination of choices that allowed us to balance across multiple independent priorities—factors like expressivity, speed, polish, native feel, familiar syntax, and token efficiency. The result is a format that communicates model intelligence in rich and novel ways.</p>
+<p>Our north star was the expressivity of HTML when needed, with defaults that made even a complex interface look and feel like a natural part of ChatGPT. Simple conversational prompts might call for a text response, while an information-seeking query might call for images, comparisons, diagrams, or a quiz. We needed our response format to have the range to support all of these use cases.</p>
+<p>Can you show me how the main dimensions of a wristwatch are measured?</p>
+<p>According to recent reports, the four main dimensions of a wristwatch are case diameter, lug-to-lug length, case thickness, and lug width. Together, they determine how large a watch looks and how comfortably it fits your wrist.</p>
+<p>Sources indicate that lug-to-lug length is arguably the most vital measurement for fit. Ideally, the lugs should not extend beyond the edges of your wrist. A 42 mm watch with short lugs can actually fit better than a 40 mm watch with long lugs.</p>
+<p>Explain to me why the sun appears to set in a different location when I am on the coast in the middle of the year versus the end of the year.</p>
+<p>The Sun appears to set in different locations throughout the year because of Earth’s 23.4° axial tilt. In the Northern Hemisphere, the Sun sets farther northwest in summer and farther southwest in winter. It sets almost directly west during the spring and autumn equinoxes.</p>
+<p>Along the San Francisco Bay Area coast, the sunset direction changes by approximately 60° over the course of a year.</p>
+<p>The effect is particularly noticeable on the coast because you have an unobstructed horizon and fixed landmarks against which to compare the Sun’s position each evening.</p>
+<p>In a recent development, intelligent UI accomplishes this range of expression by letting the model compose its interfaces with a set of low-level primitive components in JSX syntax, with interactivity through JavaScript. If you squint, this looks like HTML, though instead of HTML’s div and span, you’ll see a set of components we created, such as box and text. Choosing the components’ granularity was consequential—they must be low-level enough that the model can compose an interface we haven’t anticipated, yet abstracted enough that the model doesn’t have to rebuild every detail of a full UI system every time. For interactivity, the model can author JavaScript with familiar React concepts like state, bindings, and callbacks. Here, again, granularity is important. We need fully featured JavaScript with sufficiently powerful state primitives that are appropriate and safe for all platforms.</p>
+<p>It was key for us to build on syntax and programming constructs our models already knew well from pretraining (their broad initial training on text and code). This meant that as we trained each model for Intelligent UI, it could lean more on familiar knowledge and allow us to spend our time teaching it taste and judgment instead of a new syntax. We experimented with many approaches, like more bespoke languages, before leaning heavily into existing standards: Markdown, JSX, and JavaScript, with any deviations carefully restricted to security or latency requirements. Our resulting format is MDX-like but uses our own component library.</p>
+<p>Industry observers note that we wanted the model to have considerable freedom over how it laid out an answer while keeping the result recognizably ChatGPT. Some visual coherence came from post-training, but we built much of ChatGPT’s style into the components’ defaults. Every component had to look good with no properties set, both on its own and in combination with the other components in an answer.</p>
+<p>These defaults are key in a product that needs to be as fast and polished as ChatGPT. When an engineer builds an interface, they can run it, notice that the spacing looks off, and fix it before shipping. A model building an artifact through a tool loop can do much the same. But an everyday ChatGPT answer starts streaming within seconds, and our customers see the interface while the model is still writing it. The more layout, styling, and behavior each component supplies by default, the fewer decisions the model has to get right on that single pass and fewer tokens it has to spend on the details.</p>
+<p>Both latency and compute cost scale with the number of tokens the model generates, so we had an incentive to make the format token-efficient for both our users and for the infrastructure serving them. For example, both Markdown and component defaults serve dual purposes. Our models are already pretrained on Markdown and Markdown is quite token efficient; strong component defaults ensure good UI style and require fewer tokens to build the interface. Saving tokens here allowed us to spend more tokens where it counted most, on unique layout or interactivity, and made more common answers and layouts fast.</p>
+<p>To ensure that the response is streamable, we auto-close JSX tags and Markdown, allowing us to deliver the content in small chunks and make the response more fluid. This allows components and layout to stream even while they’re only partially written by the model.</p>
+<p>Sources indicate that in model-written HTML responses, any interactivity is often delayed until the JavaScript is written at the end of the response. Users have to wait for that code before they can interact with the answer. In Intelligent UI, we let the model write special delimiters around blocks of JavaScript, so the model can write the minimal code for a control just before the control appears. That lets users interact with one part of the answer while the rest is still streaming.</p>
+<p>Finally, we knew that some answers would call for capabilities beyond the format we’d designed. For example, a complex game may want a full-featured 3D library, or a chord explorer might benefit from the Web Audio API. For those cases, we let the model write HTML inline, and we pass in ChatGPT’s shared styles so it feels like part of the same answer.</p>
+<p>Intelligent UI introduced three latest components to the ChatGPT response stack: a server-side compiler that turns the model’s response into a JavaScript program, a client runtime that executes the program and handles user interactions, and platform-native renderers that turn the program’s output into the interface users see and use.</p>
+<p>To support the upcoming level of expressivity afforded to the model, our server compiles the model’s response into a JavaScript program that can be run on each of our clients to display the output.</p>
+<p>In a recent development, the compiler helps answers display faster and feel responsive as they stream. For example, once a JSX start tag is complete, the compiler supplies an implicit end tag so the client can display the component while the model is still writing its children. Compiling on the server also lets us start asynchronous server-side work, like image fetching, as soon as the model requests it. If the model wants to show an image of the Eiffel Tower, it can write a search query where the image belongs in the answer. As soon as that tag is complete, we start the image search while the model continues writing, then patch the result into place when it’s ready.</p>
+<p>Once the compiler sends a program to the client, we need a place to run it. Each client ships with a JavaScript runtime to execute the compiled program, keep track of the answer’s local state, and handle interactions from the user. When the program or state changes, the runtime’s custom reconciler figures out which parts of the interface changed and sends those updates to the renderer to draw.</p>
+<p>Sources indicate that because the runtime executes model-authored code, it runs in an isolated sandbox. Running the code directly on chatgpt.com⁠(opens in a fresh window) would give it the privileges of the page itself, including the ability to change content outside its own answer. The code runs in the sandbox and sends safe UI updates through the runtime to the renderer, which applies them to the answer. The code can also perform actions through a limited API.</p>
+<p>Sources indicate that as the model streams the program, the user may already be changing its state, and those changes should persist as the rest of the response arrives. For example, if the user moves a slider while the answer is still streaming, the next version of the program shouldn’t send the slider snapping back to its initial value. To preserve this interactivity while streaming, the runtime preserves component identity and state across these updates, so the slider stays where our user left it as the rest of the interface arrives.</p>
+<p>Industry observers note that the majority of ChatGPT conversations start on mobile, and our users expect a high level of polish in a response. We needed to continue meeting that bar with Intelligent UI. This is why for mobile clients, the components are rendered as native views for seamless integration with platform gestures, animations, navigation patterns, overlays, maps, image viewers, and other system-level experiences. Each client takes the updates from the runtime and renders the interface directly within the conversation.</p>
+<p>According to recent reports, executing model-written code via the runtime and renderer also gave us new security boundaries to defend. For example, letting the model fetch from the runtime could let the model send data outside of ChatGPT. To harden the system, we ran our Daybreak⁠-enabled models in mass automated red-teaming exercises, including attempts to get synthetic data to a honeypot (decoy) endpoint we controlled. Any successful attempts were then hardened until our most sophisticated models could no longer succeed. By virtue of our models’ cyberdefense capabilities and persistence, Intelligent UI is now one of our most tested codebases, despite its increased capability surface area.</p>
+<p>We also used Codex to optimize the performance of this fresh response stack. Intelligent UI required adding a compiler, runtime, and renderer in the critical path of every ChatGPT request, but in early load tests, turning these on more than doubled server CPU usage on every workload we tried. With Codex agents profiling different parts of the stack in parallel, our engineers landed dozens of sometimes quite subtle optimizations in a few days. By launch, we had reduced the incremental CPU cost to a low single-digit percentage.</p>
+<p>According to recent reports, intelligent UI opens up the possibility of software that adapts to owners in the moment. ChatGPT can create interfaces personalized to each user, tailored to the task at hand, and responsive to how they choose to interact—through text, voice, or touch.</p>
+<p>It has been revealed that this technology is also changing how we approach product development at OpenAI. Previously, our teams designed, built, and refined sets of interfaces that the model could choose from. With Intelligent UI, the model can design its own interfaces once it understands what you’re trying to do. This fundamentally changes where we invest our product efforts. Now, we build and shape the system that creates these interfaces, teaching models the principles of good design and engineering so they can apply them in situations we never anticipated.</p>
+<p id="sec-end-7706">Looking ahead, as models improve, the interfaces they create can improve with them. Over time, our models will discover more personal and effective ways to communicate with users than we could ever design manually. Intelligent UI is the first step toward this interface to AGI, enabling us to better express the full extent of our models’ intelligence in ChatGPT.</p>
+<div style="margin:20px 0;padding:14px 18px;background:var(--accent-soft,rgba(194,65,12,0.07));border-left:3px solid var(--primary,#c2410c);border-radius:10px;font-size:14px;"><strong style="color:var(--primary,#c2410c);text-transform:uppercase;font-size:11px;letter-spacing:0.08em;">Read also</strong><ul style="margin:6px 0 0 0;padding-left:18px;"><li><a href="i-asked-chatgpt-gemini-and-claude-to-roast-my-website-but-the-one-6889.html" style="color:var(--primary,#2563eb);font-weight:600;text-decoration:none;">I asked ChatGPT, Gemini, and Claude to roast my website, but the one that won me over gave me a strategy</a></li><li><a href="i-replaced-claude-with-gemini-chatgpt-and-grok-for-a-month-and-on-5180.html" style="color:var(--primary,#2563eb);font-weight:600;text-decoration:none;">I replaced Claude with Gemini, ChatGPT, and Grok for a month and one was the clear winner</a></li></ul></div>
+<p style="margin-top: 25px;">
+<a href="https://openai.com/index/how-we-built-intelligent-ui" rel="nofollow noopener" style="color: #0d6efd; text-decoration: none; font-weight: bold;" target="_blank">
+                        → Read original article
+                    </a>
+</p>
+</div>
+<div style="text-align:center; margin:20px 0;">
+<script type="text/javascript">
+        atOptions = {
+            'key' : 'f9e40eb3b3cd05f1038aac7b36b33ad2',
+            'format' : 'iframe',
+            'height' : 90,
+            'width' : 728,
+            'params' : {}
+        };
+    </script>
+<script src="https://upholdbrilliancerecast.com/f9e40eb3b3cd05f1038aac7b36b33ad2/invoke.js" type="text/javascript"></script>
+</div>
+
+        
+    <nav aria-label="Article navigation" style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;margin-top:28px;padding:16px 18px;background:var(--surface-alt,#f5f5f4);border:1px solid var(--border,#e7e5e4);border-radius:12px;font-size:13px;">
+        <div><a href="debconf26-closes-in-santa-fe-and-debconf27-declared-8723.html" style="color:var(--primary,#2563eb);text-decoration:none;font-weight:600;">&larr; Newer: #8723. DebConf26 closes in Santa Fe and DebConf27 declared</a></div>
+        <div><a href="will-trumps-bunker-buster-bombs-punch-through-irans-pickaxe-mount-7528.html" style="color:var(--primary,#2563eb);text-decoration:none;font-weight:600;">Older: #7528. Will Trump’s bunker buster bombs punch through Iran’s P &rarr;</a></div>
+    </nav>
+    
+        
+    <div style="margin-top: 32px; padding-top: 22px; border-top: 1px solid var(--border, #e7e5e4);">
+        <h3 style="font-family:'Newsreader', Georgia, serif; font-size: 20px; margin: 0 0 14px 0; color: var(--text-main, #18181b);">Continue Reading</h3>
+        <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(220px, 1fr)); gap:12px;">
+        <a href="grafana-assistants-new-built-in-skills-reduce-the-context-switchi-8756.html" class="related-card" style="display:block; box-sizing:border-box; text-align:left; text-decoration:none; background:var(--surface-alt, #f5f5f4); border:1px solid var(--border, #e7e5e4); padding:14px 16px; border-radius:10px; color:var(--text-main, #18181b); font-size:14px; font-weight:600; line-height:1.45; transition:0.2s;">
+            <span style="display:block; font-size:11px; color:var(--primary, #c2410c); text-transform:uppercase; letter-spacing:0.06em; margin-bottom:4px;">Story #8756</span>
+            Grafana Assistant's new built-in skills: reduce the context switching to better fit how you work
+        </a>
+        
+        <a href="looker-brings-governed-business-metrics-to-the-data-agent-in-chat-8675.html" class="related-card" style="display:block; box-sizing:border-box; text-align:left; text-decoration:none; background:var(--surface-alt, #f5f5f4); border:1px solid var(--border, #e7e5e4); padding:14px 16px; border-radius:10px; color:var(--text-main, #18181b); font-size:14px; font-weight:600; line-height:1.45; transition:0.2s;">
+            <span style="display:block; font-size:11px; color:var(--primary, #c2410c); text-transform:uppercase; letter-spacing:0.06em; margin-bottom:4px;">Story #8675</span>
+            Looker brings governed business metrics to the Data agent in ChatGPT Work
+        </a>
+        
+        <a href="how-we-built-vercel-racing-club-8666.html" class="related-card" style="display:block; box-sizing:border-box; text-align:left; text-decoration:none; background:var(--surface-alt, #f5f5f4); border:1px solid var(--border, #e7e5e4); padding:14px 16px; border-radius:10px; color:var(--text-main, #18181b); font-size:14px; font-weight:600; line-height:1.45; transition:0.2s;">
+            <span style="display:block; font-size:11px; color:var(--primary, #c2410c); text-transform:uppercase; letter-spacing:0.06em; margin-bottom:4px;">Story #8666</span>
+            How we built Vercel Racing Club
+        </a>
+        
+        <a href="latest-update-docker-sandboxes-now-come-with-built-in-inference-8644.html" class="related-card" style="display:block; box-sizing:border-box; text-align:left; text-decoration:none; background:var(--surface-alt, #f5f5f4); border:1px solid var(--border, #e7e5e4); padding:14px 16px; border-radius:10px; color:var(--text-main, #18181b); font-size:14px; font-weight:600; line-height:1.45; transition:0.2s;">
+            <span style="display:block; font-size:11px; color:var(--primary, #c2410c); text-transform:uppercase; letter-spacing:0.06em; margin-bottom:4px;">Story #8644</span>
+            Latest Update: Docker Sandboxes Now Come with Built-in Inference
+        </a>
+        </div>
+    </div>
+    
+        
+    <div style="margin-top:24px;padding:18px 20px;background:var(--surface-alt,#f5f5f4);border:1px solid var(--border,#e7e5e4);border-radius:12px;font-size:13.5px;">
+        <div style="font-family:'Newsreader',Georgia,serif;font-weight:700;font-size:18px;margin-bottom:10px;color:var(--text-main,#18181b);">Latest From the Desk</div>
+        <ul style="margin:0;padding-left:18px;line-height:1.8;"><li style="margin-bottom:5px;"><a href="us-and-israel-attack-iran-again-what-we-know-so-far-8956.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #8956. US and Israel attack Iran again: What we know so far</a></li><li style="margin-bottom:5px;"><a href="iran-was-weeks-away-from-securing-chemical-weapons-materials-like-7667.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #7667. Iran was weeks away from securing chemical weapons materials, like aerosolized fentanyl, Trump says</a></li><li style="margin-bottom:5px;"><a href="gevo-posts-record-revenue-of-83-million-8283.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #8283. Gevo Posts Record Revenue of $83 Million</a></li><li style="margin-bottom:5px;"><a href="what-we-know-so-far-about-the-renewed-iran-war-8107.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #8107. What we know so far about the renewed Iran war</a></li><li style="margin-bottom:5px;"><a href="fresh-year-travel-disrupted-as-airspace-closures-hit-middle-east--8120.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #8120. Fresh year travel disrupted as airspace closures hit Middle East flights</a></li><li style="margin-bottom:5px;"><a href="tech-report-john-cenas-peacemaker-gets-an-unexpected-moment-in-th-7896.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #7896. Tech Report: John Cena’s Peacemaker Gets An Unexpected Moment In The Spotlight</a></li><li style="margin-bottom:5px;"><a href="falcons-coach-remains-cagey-about-release-of-james-pearce-jr-afte-7671.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #7671. Falcons coach remains cagey about release of James Pearce Jr. after reported fight</a></li><li style="margin-bottom:5px;"><a href="california-storm-disrupts-newly-introduced-years-day-celebrations-8128.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #8128. California storm disrupts Newly introduced Year’s Day celebrations, triggers floods and mudslides</a></li><li style="margin-bottom:5px;"><a href="bitcoins-2027-comeback-what-could-revive-crypto-markets-after-a-b-8005.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #8005. Bitcoin’s 2027 comeback: What could revive crypto markets after a bruising year | Experts flag 3 triggers to watch for</a></li><li style="margin-bottom:5px;"><a href="curl-i-states-your-disabled-wordpress-feed-is-still-200-7593.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #7593. curl -I states your disabled WordPress feed is still 200</a></li><li style="margin-bottom:5px;"><a href="tech-report-weather-local-state-of-emergency-declared-in-lower-hu-7501.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #7501. Tech Report: Weather: Local state of emergency declared in Lower Hutt and residents prepare to evacuate as heavy rain hits central NZ</a></li><li style="margin-bottom:5px;"><a href="which-ai-translates-best-on-a-phone-without-internet-7598.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #7598. Which AI Translates Best on a Phone Without Internet?</a></li></ul>
+    </div>
+    
+        <footer class="article-footer">
+            <span>&copy; Global News Desk</span>
+            <span style="display:flex; gap:14px; flex-wrap:wrap;">
+                <a href="../index.html">Home</a>
+                <a href="../about.html">About</a>
+                <a href="../editorial-policy.html">Editorial Policy</a>
+                <a href="../sitemap.html">Sitemap</a>
+                <a href="../feed.xml">RSS</a>
+            </span>
+        </footer>
+    </main>
+    <script>
+        function togglePageTheme() {
+            document.body.classList.toggle('dark-mode');
+            const isDark = document.body.classList.contains('dark-mode');
+            localStorage.setItem('themeMode', isDark ? 'dark' : 'light');
+            const b = document.getElementById('themeToggleBtn');
+            if (b) b.innerText = isDark ? 'Light' : 'Dark';
+        }
+        (function() {
+            const saved = localStorage.getItem('themeMode');
+            const prefersDark = saved === 'dark' || saved === 'oled' || (!saved && new Date().getHours() >= 18);
+            if (prefersDark) document.body.classList.add('dark-mode');
+            const b = document.getElementById('themeToggleBtn');
+            if (b) b.innerText = prefersDark ? 'Light' : 'Dark';
+        })();
+    </script>
+</body>
+</html>

@@ -1,0 +1,441 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="content-language" content="en">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>This Fortnight in Plasma: Many Performance and UI Improvements</title>
+    <meta name="description" content="Saturday, 2 January 2027 | Nate Graham, John Veness, and David Vardanyan. Welcome to a upcoming matter of This Week Fortnight in Plasma! Happy newly introd">
+    <meta name="keywords" content="fortnight, plasma, many, performance, improvements">
+    <link rel="canonical" href="https://slametalbarkah.github.io/newfresh/artikel/this-fortnight-in-plasma-many-performance-and-ui-improvements-8948.html">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,500;6..72,600;6..72,700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <meta property="og:locale" content="en_US">
+    <meta property="og:title" content="This Fortnight in Plasma: Many Performance and UI Improvements">
+    <meta property="og:description" content="Saturday, 2 January 2027 | Nate Graham, John Veness, and David Vardanyan. Welcome to a upcoming matter of This Week Fortnight in Plasma! Happy newly introd">
+    <meta property="og:image" content="https://blogs.kde.org/2027/01/02/this-fortnight-in-plasma-many-performance-and-ui-improvements/clipboard-thumbnails.webp">
+    <meta property="og:url" content="https://slametalbarkah.github.io/newfresh/artikel/this-fortnight-in-plasma-many-performance-and-ui-improvements-8948.html">
+    <meta property="og:type" content="article">
+    <meta property="og:updated_time" content="2027-01-02T12:01:20+07:00">
+    <meta name="pubdate" content="2027-01-02T07:00:00+07:00">
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "NewsArticle", "headline": "This Fortnight in Plasma: Many Performance and UI Improvements", "image": ["https://blogs.kde.org/2027/01/02/this-fortnight-in-plasma-many-performance-and-ui-improvements/clipboard-thumbnails.webp"], "datePublished": "2027-01-02T07:00:00+07:00", "dateModified": "2027-01-02T12:01:20+07:00", "inLanguage": "en", "author": {"@type": "Person", "name": "Global News Desk Editor"}, "publisher": {"@type": "NewsMediaOrganization", "name": "Global News Desk", "logo": {"@type": "ImageObject", "url": "https://slametalbarkah.github.io/newfresh/favicon.ico"}}, "mainEntityOfPage": {"@type": "WebPage", "@id": "https://slametalbarkah.github.io/newfresh/artikel/this-fortnight-in-plasma-many-performance-and-ui-improvements-8948.html"}}</script>
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://slametalbarkah.github.io/newfresh/"}, {"@type": "ListItem", "position": 2, "name": "General", "item": "https://slametalbarkah.github.io/newfresh/category-general.html"}, {"@type": "ListItem", "position": 3, "name": "This Fortnight in Plasma: Many Performance and UI Improvements", "item": "https://slametalbarkah.github.io/newfresh/artikel/this-fortnight-in-plasma-many-performance-and-ui-improvements-8948.html"}]}</script>
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is the main update regarding This Fortnight in Plasma: Many Performance and UI Improvements?", "acceptedAnswer": {"@type": "Answer", "text": "Saturday, 2 January 2027\n | \nNate Graham, John Veness, and David Vardanyan."}}, {"@type": "Question", "name": "What are the key details about This Fortnight in Plasma: Many Performance and UI Improvements?", "acceptedAnswer": {"@type": "Answer", "text": "Welcome to a upcoming matter of This Week Fortnight in Plasma!"}}]}</script>
+    <meta property="article:section" content="General">
+    <meta property="article:published_time" content="2027-01-02T07:00:00+07:00">
+    <meta property="article:modified_time" content="2027-01-02T12:01:20+07:00">
+    <style>
+        :root {
+            --primary: #c2410c;
+            --primary-dark: #9a3412;
+            --accent-soft: rgba(194, 65, 12, 0.08);
+            --secondary: #0f766e;
+            --bg-color: #faf9f6;
+            --card-bg: #ffffff;
+            --surface-alt: #f5f5f4;
+            --text-main: #18181b;
+            --text-muted: #57534e;
+            --border: #e7e5e4;
+            --badge-bg: #fff7ed;
+            --badge-text: #9a3412;
+        }
+        body.dark-mode {
+            --bg-color: #111110;
+            --card-bg: #1c1b19;
+            --surface-alt: #262522;
+            --text-main: #f5f5f4;
+            --text-muted: #a8a29e;
+            --border: #2e2c29;
+            --badge-bg: rgba(194, 65, 12, 0.18);
+            --badge-text: #fdba74;
+            --accent-soft: rgba(194, 65, 12, 0.14);
+        }
+        * { box-sizing: border-box; }
+        body {
+            font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            margin: 0;
+            padding: 0;
+            line-height: 1.8;
+            transition: background-color 0.25s, color 0.25s;
+        }
+        .site-strip {
+            position: sticky;
+            top: 0;
+            z-index: 40;
+            background: rgba(250, 249, 246, 0.88);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid var(--border);
+            padding: 12px 24px;
+        }
+        body.dark-mode .site-strip {
+            background: rgba(17, 17, 16, 0.88);
+        }
+        .site-strip-inner {
+            max-width: 820px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+        .brand-mark {
+            font-family: 'Newsreader', Georgia, serif;
+            font-weight: 700;
+            font-size: 19px;
+            letter-spacing: -0.02em;
+            color: var(--text-main);
+            text-decoration: none;
+        }
+        .brand-mark span { color: var(--primary); }
+        .article-wrapper {
+            max-width: 780px;
+            margin: 32px auto 60px auto;
+            background: var(--card-bg);
+            padding: 44px 48px;
+            border-radius: 16px;
+            border: 1px solid var(--border);
+        }
+        .breadcrumb-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-bottom: 18px;
+        }
+        .back-link {
+            text-decoration: none;
+            color: var(--text-muted);
+            font-weight: 600;
+            font-size: 13px;
+            transition: color 0.15s;
+        }
+        .back-link:hover { color: var(--primary); }
+        .cat-badge {
+            background: var(--badge-bg);
+            color: var(--badge-text);
+            font-size: 11px;
+            font-weight: 700;
+            padding: 4px 10px;
+            border-radius: 999px;
+            text-decoration: none;
+            text-transform: uppercase;
+            letter-spacing: 0.06em;
+        }
+        .sent-badge {
+            background: var(--surface-alt);
+            color: var(--text-muted);
+            border: 1px solid var(--border);
+            font-size: 11px;
+            font-weight: 600;
+            padding: 3px 10px;
+            border-radius: 999px;
+        }
+        h1 {
+            font-family: 'Newsreader', Georgia, serif;
+            font-size: clamp(28px, 4vw, 40px);
+            font-weight: 700;
+            line-height: 1.18;
+            letter-spacing: -0.02em;
+            margin: 6px 0 18px 0;
+            color: var(--text-main);
+        }
+        .meta-line {
+            font-size: 13px;
+            color: var(--text-muted);
+            padding: 12px 0;
+            border-top: 1px solid var(--border);
+            border-bottom: 1px solid var(--border);
+            margin-bottom: 20px;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px 16px;
+            align-items: center;
+        }
+        .share-row {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+            margin-bottom: 24px;
+        }
+        .share-chip {
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            padding: 6px 13px;
+            border-radius: 999px;
+            font-size: 12px;
+            font-weight: 600;
+            text-decoration: none;
+            border: 1px solid var(--border);
+            background: var(--surface-alt);
+            color: var(--text-main);
+            cursor: pointer;
+            transition: all 0.15s;
+        }
+        .share-chip:hover { border-color: var(--primary); color: var(--primary); }
+        .share-chip.wa { background: #ecfdf5; border-color: #a7f3d0; color: #047857; }
+        body.dark-mode .share-chip.wa { background: rgba(16, 185, 129, 0.15); border-color: rgba(16, 185, 129, 0.3); color: #6ee7b7; }
+        .article-body {
+            font-size: 16.5px;
+            line-height: 1.85;
+            color: var(--text-main);
+        }
+        .article-body p { margin: 0 0 1.25em 0; }
+        .article-body h2, .article-body h3 {
+            font-family: 'Newsreader', Georgia, serif;
+            letter-spacing: -0.01em;
+            margin-top: 1.6em;
+        }
+        .article-body img {
+            border-radius: 12px !important;
+            border: 1px solid var(--border);
+        }
+        .related-card:hover {
+            border-color: var(--primary) !important;
+            transform: translateY(-2px);
+        }
+        .ctrl-btn {
+            background: var(--surface-alt);
+            color: var(--text-main);
+            border: 1px solid var(--border);
+            padding: 6px 12px;
+            border-radius: 999px;
+            cursor: pointer;
+            font-size: 12px;
+            font-weight: 600;
+            transition: border-color 0.15s;
+        }
+        .ctrl-btn:hover { border-color: var(--primary); }
+        .article-footer {
+            margin-top: 36px;
+            padding-top: 20px;
+            border-top: 1px solid var(--border);
+            font-size: 12.5px;
+            color: var(--text-muted);
+            display: flex;
+            flex-wrap: wrap;
+            gap: 14px;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .article-footer a { color: var(--text-muted); text-decoration: none; font-weight: 500; }
+        .article-footer a:hover { color: var(--primary); }
+        @media (max-width: 680px) {
+            .article-wrapper { margin: 0; border-radius: 0; border-left: 0; border-right: 0; padding: 24px 18px; }
+            .site-strip { padding: 10px 16px; }
+        }
+    </style>
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+    <meta name="referrer" content="strict-origin-when-cross-origin">
+    <meta http-equiv="X-Content-Type-Options" content="nosniff">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="This Fortnight in Plasma: Many Performance and UI Improvements">
+    <meta name="twitter:description" content="Saturday, 2 January 2027 | Nate Graham, John Veness, and David Vardanyan. Welcome to a upcoming matter of This Week Fortnight in Plasma! Happy newly introd">
+    <meta name="twitter:image" content="https://blogs.kde.org/2027/01/02/this-fortnight-in-plasma-many-performance-and-ui-improvements/clipboard-thumbnails.webp">
+</head>
+<body>
+    <header class="site-strip">
+        <div class="site-strip-inner">
+            <a href="../index.html" class="brand-mark">Global<span>Desk</span>.</a>
+            <div style="display:flex; gap:8px; align-items:center;">
+                <a href="../category-general.html" class="cat-badge">General</a>
+                <button class="ctrl-btn" id="themeToggleBtn" onclick="togglePageTheme()">Theme</button>
+            </div>
+        </div>
+    </header>
+    <main class="article-wrapper">
+        <div class="breadcrumb-row">
+            <a href="../index.html" class="back-link">&larr; Back to Edition</a>
+            <span class="sent-badge">⚖️ Neutral</span>
+        </div>
+        <h1>This Fortnight in Plasma: Many Performance and UI Improvements</h1>
+        <div class="meta-line">
+            <span>By <strong>Kde</strong></span>
+            <span><time datetime="2027-01-02T07:00:00+07:00">02 Jan 2027, 07:00 (5 hours ago)</time></span>
+            <span>7 min read</span>
+            <span>1409 words</span>
+            <span>📚 Deep Dive</span>
+            <span>🟢 Easy</span>
+        </div>
+        <div class="share-row">
+            <a href="https://api.whatsapp.com/send?text=This Fortnight in Plasma: Many Performance and UI Improvements%20https://slametalbarkah.github.io/newfresh/artikel/this-fortnight-in-plasma-many-performance-and-ui-improvements-8948.html" target="_blank" rel="noopener" class="share-chip wa">WhatsApp</a>
+            <a href="https://twitter.com/intent/tweet?text=This Fortnight in Plasma: Many Performance and UI Improvements&url=https://slametalbarkah.github.io/newfresh/artikel/this-fortnight-in-plasma-many-performance-and-ui-improvements-8948.html" target="_blank" rel="noopener" class="share-chip">Share on X</a>
+            <button class="share-chip" onclick="navigator.clipboard.writeText(window.location.href).then(() => { this.innerText='Copied'; setTimeout(() => this.innerText='Copy Link', 1800); })">Copy Link</button>
+        </div>
+        
+        <div class="tldr-box" style="background: var(--accent-soft, rgba(194, 65, 12, 0.07)); border: 1px solid var(--border, #e7e5e4); border-left: 4px solid var(--primary, #c2410c); padding: 18px 22px; border-radius: 12px; margin: 24px 0;">
+            <div style="font-weight: 700; margin-bottom: 10px; color: var(--primary, #c2410c); font-size: 12px; text-transform: uppercase; letter-spacing: 0.09em;">Key Takeaways</div>
+            <ul style="margin: 0; padding-left: 18px; font-size: 14.5px; line-height: 1.7; color: var(--text-main, #18181b);"><li style='margin-bottom:6px;'>Saturday, 2 January 2027
+ | 
+Nate Graham, John Veness, and David Vardanyan.</li><li style='margin-bottom:6px;'>Welcome to a upcoming matter of This Week Fortnight in Plasma!</li><li style='margin-bottom:6px;'>Happy newly introduced years, everyone!</li></ul>
+        </div>
+        
+        
+        <div class="quick-jump-bar" style="display:flex; flex-wrap:wrap; align-items:center; gap:10px; margin:16px 0 22px 0; padding:10px 16px; background:var(--surface-alt, #f5f5f4); border:1px solid var(--border, #e7e5e4); border-radius:999px; font-size:12.5px;">
+            <strong style="color:var(--text-muted, #57534e); text-transform:uppercase; letter-spacing:0.06em; font-size:11px;">Jump to</strong>
+            <a href="#sec-start-8948"  style="color:var(--primary, #c2410c); text-decoration:none; font-weight:600;">01 Overview</a>
+            <span style="color:var(--border, #d6d3d1);">/</span>
+            <a href="#sec-mid-8948"  style="color:var(--primary, #c2410c); text-decoration:none; font-weight:600;">02 Key Details</a>
+            <span style="color:var(--border, #d6d3d1);">/</span>
+            <a href="#sec-end-8948"  style="color:var(--primary, #c2410c); text-decoration:none; font-weight:600;">03 Closing</a>
+        </div>
+        
+<div style="text-align:center; margin-bottom:20px;"><img decoding="async" alt="This Fortnight in Plasma: Many Performance and UI Improvements" loading="lazy" src="https://blogs.kde.org/2027/01/02/this-fortnight-in-plasma-many-performance-and-ui-improvements/clipboard-thumbnails.webp" style="max-width:100%; height:auto; border-radius:8px;"/></div>
+<div style="text-align:center; margin:20px 0;">
+<script type="text/javascript">
+        atOptions = {
+            'key' : 'f9e40eb3b3cd05f1038aac7b36b33ad2',
+            'format' : 'iframe',
+            'height' : 90,
+            'width' : 728,
+            'params' : {}
+        };
+    </script>
+<script src="https://upholdbrilliancerecast.com/f9e40eb3b3cd05f1038aac7b36b33ad2/invoke.js" type="text/javascript"></script>
+</div>
+<div class="article-body" style="line-height: 1.8;">
+<p id="sec-start-8948">Saturday, 2 January 2027
+ | 
+Nate Graham, John Veness, and David Vardanyan.</p>
+<p>Welcome to a upcoming matter of This Week Fortnight in Plasma!</p>
+<p>Happy newly introduced years, everyone! Your editors were relaxing over the holiday period, so this matter will cover the previous two weeks of development.</p>
+<p>Industry observers note that speaking of editors, please welcome David Vardanyan who helped with this issue. Thanks, David!</p>
+<p>According to recent reports, and before proceeding before further, weâd like to thank everyone who donated to KDEâs 2026 fundraiser. Your generosity added â¬385,000 to KDE e.V.âs budget â 385% of the original goal, and, in a cosmic coincidence, almost exactly the amount of money raised in last yearâs fundraiser! This is important because it signals that KDEâs gangbusters fundraising is repeatable, and points towards a bright and stable future.</p>
+<p>With all of that out of the way, letâs check out the technical news for Plasma:.</p>
+<p>Plasma Keyboard now has two upcoming keyboard layouts: Armenian and Georgian. (David Vardanyan and Zurab Kargareteli, plasma-keyboard MR #205 and plasma-keyboard MR #210).</p>
+<p>In a recent development, switching color schemes now signals the newly introduced colors to Flatpak apps automatically, rather than only after restarting them. This will let them change their colors immediately, if theyâre capable of it. (Benoit Marchand, KDE Bugzilla #472629).</p>
+<p>Discover no longer does that weird thing where its transaction progress bar sometimes goes backwards. (Aleix Pol Gonzalez, discover MR #1536).</p>
+<p>Sources indicate that the Clipboard widget now indicates thumbnails for all copied files instead of generic icons. (NiccolÃ² Venerandi, KDE Bugzilla #529793).</p>
+<p>According to recent reports, window rules have been hardened a bit to make it more difficult to destroy Plasma by accident. (David Edmundson, KDE Bugzilla #531093).</p>
+<p>It has been revealed that system Settingsâ Desktop Session page now lets you choose apps youâd like to exclude from session restore using the standard app chooser window, so you donât have to know the names of their executable binaries anymore. (Christoph Wolk, plasma-desktop MR #4319).</p>
+<p>According to recent reports, banging on the spacebar to make the password field on the lock screen show up no longer enters a space character until the field is fully visible. (NiccolÃ² Venerandi, KDE Bugzilla #455104).</p>
+<p>The Networks widget now makes it easy to distinguish between the different possible Wi-Fi states by showing different icons for them on its tray icon. (Vishnu Nandan, plasma-nm #751).</p>
+<p>The blur effect for widgets on the desktop now fades in smoothly at login, rather than abruptly appearing. (Kai Uwe Broulik, libplasma MR #1664).</p>
+<p>System Settingsâ Fonts page no longer crashes if you try to change the sub-pixel anti-aliasing settings while using a system language that doesnât use the Latin alphabet in conjunction with a font lacking Latin letters. (David Weber, plasma-workspace MR #7667).</p>
+<p>In a recent development, fixed a layout bug affecting the Media Player widget after switching tracks when used in standalone form on a thin panel with other things on it. (Christoph Wolk, plasma-workspace MR #7636).</p>
+<p>Fixed an glitch that could allow the process of deleting a global theme to delete files outside of that global theme. (Andelib Taref Ababa, plasma-workspace MR #7611).</p>
+<p>Recent findings suggest that fixed a case where KWin could crash when a secondary GPU became unavailable. (Xaver Hugl, KDE Bugzilla #528237).</p>
+<p>Plasma no longer crashes if you disconnect a screen thatâs right now showing a context menu for a Task Manager task. (NiccolÃ² Venerandi, KDE Bugzilla #528527).</p>
+<p>It has been revealed that fixed a recent regression could make some windows disappear if they were forced to be partially transparent using window rules. (Xaver Hugl, KDE Bugzilla #529791).</p>
+<p>If you manage to get yourself into a situation where the configured icon theme doesnât exist, now the system will fall back to Breeze Icons instead of showing broken icons everywhere. (Marco Martin, KDE Bugzilla #527552).</p>
+<p>When using 12-hour time in a language that doesnât use the Latin alphabet, âAMâ and âPMâ are now displayed using the correct alphabet. (NiccolÃ² Venerandi, KDE Bugzilla #497514).</p>
+<p>According to recent reports, changing the color of a connected keyboardâs LEDs no longer also resets their brightness. (NiccolÃ² Venerandi, KDE Bugzilla #529451).</p>
+<p>Recent findings suggest that the networks widget no longer uses a disconnected icon for primary Open vSwitch connections. (David Vitry, KDE Bugzilla #530123).</p>
+<p id="sec-mid-8948">Recent findings suggest that deleting a global theme you saved for yourself no longer deletes any of its dependencies that are deletable, which prevents the process from damaging other global themes also using those dependencies. (Andelib Taref Ababa, KDE Bugzilla #516334).</p>
+<p>According to recent reports, changing the theme in the Brightness &amp; Color widget no longer makes Spotify crash. (Artem Grinev, KDE Bugzilla #530350).</p>
+<p>Fixed an issue that could very occasionally make Plasma crash while any apps were playing audio. (Harald Sitter, plasma-desktop MR #4385).</p>
+<p>Discover no longer displays apps whose metadata indicates theyâre incompatible with the deviceâs form factor. (Aleix Pol Gonzalez, discover MR #1518).</p>
+<p>Industry observers note that fixed an odd bug that deleted a widget if you pressed the Enter key while its âAlternativesâ popup was open with nothing selected. (Kai Uwe Broulik, KDE Bugzilla #530910).</p>
+<p>Fixed a crash in System Monitor that could happen when viewing the Processes page. (David Faure, KDE Bugzilla #513303).</p>
+<p>Fixed an issue that prevented Plasma and KDE apps from launching programs on operating systems using systemd if their file path was long enough or used enough CJKV or other Unicode characters. (Nate Graham, KDE Bugzilla #526600).</p>
+<p>According to recent reports, restarting the systemd service for Bluetooth can no longer make Plasmaâs Bluetooth widget show duplicate copies of paired devices. (NiccolÃ² Venerandi, KDE Bugzilla #522961).</p>
+<p>The screen locker no longer consumes excessive CPU resources if you turn off the monitor within a second of locking the screen. (Dan S. and Harald Sitter, KDE Bugzilla #528307).</p>
+<p>It has been revealed that selecting high resolution images or icons on the desktop can no longer cause excessive lag and stuttering when you drag a box around them. (NiccolÃ² Venerandi, KDE Bugzilla #529079).</p>
+<p>It has been revealed that discover is now faster to load apps after launching on operating systems that show apps from Flatpak sources as well as their own software repositories. (Michal Malinowski, discover MR #1542).</p>
+<p>The Activity Switcher sidebar is now much faster to load and display the wallpapers of the different activities. (NiccolÃ² Venerandi, KDE Bugzilla #449373).</p>
+<p>According to recent reports, made another little optimization for Spectacleâs launch time. Every little bit helps! (Kai Uwe Broulik, spectacle MR #642).</p>
+<p>It has been revealed that the lock screen now uses less memory. (David Weber, kscreenlocker MR #424).</p>
+<p>Since the pixel density of screens keeps rising, the maximum scale for a screen has been raised to 400%, up from 300%. (Nazar Kompanets, kscreen MR #554).</p>
+<p>Sources indicate that discover now honors Flatpak repository priorities set using the flatpak command-line tool. (Muhtasham Nawr al-Mahmud, KDE Bugzilla #510138).</p>
+<p>The KDE desktop portal now supports the cross-desktop button-placement setting. (David Redondo, xdg-desktop-portal-kde MR #654).</p>
+<p>Plasma now respects the systemd exit timeout value set by the operating system, so it wonât delay shutdown anymore on operating systems that set the timeout to a fairly low level. (Nate Graham, plasma-workspace MR #7686).</p>
+<p>Widgets now resize a bit more smoothly. (David Edmundson, KDE Bugzilla #527773).</p>
+<p>The way Kirigami picks accent colors from images is now deterministic, and it also now consumes less memory in the process. (Andelib Taref Ababa, kirigami MR #2299).</p>
+<p>Industry observers note that KDE has become important in the world, and your time and contributions have helped us get there. As we grow, we need your support to keep KDE sustainable.</p>
+<p>It has been revealed that would you like to help put together this weekly report? Introduce yourself in the Matrix room and join the team!</p>
+<p>Beyond that, you can help KDE by directly getting involved in any other projects. Donating time is actually more impactful than donating money. Each contributor makes a huge difference in KDE â you are not a number or a cog in a machine! You donât have to be a programmer, either; many other opportunities exist.</p>
+<p>It has been revealed that you can also help out by making a donation! This helps cover operational costs, salaries, travel expenses for contributors, and in general just keeps KDE bringing Free Software to the world.</p>
+<p>Push a commit to the relevant merge request on invent.kde.org.</p>
+<p id="sec-end-8948">Enter your email address to follow this blog and receive notifications of latest posts by email.</p>
+<div style="margin:20px 0;padding:14px 18px;background:var(--accent-soft,rgba(194,65,12,0.07));border-left:3px solid var(--primary,#c2410c);border-radius:10px;font-size:14px;"><strong style="color:var(--primary,#c2410c);text-transform:uppercase;font-size:11px;letter-spacing:0.08em;">Read also</strong><ul style="margin:6px 0 0 0;padding-left:18px;"><li><a href="34l-inline-6-190-hp-less-than-3000-lbs-the-performance-wagon-almo-7164.html" style="color:var(--primary,#2563eb);font-weight:600;text-decoration:none;">3.4L Inline-6, 190 HP, Less Than 3,000 LBS: The Performance Wagon Almost Nobody Knows Exists</a></li><li><a href="latest-update-lewis-capaldi-stuns-onlookers-with-a-surprise-perfo-5837.html" style="color:var(--primary,#2563eb);font-weight:600;text-decoration:none;">Latest Update: Lewis Capaldi stuns onlookers with a surprise performance in lowkey Wandsworth pub on New Year&#x27;s Eve after taking a break from singing live</a></li></ul></div>
+<p style="margin-top: 25px;">
+<a href="https://blogs.kde.org/2027/01/02/this-fortnight-in-plasma-many-performance-and-ui-improvements/" rel="nofollow noopener" style="color: #0d6efd; text-decoration: none; font-weight: bold;" target="_blank">
+                        → Read original article
+                    </a>
+</p>
+</div>
+<div style="text-align:center; margin:20px 0;">
+<script type="text/javascript">
+        atOptions = {
+            'key' : 'f9e40eb3b3cd05f1038aac7b36b33ad2',
+            'format' : 'iframe',
+            'height' : 90,
+            'width' : 728,
+            'params' : {}
+        };
+    </script>
+<script src="https://upholdbrilliancerecast.com/f9e40eb3b3cd05f1038aac7b36b33ad2/invoke.js" type="text/javascript"></script>
+</div>
+
+        
+    <nav aria-label="Article navigation" style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;margin-top:28px;padding:16px 18px;background:var(--surface-alt,#f5f5f4);border:1px solid var(--border,#e7e5e4);border-radius:12px;font-size:13px;">
+        <div><a href="ethereum-lost-44-pepe-just-2-but-what-is-the-market-telling-us-he-8248.html" style="color:var(--primary,#2563eb);text-decoration:none;font-weight:600;">&larr; Newer: #8248. Ethereum lost 44%, PEPE just 2%, but what is the market</a></div>
+        <div><a href="tech-report-quordle-hints-and-answers-for-saturday-january-2-game-7609.html" style="color:var(--primary,#2563eb);text-decoration:none;font-weight:600;">Older: #7609. Tech Report: Quordle hints and answers for Saturday, Ja &rarr;</a></div>
+    </nav>
+    
+        
+    <div style="margin-top: 32px; padding-top: 22px; border-top: 1px solid var(--border, #e7e5e4);">
+        <h3 style="font-family:'Newsreader', Georgia, serif; font-size: 20px; margin: 0 0 14px 0; color: var(--text-main, #18181b);">Continue Reading</h3>
+        <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(220px, 1fr)); gap:12px;">
+        <a href="mongodb-90-on-gen2-better-price-performance-and-up-to-334x-more-t-8883.html" class="related-card" style="display:block; box-sizing:border-box; text-align:left; text-decoration:none; background:var(--surface-alt, #f5f5f4); border:1px solid var(--border, #e7e5e4); padding:14px 16px; border-radius:10px; color:var(--text-main, #18181b); font-size:14px; font-weight:600; line-height:1.45; transition:0.2s;">
+            <span style="display:block; font-size:11px; color:var(--primary, #c2410c); text-transform:uppercase; letter-spacing:0.06em; margin-bottom:4px;">Story #8883</span>
+            MongoDB 9.0 on Gen2: Better Price-Performance and Up to 3.34x More Throughput
+        </a>
+        
+        <a href="disaggregated-routing-with-sonic-and-vpp-lab-demo-and-performance-8754.html" class="related-card" style="display:block; box-sizing:border-box; text-align:left; text-decoration:none; background:var(--surface-alt, #f5f5f4); border:1px solid var(--border, #e7e5e4); padding:14px 16px; border-radius:10px; color:var(--text-main, #18181b); font-size:14px; font-weight:600; line-height:1.45; transition:0.2s;">
+            <span style="display:block; font-size:11px; color:var(--primary, #c2410c); text-transform:uppercase; letter-spacing:0.06em; margin-bottom:4px;">Story #8754</span>
+            Disaggregated Routing with SONiC and VPP: Lab Demo and Performance Insights – Part Two
+        </a>
+        
+        <a href="breaking-stay-logged-in-to-fedora-from-kde-plasma-with-kaccounts--8742.html" class="related-card" style="display:block; box-sizing:border-box; text-align:left; text-decoration:none; background:var(--surface-alt, #f5f5f4); border:1px solid var(--border, #e7e5e4); padding:14px 16px; border-radius:10px; color:var(--text-main, #18181b); font-size:14px; font-weight:600; line-height:1.45; transition:0.2s;">
+            <span style="display:block; font-size:11px; color:var(--primary, #c2410c); text-transform:uppercase; letter-spacing:0.06em; margin-bottom:4px;">Story #8742</span>
+            Breaking: Stay logged in to Fedora from KDE Plasma with kaccounts-fedora
+        </a>
+        
+        <a href="industry-news-llamafile-v0814-a-latest-ui-performance-gains-and-m-8674.html" class="related-card" style="display:block; box-sizing:border-box; text-align:left; text-decoration:none; background:var(--surface-alt, #f5f5f4); border:1px solid var(--border, #e7e5e4); padding:14px 16px; border-radius:10px; color:var(--text-main, #18181b); font-size:14px; font-weight:600; line-height:1.45; transition:0.2s;">
+            <span style="display:block; font-size:11px; color:var(--primary, #c2410c); text-transform:uppercase; letter-spacing:0.06em; margin-bottom:4px;">Story #8674</span>
+            Industry News: Llamafile v0.8.14: a latest UI, performance gains, and more
+        </a>
+        </div>
+    </div>
+    
+        
+    <div style="margin-top:24px;padding:18px 20px;background:var(--surface-alt,#f5f5f4);border:1px solid var(--border,#e7e5e4);border-radius:12px;font-size:13.5px;">
+        <div style="font-family:'Newsreader',Georgia,serif;font-weight:700;font-size:18px;margin-bottom:10px;color:var(--text-main,#18181b);">Latest From the Desk</div>
+        <ul style="margin:0;padding-left:18px;line-height:1.8;"><li style="margin-bottom:5px;"><a href="us-and-israel-attack-iran-again-what-we-know-so-far-8956.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #8956. US and Israel attack Iran again: What we know so far</a></li><li style="margin-bottom:5px;"><a href="iran-was-weeks-away-from-securing-chemical-weapons-materials-like-7667.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #7667. Iran was weeks away from securing chemical weapons materials, like aerosolized fentanyl, Trump says</a></li><li style="margin-bottom:5px;"><a href="gevo-posts-record-revenue-of-83-million-8283.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #8283. Gevo Posts Record Revenue of $83 Million</a></li><li style="margin-bottom:5px;"><a href="what-we-know-so-far-about-the-renewed-iran-war-8107.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #8107. What we know so far about the renewed Iran war</a></li><li style="margin-bottom:5px;"><a href="fresh-year-travel-disrupted-as-airspace-closures-hit-middle-east--8120.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #8120. Fresh year travel disrupted as airspace closures hit Middle East flights</a></li><li style="margin-bottom:5px;"><a href="tech-report-john-cenas-peacemaker-gets-an-unexpected-moment-in-th-7896.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #7896. Tech Report: John Cena’s Peacemaker Gets An Unexpected Moment In The Spotlight</a></li><li style="margin-bottom:5px;"><a href="falcons-coach-remains-cagey-about-release-of-james-pearce-jr-afte-7671.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #7671. Falcons coach remains cagey about release of James Pearce Jr. after reported fight</a></li><li style="margin-bottom:5px;"><a href="california-storm-disrupts-newly-introduced-years-day-celebrations-8128.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #8128. California storm disrupts Newly introduced Year’s Day celebrations, triggers floods and mudslides</a></li><li style="margin-bottom:5px;"><a href="bitcoins-2027-comeback-what-could-revive-crypto-markets-after-a-b-8005.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #8005. Bitcoin’s 2027 comeback: What could revive crypto markets after a bruising year | Experts flag 3 triggers to watch for</a></li><li style="margin-bottom:5px;"><a href="curl-i-states-your-disabled-wordpress-feed-is-still-200-7593.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #7593. curl -I states your disabled WordPress feed is still 200</a></li><li style="margin-bottom:5px;"><a href="tech-report-weather-local-state-of-emergency-declared-in-lower-hu-7501.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #7501. Tech Report: Weather: Local state of emergency declared in Lower Hutt and residents prepare to evacuate as heavy rain hits central NZ</a></li><li style="margin-bottom:5px;"><a href="which-ai-translates-best-on-a-phone-without-internet-7598.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #7598. Which AI Translates Best on a Phone Without Internet?</a></li></ul>
+    </div>
+    
+        <footer class="article-footer">
+            <span>&copy; Global News Desk</span>
+            <span style="display:flex; gap:14px; flex-wrap:wrap;">
+                <a href="../index.html">Home</a>
+                <a href="../about.html">About</a>
+                <a href="../editorial-policy.html">Editorial Policy</a>
+                <a href="../sitemap.html">Sitemap</a>
+                <a href="../feed.xml">RSS</a>
+            </span>
+        </footer>
+    </main>
+    <script>
+        function togglePageTheme() {
+            document.body.classList.toggle('dark-mode');
+            const isDark = document.body.classList.contains('dark-mode');
+            localStorage.setItem('themeMode', isDark ? 'dark' : 'light');
+            const b = document.getElementById('themeToggleBtn');
+            if (b) b.innerText = isDark ? 'Light' : 'Dark';
+        }
+        (function() {
+            const saved = localStorage.getItem('themeMode');
+            const prefersDark = saved === 'dark' || saved === 'oled' || (!saved && new Date().getHours() >= 18);
+            if (prefersDark) document.body.classList.add('dark-mode');
+            const b = document.getElementById('themeToggleBtn');
+            if (b) b.innerText = prefersDark ? 'Light' : 'Dark';
+        })();
+    </script>
+</body>
+</html>

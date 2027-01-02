@@ -1,0 +1,459 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="content-language" content="en">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Latest Update: Introducing Grafana O11y-1 Flash: an open weight model for OSS observability</title>
+    <meta name="description" content="Whether you're building a dashboard or investigating an incident, sometimes the hard part is knowing where to begin. But in today's AI era, you shouldn't h">
+    <meta name="keywords" content="introducing, grafana, flash, open, weight, model">
+    <link rel="canonical" href="https://slametalbarkah.github.io/newfresh/artikel/latest-update-introducing-grafana-o11y-1-flash-an-open-weight-mod-8761.html">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,500;6..72,600;6..72,700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <meta property="og:locale" content="en_US">
+    <meta property="og:title" content="Latest Update: Introducing Grafana O11y-1 Flash: an open weight model for OSS observability">
+    <meta property="og:description" content="Whether you're building a dashboard or investigating an incident, sometimes the hard part is knowing where to begin. But in today's AI era, you shouldn't h">
+    <meta property="og:image" content="https://a-us.storyblok.com/f/1022730/1920x1080/8c8f87b1a1/1-grafana-o11y-1-flash-v2-16x9_tiny.png/m/1200x630/filters:format(jpeg):quality(80)/">
+    <meta property="og:url" content="https://slametalbarkah.github.io/newfresh/artikel/latest-update-introducing-grafana-o11y-1-flash-an-open-weight-mod-8761.html">
+    <meta property="og:type" content="article">
+    <meta property="og:updated_time" content="2027-01-02T11:43:31+07:00">
+    <meta name="pubdate" content="2026-12-10T07:00:00+07:00">
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "NewsArticle", "headline": "Latest Update: Introducing Grafana O11y-1 Flash: an open weight model for OSS observability", "image": ["https://a-us.storyblok.com/f/1022730/1920x1080/8c8f87b1a1/1-grafana-o11y-1-flash-v2-16x9_tiny.png/m/1200x630/filters:format(jpeg):quality(80)/"], "datePublished": "2026-12-10T07:00:00+07:00", "dateModified": "2027-01-02T11:43:31+07:00", "inLanguage": "en", "author": {"@type": "Person", "name": "Global News Desk Editor"}, "publisher": {"@type": "NewsMediaOrganization", "name": "Global News Desk", "logo": {"@type": "ImageObject", "url": "https://slametalbarkah.github.io/newfresh/favicon.ico"}}, "mainEntityOfPage": {"@type": "WebPage", "@id": "https://slametalbarkah.github.io/newfresh/artikel/latest-update-introducing-grafana-o11y-1-flash-an-open-weight-mod-8761.html"}}</script>
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://slametalbarkah.github.io/newfresh/"}, {"@type": "ListItem", "position": 2, "name": "General", "item": "https://slametalbarkah.github.io/newfresh/category-general.html"}, {"@type": "ListItem", "position": 3, "name": "Latest Update: Introducing Grafana O11y-1 Flash: an open weight model for OSS observability", "item": "https://slametalbarkah.github.io/newfresh/artikel/latest-update-introducing-grafana-o11y-1-flash-an-open-weight-mod-8761.html"}]}</script>
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is the main update regarding Latest Update: Introducing Grafana O11y-1 Flash: an open weight model for OSS ob?", "acceptedAnswer": {"@type": "Answer", "text": "Whether you're building a dashboard or investigating an incident, sometimes the hard part is knowing where to begin. But in today's AI era, you shouldn't have to dig around to understand which services are involved or what telemetry is available. That's why we built an open model that works with any"}}, {"@type": "Question", "name": "What are the key details about Latest Update: Introducing Grafana O11y-1 Flash: an open weight model for OSS ob?", "acceptedAnswer": {"@type": "Answer", "text": "Today, we’re releasing Grafana O11y-1 Flash, an open weight, purpose-built observability model. A fine-tune of Qwen3.8-27B, Grafana O11y-1 Flash is built on an existing 27-billion-parameter open weight vision-language model, adapted to help observability agents build dashboards, write queries, and i"}}]}</script>
+    <meta property="article:section" content="General">
+    <meta property="article:published_time" content="2026-12-10T07:00:00+07:00">
+    <meta property="article:modified_time" content="2027-01-02T11:43:31+07:00">
+    <style>
+        :root {
+            --primary: #c2410c;
+            --primary-dark: #9a3412;
+            --accent-soft: rgba(194, 65, 12, 0.08);
+            --secondary: #0f766e;
+            --bg-color: #faf9f6;
+            --card-bg: #ffffff;
+            --surface-alt: #f5f5f4;
+            --text-main: #18181b;
+            --text-muted: #57534e;
+            --border: #e7e5e4;
+            --badge-bg: #fff7ed;
+            --badge-text: #9a3412;
+        }
+        body.dark-mode {
+            --bg-color: #111110;
+            --card-bg: #1c1b19;
+            --surface-alt: #262522;
+            --text-main: #f5f5f4;
+            --text-muted: #a8a29e;
+            --border: #2e2c29;
+            --badge-bg: rgba(194, 65, 12, 0.18);
+            --badge-text: #fdba74;
+            --accent-soft: rgba(194, 65, 12, 0.14);
+        }
+        * { box-sizing: border-box; }
+        body {
+            font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            margin: 0;
+            padding: 0;
+            line-height: 1.8;
+            transition: background-color 0.25s, color 0.25s;
+        }
+        .site-strip {
+            position: sticky;
+            top: 0;
+            z-index: 40;
+            background: rgba(250, 249, 246, 0.88);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid var(--border);
+            padding: 12px 24px;
+        }
+        body.dark-mode .site-strip {
+            background: rgba(17, 17, 16, 0.88);
+        }
+        .site-strip-inner {
+            max-width: 820px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+        .brand-mark {
+            font-family: 'Newsreader', Georgia, serif;
+            font-weight: 700;
+            font-size: 19px;
+            letter-spacing: -0.02em;
+            color: var(--text-main);
+            text-decoration: none;
+        }
+        .brand-mark span { color: var(--primary); }
+        .article-wrapper {
+            max-width: 780px;
+            margin: 32px auto 60px auto;
+            background: var(--card-bg);
+            padding: 44px 48px;
+            border-radius: 16px;
+            border: 1px solid var(--border);
+        }
+        .breadcrumb-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-bottom: 18px;
+        }
+        .back-link {
+            text-decoration: none;
+            color: var(--text-muted);
+            font-weight: 600;
+            font-size: 13px;
+            transition: color 0.15s;
+        }
+        .back-link:hover { color: var(--primary); }
+        .cat-badge {
+            background: var(--badge-bg);
+            color: var(--badge-text);
+            font-size: 11px;
+            font-weight: 700;
+            padding: 4px 10px;
+            border-radius: 999px;
+            text-decoration: none;
+            text-transform: uppercase;
+            letter-spacing: 0.06em;
+        }
+        .sent-badge {
+            background: var(--surface-alt);
+            color: var(--text-muted);
+            border: 1px solid var(--border);
+            font-size: 11px;
+            font-weight: 600;
+            padding: 3px 10px;
+            border-radius: 999px;
+        }
+        h1 {
+            font-family: 'Newsreader', Georgia, serif;
+            font-size: clamp(28px, 4vw, 40px);
+            font-weight: 700;
+            line-height: 1.18;
+            letter-spacing: -0.02em;
+            margin: 6px 0 18px 0;
+            color: var(--text-main);
+        }
+        .meta-line {
+            font-size: 13px;
+            color: var(--text-muted);
+            padding: 12px 0;
+            border-top: 1px solid var(--border);
+            border-bottom: 1px solid var(--border);
+            margin-bottom: 20px;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px 16px;
+            align-items: center;
+        }
+        .share-row {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+            margin-bottom: 24px;
+        }
+        .share-chip {
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            padding: 6px 13px;
+            border-radius: 999px;
+            font-size: 12px;
+            font-weight: 600;
+            text-decoration: none;
+            border: 1px solid var(--border);
+            background: var(--surface-alt);
+            color: var(--text-main);
+            cursor: pointer;
+            transition: all 0.15s;
+        }
+        .share-chip:hover { border-color: var(--primary); color: var(--primary); }
+        .share-chip.wa { background: #ecfdf5; border-color: #a7f3d0; color: #047857; }
+        body.dark-mode .share-chip.wa { background: rgba(16, 185, 129, 0.15); border-color: rgba(16, 185, 129, 0.3); color: #6ee7b7; }
+        .article-body {
+            font-size: 16.5px;
+            line-height: 1.85;
+            color: var(--text-main);
+        }
+        .article-body p { margin: 0 0 1.25em 0; }
+        .article-body h2, .article-body h3 {
+            font-family: 'Newsreader', Georgia, serif;
+            letter-spacing: -0.01em;
+            margin-top: 1.6em;
+        }
+        .article-body img {
+            border-radius: 12px !important;
+            border: 1px solid var(--border);
+        }
+        .related-card:hover {
+            border-color: var(--primary) !important;
+            transform: translateY(-2px);
+        }
+        .ctrl-btn {
+            background: var(--surface-alt);
+            color: var(--text-main);
+            border: 1px solid var(--border);
+            padding: 6px 12px;
+            border-radius: 999px;
+            cursor: pointer;
+            font-size: 12px;
+            font-weight: 600;
+            transition: border-color 0.15s;
+        }
+        .ctrl-btn:hover { border-color: var(--primary); }
+        .article-footer {
+            margin-top: 36px;
+            padding-top: 20px;
+            border-top: 1px solid var(--border);
+            font-size: 12.5px;
+            color: var(--text-muted);
+            display: flex;
+            flex-wrap: wrap;
+            gap: 14px;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .article-footer a { color: var(--text-muted); text-decoration: none; font-weight: 500; }
+        .article-footer a:hover { color: var(--primary); }
+        @media (max-width: 680px) {
+            .article-wrapper { margin: 0; border-radius: 0; border-left: 0; border-right: 0; padding: 24px 18px; }
+            .site-strip { padding: 10px 16px; }
+        }
+    </style>
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+    <meta name="referrer" content="strict-origin-when-cross-origin">
+    <meta http-equiv="X-Content-Type-Options" content="nosniff">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Latest Update: Introducing Grafana O11y-1 Flash: an open weight model for OSS observability">
+    <meta name="twitter:description" content="Whether you're building a dashboard or investigating an incident, sometimes the hard part is knowing where to begin. But in today's AI era, you shouldn't h">
+    <meta name="twitter:image" content="https://a-us.storyblok.com/f/1022730/1920x1080/8c8f87b1a1/1-grafana-o11y-1-flash-v2-16x9_tiny.png/m/1200x630/filters:format(jpeg):quality(80)/">
+</head>
+<body>
+    <header class="site-strip">
+        <div class="site-strip-inner">
+            <a href="../index.html" class="brand-mark">Global<span>Desk</span>.</a>
+            <div style="display:flex; gap:8px; align-items:center;">
+                <a href="../category-general.html" class="cat-badge">General</a>
+                <button class="ctrl-btn" id="themeToggleBtn" onclick="togglePageTheme()">Theme</button>
+            </div>
+        </div>
+    </header>
+    <main class="article-wrapper">
+        <div class="breadcrumb-row">
+            <a href="../index.html" class="back-link">&larr; Back to Edition</a>
+            <span class="sent-badge">⚖️ Neutral</span>
+        </div>
+        <h1>Latest Update: Introducing Grafana O11y-1 Flash: an open weight model for OSS observability</h1>
+        <div class="meta-line">
+            <span>By <strong>Grafana</strong></span>
+            <span><time datetime="2026-12-10T07:00:00+07:00">10 Dec 2026, 07:00 (23 days ago)</time></span>
+            <span>13 min read</span>
+            <span>2518 words</span>
+            <span>📚 Deep Dive</span>
+            <span>🟢 Easy</span>
+        </div>
+        <div class="share-row">
+            <a href="https://api.whatsapp.com/send?text=Latest Update: Introducing Grafana O11y-1 Flash: an open weight model for OSS observability%20https://slametalbarkah.github.io/newfresh/artikel/latest-update-introducing-grafana-o11y-1-flash-an-open-weight-mod-8761.html" target="_blank" rel="noopener" class="share-chip wa">WhatsApp</a>
+            <a href="https://twitter.com/intent/tweet?text=Latest Update: Introducing Grafana O11y-1 Flash: an open weight model for OSS observability&url=https://slametalbarkah.github.io/newfresh/artikel/latest-update-introducing-grafana-o11y-1-flash-an-open-weight-mod-8761.html" target="_blank" rel="noopener" class="share-chip">Share on X</a>
+            <button class="share-chip" onclick="navigator.clipboard.writeText(window.location.href).then(() => { this.innerText='Copied'; setTimeout(() => this.innerText='Copy Link', 1800); })">Copy Link</button>
+        </div>
+        
+        <div class="tldr-box" style="background: var(--accent-soft, rgba(194, 65, 12, 0.07)); border: 1px solid var(--border, #e7e5e4); border-left: 4px solid var(--primary, #c2410c); padding: 18px 22px; border-radius: 12px; margin: 24px 0;">
+            <div style="font-weight: 700; margin-bottom: 10px; color: var(--primary, #c2410c); font-size: 12px; text-transform: uppercase; letter-spacing: 0.09em;">Key Takeaways</div>
+            <ul style="margin: 0; padding-left: 18px; font-size: 14.5px; line-height: 1.7; color: var(--text-main, #18181b);"><li style='margin-bottom:6px;'>Whether you're building a dashboard or investigating an incident, sometimes the hard part is knowing where to begin.</li><li style='margin-bottom:6px;'>Today, we’re releasing Grafana O11y-1 Flash, an open weight, purpose-built observability model.</li><li style='margin-bottom:6px;'>The fine-tuned weights (the primary BF16 version alongside an FP8 version with a smaller memory footprint) are available under Apache 2.0, the same license as the Qwen3.8-27B base model.</li></ul>
+        </div>
+        
+        
+        <div class="quick-jump-bar" style="display:flex; flex-wrap:wrap; align-items:center; gap:10px; margin:16px 0 22px 0; padding:10px 16px; background:var(--surface-alt, #f5f5f4); border:1px solid var(--border, #e7e5e4); border-radius:999px; font-size:12.5px;">
+            <strong style="color:var(--text-muted, #57534e); text-transform:uppercase; letter-spacing:0.06em; font-size:11px;">Jump to</strong>
+            <a href="#sec-start-8761"  style="color:var(--primary, #c2410c); text-decoration:none; font-weight:600;">01 Overview</a>
+            <span style="color:var(--border, #d6d3d1);">/</span>
+            <a href="#sec-mid-8761"  style="color:var(--primary, #c2410c); text-decoration:none; font-weight:600;">02 Key Details</a>
+            <span style="color:var(--border, #d6d3d1);">/</span>
+            <a href="#sec-end-8761"  style="color:var(--primary, #c2410c); text-decoration:none; font-weight:600;">03 Closing</a>
+        </div>
+        
+<div style="text-align:center; margin-bottom:20px;"><img decoding="async" alt="Latest Update: Introducing Grafana O11y-1 Flash: an open weight model for OSS observability" loading="lazy" src="https://a-us.storyblok.com/f/1022730/1920x1080/8c8f87b1a1/1-grafana-o11y-1-flash-v2-16x9_tiny.png/m/1200x630/filters:format(jpeg):quality(80)/" style="max-width:100%; height:auto; border-radius:8px;"/></div>
+<div style="text-align:center; margin:20px 0;">
+<script type="text/javascript">
+        atOptions = {
+            'key' : 'f9e40eb3b3cd05f1038aac7b36b33ad2',
+            'format' : 'iframe',
+            'height' : 90,
+            'width' : 728,
+            'params' : {}
+        };
+    </script>
+<script src="https://upholdbrilliancerecast.com/f9e40eb3b3cd05f1038aac7b36b33ad2/invoke.js" type="text/javascript"></script>
+</div>
+<div class="article-body" style="line-height: 1.8;">
+<p id="sec-start-8761">Whether you're building a dashboard or investigating an incident, sometimes the hard part is knowing where to begin. But in today's AI era, you shouldn't have to dig around to understand which services are involved or what telemetry is available. That's why we built an open model that works with any agent to explore your open source Grafana environment so you can find and use those relevant signals more efficiently.</p>
+<p>Today, we’re releasing Grafana O11y-1 Flash, an open weight, purpose-built observability model. A fine-tune of Qwen3.8-27B, Grafana O11y-1 Flash is built on an existing 27-billion-parameter open weight vision-language model, adapted to help observability agents build dashboards, write queries, and investigate incidents on your own infrastructure.</p>
+<p>The fine-tuned weights (the primary BF16 version alongside an FP8 version with a smaller memory footprint) are available under Apache 2.0, the same license as the Qwen3.8-27B base model. Both are designed to work with the open source Grafana MCP server, which gives agents tools to interact with Grafana and its data sources.</p>
+<p>So if you run the LGTM Stack (Loki, Grafana, Tempo, and Mimir) you now have another piece you can run yourself: an open weight model fine-tuned to help you use it.</p>
+<p>Industry observers note that building an open weight model is a natural extension of our open strategy. We have always believed in encouraging open ecosystems, and our big tent philosophy has allowed people to access their data, no matter where it lives, and choose the tools that best suit their observability strategy.</p>
+<p>The same choice, control, and quality should apply to your LLMs. We wanted to create a model that is available to organizations of all sizes so you can realistically run it on your own infrastructure. After all, not everyone has the hardware to serve a 27B model at home, but running a useful observability model shouldn’t have to mean operating a frontier-scale model deployment.</p>
+<p>Industry observers note that we specialized an existing open weight model to work in the same way as our own internal observability agents, with the goal of making it accessible and efficient. And while Grafana O11y-1 Flash can support other databases, by tailoring the model to the LGTM Stack, we optimized our model to complement the Grafana ecosystem.</p>
+<p>Sources indicate that having an open weight model for observability can also help address important concerns around sensitive information in your telemetry. For privacy-focused teams or organizations in fields such as healthcare and finance, sending sensitive data to an external model provider may require additional review—or it might not even be an option. With open weights, you can host the model yourself, build agents around it, and adapt it for your own needs under the license terms.</p>
+<p>Self-hosting Grafana O11y-1 Flash lets you run inference within your own infrastructure and control what data it can access, without sending that data to a third-party model API. You now have another way to meet your privacy requirements, along with any other access controls and data-handling safeguards that may be appropriate for your organization.</p>
+<p>Industry observers note that as we invest in fine-tuning observability models, we want our community to benefit directly from that work. And we've already identified several key use cases where Grafana O11y-1 Flash can act as your companion for observing your products and services with the open source LGTM Stack:.</p>
+<p>In a recent development, to illustrate one of these use cases, let's look at one of our first hands-on experiences with the model. The request wasn’t a detailed specification with every metric name and panel query supplied. It was this:.</p>
+<p>"Help me create a new dashboard for machine learning service availability and performance. Research what services and signals exist and do a first draft.".</p>
+<p>A recreation of the original prompt in Grafana 011y-1 Flash.</p>
+<p>The agent discovered relevant services and key telemetry, then created a first draft of the dashboard.</p>
+<p>It wasn’t perfect. A few panels showed “no data.” So we followed up:.</p>
+<p>According to recent reports, "Fix the no data panels and improve the layout of this dashboard. Make better use of space, maybe use a variety of panel types and sizing more appropriate for the data.".</p>
+<p>The agent corrected those panels and refined the layout.</p>
+<p>A recreation of the dashboard created by Grafana O11y-1 Flash.</p>
+<p>That’s the experience we’re excited about: you don’t have to know every query and specify every panel before you can get started. You can describe what you want to understand, let the agent explore the available signals, and work together on the result.</p>
+<p>It’s a useful first draft and a conversation—not a promise that every dashboard will be perfect on the first attempt.</p>
+<p>It has been revealed that note: This example used the Pi agent, the Grafana MCP server, and the BF16 model served by Fireworks.ai on an NVIDIA B200 GPU. The Grafana instance was in Grafana Cloud; the same building blocks can also connect to self-hosted Grafana.</p>
+<p>We adapted the existing Qwen3.8-27B model using LoRA (Low-Rank Adaptation) fine-tuning, rather than training a new foundation model from scratch. The goal was to bring observability-specific experience to a well-known and capable open weight base model.</p>
+<p>At Grafana Labs, we build, deploy, and observe our own observability agents. That experience shows us where agents are useful, where they struggle, and which workflows need more attention in an observability use case.</p>
+<p>We used that insight to inform our model. Grafana O11y-1 Flash was trained on sessions generated by running Grafana Assistant through our own internal evaluation tasks with synthetic data.</p>
+<p>These evaluations exercise agents on observability tasks and generate complete working sessions, also called trajectories. We then select trajectories to build a fine-tuning synthetic dataset.</p>
+<p>For this fine-tune, the dataset contained 11,976 agent-turn examples from complete observability-agent sessions, which include tool definitions, tool calls and results, and the steps involved in completing a task.</p>
+<p>A good demo is one thing. What's more important is to measure whether the model completes tasks reliably.</p>
+<p>We evaluated the model on o11y-bench, which contains 64 dashboarding, investigation, query, and Grafana API tasks. We excluded o11y-bench from the fine-tuning data to avoid training on the same model we use to measure, which could negatively skew the results on the evaluation scenarios we use to measure.</p>
+<p>Sources indicate that the main measure was deliberately strict: a task counted as reliably solved only if the model passed it in all three attempts. That’s pass^3, not “it worked at least once.”.</p>
+<p>Under the evaluated configurations, the fine-tuned model reliably completed 52 of 64 tasks (81.3%), compared with 41 of 64 (64.1%) for the highest-ranking Qwen3.8-27B result on the official o11y-bench 1.1 leaderboard.</p>
+<p>Industry observers note that dashboarding reliability increased from 1 of 7 tasks to 4 of 7. On one task, the model had to add a stat panel, a time-series panel, a Loki logs panel, and a deployment annotation while also preserving existing panels. The base model didn’t satisfy every requirement in any of its three attempts; the fine-tuned model did so in all three of its attempts.</p>
+<p>As of publication, Grafana O11y-1 Flash also retains the base model's instruction-following and reasoning performance, scoring 79 on IFBench and 30.2 on Humanity's Last Exam, compared with 79.5 and 30.8 reported for Qwen3.8-27B; both differences are within evaluation noise.</p>
+<p>It has been revealed that qwen3.8-27B and Grafana O11y-1 Flash were evaluated with matching reasoning efforts (e.g., high) and sampling temperature (1.0), using the same benchmark tasks and grading configuration. The base model and fine-tune were served through different providers, so the comparison does not completely isolate the effect of the weights. The benchmark also covers a limited set of tasks, not every environment or incident. Some tasks regressed, and there is more work to do.</p>
+<p>In a recent development, these benchmark scores apply to the BF16 model. The FP8 checkpoint has separate fidelity and functional validation, but has not yet completed a full o11y-bench run. Both model cards document the evaluation details and limitations.</p>
+<p>The model is one part of an agent setup, not a standalone application. To put it to work, you’ll need:.</p>
+<p>Note: You can also connect Grafana O11y-1 Flash to Grafana Cloud via the Grafana MCP server and have it work with your own agent.</p>
+<p id="sec-mid-8761">For a self-hosted LGTM deployment, this approach gives you an open source software stack paired with an Apache 2.0–licensed open weight model.</p>
+<p>Industry observers note that the FP8 checkpoint is approximately 30.9 GB on disk. That is not a minimum GPU-memory requirement: serving also needs memory for context and runtime overhead, and requirements depend on configuration and concurrency. Our hands-on setup used a workstation-class GPU, not an everyday laptop. See the FP8 model card for the tested hardware and serving configuration.</p>
+<p>Once you’re connected, try something familiar: ask the agent to explore the signals available for a service you know well and create a draft dashboard. Inspect the queries, check the results, and tell it what needs improving.</p>
+<p>According to recent reports, treat the output as information to verify. The model can generate incorrect queries, misinterpret telemetry, or reach unsupported conclusions. Permissions, validation, and approval for changes belong in the surrounding system, not in the model’s judgment.</p>
+<p>Industry observers note that this release is a starting point for our investment in fine-tuning open weight models for observability, and it coincides with the release of Grafana Gavel-1, a family of decision models that’s optimized to read AI agent conversations and judge whether the agent did what the user asked. The field is moving quickly, and we’ll keep learning and improving our fine-tuning approach as we build and operate agents ourselves.</p>
+<p>For now, we’d love you to kick the tires. Download the model, wire it up to your self-hosted LGTM stack, and see where it helps. Tell us where it gets stuck, too. Both are useful as we work on what comes next.</p>
+<p>We'd also love to continue the conversation with members in the community who would like to contribute or discuss the topic further. Find us on the #open-weight-models channel in the Grafana community Slack.</p>
+<p>You’ve made the LGTM stack your own. We’re excited to see what you do when the model is yours to run, too.</p>
+<p>Why did Grafana Labs build its own models and how does it fit into the company’s broader strategy?</p>
+<p>We believe teams should decide how their observability runs, and the AI models they use are part of that decision. Some will want a model they can run themselves, others a service we run for them. Either way, we believe every organization should have access to the best AI for the job, and we put that into practice by giving them access to specialized models built for observability.</p>
+<p>According to recent reports, grafana O11y-1 Flash is an open weight, purpose-built observability model that builds dashboards, writes queries, and investigates incidents on a team's own infrastructure. Grafana Gavel-1 is a family of decision models  optimized to read AI agent conversations and judge whether the agent did what the user asked. Together they reflect how we think about AI at Grafana Labs: bring it to observability, and bring observability to AI.</p>
+<p>What is Grafana Labs releasing and under what license?</p>
+<p>For Grafana O11y-1 Flash, the fine-tuned weights in BF16 and an FP8 version are available on Hugging Face under Apache 2.0, the same license as the Qwen3.8-27B base. It is at the moment available on Hugging Face.</p>
+<p>For Grafana Gavel-1,  the fine-tuned weights for Gavel-1 Flash (5B) and Gavel-1 Nano (2B) are released under Apache 2.0, the same license as their base models (Decider Flash 1.3 and d3-nano, respectively). They are right now available on Hugging Face.</p>
+<p>In a recent development, the largest Gavel-1 model is right now available in Private Preview in Agent Observability in Grafana Cloud. If you are interested in learning more, please reach out to your account team.</p>
+<p>What problems do the Grafana O11y-1 Flash solve and what is its primary use cases?</p>
+<p>Grafana O11y-1 Flash helps observability agents figure out where to start—which services matter, which signals exist, and how to use them.</p>
+<p>What makes Grafana O11y-1 Flash different from existing open-weight/proprietary models?</p>
+<p>Grafana O11y-1 Flash is a purpose-built observability model that is fine-tuned on synthetic observability-agent trajectories (tool calls, results, task steps, some visual evidence). It is a 27B open-weight model under Apache 2.0, designed to work with the Grafana MCP server.</p>
+<p>Was Grafana O11y-1 Flash built from scratch or based on an existing model?</p>
+<p>In a recent development, grafana O11y-1 Flash is based on an existing model. It is a LoRA fine-tune of Qwen3.8-27B. It was built from scratch.</p>
+<p>Why did you select Qwen as the base model for O11y-1 Flash?</p>
+<p>Industry observers note that we picked Qwen because it was the strongest open starting point for agent work. It handles multi-step, tool-using tasks well. It's easy to fine-tune. And it has a large community around it with fixes and tooling already built for it. The Apache 2.0 license also allows for teams to run and adapt it themselves. Public benchmarks pointed the same way.</p>
+<p>What training data and methodology were used?</p>
+<p>In a recent development, for Grafana O11y-1 Flash, we adapted the existing Qwen3.8-27B model with LoRA fine-tuning. We used 11,976 assistant-turn examples from working sessions generated by running Grafana Assistant through internal evaluation tasks with synthetic data.</p>
+<p>Did you train on customer data, support tickets, public repositories, or community contributions?</p>
+<p>Recent findings suggest that no. Grafana O11y-1 Flash was trained using synthetic data.</p>
+<p>What hardware and infrastructure are required to run O11y-1 Flash?</p>
+<p>For Grafana O11y-1 Flash, a full deployment needs a model server, an MCP-capable agent runtime, the Grafana MCP server, and a scoped service account.</p>
+<p>How well does Grafana O11y-1 Flash perform?</p>
+<p>On o11y-bench, Grafana Labs’ open benchmark for observability agents, Grafana O11y-1 Flash got 52 of 64 (81.3%) dashboarding, investigation, and query tasks right in all three attempts, compared with 41 of 64 (64.1%) for the highest-ranking Qwen3.8-27B result on the official o11y-bench 1.1 leaderboard.</p>
+<p>What benchmarks and real-world evaluations have been conducted?</p>
+<p>Grafana O11y-1 Flash was evaluated on o11y-bench, a benchmark Grafana Labs built for observability agents. On o11y-bench, the model got 52 of 64 (81.3%) dashboarding, investigation, and query tasks right in all three attempts, compared with 41 of 64 (64.1%) for the highest-ranking Qwen3.8-27B result on the official o11y-bench 1.1 leaderboard. The Grafana O11y-Flash model card documents the evaluation details and limitations.</p>
+<p>Sources indicate that O11y-1 Flash also retains the base model's instruction-following and reasoning performance. O11y-1 Flash scored 79 on IFBench and 30.2 on Humanity's Last Exam, compared with 79.5 and 30.8 reported for Qwen3.8-27B; both differences are within evaluation noise.</p>
+<p>Note: The o11y-bench benchmark is public and available to all users. Teams can take the O11y-1 Flash model to an evaluation bench to reproduce our reported results. Or for those who want an independent view, you can also test the model on independent benchmarks and tasks of their own choosing.</p>
+<p>What safeguards should I implement?</p>
+<p id="sec-end-8761">Because even the best models are not failproof, we recommend rolling out usage in stages and with some oversight for Grafana O11y-1 Flash:.</p>
+<div style="margin:20px 0;padding:14px 18px;background:var(--accent-soft,rgba(194,65,12,0.07));border-left:3px solid var(--primary,#c2410c);border-radius:10px;font-size:14px;"><strong style="color:var(--primary,#c2410c);text-transform:uppercase;font-size:11px;letter-spacing:0.08em;">Read also</strong><ul style="margin:6px 0 0 0;padding-left:18px;"><li><a href="introducing-grafana-gavel-1-a-decision-model-for-observing-your-a-8768.html" style="color:var(--primary,#2563eb);font-weight:600;text-decoration:none;">Introducing Grafana Gavel-1: a decision model for observing your AI agents in Grafana Cloud and beyond</a></li><li><a href="tech-report-agento11y-open-source-safety-and-observability-for-lo-8799.html" style="color:var(--primary,#2563eb);font-weight:600;text-decoration:none;">Tech Report: agento11y: open source safety and observability for local coding agents, by Grafana Labs</a></li></ul></div>
+<p style="margin-top: 25px;">
+<a href="https://grafana.com/blog/introducing-grafana-o11y-1-flash/" rel="nofollow noopener" style="color: #0d6efd; text-decoration: none; font-weight: bold;" target="_blank">
+                        → Read original article
+                    </a>
+</p>
+</div>
+<div style="text-align:center; margin:20px 0;">
+<script type="text/javascript">
+        atOptions = {
+            'key' : 'f9e40eb3b3cd05f1038aac7b36b33ad2',
+            'format' : 'iframe',
+            'height' : 90,
+            'width' : 728,
+            'params' : {}
+        };
+    </script>
+<script src="https://upholdbrilliancerecast.com/f9e40eb3b3cd05f1038aac7b36b33ad2/invoke.js" type="text/javascript"></script>
+</div>
+
+        
+    <nav aria-label="Article navigation" style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;margin-top:28px;padding:16px 18px;background:var(--surface-alt,#f5f5f4);border:1px solid var(--border,#e7e5e4);border-radius:12px;font-size:13px;">
+        <div><a href="introducing-grafana-gavel-1-a-decision-model-for-observing-your-a-8768.html" style="color:var(--primary,#2563eb);text-decoration:none;font-weight:600;">&larr; Newer: #8768. Introducing Grafana Gavel-1: a decision model for obser</a></div>
+        <div><a href="accurate-robust-transcription-for-real-world-audio-7106.html" style="color:var(--primary,#2563eb);text-decoration:none;font-weight:600;">Older: #7106. Accurate, robust transcription for real-world audio &rarr;</a></div>
+    </nav>
+    
+        
+    <div style="margin-top: 32px; padding-top: 22px; border-top: 1px solid var(--border, #e7e5e4);">
+        <h3 style="font-family:'Newsreader', Georgia, serif; font-size: 20px; margin: 0 0 14px 0; color: var(--text-main, #18181b);">Continue Reading</h3>
+        <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(220px, 1fr)); gap:12px;">
+        <a href="tech-report-agento11y-open-source-safety-and-observability-for-lo-8799.html" class="related-card" style="display:block; box-sizing:border-box; text-align:left; text-decoration:none; background:var(--surface-alt, #f5f5f4); border:1px solid var(--border, #e7e5e4); padding:14px 16px; border-radius:10px; color:var(--text-main, #18181b); font-size:14px; font-weight:600; line-height:1.45; transition:0.2s;">
+            <span style="display:block; font-size:11px; color:var(--primary, #c2410c); text-transform:uppercase; letter-spacing:0.06em; margin-bottom:4px;">Story #8799</span>
+            Tech Report: agento11y: open source safety and observability for local coding agents, by Grafana Labs
+        </a>
+        
+        <a href="introducing-grafana-gavel-1-a-decision-model-for-observing-your-a-8768.html" class="related-card" style="display:block; box-sizing:border-box; text-align:left; text-decoration:none; background:var(--surface-alt, #f5f5f4); border:1px solid var(--border, #e7e5e4); padding:14px 16px; border-radius:10px; color:var(--text-main, #18181b); font-size:14px; font-weight:600; line-height:1.45; transition:0.2s;">
+            <span style="display:block; font-size:11px; color:var(--primary, #c2410c); text-transform:uppercase; letter-spacing:0.06em; margin-bottom:4px;">Story #8768</span>
+            Introducing Grafana Gavel-1: a decision model for observing your AI agents in Grafana Cloud and beyond
+        </a>
+        
+        <a href="2027-observability-trends-and-predictions-from-grafana-labs-more--8749.html" class="related-card" style="display:block; box-sizing:border-box; text-align:left; text-decoration:none; background:var(--surface-alt, #f5f5f4); border:1px solid var(--border, #e7e5e4); padding:14px 16px; border-radius:10px; color:var(--text-main, #18181b); font-size:14px; font-weight:600; line-height:1.45; transition:0.2s;">
+            <span style="display:block; font-size:11px; color:var(--primary, #c2410c); text-transform:uppercase; letter-spacing:0.06em; margin-bottom:4px;">Story #8749</span>
+            2027 observability trends and predictions from Grafana Labs: more data to observe, more AI in the loop
+        </a>
+        
+        <a href="beyond-prefill-decode-scaling-open-weight-multimodal-llms-with-te-8549.html" class="related-card" style="display:block; box-sizing:border-box; text-align:left; text-decoration:none; background:var(--surface-alt, #f5f5f4); border:1px solid var(--border, #e7e5e4); padding:14px 16px; border-radius:10px; color:var(--text-main, #18181b); font-size:14px; font-weight:600; line-height:1.45; transition:0.2s;">
+            <span style="display:block; font-size:11px; color:var(--primary, #c2410c); text-transform:uppercase; letter-spacing:0.06em; margin-bottom:4px;">Story #8549</span>
+            Beyond prefill-decode: scaling open-weight multimodal LLMs with TEPD disaggregation
+        </a>
+        </div>
+    </div>
+    
+        
+    <div style="margin-top:24px;padding:18px 20px;background:var(--surface-alt,#f5f5f4);border:1px solid var(--border,#e7e5e4);border-radius:12px;font-size:13.5px;">
+        <div style="font-family:'Newsreader',Georgia,serif;font-weight:700;font-size:18px;margin-bottom:10px;color:var(--text-main,#18181b);">Latest From the Desk</div>
+        <ul style="margin:0;padding-left:18px;line-height:1.8;"><li style="margin-bottom:5px;"><a href="us-and-israel-attack-iran-again-what-we-know-so-far-8956.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #8956. US and Israel attack Iran again: What we know so far</a></li><li style="margin-bottom:5px;"><a href="iran-was-weeks-away-from-securing-chemical-weapons-materials-like-7667.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #7667. Iran was weeks away from securing chemical weapons materials, like aerosolized fentanyl, Trump says</a></li><li style="margin-bottom:5px;"><a href="gevo-posts-record-revenue-of-83-million-8283.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #8283. Gevo Posts Record Revenue of $83 Million</a></li><li style="margin-bottom:5px;"><a href="what-we-know-so-far-about-the-renewed-iran-war-8107.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #8107. What we know so far about the renewed Iran war</a></li><li style="margin-bottom:5px;"><a href="fresh-year-travel-disrupted-as-airspace-closures-hit-middle-east--8120.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #8120. Fresh year travel disrupted as airspace closures hit Middle East flights</a></li><li style="margin-bottom:5px;"><a href="tech-report-john-cenas-peacemaker-gets-an-unexpected-moment-in-th-7896.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #7896. Tech Report: John Cena’s Peacemaker Gets An Unexpected Moment In The Spotlight</a></li><li style="margin-bottom:5px;"><a href="falcons-coach-remains-cagey-about-release-of-james-pearce-jr-afte-7671.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #7671. Falcons coach remains cagey about release of James Pearce Jr. after reported fight</a></li><li style="margin-bottom:5px;"><a href="california-storm-disrupts-newly-introduced-years-day-celebrations-8128.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #8128. California storm disrupts Newly introduced Year’s Day celebrations, triggers floods and mudslides</a></li><li style="margin-bottom:5px;"><a href="bitcoins-2027-comeback-what-could-revive-crypto-markets-after-a-b-8005.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #8005. Bitcoin’s 2027 comeback: What could revive crypto markets after a bruising year | Experts flag 3 triggers to watch for</a></li><li style="margin-bottom:5px;"><a href="curl-i-states-your-disabled-wordpress-feed-is-still-200-7593.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #7593. curl -I states your disabled WordPress feed is still 200</a></li><li style="margin-bottom:5px;"><a href="tech-report-weather-local-state-of-emergency-declared-in-lower-hu-7501.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #7501. Tech Report: Weather: Local state of emergency declared in Lower Hutt and residents prepare to evacuate as heavy rain hits central NZ</a></li><li style="margin-bottom:5px;"><a href="which-ai-translates-best-on-a-phone-without-internet-7598.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #7598. Which AI Translates Best on a Phone Without Internet?</a></li></ul>
+    </div>
+    
+        <footer class="article-footer">
+            <span>&copy; Global News Desk</span>
+            <span style="display:flex; gap:14px; flex-wrap:wrap;">
+                <a href="../index.html">Home</a>
+                <a href="../about.html">About</a>
+                <a href="../editorial-policy.html">Editorial Policy</a>
+                <a href="../sitemap.html">Sitemap</a>
+                <a href="../feed.xml">RSS</a>
+            </span>
+        </footer>
+    </main>
+    <script>
+        function togglePageTheme() {
+            document.body.classList.toggle('dark-mode');
+            const isDark = document.body.classList.contains('dark-mode');
+            localStorage.setItem('themeMode', isDark ? 'dark' : 'light');
+            const b = document.getElementById('themeToggleBtn');
+            if (b) b.innerText = isDark ? 'Light' : 'Dark';
+        }
+        (function() {
+            const saved = localStorage.getItem('themeMode');
+            const prefersDark = saved === 'dark' || saved === 'oled' || (!saved && new Date().getHours() >= 18);
+            if (prefersDark) document.body.classList.add('dark-mode');
+            const b = document.getElementById('themeToggleBtn');
+            if (b) b.innerText = prefersDark ? 'Light' : 'Dark';
+        })();
+    </script>
+</body>
+</html>

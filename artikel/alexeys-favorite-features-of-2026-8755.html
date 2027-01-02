@@ -1,0 +1,458 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="content-language" content="en">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Alexey's favorite features of 2026</title>
+    <meta name="description" content="As 2026 draws to a close, I thought I'd look back at some of my favorite ClickHouse features, just as I did last year. This year also marked ten years sinc">
+    <meta name="keywords" content="alexey, favorite, features">
+    <link rel="canonical" href="https://slametalbarkah.github.io/newfresh/artikel/alexeys-favorite-features-of-2026-8755.html">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,500;6..72,600;6..72,700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <meta property="og:locale" content="en_US">
+    <meta property="og:title" content="Alexey's favorite features of 2026">
+    <meta property="og:description" content="As 2026 draws to a close, I thought I'd look back at some of my favorite ClickHouse features, just as I did last year. This year also marked ten years sinc">
+    <meta property="og:image" content="https://clickhouse.com/_next/image?url=%2Fuploads%2Falexey_favorite_features_2026_banner_0a43c8bd16.jpg&w=1200&h=630&q=75">
+    <meta property="og:url" content="https://slametalbarkah.github.io/newfresh/artikel/alexeys-favorite-features-of-2026-8755.html">
+    <meta property="og:type" content="article">
+    <meta property="og:updated_time" content="2027-01-02T11:43:30+07:00">
+    <meta name="pubdate" content="2026-12-27T17:16:42+07:00">
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "NewsArticle", "headline": "Alexey's favorite features of 2026", "image": ["https://clickhouse.com/_next/image?url=%2Fuploads%2Falexey_favorite_features_2026_banner_0a43c8bd16.jpg&w=1200&h=630&q=75"], "datePublished": "2026-12-27T17:16:42+07:00", "dateModified": "2027-01-02T11:43:30+07:00", "inLanguage": "en", "author": {"@type": "Person", "name": "Global News Desk Editor"}, "publisher": {"@type": "NewsMediaOrganization", "name": "Global News Desk", "logo": {"@type": "ImageObject", "url": "https://slametalbarkah.github.io/newfresh/favicon.ico"}}, "mainEntityOfPage": {"@type": "WebPage", "@id": "https://slametalbarkah.github.io/newfresh/artikel/alexeys-favorite-features-of-2026-8755.html"}}</script>
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://slametalbarkah.github.io/newfresh/"}, {"@type": "ListItem", "position": 2, "name": "General", "item": "https://slametalbarkah.github.io/newfresh/category-general.html"}, {"@type": "ListItem", "position": 3, "name": "Alexey's favorite features of 2026", "item": "https://slametalbarkah.github.io/newfresh/artikel/alexeys-favorite-features-of-2026-8755.html"}]}</script>
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is the main update regarding Alexey's favorite features of 2026?", "acceptedAnswer": {"@type": "Answer", "text": "As 2026 draws to a close, I thought I'd look back at some of my favorite ClickHouse features, just as I did last year. This year also marked ten years since we made ClickHouse open source."}}, {"@type": "Question", "name": "What are the key details about Alexey's favorite features of 2026?", "acceptedAnswer": {"@type": "Answer", "text": "The twelve releases from 26.1 to 26.12 contain 474 latest-feature PRs 🦃, 1,808 performance PRs ⌚, and 5,333 bug-fix PRs 🍄."}}]}</script>
+    <meta property="article:section" content="General">
+    <meta property="article:published_time" content="2026-12-27T17:16:42+07:00">
+    <meta property="article:modified_time" content="2027-01-02T11:43:30+07:00">
+    <style>
+        :root {
+            --primary: #c2410c;
+            --primary-dark: #9a3412;
+            --accent-soft: rgba(194, 65, 12, 0.08);
+            --secondary: #0f766e;
+            --bg-color: #faf9f6;
+            --card-bg: #ffffff;
+            --surface-alt: #f5f5f4;
+            --text-main: #18181b;
+            --text-muted: #57534e;
+            --border: #e7e5e4;
+            --badge-bg: #fff7ed;
+            --badge-text: #9a3412;
+        }
+        body.dark-mode {
+            --bg-color: #111110;
+            --card-bg: #1c1b19;
+            --surface-alt: #262522;
+            --text-main: #f5f5f4;
+            --text-muted: #a8a29e;
+            --border: #2e2c29;
+            --badge-bg: rgba(194, 65, 12, 0.18);
+            --badge-text: #fdba74;
+            --accent-soft: rgba(194, 65, 12, 0.14);
+        }
+        * { box-sizing: border-box; }
+        body {
+            font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            margin: 0;
+            padding: 0;
+            line-height: 1.8;
+            transition: background-color 0.25s, color 0.25s;
+        }
+        .site-strip {
+            position: sticky;
+            top: 0;
+            z-index: 40;
+            background: rgba(250, 249, 246, 0.88);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid var(--border);
+            padding: 12px 24px;
+        }
+        body.dark-mode .site-strip {
+            background: rgba(17, 17, 16, 0.88);
+        }
+        .site-strip-inner {
+            max-width: 820px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+        .brand-mark {
+            font-family: 'Newsreader', Georgia, serif;
+            font-weight: 700;
+            font-size: 19px;
+            letter-spacing: -0.02em;
+            color: var(--text-main);
+            text-decoration: none;
+        }
+        .brand-mark span { color: var(--primary); }
+        .article-wrapper {
+            max-width: 780px;
+            margin: 32px auto 60px auto;
+            background: var(--card-bg);
+            padding: 44px 48px;
+            border-radius: 16px;
+            border: 1px solid var(--border);
+        }
+        .breadcrumb-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-bottom: 18px;
+        }
+        .back-link {
+            text-decoration: none;
+            color: var(--text-muted);
+            font-weight: 600;
+            font-size: 13px;
+            transition: color 0.15s;
+        }
+        .back-link:hover { color: var(--primary); }
+        .cat-badge {
+            background: var(--badge-bg);
+            color: var(--badge-text);
+            font-size: 11px;
+            font-weight: 700;
+            padding: 4px 10px;
+            border-radius: 999px;
+            text-decoration: none;
+            text-transform: uppercase;
+            letter-spacing: 0.06em;
+        }
+        .sent-badge {
+            background: var(--surface-alt);
+            color: var(--text-muted);
+            border: 1px solid var(--border);
+            font-size: 11px;
+            font-weight: 600;
+            padding: 3px 10px;
+            border-radius: 999px;
+        }
+        h1 {
+            font-family: 'Newsreader', Georgia, serif;
+            font-size: clamp(28px, 4vw, 40px);
+            font-weight: 700;
+            line-height: 1.18;
+            letter-spacing: -0.02em;
+            margin: 6px 0 18px 0;
+            color: var(--text-main);
+        }
+        .meta-line {
+            font-size: 13px;
+            color: var(--text-muted);
+            padding: 12px 0;
+            border-top: 1px solid var(--border);
+            border-bottom: 1px solid var(--border);
+            margin-bottom: 20px;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px 16px;
+            align-items: center;
+        }
+        .share-row {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+            margin-bottom: 24px;
+        }
+        .share-chip {
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            padding: 6px 13px;
+            border-radius: 999px;
+            font-size: 12px;
+            font-weight: 600;
+            text-decoration: none;
+            border: 1px solid var(--border);
+            background: var(--surface-alt);
+            color: var(--text-main);
+            cursor: pointer;
+            transition: all 0.15s;
+        }
+        .share-chip:hover { border-color: var(--primary); color: var(--primary); }
+        .share-chip.wa { background: #ecfdf5; border-color: #a7f3d0; color: #047857; }
+        body.dark-mode .share-chip.wa { background: rgba(16, 185, 129, 0.15); border-color: rgba(16, 185, 129, 0.3); color: #6ee7b7; }
+        .article-body {
+            font-size: 16.5px;
+            line-height: 1.85;
+            color: var(--text-main);
+        }
+        .article-body p { margin: 0 0 1.25em 0; }
+        .article-body h2, .article-body h3 {
+            font-family: 'Newsreader', Georgia, serif;
+            letter-spacing: -0.01em;
+            margin-top: 1.6em;
+        }
+        .article-body img {
+            border-radius: 12px !important;
+            border: 1px solid var(--border);
+        }
+        .related-card:hover {
+            border-color: var(--primary) !important;
+            transform: translateY(-2px);
+        }
+        .ctrl-btn {
+            background: var(--surface-alt);
+            color: var(--text-main);
+            border: 1px solid var(--border);
+            padding: 6px 12px;
+            border-radius: 999px;
+            cursor: pointer;
+            font-size: 12px;
+            font-weight: 600;
+            transition: border-color 0.15s;
+        }
+        .ctrl-btn:hover { border-color: var(--primary); }
+        .article-footer {
+            margin-top: 36px;
+            padding-top: 20px;
+            border-top: 1px solid var(--border);
+            font-size: 12.5px;
+            color: var(--text-muted);
+            display: flex;
+            flex-wrap: wrap;
+            gap: 14px;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .article-footer a { color: var(--text-muted); text-decoration: none; font-weight: 500; }
+        .article-footer a:hover { color: var(--primary); }
+        @media (max-width: 680px) {
+            .article-wrapper { margin: 0; border-radius: 0; border-left: 0; border-right: 0; padding: 24px 18px; }
+            .site-strip { padding: 10px 16px; }
+        }
+    </style>
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+    <meta name="referrer" content="strict-origin-when-cross-origin">
+    <meta http-equiv="X-Content-Type-Options" content="nosniff">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Alexey's favorite features of 2026">
+    <meta name="twitter:description" content="As 2026 draws to a close, I thought I'd look back at some of my favorite ClickHouse features, just as I did last year. This year also marked ten years sinc">
+    <meta name="twitter:image" content="https://clickhouse.com/_next/image?url=%2Fuploads%2Falexey_favorite_features_2026_banner_0a43c8bd16.jpg&w=1200&h=630&q=75">
+</head>
+<body>
+    <header class="site-strip">
+        <div class="site-strip-inner">
+            <a href="../index.html" class="brand-mark">Global<span>Desk</span>.</a>
+            <div style="display:flex; gap:8px; align-items:center;">
+                <a href="../category-general.html" class="cat-badge">General</a>
+                <button class="ctrl-btn" id="themeToggleBtn" onclick="togglePageTheme()">Theme</button>
+            </div>
+        </div>
+    </header>
+    <main class="article-wrapper">
+        <div class="breadcrumb-row">
+            <a href="../index.html" class="back-link">&larr; Back to Edition</a>
+            <span class="sent-badge">⚖️ Neutral</span>
+        </div>
+        <h1>Alexey's favorite features of 2026</h1>
+        <div class="meta-line">
+            <span>By <strong>Clickhouse</strong></span>
+            <span><time datetime="2026-12-27T17:16:42+07:00">27 Dec 2026, 17:16 (5 days ago)</time></span>
+            <span>19 min read</span>
+            <span>3864 words</span>
+            <span>📚 Deep Dive</span>
+            <span>🟡 Moderate</span>
+        </div>
+        <div class="share-row">
+            <a href="https://api.whatsapp.com/send?text=Alexey's favorite features of 2026%20https://slametalbarkah.github.io/newfresh/artikel/alexeys-favorite-features-of-2026-8755.html" target="_blank" rel="noopener" class="share-chip wa">WhatsApp</a>
+            <a href="https://twitter.com/intent/tweet?text=Alexey's favorite features of 2026&url=https://slametalbarkah.github.io/newfresh/artikel/alexeys-favorite-features-of-2026-8755.html" target="_blank" rel="noopener" class="share-chip">Share on X</a>
+            <button class="share-chip" onclick="navigator.clipboard.writeText(window.location.href).then(() => { this.innerText='Copied'; setTimeout(() => this.innerText='Copy Link', 1800); })">Copy Link</button>
+        </div>
+        
+        <div class="tldr-box" style="background: var(--accent-soft, rgba(194, 65, 12, 0.07)); border: 1px solid var(--border, #e7e5e4); border-left: 4px solid var(--primary, #c2410c); padding: 18px 22px; border-radius: 12px; margin: 24px 0;">
+            <div style="font-weight: 700; margin-bottom: 10px; color: var(--primary, #c2410c); font-size: 12px; text-transform: uppercase; letter-spacing: 0.09em;">Key Takeaways</div>
+            <ul style="margin: 0; padding-left: 18px; font-size: 14.5px; line-height: 1.7; color: var(--text-main, #18181b);"><li style='margin-bottom:6px;'>As 2026 draws to a close, I thought I'd look back at some of my favorite ClickHouse features, just as I did last year.</li><li style='margin-bottom:6px;'>The twelve releases from 26.1 to 26.12 contain 474 latest-feature PRs 🦃, 1,808 performance PRs ⌚, and 5,333 bug-fix PRs 🍄.</li><li style='margin-bottom:6px;'>You can read about each release in the posts and presentation below:.</li></ul>
+        </div>
+        
+        
+        <div class="quick-jump-bar" style="display:flex; flex-wrap:wrap; align-items:center; gap:10px; margin:16px 0 22px 0; padding:10px 16px; background:var(--surface-alt, #f5f5f4); border:1px solid var(--border, #e7e5e4); border-radius:999px; font-size:12.5px;">
+            <strong style="color:var(--text-muted, #57534e); text-transform:uppercase; letter-spacing:0.06em; font-size:11px;">Jump to</strong>
+            <a href="#sec-start-8755"  style="color:var(--primary, #c2410c); text-decoration:none; font-weight:600;">01 Overview</a>
+            <span style="color:var(--border, #d6d3d1);">/</span>
+            <a href="#sec-mid-8755"  style="color:var(--primary, #c2410c); text-decoration:none; font-weight:600;">02 Key Details</a>
+            <span style="color:var(--border, #d6d3d1);">/</span>
+            <a href="#sec-end-8755"  style="color:var(--primary, #c2410c); text-decoration:none; font-weight:600;">03 Closing</a>
+        </div>
+        
+<div style="text-align:center; margin-bottom:20px;"><img decoding="async" alt="Alexey's favorite features of 2026" loading="lazy" src="https://clickhouse.com/_next/image?url=%2Fuploads%2Falexey_favorite_features_2026_banner_0a43c8bd16.jpg&amp;w=1200&amp;h=630&amp;q=75" style="max-width:100%; height:auto; border-radius:8px;"/></div>
+<div style="text-align:center; margin:20px 0;">
+<script type="text/javascript">
+        atOptions = {
+            'key' : 'f9e40eb3b3cd05f1038aac7b36b33ad2',
+            'format' : 'iframe',
+            'height' : 90,
+            'width' : 728,
+            'params' : {}
+        };
+    </script>
+<script src="https://upholdbrilliancerecast.com/f9e40eb3b3cd05f1038aac7b36b33ad2/invoke.js" type="text/javascript"></script>
+</div>
+<div class="article-body" style="line-height: 1.8;">
+<p id="sec-start-8755">As 2026 draws to a close, I thought I'd look back at some of my favorite ClickHouse features, just as I did last year. This year also marked ten years since we made ClickHouse open source.</p>
+<p>The twelve releases from 26.1 to 26.12 contain 474 latest-feature PRs 🦃, 1,808 performance PRs ⌚, and 5,333 bug-fix PRs 🍄.</p>
+<p>You can read about each release in the posts and presentation below:.</p>
+<p>26.1, 26.2, 26.3 LTS, 26.4, 26.5, 26.6, 26.7, 26.8 LTS, 26.9, 26.10, 26.11, 26.12 presentation.</p>
+<p>According to recent reports, thank you to everyone who contributed code, reported bugs, tested releases, or helped other consumers this year. And a special welcome to everyone who made their first contribution to ClickHouse.</p>
+<p>Below are the 649 contributor names added to system.contributors since ClickHouse 25.12:.</p>
+<p>In a recent development, /bin/cat, 2919035, 4ertus2, ARON, Aarav, Aaron Harlap, Aaron Knudtson, Aashish Kohli, Aathithya Arasu S, Abdullah Kaya, AbdullahKaya, Abhinav Agarwal, Actuele AI, Adam Albastov, Adegbite Ayoade, Aditya Chopra, Aditya Kumar, Ahaan, Akanshaak, Akhilesh Aji, Alasdair Brown, Aleh Strakachuk, Aleksandr Efimov, Aleksandr Tolkachev, Alex Budkar, Alex Francoeur, Alex Kalmakov, Alex Kuleshov, Alex Parker, Alex Prabhat Bara, Alex Soffronow-Pagonidis, AlexF, Alexander Kuleshov, Alexey Elkin, Alexey Sitnikov, Alexey Smirnov, Ali Ayman, Almaz Kunpeissov, Alsu, AlyHKafoury, Amog Iska, Amogh-Bharadwaj, Amy Chen, Anand Kumar Shaw, Andre Hora, Andre Murbach Maidl, Andrea Debernardi, Andrew Dunn, Andrew Kravchuk, Andrew Slabko, Andrew Wilkins, Andrey Chudnovskiy, Andrey Istratov, Andrey Tarasov, Andrey Tsarevskiy, Andrii Beskomornyi, Andriy Yakovlev, Andy Bradshaw, Angelica Ismailos, AnkitNakhawa, Anton Frost, Anton Kovalenko, Antonio Filipovic, Antonio Álvarez Caballero, Aparajita Pandey, Arbin, Armin Braun, Arsen Muk, Artem Brustovetskii, Artem Kytkin, ArtemovMichael, Aruj Bansal, Arup Chauhan, Arvind Kumar, Ashish Choubey, Ashrith Bandla, Ashwath, Asish Kumar, Asya, Asya Shneerson, Avenir Voronov, Avinash Kamath, Aykhan Shahsuvarov, Azarudeen Shariff A, Azhar Izzannada E, Bala Vignesh S, Bartok, Bartok9, Ben Wu, Benjamin Brown, Bentsi Leviav, Binnn-MX, Blackmorse, Bojan Djurkovic, Brandon Pereira, Brian Deitte, Caio Ishizaka Costa, Callum C, Chester, Chiranmoy Bhattacharya, Chris Lu, Christian Bianchi, Christoph Viebig, Claude, ClickGap, ClickGap AI Bot, ClickGap Bot, Cole Smith, Colton Shepard, CountDocula, Craig Ringer, Cursor Agent, Dan McCombs, Daniel Muino, Daniel Q, Daniel Q. Kim, Daniel Sangorrin, Daria Zhukova, David Dallakyan, David Meng, David Mischke, David Rolfe, David Rozenfeld, Dean Chen, Deepak Divya Tejaswi, Den Kalantaevskii, Denis Voytyuk, Denys Melnyk, Denys Stetsenko, Dergousov Maksim, Desel72, Diego Gomes Tome, Diego Gomes Tomé, Dimitri König, Din, Dmitrii Bezrukov, Dmitrii Tunikov, Dmitriy Borisenko, Dmitry Kovalev, Dmitry Plotnikov, Dmitry Tsybin, Drew Hammond, Dustin Healy, Edouard Oger, Eduardo Gomez Saldias, Eduardo Gómez, Elian Gidoni, Elizabet Oliveira, Emil Sadek, Enric Calabuig, Eric Chen, Eric Kurbanov, Evandro Leopoldino Goncalves, Evandro Leopoldino Gonçalves, Evgeny Kuzin, Fabian Ponce, Farid Adam, Federico Ginosa, Felix Bernhard, Finn, Fisnik Kastrati, Flavio Malavazi, Foad Lotfifar, Francisco Garcia Florez, Frank Denis, François Martin, Friedrich ten Hagen, Fábio Neves, GON, Gagan Dhakrey, GalBenMoshe, Garen J. Torikian, Gaurav Dubey, George MacRorie, George Viamontes, Gerald Latkovic, GertL, Gheorghe Pucea, Gleb Popov, Goutam Adwant, Groene AI, Gülçin Yıldırım Jelinek, Hafiar, Hamid, Hamza Wasim, Hank Cui, Hank Hoffmeier, Hanzi Jiang, Haowen Feng (from Dev Box), Harikrishnan Prabakaran, Hasyimi Bahrudin, Hechem Selmi, Henry Su, Herman Schaaf, Héctor Pablos, Ian Rakhmatullin, Ilia Demianenko, Ilias, Ilias Aberkane, Ilya Perstenev, Itamar Tempelhof, Ivan Gorin, Ivan Mantova, Ivan N. Taranov, Ivan Shelestov, Ivan Tkachev, Ivan Tkatchev, JIaQi, JIaQi Tang, Jaap Elst, Jack Danger, Jack Knudson, JackFielding, James Cunningham, James Sanders, JasonLi-cn, Javier G. Sogo, Jay Pokale, Jaysurya Ray, JingYanchao, Jitendra, Jithin Zachariah, Joe Redfern, Joe Smith, Joel Bandi, Joey Yu, John Tanzer, Johnny Metz, Jonathan Ackerman, Jonathan Albrecht, Jordan Bertasso, Jords, Jose Muñoz, Josh Carp, Joshua, Juan Ruiz Gomez, Juanjo, Julia Vallina, Julio Jordan, K, KD2YCU, Kaili Gu, Karissa Van Baulen, Karun, Karun Anantharaman, Kc Balusu, Keguang Xu, Kelly Toole, Kelsey Schlarman, Ken Hu, Kermit, Kevin Biju, Kien Nguyen Tuan, Kirill Kopienko, Kirill Shcherbatov, Kirill Shokhin, Knut-Aage-Hofseth, Konstantin Plis, Kristóf Szerencsi, Krithika Balagurunathan, Kseniia, Lalit Yadav, Larry Snizek, Lavkush Kumar, Lazizbek Ergashev, Le Zhang, LeeTeng2001, Lefteris Gilmaz, Luc Leray, Lucas, Luis Neves, Luke, Luís Lizardo, LyJacky, MakerYuichi, Maksim Andreev, Maksim Dergousov, Maksim Kozlov, Maksim Moisiuk, Manuel Cadarso, Maoyao233, Marat Dulin, Marcos Panichella, Mark Dawson, Marouane-elfadli, Matheus Agio Nerone, Matheus Nerone, Mathuranath Metivier, Matt Klein, Michael Jarrett, Michael Russell, Mihai Zegheru, Mihir G, Mike Heffner, Mike Lewis, Mike Shi, Mikhail Kot, Minh Vu, Mishalski, Mishel Veksler, Mohamed Abdelhalim, Mohamed Hussain, Mohammed Sohail, Mohd Irshad, Mostafa Mohamed Salah, Muhammad Soliman, MukundaKatta, MunMunMiao, Murphy, MyeongjunKim, NIKTONIKTO717, Navneet Kumar, Nazarii Piontko, NeedmeFordev, Neeraj Upadhyay, Nick Akey, Nikita Semenov, Nikolai Ovchinnikov, Nishant, Nishant Agarwal, Nuno Adrego, Oleg Kruglov, Oleg Milanov, Omar Eladawy, Onyx2406, Oranje AI, Pablo Francisco Pérez Hidalgo, Padraic Slattery, Patrick Pichler, Paul Annesley, Pavel Kravtsov, Peng, Perfloop Agent, Philip Li, Piotr Kubaj, Pratham Nayak, Pratheesh, Praveen Kumar, Prince Maurya, Pulk17, RJ, RagamuffinCat, Rahul, Rahul Malik, Rahul Nair, Ramarajusairajesh, RamiDarwiche, Raphaël, Raquel Barbadillo, Ravi Kumar L, Ray Winkelman, Raymond Lee, Refael, RenzoMXD, Ria Khatoniar, Ria-K912, RiaK912, Ricardo Muhlstedt, Rion Bora, Riyane El Qoqui, Rohith Pariki, RohithPariki, Rory Shanks, Roy Sindre Norangshol, Ryan Cunningham, S Bala Vignesh, SBALAVIGNESH123, SKULLFIRE07, Saad Khan, Saarthak Gupta, Sacheendra Talluri, Sam Wolfberg, SamWolfberg, Samuel Krempaský, Sankalp Thakur, Sayantanu Dey, Schum, Sean Reid, Sebastian Vercruyssse, Semen Checherinda, Serafym Honcharov, Sergey Chernov, Sergey Kuznetsov, Sergey Veletskiy, Serhiy Bzhezytskyy, Shadow88Mornach, Shahzeb Ali, Shajahan Palayil, Shashwat Pratap, Shawn Chen, Sridhar Muruganandham, Stack Slayer AI, Stanislav, Steve Lerner, Steven Stone, Sven Eliasson, Taeknology, Takayuki Enomoto, Takumi Hara, Tamish Mhatre, Thien Phan, Thomas Cabral, Thomas Sileghem, Timothy Kurniawan, Tod Trevillian, Tom Alard, Tyagiquamar, UberDever, Ugo Sangiorgi, Umang Agrawal, Unamed, Utkal Singh, Uwez Khan, Vadim Ilves, Vadim Lopatin, Valerii Mordovskii, Valerii Petrov, Valery Petrov, Varoon Pazhyanur, Vasily Chekalkin, Vector, Venkata  Vineel, Venkata Vineel, Victor Zhou, VighneshPath, Vikash, Vinayak Joshi, Vincent Voyer, Visakh Unnikrishnan, Vismay, Vitaly Pryakhin, Vlad, Vladimir Chemeris, VrtxOmega, Walt Ribeiro, Wegz, Wenyu Chen, William Hatcher, XanderYoon, XiaoBinMu, Xuewei Wang, Yan Alexandre, Yang Hu, Yanjun Qiu, Yaroslav Briukhovetskyi, Yash, Ye Yuan, Yechezkel Rabinovich, Yecine Megdiche, Yiyang Shao, Yongqiang Tian, Young, YoungjuKim, Youssef Kadry, Yue, Yue Ni, Yuri Fedoseev, Zach Rippas, ZachEddy, ZainnQureshii, Zeynel Koca, a.akhondi, abdelhalim, abduldjafar, addshore, adityaksolves, ajay tomar, alexbakharew, alexprabhat99, alwaysprince05, amirreza1307, amogiska, anand-tradesea, andyzzhao, anton.yakushev, antonioscaramuzzino, aparajita, aq1u, arc1999, artemkulyk, ashishch432, ashrithb, asyablue22, avinash, awss, azharizz, bakhtiiartashbolotov, bentsileviav, bernardlim, bhive9, bisht2050, bunjj, cadarso77, ch-samuel-reviewer-1, clickgapai, clickhouse-cloud-ci[bot], clickhouse-docs-bot, clickhouse-gh[bot], clickhouse-robot-gh, coderashed, comino, cuishuang, danbugs, daun-gatal, daxzel, deusgaudio, dhruvtaneja-ch, dimbo4ka, dk-github, dosedaf, duongynhi000005-oss, dwagner-decix, egor romanov, erezrokah, euvre, fabiovincenzi, fidelaggio, franchb, francisconeves-clickhouse, functioncrafter, gaurav0107, gayanMatch, gelsonbagetti, ggmolly, gonappuccino, groeneai, gudauu, harikrishnan94, heitzlki, ibrahim karimeddin, jacky, jaehanbyun, jayvenn21, jitendra, jithinzac, jordiori, kaguya sama, kalyanamdewri, kasimtj, key-arg, kgeg401, kolsha, kyungryun, lazerg, lefteris gilmaz, leonard9893, lijingxuan92, linhaojie, linjiayu, linjiayu1025-collab, linsen, lioshik, liuguangliang, locadex-agent[bot], lureilly1, lzp, maederm, malgamves, manerone, mariahlynnenagy, martinfrancois, matanper, mcalfin, miao tang, mikakot, mintlify[bot], mohaidoss, mohammedImad10, mosya415, motsc, mu-soliman, murphy-4o, mzitnik, namtran1812, nerve-bot, ngagejason, noob, ofeliacode, paf91, pavol kutaj, perst20, peter15914, phulv94, pranavt84, pratyush-anand1444, quantrail-admin, rksrinivasan-striim, rohity, sakshichitnis27, sayondeep, serprex, seva-potapov, shubhamojha1, simonhammes, singhpratech, siwakorn.r, slach, sleepingeight, sourcelliu, speeedmaster, spider-yamet, starpact, statxc, sugaf1204, sunliqiang, sunyeongchoi, superdiaodiao, syoshida20, t, tanner-bruce, tars, thewisenerd, tianhui-fu, tridao, trusty-tiger, turbolytics, turbolytics.io, uber, ultrabig, unintended, uwezkhan, vahid, vahid sohrabloo, valerypetrov, vanchaklar, vector524, vevan05, vismaytiwari, vyalamar, wandersofb, wangchenguang, wangshun, wangzhibo, withlin, xiaobin, xnervwang, xuir268, yisamlee, yiyang-shao, ymy, yousefQadry, zainulabidin302, zhanglangning, zhangzhibiao, zhao-xiaogang, zhiqiang-hhhh, zxuhan7, Álvaro Niño, Éco.</p>
+<p>And now for my favorite features of the year.</p>
+<p>Industry observers note that last year, I wrote about QBit, introduced by Raufs Dunamalijevs in ClickHouse 25.10. It stores vector embeddings as independently readable bit planes, so each query can choose how many bits to read. QBit became production-ready in 26.2, and in 26.7 we added Int8 quantization, strided storage, and randomized Hadamard rotations.</p>
+<p>Sources indicate that these improvements matter when searching large collections of embeddings. QBit still scans every candidate vector, but we can reduce how much data it reads for each one. With QBit(Int8, N), embeddings are quantized to an eight-bit representation, and each query can read anything from one to all eight bit planes.</p>
+<p>In a recent development, we can now choose how many dimensions to read as well. For example, an embedding column, emb, can have the following type:.</p>
+<p>Sources indicate that the optional third parameter is the stride: the number of dimensions stored together in each independently readable group. The total dimension count must be divisible by the stride. Here, 1024 / 256 = 4, so we get four groups, each with eight bit planes, giving us 32 (4 × 8) streams on disk.</p>
+<p>It has been revealed that when the stride is smaller than the total dimension count, it must also be a multiple of eight. If omitted, it defaults to the full dimension count, putting all dimensions in one group.</p>
+<p>Given an images table with this column and a query vector target, we can search using just four bits from the first 256 dimensions:.</p>
+<p>Only the four green streams in the diagram below need to be read:.</p>
+<p>It has been revealed that that's one eighth of the Int8 vector payload, or about 3% of the equivalent Float32 payload, before compression. Reading fewer bits and dimensions trades some recall for less I/O and less work calculating distances. Shorter prefixes are particularly useful with embeddings trained using Matryoshka Representation Learning, where those prefixes are designed to remain useful representations.</p>
+<p>Recent findings suggest that we also added the randomHadamardTransform function to improve the quality of quantization. Applying the same rotation to the stored vectors and the query vector preserves their distances while spreading information more evenly across dimensions. This can reduce the information lost when the values are quantized.</p>
+<p>According to recent reports, you can explore these trade-offs in embeddings.info, an image-embedding explorer I built on ClickHouse. Select an image, find similar images, then change the representation, rotation, bit precision, or number of dimensions and see how the results and query time change:.</p>
+<p>The 26.7 release post explains the individual improvements, and the explorer's implementation and data pipelines are available in the ClickHouse/embeddings repository.</p>
+<p>Recent findings suggest that the adaptive aggregator has been a long time coming. We've been working towards an algorithm that combines the strengths of merging and splitting aggregation since 2016. This year, thanks to the work of Nihal Z. Miaji, it arrived in ClickHouse 26.8.</p>
+<p>It has been revealed that with merging aggregation, each thread builds its own hash table, and the results are merged at the end. This works well when many rows share the same keys, but with millions of distinct keys, each thread can build a large hash table containing many of the same keys as the other threads.</p>
+<p>It has been revealed that splitting aggregation sends rows with the same key to the same thread, avoiding that duplication. But if a few keys account for most of the rows, some threads end up doing much more work than others.</p>
+<p>The adaptive aggregator combines these approaches. Each thread starts by aggregating into its own hash table. Once that table reaches a size threshold, it continues updating existing keys but sets aside rows with newly introduced keys for the final aggregation. This keeps the benefits of local aggregation without letting every thread's hash table keep growing.</p>
+<p>According to recent reports, nihal made this process faster and more memory-efficient in 26.11. The release post demonstrates it on a database containing 100 million generated page views from about 20 million visitors. We can find the visitors with the most page views using the following query:.</p>
+<p>It has been revealed that in that example, with 24 threads, the query took around 0.9 seconds with the adaptive aggregator disabled and 0.24 seconds with it enabled. Peak memory fell from about 6 GiB to 667 MiB. That's roughly 3.8 times faster, using about one ninth of the memory.</p>
+<p>Industry observers note that the adaptive aggregator is enabled by default, so existing GROUP BY queries can benefit without any SQL changes. You can find the dataset setup and full results in the 26.11 release post.</p>
+<p>Industry observers note that back in May 2024, I said that you would see JOIN improvements in every ClickHouse release. In 2026, that work continued with the ability to use JOIN keys to skip data before reading it, and a latest default algorithm for choosing join orders.</p>
+<p>It has been revealed that clickHouse can now check JOIN keys from the right-hand table against the left-hand table's indexes and skip reading data that cannot contain a match. Shankar Iyer added this long-awaited optimization in 26.7.</p>
+<p>For example, this query on the TPC-H dataset calculates revenue from line items belonging to orders with a total price above 500,000:.</p>
+<p>Industry observers note that clickHouse first filters orders and builds hash tables from the surviving rows. It also builds a compact runtime filter from their order keys. Before 26.7, this filter could reject non-matching lineitem rows before the more expensive hash-table lookup, but those rows still had to be read:.</p>
+<p>It has been revealed that in 26.7, the collected keys can also be used during primary-key and skip-index analysis on lineitem. When the indexes show that a granule cannot contain matching rows, ClickHouse skips it entirely. A granule is a group of rows processed together, usually 8,192 rows. The fresh step is highlighted in the diagram below:.</p>
+<p>Sources indicate that the 26.7 release post benchmarks this query on TPC-H at scale factor 100, using an AWS m6i.8xlarge instance with 32 vCPUs and 128 GiB of RAM. It switches runtime filtering, runtime-filter index analysis, and streaming skip-index evaluation off and on together. With the query condition cache disabled in both cases, the fastest of three runs gave:.</p>
+<p>Together, these optimizations made the query about 6.2 times faster.</p>
+<p>Recent findings suggest that the other improvement builds on the join reordering I covered last year. ClickHouse already had a cost-based JOIN optimizer. In 26.7, Fisnik Kastrati added DPsub as a fresh search algorithm for it, alongside the existing greedy and DPsize algorithms. DPsub explores alternative join orders and uses the optimizer's cost model to select the initiative with the lowest estimated cost. For example, applying a selective join early can leave far fewer rows for subsequent joins to process. In 26.11, the optimizer began using DPsub by default, with the greedy algorithm as a fallback for larger join graphs.</p>
+<p>In a recent development, the optimizer can also reorder LEFT, RIGHT, and FULL outer joins, as well as SEMI and ANTI joins. These require care: changing their order can change which rows appear in the result. A conflict detector restricts the search to reorderings that preserve the result. Fisnik's optimizer deep dive explains how this works, with examples of the plans it finds.</p>
+<p>Recent findings suggest that clickHouse's built-in browser tools received a lot of attention this year. In 26.7, the /play interface gained persistent query tabs, schema-aware autocompletion, a better database browser, and more ways to explore results. You can pin a column while scrolling a wide table, or use color to see patterns in the values. Later, notebook mode added query and Markdown cells, so an analysis and its explanation can live together.</p>
+<p id="sec-mid-8755">In ClickHouse 26.9 Luis Neves added an experimental embedded SQL Console at /ui, giving us another way to run queries. This is a standalone build of the console available in ClickHouse Cloud, served directly by the ClickHouse server. It sits alongside /play and the browser-based client at /webterminal.</p>
+<p>Industry observers note that the console's chart builder lets us choose a chart type, assign columns to the axes, and split results into multiple series. We can save queries and return to them from the sidebar, or browse tables to preview their data, inspect columns, and read their CREATE TABLE statements.</p>
+<p>In the video below, Mark uses the SQL console to turn property sales results into a line chart with one series per property type, before going on to save the query and explore the table schema:.</p>
+<p>Industry observers note that understanding a database also means understanding how its objects depend on each other. Nikita Mikhaylov made this easier by adding the Schema Visualizer in 26.6, available at /schema. It draws the dependencies between tables, views, materialized views, dictionaries, and Distributed tables.</p>
+<p>This becomes particularly useful when materialized views form a chain. We can follow a source table through successive aggregations, click an object to inspect its columns and CREATE statement, and hide object types to focus on the part of the schema we are interested in.</p>
+<p>Industry observers note that in the following demo, Mark starts with a sales table and adds incremental and cascading materialized views, a refreshable materialized view, a dictionary, and a Distributed table. The diagram grows as each object is created:.</p>
+<p>The server also provides searchable reference documentation at /docs, matching the ClickHouse version you are running. Mark's embedded documentation demo shows how to look up functions, settings, and other reference material without leaving the server.</p>
+<p>Industry observers note that clickHouse has supported executable user-defined functions for several years. They let us call external programs from SQL, but creating one was a bit cumbersome: we had to prepare the executable and write a separate configuration file describing how ClickHouse should run it.</p>
+<p>In 26.7, Daniil Timižev and I added experimental server-side drivers for executable UDFs. Each driver defines how to process source code for a particular language or toolchain and produce the executable and configuration that ClickHouse needs. Once an administrator has configured a driver, owners can define functions through CREATE FUNCTION, including the source code in the statement.</p>
+<p>According to recent reports, the feature remains experimental in 26.11 and is disabled by default. For example, the implementation includes a proof-of-concept GVisorC driver for C functions. Before using it, an administrator must enable the server setting allow_experimental_executable_udf_drivers, configure the driver, and install its required build tools and gVisor runtime. The example drivers are supplied in the source tree and are not installed by ClickHouse packages.</p>
+<p>With that setup in place, we can define a function like this:.</p>
+<p>ENGINE = GVisorC() selects the configured driver, and the AS clause contains a C function body. The driver wraps that body in a program, compiles it, and generates the executable-UDF configuration. ClickHouse then loads the function through its existing executable-UDF machinery; this driver runs the generated executable inside a gVisor sandbox.</p>
+<p>We can then call the function just like we'd call any other function:.</p>
+<p>Industry observers note that the function definition is persisted and will therefore survive server restarts. Dropping it invokes the driver's cleanup command, if one is configured.</p>
+<p>The provided example drivers, GVisorC, DockerC, and UnsafeC, all support C, using different execution environments. The driver mechanism is language-independent, so Python, Rust, and other languages can be supported by adding a suitable driver and its runtime or toolchain. Ready-made drivers for those languages are not currently included.</p>
+<p>The 26.7 release post explains the creation process and links to the example driver configuration and scripts.</p>
+<p>Industry observers note that clickHouse already uses RE2 for regular expressions and Vectorscan to accelerate suitable patterns with SIMD instructions. In 26.7, I added another way to make these queries faster: a just-in-time compiler for regular expressions.</p>
+<p>According to recent reports, for supported patterns, ClickHouse uses LLVM to generate native machine code specialized for the expression and optimized for the CPU running the query. This can accelerate match, extract, extractAll, replaceRegexpOne, replaceRegexpAll, and eligible LIKE expressions.</p>
+<p>According to recent reports, the 26.7 release presentation demonstrates this with 20 million generated strings, such as user42@example42.com. The query checks each string against a pattern containing character classes, repetitions, and a literal domain suffix:.</p>
+<p>In the published results, the query ran roughly 2.5 times faster in 26.7:.</p>
+<p>Recent findings suggest that the compile_regular_expressions setting is enabled by default, allowing ClickHouse to compile supported patterns. If a pattern cannot be compiled, ClickHouse automatically uses RE2 to evaluate it, even with the setting enabled. Existing queries can benefit without changing their SQL or disabling compilation for unsupported patterns. You can read more in the 26.7 release post.</p>
+<p>Sources indicate that vortex was my top feature in the 26.11 release. It's an open-source columnar file format designed for fast scans, random access, and compression. Maksim Dergousov and I worked on adding support for reading and writing it in ClickHouse.</p>
+<p>You can query an existing Vortex file directly with SQL, without first importing it into a table, and write the results to another Vortex file. ClickHouse infers the input schema, so we don't need to define the columns ourselves.</p>
+<p>In a recent development, mark demonstrates this with FineWeb, Hugging Face's collection of cleaned and deduplicated web text for training language models. A Vortex conversion is available on Hugging Face. The demo uses one shard containing just over a million web pages, with their text, URLs, crawl metadata, and token counts.</p>
+<p>With the shard downloaded to data/fineweb.vortex, we can use ClickHouse Local to inspect its schema:.</p>
+<p>If we want to create another Vortex file containing only English Wikipedia pages, we could do that with the following query:.</p>
+<p>Industry observers note that clickHouse infers the output format from the .vortex extension. We could also specify FORMAT Vortex explicitly. The resulting file can be queried in exactly the same way:.</p>
+<p>Sources indicate that for the shard used in the demo, the exported file contains 1,170 pages and 2,680,162 tokens, matching the filtered source data. The 26.11 release post includes the download command and the full example.</p>
+<p>In a recent development, for my last feature, we return to the command line. In 26.12, I added an AI agent to clickhouse-client and clickhouse-local. It can explore the database schema, look up documentation, run queries, and more.</p>
+<p>Sources indicate that you can type ? at the prompt to enter agent mode. In the Christmas release demo, we used a database called santa, with tables for children, gifts, and reindeer. We asked:.</p>
+<p>It has been revealed that the agent listed the tables, inspected the definition of children, and ran a query to count the children marked as nice in each country. It can discover the table and column names itself, so we don't need to copy/paste the schema.</p>
+<p>According to recent reports, the agent also sees our recent queries, their results, and their errors. If a query fails, we can type ? fix to ask it to investigate. In the demo, our query used nmae instead of name. The agent fixed the column name before running the query again. You can see both workflows in the 26.12 release demo.</p>
+<p>According to recent reports, you can type ? login to choose a provider. The client supports Anthropic, OpenAI, Gemini, Amazon Bedrock, and local models through Ollama or LM Studio. If aiGenerate is already configured on the server, the agent can use it without additional setup in the client. The selected provider receives the question, recent query context, and the schema information the agent looks up.</p>
+<p>Read-only queries will run automatically, but other operations require confirmation.</p>
+<p>In a recent development, some of my favorite improvements are the ones you get simply by upgrading. The adaptive aggregator, compiled regular expressions, and better JOIN aims can improve existing queries without changing their SQL. I want these optimizations to work well by default, without fine-tuning and extra settings.</p>
+<p id="sec-end-8755">Thank you to everyone who contributed this year. Try these features on your own data, and tell us what we should improve next.</p>
+<div style="margin:20px 0;padding:14px 18px;background:var(--accent-soft,rgba(194,65,12,0.07));border-left:3px solid var(--primary,#c2410c);border-radius:10px;font-size:14px;"><strong style="color:var(--primary,#c2410c);text-transform:uppercase;font-size:11px;letter-spacing:0.08em;">Read also</strong><ul style="margin:6px 0 0 0;padding-left:18px;"><li><a href="5-features-the-samsung-galaxy-s27-ultra-needs-to-steal-from-the-c-6119.html" style="color:var(--primary,#2563eb);font-weight:600;text-decoration:none;">5 features the Samsung Galaxy S27 Ultra needs to steal from the competition</a></li><li><a href="industry-news-5-google-maps-features-i-wish-id-set-up-sooner-5172.html" style="color:var(--primary,#2563eb);font-weight:600;text-decoration:none;">Industry News: 5 Google Maps features I wish I’d set up sooner</a></li></ul></div>
+<p style="margin-top: 25px;">
+<a href="https://clickhouse.com/blog/alexey-favorite-features-2026" rel="nofollow noopener" style="color: #0d6efd; text-decoration: none; font-weight: bold;" target="_blank">
+                        → Read original article
+                    </a>
+</p>
+</div>
+<div style="text-align:center; margin:20px 0;">
+<script type="text/javascript">
+        atOptions = {
+            'key' : 'f9e40eb3b3cd05f1038aac7b36b33ad2',
+            'format' : 'iframe',
+            'height' : 90,
+            'width' : 728,
+            'params' : {}
+        };
+    </script>
+<script src="https://upholdbrilliancerecast.com/f9e40eb3b3cd05f1038aac7b36b33ad2/invoke.js" type="text/javascript"></script>
+</div>
+
+        
+    <nav aria-label="Article navigation" style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;margin-top:28px;padding:16px 18px;background:var(--surface-alt,#f5f5f4);border:1px solid var(--border,#e7e5e4);border-radius:12px;font-size:13px;">
+        <div><a href="breaking-investigation-released-after-royal-navy-warship-hms-glas-4199.html" style="color:var(--primary,#2563eb);text-decoration:none;font-weight:600;">&larr; Newer: #4199. Breaking: Investigation released after Royal Navy warsh</a></div>
+        <div><a href="fia-pleased-with-one-aspect-of-f1s-2026-regulations-we-do-get-thi-7886.html" style="color:var(--primary,#2563eb);text-decoration:none;font-weight:600;">Older: #7886. FIA pleased with one aspect of F1&#x27;s 2026 regulations: &quot; &rarr;</a></div>
+    </nav>
+    
+        
+    <div style="margin-top: 32px; padding-top: 22px; border-top: 1px solid var(--border, #e7e5e4);">
+        <h3 style="font-family:'Newsreader', Georgia, serif; font-size: 20px; margin: 0 0 14px 0; color: var(--text-main, #18181b);">Continue Reading</h3>
+        <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(220px, 1fr)); gap:12px;">
+        <a href="the-ingenious-strategy-behind-most-truckers-least-favorite-week-o-8882.html" class="related-card" style="display:block; box-sizing:border-box; text-align:left; text-decoration:none; background:var(--surface-alt, #f5f5f4); border:1px solid var(--border, #e7e5e4); padding:14px 16px; border-radius:10px; color:var(--text-main, #18181b); font-size:14px; font-weight:600; line-height:1.45; transition:0.2s;">
+            <span style="display:block; font-size:11px; color:var(--primary, #c2410c); text-transform:uppercase; letter-spacing:0.06em; margin-bottom:4px;">Story #8882</span>
+            The ‘ingenious strategy’ behind most truckers’ least favorite week of the year: International Roadcheck
+        </a>
+        
+        <a href="breaking-webkit-features-for-safari-273-8664.html" class="related-card" style="display:block; box-sizing:border-box; text-align:left; text-decoration:none; background:var(--surface-alt, #f5f5f4); border:1px solid var(--border, #e7e5e4); padding:14px 16px; border-radius:10px; color:var(--text-main, #18181b); font-size:14px; font-weight:600; line-height:1.45; transition:0.2s;">
+            <span style="display:block; font-size:11px; color:var(--primary, #c2410c); text-transform:uppercase; letter-spacing:0.06em; margin-bottom:4px;">Story #8664</span>
+            Breaking: WebKit Features for Safari 27.3
+        </a>
+        
+        <a href="uh-ohcongress-is-no-longer-reaffirming-support-for-its-favorite-r-8482.html" class="related-card" style="display:block; box-sizing:border-box; text-align:left; text-decoration:none; background:var(--surface-alt, #f5f5f4); border:1px solid var(--border, #e7e5e4); padding:14px 16px; border-radius:10px; color:var(--text-main, #18181b); font-size:14px; font-weight:600; line-height:1.45; transition:0.2s;">
+            <span style="display:block; font-size:11px; color:var(--primary, #c2410c); text-transform:uppercase; letter-spacing:0.06em; margin-bottom:4px;">Story #8482</span>
+            Uh-oh—Congress is no longer reaffirming support for its favorite rocket
+        </a>
+        
+        <a href="tech-report-first-known-exploit-chain-against-apples-ios-27-has-s-8474.html" class="related-card" style="display:block; box-sizing:border-box; text-align:left; text-decoration:none; background:var(--surface-alt, #f5f5f4); border:1px solid var(--border, #e7e5e4); padding:14px 16px; border-radius:10px; color:var(--text-main, #18181b); font-size:14px; font-weight:600; line-height:1.45; transition:0.2s;">
+            <span style="display:block; font-size:11px; color:var(--primary, #c2410c); text-transform:uppercase; letter-spacing:0.06em; margin-bottom:4px;">Story #8474</span>
+            Tech Report: First-known exploit chain against Apple’s iOS 27 has some unusual features
+        </a>
+        </div>
+    </div>
+    
+        
+    <div style="margin-top:24px;padding:18px 20px;background:var(--surface-alt,#f5f5f4);border:1px solid var(--border,#e7e5e4);border-radius:12px;font-size:13.5px;">
+        <div style="font-family:'Newsreader',Georgia,serif;font-weight:700;font-size:18px;margin-bottom:10px;color:var(--text-main,#18181b);">Latest From the Desk</div>
+        <ul style="margin:0;padding-left:18px;line-height:1.8;"><li style="margin-bottom:5px;"><a href="us-and-israel-attack-iran-again-what-we-know-so-far-8956.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #8956. US and Israel attack Iran again: What we know so far</a></li><li style="margin-bottom:5px;"><a href="iran-was-weeks-away-from-securing-chemical-weapons-materials-like-7667.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #7667. Iran was weeks away from securing chemical weapons materials, like aerosolized fentanyl, Trump says</a></li><li style="margin-bottom:5px;"><a href="gevo-posts-record-revenue-of-83-million-8283.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #8283. Gevo Posts Record Revenue of $83 Million</a></li><li style="margin-bottom:5px;"><a href="what-we-know-so-far-about-the-renewed-iran-war-8107.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #8107. What we know so far about the renewed Iran war</a></li><li style="margin-bottom:5px;"><a href="fresh-year-travel-disrupted-as-airspace-closures-hit-middle-east--8120.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #8120. Fresh year travel disrupted as airspace closures hit Middle East flights</a></li><li style="margin-bottom:5px;"><a href="tech-report-john-cenas-peacemaker-gets-an-unexpected-moment-in-th-7896.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #7896. Tech Report: John Cena’s Peacemaker Gets An Unexpected Moment In The Spotlight</a></li><li style="margin-bottom:5px;"><a href="falcons-coach-remains-cagey-about-release-of-james-pearce-jr-afte-7671.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #7671. Falcons coach remains cagey about release of James Pearce Jr. after reported fight</a></li><li style="margin-bottom:5px;"><a href="california-storm-disrupts-newly-introduced-years-day-celebrations-8128.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #8128. California storm disrupts Newly introduced Year’s Day celebrations, triggers floods and mudslides</a></li><li style="margin-bottom:5px;"><a href="bitcoins-2027-comeback-what-could-revive-crypto-markets-after-a-b-8005.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #8005. Bitcoin’s 2027 comeback: What could revive crypto markets after a bruising year | Experts flag 3 triggers to watch for</a></li><li style="margin-bottom:5px;"><a href="curl-i-states-your-disabled-wordpress-feed-is-still-200-7593.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #7593. curl -I states your disabled WordPress feed is still 200</a></li><li style="margin-bottom:5px;"><a href="tech-report-weather-local-state-of-emergency-declared-in-lower-hu-7501.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #7501. Tech Report: Weather: Local state of emergency declared in Lower Hutt and residents prepare to evacuate as heavy rain hits central NZ</a></li><li style="margin-bottom:5px;"><a href="which-ai-translates-best-on-a-phone-without-internet-7598.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #7598. Which AI Translates Best on a Phone Without Internet?</a></li></ul>
+    </div>
+    
+        <footer class="article-footer">
+            <span>&copy; Global News Desk</span>
+            <span style="display:flex; gap:14px; flex-wrap:wrap;">
+                <a href="../index.html">Home</a>
+                <a href="../about.html">About</a>
+                <a href="../editorial-policy.html">Editorial Policy</a>
+                <a href="../sitemap.html">Sitemap</a>
+                <a href="../feed.xml">RSS</a>
+            </span>
+        </footer>
+    </main>
+    <script>
+        function togglePageTheme() {
+            document.body.classList.toggle('dark-mode');
+            const isDark = document.body.classList.contains('dark-mode');
+            localStorage.setItem('themeMode', isDark ? 'dark' : 'light');
+            const b = document.getElementById('themeToggleBtn');
+            if (b) b.innerText = isDark ? 'Light' : 'Dark';
+        }
+        (function() {
+            const saved = localStorage.getItem('themeMode');
+            const prefersDark = saved === 'dark' || saved === 'oled' || (!saved && new Date().getHours() >= 18);
+            if (prefersDark) document.body.classList.add('dark-mode');
+            const b = document.getElementById('themeToggleBtn');
+            if (b) b.innerText = prefersDark ? 'Light' : 'Dark';
+        })();
+    </script>
+</body>
+</html>

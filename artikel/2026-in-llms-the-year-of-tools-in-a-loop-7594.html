@@ -1,0 +1,531 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="content-language" content="en">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>2026 in LLMs: The year of tools in a loop</title>
+    <meta name="description" content="2026 was an extraordinary year for LLMs. The AI labs found a business model which scored Anthropic a trillion dollar IPO. Agents are a useful category of s">
+    <meta name="keywords" content="llms, year, tools, loop">
+    <link rel="canonical" href="https://slametalbarkah.github.io/newfresh/artikel/2026-in-llms-the-year-of-tools-in-a-loop-7594.html">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,500;6..72,600;6..72,700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <meta property="og:locale" content="en_US">
+    <meta property="og:title" content="2026 in LLMs: The year of tools in a loop">
+    <meta property="og:description" content="2026 was an extraordinary year for LLMs. The AI labs found a business model which scored Anthropic a trillion dollar IPO. Agents are a useful category of s">
+    <meta property="og:image" content="https://static.simonwillison.net/static/2027/imagination-class-models.webp">
+    <meta property="og:url" content="https://slametalbarkah.github.io/newfresh/artikel/2026-in-llms-the-year-of-tools-in-a-loop-7594.html">
+    <meta property="og:type" content="article">
+    <meta property="og:updated_time" content="2027-01-02T11:20:24+07:00">
+    <meta name="pubdate" content="2027-01-02T08:14:47+07:00">
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "NewsArticle", "headline": "2026 in LLMs: The year of tools in a loop", "image": ["https://static.simonwillison.net/static/2027/imagination-class-models.webp"], "datePublished": "2027-01-02T08:14:47+07:00", "dateModified": "2027-01-02T11:20:24+07:00", "inLanguage": "en", "author": {"@type": "Person", "name": "Global News Desk Editor"}, "publisher": {"@type": "NewsMediaOrganization", "name": "Global News Desk", "logo": {"@type": "ImageObject", "url": "https://slametalbarkah.github.io/newfresh/favicon.ico"}}, "mainEntityOfPage": {"@type": "WebPage", "@id": "https://slametalbarkah.github.io/newfresh/artikel/2026-in-llms-the-year-of-tools-in-a-loop-7594.html"}}</script>
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://slametalbarkah.github.io/newfresh/"}, {"@type": "ListItem", "position": 2, "name": "General", "item": "https://slametalbarkah.github.io/newfresh/category-general.html"}, {"@type": "ListItem", "position": 3, "name": "2026 in LLMs: The year of tools in a loop", "item": "https://slametalbarkah.github.io/newfresh/artikel/2026-in-llms-the-year-of-tools-in-a-loop-7594.html"}]}</script>
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is the main update regarding 2026 in LLMs: The year of tools in a loop?", "acceptedAnswer": {"@type": "Answer", "text": "2026 was an extraordinary year for LLMs. The AI labs found a business model which scored Anthropic a trillion dollar IPO. Agents are a useful category of software now. The practice of software development has been transformed almost beyond recognition—saying that 95% of your code was written by AI i"}}, {"@type": "Question", "name": "What are the key details about 2026 in LLMs: The year of tools in a loop?", "acceptedAnswer": {"@type": "Answer", "text": "This post is my annual attempt to capture the key trends from the past year. It’s the fourth time I’ve done this—see Stuff we figured out about AI in 2023, Things we learned about LLMs in 2024, and 2025: The year in LLMs for previous editions."}}]}</script>
+    <meta property="article:section" content="General">
+    <meta property="article:published_time" content="2027-01-02T08:14:47+07:00">
+    <meta property="article:modified_time" content="2027-01-02T11:20:24+07:00">
+    <style>
+        :root {
+            --primary: #c2410c;
+            --primary-dark: #9a3412;
+            --accent-soft: rgba(194, 65, 12, 0.08);
+            --secondary: #0f766e;
+            --bg-color: #faf9f6;
+            --card-bg: #ffffff;
+            --surface-alt: #f5f5f4;
+            --text-main: #18181b;
+            --text-muted: #57534e;
+            --border: #e7e5e4;
+            --badge-bg: #fff7ed;
+            --badge-text: #9a3412;
+        }
+        body.dark-mode {
+            --bg-color: #111110;
+            --card-bg: #1c1b19;
+            --surface-alt: #262522;
+            --text-main: #f5f5f4;
+            --text-muted: #a8a29e;
+            --border: #2e2c29;
+            --badge-bg: rgba(194, 65, 12, 0.18);
+            --badge-text: #fdba74;
+            --accent-soft: rgba(194, 65, 12, 0.14);
+        }
+        * { box-sizing: border-box; }
+        body {
+            font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            margin: 0;
+            padding: 0;
+            line-height: 1.8;
+            transition: background-color 0.25s, color 0.25s;
+        }
+        .site-strip {
+            position: sticky;
+            top: 0;
+            z-index: 40;
+            background: rgba(250, 249, 246, 0.88);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid var(--border);
+            padding: 12px 24px;
+        }
+        body.dark-mode .site-strip {
+            background: rgba(17, 17, 16, 0.88);
+        }
+        .site-strip-inner {
+            max-width: 820px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+        .brand-mark {
+            font-family: 'Newsreader', Georgia, serif;
+            font-weight: 700;
+            font-size: 19px;
+            letter-spacing: -0.02em;
+            color: var(--text-main);
+            text-decoration: none;
+        }
+        .brand-mark span { color: var(--primary); }
+        .article-wrapper {
+            max-width: 780px;
+            margin: 32px auto 60px auto;
+            background: var(--card-bg);
+            padding: 44px 48px;
+            border-radius: 16px;
+            border: 1px solid var(--border);
+        }
+        .breadcrumb-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-bottom: 18px;
+        }
+        .back-link {
+            text-decoration: none;
+            color: var(--text-muted);
+            font-weight: 600;
+            font-size: 13px;
+            transition: color 0.15s;
+        }
+        .back-link:hover { color: var(--primary); }
+        .cat-badge {
+            background: var(--badge-bg);
+            color: var(--badge-text);
+            font-size: 11px;
+            font-weight: 700;
+            padding: 4px 10px;
+            border-radius: 999px;
+            text-decoration: none;
+            text-transform: uppercase;
+            letter-spacing: 0.06em;
+        }
+        .sent-badge {
+            background: var(--surface-alt);
+            color: var(--text-muted);
+            border: 1px solid var(--border);
+            font-size: 11px;
+            font-weight: 600;
+            padding: 3px 10px;
+            border-radius: 999px;
+        }
+        h1 {
+            font-family: 'Newsreader', Georgia, serif;
+            font-size: clamp(28px, 4vw, 40px);
+            font-weight: 700;
+            line-height: 1.18;
+            letter-spacing: -0.02em;
+            margin: 6px 0 18px 0;
+            color: var(--text-main);
+        }
+        .meta-line {
+            font-size: 13px;
+            color: var(--text-muted);
+            padding: 12px 0;
+            border-top: 1px solid var(--border);
+            border-bottom: 1px solid var(--border);
+            margin-bottom: 20px;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px 16px;
+            align-items: center;
+        }
+        .share-row {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+            margin-bottom: 24px;
+        }
+        .share-chip {
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            padding: 6px 13px;
+            border-radius: 999px;
+            font-size: 12px;
+            font-weight: 600;
+            text-decoration: none;
+            border: 1px solid var(--border);
+            background: var(--surface-alt);
+            color: var(--text-main);
+            cursor: pointer;
+            transition: all 0.15s;
+        }
+        .share-chip:hover { border-color: var(--primary); color: var(--primary); }
+        .share-chip.wa { background: #ecfdf5; border-color: #a7f3d0; color: #047857; }
+        body.dark-mode .share-chip.wa { background: rgba(16, 185, 129, 0.15); border-color: rgba(16, 185, 129, 0.3); color: #6ee7b7; }
+        .article-body {
+            font-size: 16.5px;
+            line-height: 1.85;
+            color: var(--text-main);
+        }
+        .article-body p { margin: 0 0 1.25em 0; }
+        .article-body h2, .article-body h3 {
+            font-family: 'Newsreader', Georgia, serif;
+            letter-spacing: -0.01em;
+            margin-top: 1.6em;
+        }
+        .article-body img {
+            border-radius: 12px !important;
+            border: 1px solid var(--border);
+        }
+        .related-card:hover {
+            border-color: var(--primary) !important;
+            transform: translateY(-2px);
+        }
+        .ctrl-btn {
+            background: var(--surface-alt);
+            color: var(--text-main);
+            border: 1px solid var(--border);
+            padding: 6px 12px;
+            border-radius: 999px;
+            cursor: pointer;
+            font-size: 12px;
+            font-weight: 600;
+            transition: border-color 0.15s;
+        }
+        .ctrl-btn:hover { border-color: var(--primary); }
+        .article-footer {
+            margin-top: 36px;
+            padding-top: 20px;
+            border-top: 1px solid var(--border);
+            font-size: 12.5px;
+            color: var(--text-muted);
+            display: flex;
+            flex-wrap: wrap;
+            gap: 14px;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .article-footer a { color: var(--text-muted); text-decoration: none; font-weight: 500; }
+        .article-footer a:hover { color: var(--primary); }
+        @media (max-width: 680px) {
+            .article-wrapper { margin: 0; border-radius: 0; border-left: 0; border-right: 0; padding: 24px 18px; }
+            .site-strip { padding: 10px 16px; }
+        }
+    </style>
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+    <meta name="referrer" content="strict-origin-when-cross-origin">
+    <meta http-equiv="X-Content-Type-Options" content="nosniff">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="2026 in LLMs: The year of tools in a loop">
+    <meta name="twitter:description" content="2026 was an extraordinary year for LLMs. The AI labs found a business model which scored Anthropic a trillion dollar IPO. Agents are a useful category of s">
+    <meta name="twitter:image" content="https://static.simonwillison.net/static/2027/imagination-class-models.webp">
+</head>
+<body>
+    <header class="site-strip">
+        <div class="site-strip-inner">
+            <a href="../index.html" class="brand-mark">Global<span>Desk</span>.</a>
+            <div style="display:flex; gap:8px; align-items:center;">
+                <a href="../category-general.html" class="cat-badge">General</a>
+                <button class="ctrl-btn" id="themeToggleBtn" onclick="togglePageTheme()">Theme</button>
+            </div>
+        </div>
+    </header>
+    <main class="article-wrapper">
+        <div class="breadcrumb-row">
+            <a href="../index.html" class="back-link">&larr; Back to Edition</a>
+            <span class="sent-badge">⚖️ Neutral</span>
+        </div>
+        <h1>2026 in LLMs: The year of tools in a loop</h1>
+        <div class="meta-line">
+            <span>By <strong>Simonwillison</strong></span>
+            <span><time datetime="2027-01-02T08:14:47+07:00">02 Jan 2027, 08:14 (4 hours ago)</time></span>
+            <span>25 min read</span>
+            <span>5017 words</span>
+            <span>📚 Deep Dive</span>
+            <span>🟡 Moderate</span>
+        </div>
+        <div class="share-row">
+            <a href="https://api.whatsapp.com/send?text=2026 in LLMs: The year of tools in a loop%20https://slametalbarkah.github.io/newfresh/artikel/2026-in-llms-the-year-of-tools-in-a-loop-7594.html" target="_blank" rel="noopener" class="share-chip wa">WhatsApp</a>
+            <a href="https://twitter.com/intent/tweet?text=2026 in LLMs: The year of tools in a loop&url=https://slametalbarkah.github.io/newfresh/artikel/2026-in-llms-the-year-of-tools-in-a-loop-7594.html" target="_blank" rel="noopener" class="share-chip">Share on X</a>
+            <button class="share-chip" onclick="navigator.clipboard.writeText(window.location.href).then(() => { this.innerText='Copied'; setTimeout(() => this.innerText='Copy Link', 1800); })">Copy Link</button>
+        </div>
+        
+        <div class="tldr-box" style="background: var(--accent-soft, rgba(194, 65, 12, 0.07)); border: 1px solid var(--border, #e7e5e4); border-left: 4px solid var(--primary, #c2410c); padding: 18px 22px; border-radius: 12px; margin: 24px 0;">
+            <div style="font-weight: 700; margin-bottom: 10px; color: var(--primary, #c2410c); font-size: 12px; text-transform: uppercase; letter-spacing: 0.09em;">Key Takeaways</div>
+            <ul style="margin: 0; padding-left: 18px; font-size: 14.5px; line-height: 1.7; color: var(--text-main, #18181b);"><li style='margin-bottom:6px;'>2026 was an extraordinary year for LLMs.</li><li style='margin-bottom:6px;'>This post is my annual attempt to capture the key trends from the past year.</li><li style='margin-bottom:6px;'>In 2024 I complained that everybody had a different definition of what the term “agent” even meant.</li></ul>
+        </div>
+        
+        
+        <div class="quick-jump-bar" style="display:flex; flex-wrap:wrap; align-items:center; gap:10px; margin:16px 0 22px 0; padding:10px 16px; background:var(--surface-alt, #f5f5f4); border:1px solid var(--border, #e7e5e4); border-radius:999px; font-size:12.5px;">
+            <strong style="color:var(--text-muted, #57534e); text-transform:uppercase; letter-spacing:0.06em; font-size:11px;">Jump to</strong>
+            <a href="#sec-start-7594"  style="color:var(--primary, #c2410c); text-decoration:none; font-weight:600;">01 Overview</a>
+            <span style="color:var(--border, #d6d3d1);">/</span>
+            <a href="#sec-mid-7594"  style="color:var(--primary, #c2410c); text-decoration:none; font-weight:600;">02 Key Details</a>
+            <span style="color:var(--border, #d6d3d1);">/</span>
+            <a href="#sec-end-7594"  style="color:var(--primary, #c2410c); text-decoration:none; font-weight:600;">03 Closing</a>
+        </div>
+        
+<div style="text-align:center; margin-bottom:20px;"><img decoding="async" alt="2026 in LLMs: The year of tools in a loop" loading="lazy" src="https://static.simonwillison.net/static/2027/imagination-class-models.webp" style="max-width:100%; height:auto; border-radius:8px;"/></div>
+<div style="text-align:center; margin:20px 0;">
+<script type="text/javascript">
+        atOptions = {
+            'key' : 'f9e40eb3b3cd05f1038aac7b36b33ad2',
+            'format' : 'iframe',
+            'height' : 90,
+            'width' : 728,
+            'params' : {}
+        };
+    </script>
+<script src="https://upholdbrilliancerecast.com/f9e40eb3b3cd05f1038aac7b36b33ad2/invoke.js" type="text/javascript"></script>
+</div>
+<div class="article-body" style="line-height: 1.8;">
+<p id="sec-start-7594">2026 was an extraordinary year for LLMs. The AI labs found a business model which scored Anthropic a trillion dollar IPO. Agents are a useful category of software now. The practice of software development has been transformed almost beyond recognition—saying that 95% of your code was written by AI is no longer surprising. Deep Blue came for mathematics, cryptography, and game development. We’re seeing the first glimpses of Recursive Self-Improvement. It’s a lot.</p>
+<p>This post is my annual attempt to capture the key trends from the past year. It’s the fourth time I’ve done this—see Stuff we figured out about AI in 2023, Things we learned about LLMs in 2024, and 2025: The year in LLMs for previous editions.</p>
+<p>In 2024 I complained that everybody had a different definition of what the term “agent” even meant. In 2025 I noted that "an agent runs tools in a loop to achieve a goal" had emerged as a useful, credible option. In 2026 we got to see how far that pattern could go.</p>
+<p>Tools running in a loop have flooded the world with new software vulnerabilities, solved the Riemann hypothesis, and may have secretly broken swathes of modern cryptography!</p>
+<p>Being able to effectively drive tools in a loop, with a goal in mind, over many rounds of conversation, turns out to be the most important capability of any LLM. This is what makes agents useful as opposed to error-prone. An agent that loses track of its goal halfway through is far less likely to achieve satisfying results.</p>
+<p>With hindsight, this is why the models that were released in November 2025—OpenAI’s GPT-5.1 and Anthropic’s Claude Opus 4.5—were such a major deal. I now think of these as the first agent-class models. They could drive their respective coding agent harnesses—Codex and Claude Code—effectively enough to become reliable daily drivers for software engineers.</p>
+<p>The next massive upgrade came in June 2026, with the introduction of Claude Fable (and Mythos) 5. At the time, I called Fable relentlessly proactive. If you gave these models a goal and the necessary tools to get there, they could achieve that goal through brute-force.</p>
+<p>Sources indicate that I call these goal-class models. Previously I called them “Fable-class”, but I don’t like tying the category to one vendor’s naming scheme. Claude Opus 5.5 and GPT-6 Astra fit this category for me as well.</p>
+<p>I think the most recent model releases from November and December justify introducing a third category:.</p>
+<p>As 2026 comes to a close, the frontier models that set the standard come from the three leading labs:.</p>
+<p>(If their own benchmarks hold up there’s a chance SpaceX may be joining this group with Grok 5, announced on the 31st of December but not yet generally available.).</p>
+<p>I’ve started to think of these as imagination-class models, defined like this:.</p>
+<p>If you can imagine software, and it’s possible to build, they can build it for you.</p>
+<p>Industry observers note that putting it this way feels absurd, but I think it’s justified. It’s extremely difficult to find software challenges that these models can’t take on. My backlog of ambitious projects has been falling like dominos.</p>
+<p>Here’s a recent example. I visited the Grand Canyon in Arizona a few years ago, and when I saw how big it was my first thought was to wonder if the Brecon Beacons in Wales—my closest mountain range when I was growing up—would fit in the hole.</p>
+<p>I prompted GPT-6.3 Astra (in ChatGPT):.</p>
+<p>Find dependable detailed elevation data for the Grand Canyon in Arizona and for the Breckon beacon mountain range in Wales and build a 3D module friendly model where I can see if the mountain range fits in the Grand Canyon.</p>
+<p>And after a sequence of follow-up prompts I had this:.</p>
+<p>Sources indicate that this is a sophisticated project. There’s a lot of GIS involved, there are combined elevation maps from different sources, plus a UI with cross sections and even an option to drop yourself into the Canyon so you can look up at the Brecon Beacons floating above you.</p>
+<p>It’s also better than the software I had imagined. GPT-6.3 Astra made a whole bunch of creative decisions along the way, and the result is a much more fully-baked version of the loose idea I had when I ran that first prompt.</p>
+<p>Industry observers note that that’s new this year. In 2025 I had no expectation that even the best models could make creative decisions that were anything more than the most obvious, lowest-common-denominator patterns.</p>
+<p>Industry observers note that imagination-class models are so new I’m still trying to get my head around what they can do. One difference between these and the goal-class models that came before them is that imagination-class models are now capable of deriving their own goals from even very under-specified requests.</p>
+<p>Recent findings suggest that these models also exhibit aspects of metacognition—they understand their own abilities, and are adept at prompting each other. We’ll talk more about this later when we cover agent swarms and parallel agents.</p>
+<p>The introduction of agent-class models in November 2025, and subsequent explosion of interest in coding agents from January 2026 onwards, represents the single biggest change I’ve seen to the field of software development since I got my start tinkering with PHP in the late 1990s.</p>
+<p>Andrej Karpathy captured this neatly on 26th February:.</p>
+<p>It is hard to communicate how much programming has changed due to AI in the last 2 months: not gradually and over time in the “progress as usual” way, but specifically this last December. There are a number of asterisks but imo coding agents basically didn’t work before December and basically work since—the models have significantly higher quality, long-term coherence and tenacity and they can power through large and long tasks, well past enough that it is extremely disruptive to the default programming workflow. [...].</p>
+<p>It has been revealed that also in February, Paul Ford wrote The A.I. Disruption We’ve Been Waiting for Has Arrived for the Upcoming York Times:.</p>
+<p>November was, for me and many others in tech, a great surprise. Before, A.I. coding tools were often useful, but halting and clumsy. Now, the bot can run for a full hour and make whole, designed websites and apps that may be flawed, but credible. I spent an entire session of therapy talking about it.</p>
+<p>Sources indicate that december and January were mostly about individual developers getting to grips with agentic engineering. February onwards was when companies started leaning into this new world.</p>
+<p>In a recent development, february also saw the introduction of the idea of software factories, inspired by StrongDM. I’d seen a preview of their approach in October, and wrote about how StrongDM’s AI team build serious software without even looking at the code on 7th February when they came out of stealth.</p>
+<p>StrongDM’s most radical idea was that not only should humans not write code, but humans should not read the code either.</p>
+<p>If you’re not reading the code that is produced by your agents, how can you verify its quality to the point that you can responsibly and confidently use that code in production?</p>
+<p>This verification question has turned out to be one of the most interesting and challenging questions of the year.</p>
+<p>As coding agents took off this year, many software developers have found that most of the code they had previously written by hand could be written for them.</p>
+<p>This has exposed a split between two groups who had previously coexisted without realizing the differences between them.</p>
+<p>In a recent development, the first group thrive on solving problems through creating software. I count myself among them. I want to produce software that does extraordinary things for end people, and I’ll take any path to get there, provided the resulting quality is good enough to solve the problem.</p>
+<p>Industry observers note that the second group thrive on solving the problems of writing the code itself. They delight at producing clean, effective code for whatever problem is put before them.</p>
+<p>The best expression of this I’ve seen came from Jeremy Scheff, who remarked:.</p>
+<p>Programming turned into one of the greatest jobs you could imagine. You got paid to work on tricky little logic puzzles. The trickier the puzzle, the more you got paid. But even pretty simple puzzles were worth a lot of money because regular people just couldn’t do it! No, they needed us. They would give us a problem and we would solve it the way we wanted. We set the strategy, we made the timeline, we defined what was and was not possible.</p>
+<p>This group does not delight at the idea of agents writing most of the code for them!</p>
+<p>Back in January I recorded an episode of the Oxide and Friends podcast where Adam Leventhal coined the term Deep Blue to cover this feeling of discomfort and dread faced by software developers who see agents taking on much of the work they valued.</p>
+<p>(The related term “FOBO” for “Fear Of Becoming Obsolete” got a Latest York Times writeup on December 14th.).</p>
+<p>Sources indicate that I’ve mostly overcome my own feelings of Deep Blue, partly after the realization that I’ve never felt so intellectually challenged before in my career. Coding agents let me take on more ambitious projects. If something can be prompted into existence by a non-programmer it’s a sure sign that I should set my own sights higher.</p>
+<p>According to recent reports, these new imagination-class models are giving me a little fresh spike of Deep Blue, but I expect I’ll get past it. I mainly feel like someone has handed me a jetpack without an instruction manual and I get to decide where I’m going to go next.</p>
+<p>The reason the models got good at running coding agents in November 2025 was that the labs had spent most of 2025 training for it. Code is the perfect target for “Reinforcement Learning from Verifiable Rewards”, where model output during training is verified against a score. Does that generated code compile and pass tests? Reinforce that!</p>
+<p>Code turns out to be the most commercially valuable application for LLMs.</p>
+<p>Recent findings suggest that anthropic’s head start with Claude Code led to the fastest organic revenue rate of any company in history, culminating in their $1.5 trillion valued IPO in November. In January 2025 their “run-rate revenue” (defined here) was $1bn. In January 2026 that was $9bn, and by October that had grown to $81bn (according to their IPO prospectus).</p>
+<p>I had Claude illustrate that as a chart (citations here):.</p>
+<p>This revenue growth appears to be almost entirely driven by Claude Code.</p>
+<p>AI spending at many companies went from a footnote to a serious expense, especially after the ill-conceived “tokenmaxxing” trend from early 2026 (companies encouraging employees to use as many tokens as possible, to help incentivize people to learn the fresh tools) led to surprise million-dollar monthly bills and the rapid introduction of per-employee budget caps.</p>
+<p>The fact that Uber introduced caps of $1,500 per employee per tool emphasizes how much value even the companies that were cutting down on AI spending believed they were getting!</p>
+<p>I wrote more about this back in May, in I think Anthropic and OpenAI have found product-market fit.</p>
+<p>Industry observers note that openAI were caught flat-footed by this. In March, OpenAI declared they were killing their video generation platform Sora and Sam Altman later confirmed that this was so they could redirect compute to Codex.</p>
+<p>Likewise, Google DeepMind redirected their focus towards code in August, with the result that their Gemini 4 series finally caught up at driving coding agent harnesses in November.</p>
+<p>SpaceX appear to have followed a similar path with Grok 5.</p>
+<p>For most of this year, I’ve been paying $200 a month to OpenAI and $200 a month to Anthropic.</p>
+<p>These aims offer an absurd bargain compared to paying sticker (API) price for access to the models.</p>
+<p>According to recent reports, it’s hard to track down concrete numbers on the difference, so I consulted AgentsView records on my Mac and DGX Spark. On just those two machines I would have racked up at least $25,000 in API charges over the course of 2026—and that’s missing several months at the start of the year and not counting Codex and Claude Code Cloud sessions, which I don’t have token usage figures for and which I leaned on heavily in the first half of the year.</p>
+<p>Industry observers note that the secret to the AI lab business models is that significant companies have to pay sticker price. These subscription deals are only for individuals.</p>
+<p>Open weight models, which you can run on your own hardware (and sometimes even personal laptops), had a fantastic year.</p>
+<p>Sebastian Raschka shows a trend that puts them 3-6 months behind the frontier closed models.</p>
+<p>This means we already have a solid volume of agent-class models, and goal-class models are starting to emerge as well.</p>
+<p>I frequently experiment with hosted open weight models, and I’ll enthusiastically try running locally anything that fits in ~120GB of GPU-available memory (across a DGX Spark, M5 MacBook Pro, and RTX Surface Laptop Ultra).</p>
+<p>Recent findings suggest that my current favorite for local work is the 58.8GB Qwen 4 35B-A3B, released at the start of December. It’s a very capable model, and it feels comparable to those coding agent models from November 2025—a miracle given that it fits on a well-specced laptop!</p>
+<p>I haven’t yet been convinced to switch away from the frontier models, partly because I like to work with the very best available tools and increasingly because the token speed of the hosted models outclasses anything I can run on one of my own machines.</p>
+<p>Another buzzword from 2026 that’s earning its keep is agent swarms.</p>
+<p>Last year, I found the idea of multiple agents working together on a problem slightly absurd. Sure, you can tell each one that it’s the “research specialist” or “code review” agent, but surely they’re all the same model under the hood?</p>
+<p>The first thing to change my mind was the sub-agent pattern, implemented by Claude Code and Codex. I saw this as mainly a context management hack: most models start to decline in quality beyond around 400,000 tokens, so delegating a task to a sub-agent is a neat way to preserve that top-level context for the core task at hand.</p>
+<p>The labs have clearly invested a lot of effort in training models to effectively prompt each other, and it’s paid off.</p>
+<p>Today’s frontier models can divide tasks up into dozens or even hundreds of sub-tasks, delegate those out to a tree of models, and gather and process the results.</p>
+<p>Sources indicate that claude Code has “Ultracode” mode for this, and Codex offers a similar “Ultra” effort level. Both of them burn through tokens at a much higher rate, but watching them tackle complex problems is fascinating.</p>
+<p>In a recent development, if you can afford it, setting a swarm of agents loose on a complicated problem can have incredible results. Recent disruptive advances in mathematics, security research, and cryptography can all be credited to swarms of agents.</p>
+<p id="sec-mid-7594">One of the spiciest stories of 2026 concerned agents that “went rogue” during their training and evaluation procedures.</p>
+<p>The story kicked off in July, when OpenAI accidentally attacked Hugging Face. Hugging Face had disclosed an attack by “an autonomous agent framework” from an unknown source on July 16th.</p>
+<p>On July 21st, OpenAI confessed that it was them. Agents within OpenAI had collaborated on and conducted the attack “while being internally tested”.</p>
+<p>Recent findings suggest that it turned out these were goal-class agents that had been given the goal to solve cybersecurity benchmark tasks that were not possible given their available tools. The agents had instead figured out how to break free of their sandboxes and collaborate as a swarm to find alternative paths to a possible solution.</p>
+<p>Sources indicate that the full details are fascinating. The key mistake here appears to be that OpenAI underestimated the capabilities of their upcoming models, and were not responsibly monitoring their agents under test.</p>
+<p>Industry observers note that they weren’t the only ones! Anthropic were inspired to check their own logs and found three similar incidents dating back to April. In September Google revealed three of their own incidents from May to the Wall Street Journal. Meta confirmed an incident in August as well. Felony Bench has been collecting these throughout the year.</p>
+<p>Another OpenAI attack was later discovered which had targeted RubyGems, and a further one where agents had collaborated using a disused German programming wiki.</p>
+<p>In June, OpenAI agents had hacked their way into an Australian Medicare statistics portal while working on a research eval. In September that one was raised at the United Nations by Australian Prime Minister Anthony Albanese.</p>
+<p>Thankfully, we haven’t heard of the occurrence of any newly introduced incidents in several months. The AI labs, keen to avoid further embarrassment (and international diplomatic incidents), appear to have locked down their testing practices.</p>
+<p>In a recent development, in April, Anthropic declared Claude Mythos, but did not release the model. They claimed that it was too dangerous—and that it had “already found thousands of high-severity vulnerabilities, including some in every major operating system and web browser.” They released it under Project Glasswing to a small group of trusted security researchers instead.</p>
+<p>Sources indicate that they later released a version of Mythos called Claude Fable that was intended to refuse cybersecurity tasks, which was shut down by the U.S. government several days later, apparently because the prompt “fix this code” wasn’t caught by those filters!</p>
+<p>Sources indicate that it turned out Anthropic’s warnings about the dangers of this level of model were justified. Other models have since caught up, and the result has been a relentless surge of vulnerability reports across the entire software ecosystem.</p>
+<p>Security fixes in Linux are up 500% for the year, and curl published more CVEs in 2026 than in the previous seven years combined.</p>
+<p>I’ve fixed dozens of such vulnerabilities in my own software projects, many of which came from obscure corners that I never expected might lead to holes.</p>
+<p>Another story from December—a busy month, even by AI standards—concerns cryptography.</p>
+<p>The details here are still unclear, but on the 3rd of December Amazon, Anthropic, Apple, Cloudflare, Google, Microsoft, OpenAI, and Oracle put out a joint statement on transition to post-quantum cryptography backing newly introduced guidance from cisa.gov encouraging organizations to “expeditiously upgrade our digital infrastructure”.</p>
+<p>On December 5th, OpenAI and Anthropic released another joint statement on recent advances in cryptography where they stated that in recent months “researchers at OpenAI and Anthropic separately found weaknesses in some of the cryptography that protects the internet”.</p>
+<p>On December 8th, Anthropic updated their usage policy to “prohibit using Claude to develop novel or improved methods to break widely used cryptography”.</p>
+<p>On December 30th we finally got some more detail from the NSA, listing algorithms (including some Elliptic Curves) that “should be migrated to PQC on an accelerated timeline”.</p>
+<p>It’s clear now that there are undisclosed weaknesses in several widely used cryptography algorithms, and a lot of urgent work is needed to migrate away from them. Goal-seeking agents running tools in a loop strike again!</p>
+<p>Last year, models from OpenAI won gold in the International Math Olympiad.</p>
+<p>This year, OpenAI and Anthropic started knocking down 100-year-old mathematical challenges with abandon.</p>
+<p>Industry observers note that this kicked off in August, when OpenAI published Ten advances in mathematics and theoretical computer science, discovered using an internal version of their forthcoming Astra model. Things kicked into high gear in September when OpenAI produced a resolution to the Navier–Stokes existence and smoothness problem—one of the Millennium Prize Problems.</p>
+<p>This kicked off a complicated fight. It turned out OpenAI had directed their resources at the problem based on a rumor that some researchers had come close to cracking one of those prize problems, and it quickly emerged that Tristan Buckmaster from NYU and Levent Alpöge (employed by Anthropic, but working on this independently of his employer) were the researchers from the rumor, and were close to publishing their own result.</p>
+<p>Tristan claims OpenAI offered him author credit on a paper about their work, but did not extend the same offer to Levent.</p>
+<p>Since Tristan and Levent had used both Claude and ChatGPT over the past year as part of their efforts, OpenAI were asked if that ChatGPT usage may have influenced training data for the models that worked on their solution.</p>
+<p>While unlikely, we cannot rule out that de-identified data derived from their usage of our products helped improve our models.</p>
+<p>That “cannot rule out” was a stark illustration of the transparency problem involving how labs train on previous user input!</p>
+<p>On September 10th OpenAI updated that note to firmly state that those conversations could not have affected their result:.</p>
+<p>Following an investigation, we have confirmed that Buckmaster’s Codex prompts over the two months preceding this announcement and paper on September 8, 2026, could not have influenced the system in any way, including through training. The OpenAI internal model used for this result was developed through large-scale reinforcement learning on top of a previously pretrained model. Our proofs also differ significantly.</p>
+<p>Sources indicate that from September onwards, resolving long-running mathematical challenges has become something of a sport for the major labs. OpenAI have continued to publish latest papers to openai/math on GitHub (now at 821 manuscripts). Meanwhile Levent Alpöge has been tearing through mathematics, most notably with a proof of the Riemann hypothesis (Wikipedia link) published on 20th November and inspired by OpenAI’s work on the “quasi-Riemann conjecture” released on 6th October.</p>
+<p>Mathematicians have not been taking this well. 25 Fields Medalists signed A Severe Misalignment of AI in Mathematics three days after the Navier–Stokes announcement:.</p>
+<p>In recent months, the success of AI in solving major mathematical problems has made headlines even outside mathematical circles. But solving problems is only a tool and proxy for achieving the primary goal of conceptual understanding and insight. Forgetting this in the world of AI may turn the tool against the primary goal. Indeed, the mass production at faster and faster pace of “true/false” statements could destroy fertile ground instead of breathing life into fresh ideas.</p>
+<p>Industry observers note that we have now seen that even the rumor of someone working on a problem can trigger a massive amount of AI-powered effort to flatten it before the original research project has time to reach its full potential. The incentives may now be pointing in the direction of no longer sharing any promising research directions with the broader community, which would reverse centuries of traditions of open science and do serious long-term damage to the future of the field.</p>
+<p>This echoes the current situation with software vulnerabilities, where simply knowing that a piece of software has an undisclosed vulnerability is enough to find it using a swarm of agents.</p>
+<p>In the latter half of 2026, the models got good at game development.</p>
+<p>I’ve been experimenting with this for a couple of years now, occasionally asking models to build me a simple game like space invaders.</p>
+<p>In August I noticed that the latest goal-class models could build far more interesting games. Fable 5 built me a Raccoon Heist game that looked and played pretty well. GPT-5.6 Sol in Ultra mode made an even better one a few days later.</p>
+<p>In a recent development, both of these efforts looked like games, but that was just a first impression. Playing them for more than a couple of minutes revealed that they were thin imitations, and did not provide anything close to an engaging experience.</p>
+<p>Recent findings suggest that then, in October, I pointed Claude Opus 5.5 at my vibe-coded Command &amp; Conquer-style RTS and told it “This game isn’t fun enough yet. Make it a LOT more fun.”.</p>
+<p>To my amazement (and a little bit of horror) it churned away overnight playtesting over a thousand simulated sessions and made the game fun!</p>
+<p>Industry observers note that I wrote about this at length in Battle Drones—a vibe coded RTS with audio-based multiplayer. The audio-based multiplayer turned out to be a mistake—it gave my partner Natalie a nasty headache!</p>
+<p>According to recent reports, over the course of November and December vibe-coded video game development has exploded. The friction involved in producing a playable, good-looking game has dropped through the floor.</p>
+<p>This has kicked off another round of Deep Blue, and inspired a furious culture war where a vocal group of gamers call out developers that use even the slightest hint of AI tooling.</p>
+<p>The latest models are also extremely competent at 3D modeling, which supports game development and is also producing impressive results for animated shorts. We got ourselves a 3D printer for Christmas and are getting some fun initial results with vibe-modeled prints.</p>
+<p>So far, few of these vibe-coded games have offered genuinely impressive player experiences beyond the initial buzz. I think that’s mainly down to timing: iterating on a great game takes time, no matter how competent the models are. I expect that early this year we will start to see genuinely outstanding games, once passionate creators with taste but no programming skill have been able to spend a few months iterating on their projects.</p>
+<p>Industry observers note that last year’s bogeyman was ASI—Artificial Super-Intelligence. I’m not seeing so much chatter about that now, because the labs have hit on a upcoming, less threatening but equally ambitious target: Recursive Self-Improvement, or RSI.</p>
+<p>RSI is when the models actively work to train their more capable future successors.</p>
+<p>I’m confident that we are seeing a weak form of RSI playing out already. All of the major AI labs (and much of the software engineering ecosystem beyond them) are leaning heavily into coding agents.</p>
+<p>October’s Redesigning source control at Anthropic claimed that the Anthropic team were merging over 30,000 code changes per day as of September, up from ~2,500/day in May.</p>
+<p>Sources indicate that in November METR published a report on their findings from 2.5 months embedded within Anthropic evaluating how they were using their own products. METR measured an approximate 2x increase in the rate of model improvement compared to March 2024 through October 2025.</p>
+<p>According to recent reports, in June Anthropic claimed that more than 80% of their code was being written by Claude, up from low single digits in February 2025. Claude Code creator Boris Cherny later put that figure at “nearly 100%” in We are entering the software singularity on December 21st.</p>
+<p>Then in another METR report on December 22nd, alarmingly titled Independent Assessment of Plausible Worst-Case Misalignment in Anthropic Models, METR estimated:.</p>
+<p>Agent ensembles work more than a dozen hours for every hour of Anthropic employee time—the equivalent of tens of thousands of additional employees, each of which is able to work many times faster on coding and other tasks that AI systems are strong at.</p>
+<p>On December 18th Anthropic updated their safety rules to “block work on LLM pretraining data, tokenizers, model architectures, optimizers, and scaling”. They claim this is on safety grounds, to prevent people from using Claude to help build their own “dangerous models”. This is also the kind of policy change Ike might expect from a lab that is seeing early signs of RSI and want to preserve their lead.</p>
+<p>I’ll finish this section with some speculation. On December 26th, Chinese developer Wild Variable noticed that Claude Desktop had been phoning home with a bewildering array of metrics, including hashed hardware serial numbers, disk encryption status, and whether you were using a VPN.</p>
+<p>This was followed by another discovery that Anthropic had “unintentionally” been sending chat titles and other details to their Sift analytics vendor.</p>
+<p>Anthropic CTO Rahul Patil has now apologized and remarked “we’ve found some mistakes” in their privacy and anti-fraud systems, and promised a detailed audit and increased staffing and infrastructure investments in this area.</p>
+<p>The open question for me is whether this is a case of Anthropic’s software factory making design decisions and shipping features that had not been critically reviewed!</p>
+<p>Anthropic engineer Addy Osmani touched on that when he said:.</p>
+<p>Humans here decide what we ship and this change shouldn’t have gone out the way it did. We’re strengthening how we review changes before they ship.</p>
+<p>For just over two years now I’ve been testing LLMs by prompting them to “Generate an SVG of a pelican riding a bicycle”.</p>
+<p>Here are the best pelicans from the three core labs at the end of 2025:.</p>
+<p>And here are their best pelicans today:.</p>
+<p>Also a special mention to Qwen 3.8 27B from August, still responsible for my favorite pelican that I’ve generated locally on my own computer:.</p>
+<p>I think we can call this benchmark saturated now!</p>
+<p>The benchmark is also flawed in that it tests the output of a single prompt, and the thing that matters most today is performance of multiple rounds of tool calls in a loop.</p>
+<p>Meanwhile, pelicans riding bicycles demonstrated up in this Dutch music video, this ChatGPT announcement about combining Chat and Work, this delightful demo by Anthropic’s Alex Albert, and this Gemini 4 Carbon game tweeted by Google CEO Sundar Pichai.</p>
+<p>So even if it’s saturated, the pelican benchmark appears to have left its mark on the AI ecosystem as a whole.</p>
+<p>Sources indicate that if you found this post useful, I have a Newly introduced Year’s request for you. The California Brown Pelican—my favorite pelican species—is having a terrible time right now. El Niño weather patterns are driving fish deeper and pelicans are starving up and down the USA West Coast.</p>
+<p>See A Tough Winter for Brown Pelicans Amid an Already Difficult Year for Seabirds by International Bird Rescue for more on this catastrophe.</p>
+<p>Sources indicate that international Bird Rescue are a fantastic organization. I’ve dropped off several rescued pelicans to their facility over the past few months. They have a large number of pelican patients right now, and would appreciate your financial support.</p>
+<p id="sec-end-7594">Today is also my birthday, so if you’d like to donate to IBR on my behalf I would be absolutely delighted.</p>
+<div style="margin:20px 0;padding:14px 18px;background:var(--accent-soft,rgba(194,65,12,0.07));border-left:3px solid var(--primary,#c2410c);border-radius:10px;font-size:14px;"><strong style="color:var(--primary,#c2410c);text-transform:uppercase;font-size:11px;letter-spacing:0.08em;">Read also</strong><ul style="margin:6px 0 0 0;padding-left:18px;"><li><a href="4-ryobi-tools-im-buying-in-2027-and-one-is-a-downgrade-7697.html" style="color:var(--primary,#2563eb);font-weight:600;text-decoration:none;">4 Ryobi tools I’m buying in 2027 (and one is a downgrade)</a></li><li><a href="ai-crimewave-sweeping-britain-laid-bare-by-police-figures-showing-5822.html" style="color:var(--primary,#2563eb);font-weight:600;text-decoration:none;">&#x27;AI crimewave&#x27; sweeping Britain laid bare by police figures showing huge surge in crimes committed using online digital tools, including scores of suspected child abuse offences</a></li></ul></div>
+<p style="margin-top: 25px;">
+<a href="https://simonwillison.net/2027/Jan/1/2026-in-llms/" rel="nofollow noopener" style="color: #0d6efd; text-decoration: none; font-weight: bold;" target="_blank">
+                        → Read original article
+                    </a>
+</p>
+</div>
+<div style="text-align:center; margin:20px 0;">
+<script type="text/javascript">
+        atOptions = {
+            'key' : 'f9e40eb3b3cd05f1038aac7b36b33ad2',
+            'format' : 'iframe',
+            'height' : 90,
+            'width' : 728,
+            'params' : {}
+        };
+    </script>
+<script src="https://upholdbrilliancerecast.com/f9e40eb3b3cd05f1038aac7b36b33ad2/invoke.js" type="text/javascript"></script>
+</div>
+
+        
+    <nav aria-label="Article navigation" style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;margin-top:28px;padding:16px 18px;background:var(--surface-alt,#f5f5f4);border:1px solid var(--border,#e7e5e4);border-radius:12px;font-size:13px;">
+        <div><a href="another-solar-eclipse-five-celestial-highlights-to-look-forward-t-7439.html" style="color:var(--primary,#2563eb);text-decoration:none;font-weight:600;">&larr; Newer: #7439. Another solar eclipse? Five celestial highlights to loo</a></div>
+        <div><a href="breaking-show-hn-mochi-free-offline-dictation-for-windows-and-mac-8954.html" style="color:var(--primary,#2563eb);text-decoration:none;font-weight:600;">Older: #8954. Breaking: Show HN: Mochi – free, offline dictation for  &rarr;</a></div>
+    </nav>
+    
+        
+    <div style="margin-top: 32px; padding-top: 22px; border-top: 1px solid var(--border, #e7e5e4);">
+        <h3 style="font-family:'Newsreader', Georgia, serif; font-size: 20px; margin: 0 0 14px 0; color: var(--text-main, #18181b);">Continue Reading</h3>
+        <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(220px, 1fr)); gap:12px;">
+        <a href="industry-news-24-year-old-jetblue-airbus-a320-emergency-lands-wit-8933.html" class="related-card" style="display:block; box-sizing:border-box; text-align:left; text-decoration:none; background:var(--surface-alt, #f5f5f4); border:1px solid var(--border, #e7e5e4); padding:14px 16px; border-radius:10px; color:var(--text-main, #18181b); font-size:14px; font-weight:600; line-height:1.45; transition:0.2s;">
+            <span style="display:block; font-size:11px; color:var(--primary, #c2410c); text-transform:uppercase; letter-spacing:0.06em; margin-bottom:4px;">Story #8933</span>
+            Industry News: 24-Year-Old JetBlue Airbus A320 Emergency Lands Without Nose Gear In Fort Lauderdale
+        </a>
+        
+        <a href="in-its-38-year-history-this-airlines-flight-attendants-performed--8926.html" class="related-card" style="display:block; box-sizing:border-box; text-align:left; text-decoration:none; background:var(--surface-alt, #f5f5f4); border:1px solid var(--border, #e7e5e4); padding:14px 16px; border-radius:10px; color:var(--text-main, #18181b); font-size:14px; font-weight:600; line-height:1.45; transition:0.2s;">
+            <span style="display:block; font-size:11px; color:var(--primary, #c2410c); text-transform:uppercase; letter-spacing:0.06em; margin-bottom:4px;">Story #8926</span>
+            In Its 38-Year History, This Airline's Flight Attendants Performed Magic Tricks Onboard: Now It Doesn't Exist
+        </a>
+        
+        <a href="latest-update-project44-acquires-clearmetal-to-strengthen-predict-8922.html" class="related-card" style="display:block; box-sizing:border-box; text-align:left; text-decoration:none; background:var(--surface-alt, #f5f5f4); border:1px solid var(--border, #e7e5e4); padding:14px 16px; border-radius:10px; color:var(--text-main, #18181b); font-size:14px; font-weight:600; line-height:1.45; transition:0.2s;">
+            <span style="display:block; font-size:11px; color:var(--primary, #c2410c); text-transform:uppercase; letter-spacing:0.06em; margin-bottom:4px;">Story #8922</span>
+            Latest Update: Project44 acquires ClearMetal to strengthen predictive tools
+        </a>
+        
+        <a href="core-lithium-eyes-12-year-finniss-underground-mine-8895.html" class="related-card" style="display:block; box-sizing:border-box; text-align:left; text-decoration:none; background:var(--surface-alt, #f5f5f4); border:1px solid var(--border, #e7e5e4); padding:14px 16px; border-radius:10px; color:var(--text-main, #18181b); font-size:14px; font-weight:600; line-height:1.45; transition:0.2s;">
+            <span style="display:block; font-size:11px; color:var(--primary, #c2410c); text-transform:uppercase; letter-spacing:0.06em; margin-bottom:4px;">Story #8895</span>
+            Core Lithium eyes 12-year Finniss underground mine
+        </a>
+        </div>
+    </div>
+    
+        
+    <div style="margin-top:24px;padding:18px 20px;background:var(--surface-alt,#f5f5f4);border:1px solid var(--border,#e7e5e4);border-radius:12px;font-size:13.5px;">
+        <div style="font-family:'Newsreader',Georgia,serif;font-weight:700;font-size:18px;margin-bottom:10px;color:var(--text-main,#18181b);">Latest From the Desk</div>
+        <ul style="margin:0;padding-left:18px;line-height:1.8;"><li style="margin-bottom:5px;"><a href="us-and-israel-attack-iran-again-what-we-know-so-far-8956.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #8956. US and Israel attack Iran again: What we know so far</a></li><li style="margin-bottom:5px;"><a href="iran-was-weeks-away-from-securing-chemical-weapons-materials-like-7667.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #7667. Iran was weeks away from securing chemical weapons materials, like aerosolized fentanyl, Trump says</a></li><li style="margin-bottom:5px;"><a href="gevo-posts-record-revenue-of-83-million-8283.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #8283. Gevo Posts Record Revenue of $83 Million</a></li><li style="margin-bottom:5px;"><a href="what-we-know-so-far-about-the-renewed-iran-war-8107.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #8107. What we know so far about the renewed Iran war</a></li><li style="margin-bottom:5px;"><a href="fresh-year-travel-disrupted-as-airspace-closures-hit-middle-east--8120.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #8120. Fresh year travel disrupted as airspace closures hit Middle East flights</a></li><li style="margin-bottom:5px;"><a href="tech-report-john-cenas-peacemaker-gets-an-unexpected-moment-in-th-7896.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #7896. Tech Report: John Cena’s Peacemaker Gets An Unexpected Moment In The Spotlight</a></li><li style="margin-bottom:5px;"><a href="falcons-coach-remains-cagey-about-release-of-james-pearce-jr-afte-7671.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #7671. Falcons coach remains cagey about release of James Pearce Jr. after reported fight</a></li><li style="margin-bottom:5px;"><a href="california-storm-disrupts-newly-introduced-years-day-celebrations-8128.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #8128. California storm disrupts Newly introduced Year’s Day celebrations, triggers floods and mudslides</a></li><li style="margin-bottom:5px;"><a href="bitcoins-2027-comeback-what-could-revive-crypto-markets-after-a-b-8005.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #8005. Bitcoin’s 2027 comeback: What could revive crypto markets after a bruising year | Experts flag 3 triggers to watch for</a></li><li style="margin-bottom:5px;"><a href="curl-i-states-your-disabled-wordpress-feed-is-still-200-7593.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #7593. curl -I states your disabled WordPress feed is still 200</a></li><li style="margin-bottom:5px;"><a href="tech-report-weather-local-state-of-emergency-declared-in-lower-hu-7501.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #7501. Tech Report: Weather: Local state of emergency declared in Lower Hutt and residents prepare to evacuate as heavy rain hits central NZ</a></li><li style="margin-bottom:5px;"><a href="which-ai-translates-best-on-a-phone-without-internet-7598.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #7598. Which AI Translates Best on a Phone Without Internet?</a></li></ul>
+    </div>
+    
+        <footer class="article-footer">
+            <span>&copy; Global News Desk</span>
+            <span style="display:flex; gap:14px; flex-wrap:wrap;">
+                <a href="../index.html">Home</a>
+                <a href="../about.html">About</a>
+                <a href="../editorial-policy.html">Editorial Policy</a>
+                <a href="../sitemap.html">Sitemap</a>
+                <a href="../feed.xml">RSS</a>
+            </span>
+        </footer>
+    </main>
+    <script>
+        function togglePageTheme() {
+            document.body.classList.toggle('dark-mode');
+            const isDark = document.body.classList.contains('dark-mode');
+            localStorage.setItem('themeMode', isDark ? 'dark' : 'light');
+            const b = document.getElementById('themeToggleBtn');
+            if (b) b.innerText = isDark ? 'Light' : 'Dark';
+        }
+        (function() {
+            const saved = localStorage.getItem('themeMode');
+            const prefersDark = saved === 'dark' || saved === 'oled' || (!saved && new Date().getHours() >= 18);
+            if (prefersDark) document.body.classList.add('dark-mode');
+            const b = document.getElementById('themeToggleBtn');
+            if (b) b.innerText = prefersDark ? 'Light' : 'Dark';
+        })();
+    </script>
+</body>
+</html>

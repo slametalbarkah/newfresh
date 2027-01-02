@@ -1,0 +1,428 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="content-language" content="en">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Observing BGP during an RPKI outage</title>
+    <meta name="description" content="This article, co-authored by Cloudflare Senior Principal Network Engineer Bryton Herdes and Ties de KockÂ of RIPE NCC, was originally publishedÂ on the web">
+    <meta name="keywords" content="observing, during, rpki, outage">
+    <link rel="canonical" href="https://slametalbarkah.github.io/newfresh/artikel/observing-bgp-during-an-rpki-outage-8575.html">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,500;6..72,600;6..72,700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <meta property="og:locale" content="en_US">
+    <meta property="og:title" content="Observing BGP during an RPKI outage">
+    <meta property="og:description" content="This article, co-authored by Cloudflare Senior Principal Network Engineer Bryton Herdes and Ties de KockÂ of RIPE NCC, was originally publishedÂ on the web">
+    <meta property="og:image" content="https://blog.cloudflare.com/_emdash/api/media/file/01MA504YM7XAEJE7CPTZARF1QZ.png">
+    <meta property="og:url" content="https://slametalbarkah.github.io/newfresh/artikel/observing-bgp-during-an-rpki-outage-8575.html">
+    <meta property="og:type" content="article">
+    <meta property="og:updated_time" content="2027-01-02T11:41:57+07:00">
+    <meta name="pubdate" content="2026-12-18T23:45:08+07:00">
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "NewsArticle", "headline": "Observing BGP during an RPKI outage", "image": ["https://blog.cloudflare.com/_emdash/api/media/file/01MA504YM7XAEJE7CPTZARF1QZ.png"], "datePublished": "2026-12-18T23:45:08+07:00", "dateModified": "2027-01-02T11:41:57+07:00", "inLanguage": "en", "author": {"@type": "Person", "name": "Global News Desk Editor"}, "publisher": {"@type": "NewsMediaOrganization", "name": "Global News Desk", "logo": {"@type": "ImageObject", "url": "https://slametalbarkah.github.io/newfresh/favicon.ico"}}, "mainEntityOfPage": {"@type": "WebPage", "@id": "https://slametalbarkah.github.io/newfresh/artikel/observing-bgp-during-an-rpki-outage-8575.html"}}</script>
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://slametalbarkah.github.io/newfresh/"}, {"@type": "ListItem", "position": 2, "name": "General", "item": "https://slametalbarkah.github.io/newfresh/category-general.html"}, {"@type": "ListItem", "position": 3, "name": "Observing BGP during an RPKI outage", "item": "https://slametalbarkah.github.io/newfresh/artikel/observing-bgp-during-an-rpki-outage-8575.html"}]}</script>
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is the main update regarding Observing BGP during an RPKI outage?", "acceptedAnswer": {"@type": "Answer", "text": "This article, co-authored by Cloudflare Senior Principal Network Engineer Bryton Herdes and Ties de KockÂ of RIPE NCC, was originally publishedÂ on the website of RIPE Labs, a publication and experimentation platform created by the RIPE NCC (RÃ©seaux IP EuropÃ©ens Network Coordination Centre)."}}, {"@type": "Question", "name": "What are the key details about Observing BGP during an RPKI outage?", "acceptedAnswer": {"@type": "Answer", "text": "Industry observers note that on November 18, 2026, something went wrong with the renewal of the RIPE Network Coordination Centre (NCC)âs Resource Public Key Infrastructure (RPKI)Â trust anchor (TA) certificate. RIPE NCC is the Regional Internet Registry (RIR) for Europe, the Middle East, and parts"}}]}</script>
+    <meta property="article:section" content="General">
+    <meta property="article:published_time" content="2026-12-18T23:45:08+07:00">
+    <meta property="article:modified_time" content="2027-01-02T11:41:57+07:00">
+    <style>
+        :root {
+            --primary: #c2410c;
+            --primary-dark: #9a3412;
+            --accent-soft: rgba(194, 65, 12, 0.08);
+            --secondary: #0f766e;
+            --bg-color: #faf9f6;
+            --card-bg: #ffffff;
+            --surface-alt: #f5f5f4;
+            --text-main: #18181b;
+            --text-muted: #57534e;
+            --border: #e7e5e4;
+            --badge-bg: #fff7ed;
+            --badge-text: #9a3412;
+        }
+        body.dark-mode {
+            --bg-color: #111110;
+            --card-bg: #1c1b19;
+            --surface-alt: #262522;
+            --text-main: #f5f5f4;
+            --text-muted: #a8a29e;
+            --border: #2e2c29;
+            --badge-bg: rgba(194, 65, 12, 0.18);
+            --badge-text: #fdba74;
+            --accent-soft: rgba(194, 65, 12, 0.14);
+        }
+        * { box-sizing: border-box; }
+        body {
+            font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            margin: 0;
+            padding: 0;
+            line-height: 1.8;
+            transition: background-color 0.25s, color 0.25s;
+        }
+        .site-strip {
+            position: sticky;
+            top: 0;
+            z-index: 40;
+            background: rgba(250, 249, 246, 0.88);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid var(--border);
+            padding: 12px 24px;
+        }
+        body.dark-mode .site-strip {
+            background: rgba(17, 17, 16, 0.88);
+        }
+        .site-strip-inner {
+            max-width: 820px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+        .brand-mark {
+            font-family: 'Newsreader', Georgia, serif;
+            font-weight: 700;
+            font-size: 19px;
+            letter-spacing: -0.02em;
+            color: var(--text-main);
+            text-decoration: none;
+        }
+        .brand-mark span { color: var(--primary); }
+        .article-wrapper {
+            max-width: 780px;
+            margin: 32px auto 60px auto;
+            background: var(--card-bg);
+            padding: 44px 48px;
+            border-radius: 16px;
+            border: 1px solid var(--border);
+        }
+        .breadcrumb-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-bottom: 18px;
+        }
+        .back-link {
+            text-decoration: none;
+            color: var(--text-muted);
+            font-weight: 600;
+            font-size: 13px;
+            transition: color 0.15s;
+        }
+        .back-link:hover { color: var(--primary); }
+        .cat-badge {
+            background: var(--badge-bg);
+            color: var(--badge-text);
+            font-size: 11px;
+            font-weight: 700;
+            padding: 4px 10px;
+            border-radius: 999px;
+            text-decoration: none;
+            text-transform: uppercase;
+            letter-spacing: 0.06em;
+        }
+        .sent-badge {
+            background: var(--surface-alt);
+            color: var(--text-muted);
+            border: 1px solid var(--border);
+            font-size: 11px;
+            font-weight: 600;
+            padding: 3px 10px;
+            border-radius: 999px;
+        }
+        h1 {
+            font-family: 'Newsreader', Georgia, serif;
+            font-size: clamp(28px, 4vw, 40px);
+            font-weight: 700;
+            line-height: 1.18;
+            letter-spacing: -0.02em;
+            margin: 6px 0 18px 0;
+            color: var(--text-main);
+        }
+        .meta-line {
+            font-size: 13px;
+            color: var(--text-muted);
+            padding: 12px 0;
+            border-top: 1px solid var(--border);
+            border-bottom: 1px solid var(--border);
+            margin-bottom: 20px;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px 16px;
+            align-items: center;
+        }
+        .share-row {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+            margin-bottom: 24px;
+        }
+        .share-chip {
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            padding: 6px 13px;
+            border-radius: 999px;
+            font-size: 12px;
+            font-weight: 600;
+            text-decoration: none;
+            border: 1px solid var(--border);
+            background: var(--surface-alt);
+            color: var(--text-main);
+            cursor: pointer;
+            transition: all 0.15s;
+        }
+        .share-chip:hover { border-color: var(--primary); color: var(--primary); }
+        .share-chip.wa { background: #ecfdf5; border-color: #a7f3d0; color: #047857; }
+        body.dark-mode .share-chip.wa { background: rgba(16, 185, 129, 0.15); border-color: rgba(16, 185, 129, 0.3); color: #6ee7b7; }
+        .article-body {
+            font-size: 16.5px;
+            line-height: 1.85;
+            color: var(--text-main);
+        }
+        .article-body p { margin: 0 0 1.25em 0; }
+        .article-body h2, .article-body h3 {
+            font-family: 'Newsreader', Georgia, serif;
+            letter-spacing: -0.01em;
+            margin-top: 1.6em;
+        }
+        .article-body img {
+            border-radius: 12px !important;
+            border: 1px solid var(--border);
+        }
+        .related-card:hover {
+            border-color: var(--primary) !important;
+            transform: translateY(-2px);
+        }
+        .ctrl-btn {
+            background: var(--surface-alt);
+            color: var(--text-main);
+            border: 1px solid var(--border);
+            padding: 6px 12px;
+            border-radius: 999px;
+            cursor: pointer;
+            font-size: 12px;
+            font-weight: 600;
+            transition: border-color 0.15s;
+        }
+        .ctrl-btn:hover { border-color: var(--primary); }
+        .article-footer {
+            margin-top: 36px;
+            padding-top: 20px;
+            border-top: 1px solid var(--border);
+            font-size: 12.5px;
+            color: var(--text-muted);
+            display: flex;
+            flex-wrap: wrap;
+            gap: 14px;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .article-footer a { color: var(--text-muted); text-decoration: none; font-weight: 500; }
+        .article-footer a:hover { color: var(--primary); }
+        @media (max-width: 680px) {
+            .article-wrapper { margin: 0; border-radius: 0; border-left: 0; border-right: 0; padding: 24px 18px; }
+            .site-strip { padding: 10px 16px; }
+        }
+    </style>
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+    <meta name="referrer" content="strict-origin-when-cross-origin">
+    <meta http-equiv="X-Content-Type-Options" content="nosniff">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Observing BGP during an RPKI outage">
+    <meta name="twitter:description" content="This article, co-authored by Cloudflare Senior Principal Network Engineer Bryton Herdes and Ties de KockÂ of RIPE NCC, was originally publishedÂ on the web">
+    <meta name="twitter:image" content="https://blog.cloudflare.com/_emdash/api/media/file/01MA504YM7XAEJE7CPTZARF1QZ.png">
+</head>
+<body>
+    <header class="site-strip">
+        <div class="site-strip-inner">
+            <a href="../index.html" class="brand-mark">Global<span>Desk</span>.</a>
+            <div style="display:flex; gap:8px; align-items:center;">
+                <a href="../category-general.html" class="cat-badge">General</a>
+                <button class="ctrl-btn" id="themeToggleBtn" onclick="togglePageTheme()">Theme</button>
+            </div>
+        </div>
+    </header>
+    <main class="article-wrapper">
+        <div class="breadcrumb-row">
+            <a href="../index.html" class="back-link">&larr; Back to Edition</a>
+            <span class="sent-badge">⚖️ Neutral</span>
+        </div>
+        <h1>Observing BGP during an RPKI outage</h1>
+        <div class="meta-line">
+            <span>By <strong>Cloudflare</strong></span>
+            <span><time datetime="2026-12-18T23:45:08+07:00">18 Dec 2026, 23:45 (14 days ago)</time></span>
+            <span>9 min read</span>
+            <span>1885 words</span>
+            <span>📚 Deep Dive</span>
+            <span>🟡 Moderate</span>
+        </div>
+        <div class="share-row">
+            <a href="https://api.whatsapp.com/send?text=Observing BGP during an RPKI outage%20https://slametalbarkah.github.io/newfresh/artikel/observing-bgp-during-an-rpki-outage-8575.html" target="_blank" rel="noopener" class="share-chip wa">WhatsApp</a>
+            <a href="https://twitter.com/intent/tweet?text=Observing BGP during an RPKI outage&url=https://slametalbarkah.github.io/newfresh/artikel/observing-bgp-during-an-rpki-outage-8575.html" target="_blank" rel="noopener" class="share-chip">Share on X</a>
+            <button class="share-chip" onclick="navigator.clipboard.writeText(window.location.href).then(() => { this.innerText='Copied'; setTimeout(() => this.innerText='Copy Link', 1800); })">Copy Link</button>
+        </div>
+        
+        <div class="tldr-box" style="background: var(--accent-soft, rgba(194, 65, 12, 0.07)); border: 1px solid var(--border, #e7e5e4); border-left: 4px solid var(--primary, #c2410c); padding: 18px 22px; border-radius: 12px; margin: 24px 0;">
+            <div style="font-weight: 700; margin-bottom: 10px; color: var(--primary, #c2410c); font-size: 12px; text-transform: uppercase; letter-spacing: 0.09em;">Key Takeaways</div>
+            <ul style="margin: 0; padding-left: 18px; font-size: 14.5px; line-height: 1.7; color: var(--text-main, #18181b);"><li style='margin-bottom:6px;'>This article, co-authored by Cloudflare Senior Principal Network Engineer Bryton Herdes and Ties de KockÂ of RIPE NCC, was originally publishedÂ on the website of RIPE Labs, a publication and experimentation platform created by the RIPE NCC (RÃ©seaux IP EuropÃ©ens Network Coordination Centre).</li><li style='margin-bottom:6px;'>Industry observers note that on November 18, 2026, something went wrong with the renewal of the RIPE Network Coordination Centre (NCC)âs Resource Public Key Infrastructure (RPKI)Â trust anchor (TA) certificate.</li><li style='margin-bottom:6px;'>Industry observers note that although we tend to think of RPKI in terms of routing security, the incident highlighted just how notable it has become to the stability of Internet routing too.</li></ul>
+        </div>
+        
+        
+        <div class="quick-jump-bar" style="display:flex; flex-wrap:wrap; align-items:center; gap:10px; margin:16px 0 22px 0; padding:10px 16px; background:var(--surface-alt, #f5f5f4); border:1px solid var(--border, #e7e5e4); border-radius:999px; font-size:12.5px;">
+            <strong style="color:var(--text-muted, #57534e); text-transform:uppercase; letter-spacing:0.06em; font-size:11px;">Jump to</strong>
+            <a href="#sec-start-8575"  style="color:var(--primary, #c2410c); text-decoration:none; font-weight:600;">01 Overview</a>
+            <span style="color:var(--border, #d6d3d1);">/</span>
+            <a href="#sec-mid-8575"  style="color:var(--primary, #c2410c); text-decoration:none; font-weight:600;">02 Key Details</a>
+            <span style="color:var(--border, #d6d3d1);">/</span>
+            <a href="#sec-end-8575"  style="color:var(--primary, #c2410c); text-decoration:none; font-weight:600;">03 Closing</a>
+        </div>
+        
+<div style="text-align:center; margin-bottom:20px;"><img decoding="async" alt="Observing BGP during an RPKI outage" loading="lazy" src="https://blog.cloudflare.com/_emdash/api/media/file/01MA504YM7XAEJE7CPTZARF1QZ.png" style="max-width:100%; height:auto; border-radius:8px;"/></div>
+<div style="text-align:center; margin:20px 0;">
+<script type="text/javascript">
+        atOptions = {
+            'key' : 'f9e40eb3b3cd05f1038aac7b36b33ad2',
+            'format' : 'iframe',
+            'height' : 90,
+            'width' : 728,
+            'params' : {}
+        };
+    </script>
+<script src="https://upholdbrilliancerecast.com/f9e40eb3b3cd05f1038aac7b36b33ad2/invoke.js" type="text/javascript"></script>
+</div>
+<div class="article-body" style="line-height: 1.8;">
+<p id="sec-start-8575">This article, co-authored by Cloudflare Senior Principal Network Engineer Bryton Herdes and Ties de KockÂ of RIPE NCC, was originally publishedÂ on the website of RIPE Labs, a publication and experimentation platform created by the RIPE NCC (RÃ©seaux IP EuropÃ©ens Network Coordination Centre).</p>
+<p>Industry observers note that on November 18, 2026, something went wrong with the renewal of the RIPE Network Coordination Centre (NCC)âs Resource Public Key Infrastructure (RPKI)Â trust anchor (TA) certificate. RIPE NCC is the Regional Internet Registry (RIR) for Europe, the Middle East, and parts of Central Asia. In an article on RIPE Labs, Job Snijders and Tim Bruijnzeels explained what happened and showed how changes to the protocol, or actions taken by operators to improve the resiliency of RPKI validation, such as deploying diverse validator implementations, could help mitigate similar incidents in the future.</p>
+<p>Industry observers note that although we tend to think of RPKI in terms of routing security, the incident highlighted just how notable it has become to the stability of Internet routing too. In this article, we look at what happened in Border Gateway Protocol (BGP) during the incident.</p>
+<p>According to recent reports, to understand what we saw in BGP, letâs first look at the timing around the certificate renewal. The certificate was signed with a validity period starting at 14:25:43 UTC on November 18. However, it entered the publication process at 14:10:02 UTC that same day.</p>
+<p>This means that it was visible to relying parties for up to 15 minutes beforeÂ it was valid.</p>
+<p>The publication process has multiple steps before RPKI objects become visible to routers. Below is a diagram of these important steps in the order that they need to be executed:.</p>
+<p>Sources indicate that A Relying Party starts its validation process by downloading the TA certificate for each trust anchor. The TA certificate is available at a well-known URL specified in the Trust Anchor Locator (TAL) file. In the case of the RIPE NCC, this is an HTTPS URL, with rsync as a backup.</p>
+<p>Recent findings suggest that but what happens when, as was the case on November 18, an RP downloads a certificate thatâs not yet valid? Elsewhere in the RPKI, when a manifest is invalid or incomplete, the RP should continue to use the most recent manifest that was validated, along with all objects listed on it. This is the âfailed-fetchâ behavior defined in RFC 9286. The TA certificate was the only object in RPKI for which no such behavior was defined. And since it sits at the root of the tree, if something goes wrong, everything under that trust anchor disappears from the validation result.</p>
+<p>Industry observers note that the risk posed by an invalid TA certificate has been known for some time. In the initial RPKI standards, only rsyncÂ was used for these URLs. But this left the door open for attackers to switch out one certificate for another. And while HTTPS was added in 2019 (RFC 8630), attackers can still force a downgrade to rsync.</p>
+<p>For this reason, in February 2022, the risk posed by an invalid trust anchor certificate was disclosed to RP developers, together with mitigations. This led to RFC 10097, which was published on November 18 â the very day of the incident. RFC 10097 defines tiebreaking rules that mitigate the risk of a replay attack involving an old certificate, or of not-yet-valid certificates breaking RPKI validation.</p>
+<p>How RPs responded on November 18 therefore depended on whether they had implemented these safeguards.</p>
+<p>Recent findings suggest that to evaluate how many RPs were impacted, we turned to the access logs of the trust anchor certificate. In these logs we see that the number of relying parties that retrieved the upcoming, not-yet-valid certificate rises over time. We can also see when those RPs returned to download the certificate again, giving us an indication of when they would have recovered the RIPE NCCâs Validated ROA (Route Origin Authorization) Payloads (VRPs).</p>
+<p>When you compare this to the output of validators that we were monitoring for other projects (RPKI flutterÂ andÂ ReRPKI - ROA change response time measurements at TU Dresden), we see that the affected periods fit the window we see in the web server logs.</p>
+<p>Even though other relying party implementations may have been impacted, we will focus on Routinator. Routinator has the biggest market share and, at the time of the incident, had not yet implementedÂ RFC 10097. The second most widely implemented, rpki-client, had been patched since version 9.1, released in June 2024.</p>
+<p>As a result, when Routinator failed to retrieve a valid RIPE TA certificate on November 18, RPKI validation was broken for many networks using the software.</p>
+<p>Industry observers note that letâs turn to the BGP data to analyze how the Internet was affected. For this we used route collector data.</p>
+<p>The BGP data analysis was done on data from all Routing Information Service (RIS)Â collectors. In order to reconstruct the at the moment active peers, you need to know what BGP sessions are active. We did this by parsing all BGP messages from all peers, including notification and state-change messages. Those message types are not present in RouteViews patch files, so we opted to use only RIPE RIS data feeds for this analysis. This analysis only uses data for BGP sessions that were stable throughout the day to reduce noise in the dataset.</p>
+<p>We used one snapshot of the VRPs from before the incident to determine the RPKI Route Origin Validation (RPKI-ROV) state of prefixes throughout the day.</p>
+<p>In analyzing the BGP data, and considering the nature of the incident itself, we expect a couple of things to happen for prefixes covered by ROAs under the RIPE CA (Certificate Authority):.</p>
+<p>Letâs begin by taking a look at both.</p>
+<p>For the duration of the incident, some previously InvalidÂ routes would have become visible to networks relying on validators that had yet to implement RFC 10097.</p>
+<p id="sec-mid-8575">To understand the overall impact and activity during this incident, we looked at the BGP data, first for the increased visibility of Invalid prefixes.</p>
+<p>Recent findings suggest that above, we show the number of invalid announcements (prefix+origin pairs) and the number of paths RIS sees towards those announcements. We see thousands of additional InvalidÂ prefixes suddenly become visible to RIS route collectors.</p>
+<p>We also looked into the reason why the prefixes were RPKI InvalidÂ in terms of origin AS (Autonomous System) or maxLength of the ROAs.</p>
+<p>Many of these prefixes are originated with the correctÂ BGP origin AS, but an incorrectÂ maxLength.</p>
+<p>Sources indicate that some of these announcements may be an attempt at traffic engineering between networks. Normally, they would propagate no further, but in the absence of the relevant VRPs, they were able to do so. Others may simply be accidental announcements that the covering ROA would normally render Invalid. Either way, InvalidÂ processing was broken during this incident and many more prefixes became visible that would normally be hidden from BGP, which is an expected side effect of failing open with RPKI-ROV.</p>
+<p>Recent findings suggest that next, we wanted to understand the changes that came from ValidÂ prefixes transitioning to the NotFound RPKI status. With a move from Valid to NotFound, one may assume that there should not be a change in routing at all â the prefixes should already be reachable in both the ValidÂ and NotFoundÂ status, as RPKI-ROV is perpetually in a state of partial deployment. However, we wanted to explore two questions to verify this assumption:.</p>
+<p>We first looked at the total volume of BGP UPDATEs during the incident, and it was far beyond the surrounding hoursâ load, and far beyond the usual volume on the 10 days before and after.</p>
+<p>In a recent development, these UPDATEs include Invalid, Valid, and NotFoundÂ prefixes. This would include, for example, the routing convergence around RPKI InvalidÂ prefixes moving to the NotFoundÂ state and becoming visible and the subsequent path huntingÂ for the newly visible routes as networks updated their VRPs.</p>
+<p>We wanted to drill into the ValidÂ prefixes only for this part of the investigation. When we did so, we found that some previously ValidÂ prefixes had become invisible, meaning they were filtered out by an upstream network that rejects routes in the NotFoundÂ state.</p>
+<p>To find RPKI ValidÂ routes that went invisible, we looked for routes that were visible one hour prior to the incident and disappeared during the incident. At most, 85 Valid prefixes became invisible when they entered the NotFound state.</p>
+<p>Rejecting routes in the NotFound state is risky and not recommended, since an RPKI failure, or something as simple as your RTR (RPKI-to-Router) sessions going down on routers, takes down traffic for customers. Most operators are not willing to accept that risk, and failing open with RPKI and accepting NotFoundÂ prefixes is the most common practice.Â.</p>
+<p>Looking specifically at BGP UPDATEs involving changes to RPKI state community tags on previously ValidÂ prefixes, we see a surprisingly high level of churn.</p>
+<p>In a recent development, in the first wave (red), there are prefixes losing their BGP community that some networks are tagging to represent a ValidÂ state of RPKI. In the second wave (blue), prefixes regain the BGP communities when they become Valid again.</p>
+<p>We were able to attribute some of these updates to the networks that are setting them, shown below by AS number and the timing of their UPDATEs.</p>
+<p>This is the perfect example of some networks storing the RPKI validation state in BGP, which creates unnecessary churn in BGP as a result.</p>
+<p>Weâve already looked at how implementing RFC 10097Â and deploying diverse validator implementations could help mitigate the effects of similar incidents. But there are also lessons to be learned about BGP route filtering during an RPKI outage.</p>
+<p>Recent findings suggest that the RPKI InvalidÂ prefixes that were covered by the RIPE CA and poked their heads out show the true value of RPKI-ROV. We are protected by RPKI, and misorigination mistakes or malicious hijack attempts are concealed from networks that validate routes. In this incident, theÂ InvalidsÂ became more widely visible as NotFound prefixes that most networks accept, as designed when there is an RPKI outage.</p>
+<p>Sources indicate that regarding the BGP prefixes that became fully invisible during the incident, failing open is still the safest way to go about implementing RPKI-based validation. If NotFoundÂ is the validation result for a prefix, the prefix should be accepted and not rejected. This prevents a complete outage for the prefixes that enter the NotFoundÂ state. To avoid this type of complete outage for prefixes, networks should fail open when running RPKI-ROV by accepting bothÂ RPKI ValidÂ and NotFound prefixes.</p>
+<p>Additionally, storing RPKI validation states in transitive BGP attributesÂ such as communities is harmful to Internet routing. During this incident, prefixes previously in a ValidÂ state that moved to NotFound should have caused zero churn. Instead, because of some networks tagging validation state into BGP and propagating the routes externally, there was a lot of unnecessary churn for paths on the Internet. We recommend that networks follow the guidance of RFC 10102 (BCP 250)Â and stop storing RPKI state in routes propagated to eBGP neighbors.</p>
+<p>Weâll never share your email address.</p>
+<p id="sec-end-8575">Sources indicate that thanks for subscribing! You're all set to receive our newest blog posts.</p>
+<div style="margin:20px 0;padding:14px 18px;background:var(--accent-soft,rgba(194,65,12,0.07));border-left:3px solid var(--primary,#c2410c);border-radius:10px;font-size:14px;"><strong style="color:var(--primary,#c2410c);text-transform:uppercase;font-size:11px;letter-spacing:0.08em;">Read also</strong><ul style="margin:6px 0 0 0;padding-left:18px;"><li><a href="latest-update-david-bailey-thrilled-to-get-pro-bowl-honor-during--7680.html" style="color:var(--primary,#2563eb);font-weight:600;text-decoration:none;">Latest Update: David Bailey thrilled to get Pro Bowl ‘honor’ during rookie season</a></li><li><a href="cloudflare-reveals-ai-hacking-surge-in-2026-saw-it-face-a-3000-ju-7592.html" style="color:var(--primary,#2563eb);font-weight:600;text-decoration:none;">Cloudflare reveals AI hacking surge in 2026 saw it face a 3,000% jump in cyberattack response calls — and protect 1,400+ election-related websites during the US midterms, blocking more than 16.4 billion malicious request</a></li></ul></div>
+<p style="margin-top: 25px;">
+<a href="https://blog.cloudflare.com/bgp-during-rpki-outage/" rel="nofollow noopener" style="color: #0d6efd; text-decoration: none; font-weight: bold;" target="_blank">
+                        → Read original article
+                    </a>
+</p>
+</div>
+<div style="text-align:center; margin:20px 0;">
+<script type="text/javascript">
+        atOptions = {
+            'key' : 'f9e40eb3b3cd05f1038aac7b36b33ad2',
+            'format' : 'iframe',
+            'height' : 90,
+            'width' : 728,
+            'params' : {}
+        };
+    </script>
+<script src="https://upholdbrilliancerecast.com/f9e40eb3b3cd05f1038aac7b36b33ad2/invoke.js" type="text/javascript"></script>
+</div>
+
+        
+    <nav aria-label="Article navigation" style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;margin-top:28px;padding:16px 18px;background:var(--surface-alt,#f5f5f4);border:1px solid var(--border,#e7e5e4);border-radius:12px;font-size:13px;">
+        <div><a href="what-to-stream-harry-potter-series-cliff-booth-rosala-and-emily-i-4452.html" style="color:var(--primary,#2563eb);text-decoration:none;font-weight:600;">&larr; Newer: #4452. What to Stream: &#x27;Harry Potter&#x27; series, &#x27;Cliff Booth,&#x27; R</a></div>
+        <div><a href="december-2026-newsletter-8771.html" style="color:var(--primary,#2563eb);text-decoration:none;font-weight:600;">Older: #8771. December 2026 Newsletter &rarr;</a></div>
+    </nav>
+    
+        
+    <div style="margin-top: 32px; padding-top: 22px; border-top: 1px solid var(--border, #e7e5e4);">
+        <h3 style="font-family:'Newsreader', Georgia, serif; font-size: 20px; margin: 0 0 14px 0; color: var(--text-main, #18181b);">Continue Reading</h3>
+        <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(220px, 1fr)); gap:12px;">
+        <a href="latest-update-launch-preview-falcon-9-soyuz-and-electron-to-launc-8866.html" class="related-card" style="display:block; box-sizing:border-box; text-align:left; text-decoration:none; background:var(--surface-alt, #f5f5f4); border:1px solid var(--border, #e7e5e4); padding:14px 16px; border-radius:10px; color:var(--text-main, #18181b); font-size:14px; font-weight:600; line-height:1.45; transition:0.2s;">
+            <span style="display:block; font-size:11px; color:var(--primary, #c2410c); text-transform:uppercase; letter-spacing:0.06em; margin-bottom:4px;">Story #8866</span>
+            Latest Update: Launch Preview: Falcon 9, Soyuz, and Electron to launch during penultimate week of 2026 highlighted by Starship
+        </a>
+        
+        <a href="introducing-grafana-gavel-1-a-decision-model-for-observing-your-a-8768.html" class="related-card" style="display:block; box-sizing:border-box; text-align:left; text-decoration:none; background:var(--surface-alt, #f5f5f4); border:1px solid var(--border, #e7e5e4); padding:14px 16px; border-radius:10px; color:var(--text-main, #18181b); font-size:14px; font-weight:600; line-height:1.45; transition:0.2s;">
+            <span style="display:block; font-size:11px; color:var(--primary, #c2410c); text-transform:uppercase; letter-spacing:0.06em; margin-bottom:4px;">Story #8768</span>
+            Introducing Grafana Gavel-1: a decision model for observing your AI agents in Grafana Cloud and beyond
+        </a>
+        
+        <a href="allstate-finally-admits-massive-tech-outage-was-caused-by-ai-driv-8446.html" class="related-card" style="display:block; box-sizing:border-box; text-align:left; text-decoration:none; background:var(--surface-alt, #f5f5f4); border:1px solid var(--border, #e7e5e4); padding:14px 16px; border-radius:10px; color:var(--text-main, #18181b); font-size:14px; font-weight:600; line-height:1.45; transition:0.2s;">
+            <span style="display:block; font-size:11px; color:var(--primary, #c2410c); text-transform:uppercase; letter-spacing:0.06em; margin-bottom:4px;">Story #8446</span>
+            Allstate finally admits massive tech outage was caused by AI-driven cyberattacks
+        </a>
+        
+        <a href="the-wire-cast-disheartened-frustrated-after-police-called-during--8029.html" class="related-card" style="display:block; box-sizing:border-box; text-align:left; text-decoration:none; background:var(--surface-alt, #f5f5f4); border:1px solid var(--border, #e7e5e4); padding:14px 16px; border-radius:10px; color:var(--text-main, #18181b); font-size:14px; font-weight:600; line-height:1.45; transition:0.2s;">
+            <span style="display:block; font-size:11px; color:var(--primary, #c2410c); text-transform:uppercase; letter-spacing:0.06em; margin-bottom:4px;">Story #8029</span>
+            The Wire cast disheartened, frustrated after police called during reunion photo shoot with 4 Black actors
+        </a>
+        </div>
+    </div>
+    
+        
+    <div style="margin-top:24px;padding:18px 20px;background:var(--surface-alt,#f5f5f4);border:1px solid var(--border,#e7e5e4);border-radius:12px;font-size:13.5px;">
+        <div style="font-family:'Newsreader',Georgia,serif;font-weight:700;font-size:18px;margin-bottom:10px;color:var(--text-main,#18181b);">Latest From the Desk</div>
+        <ul style="margin:0;padding-left:18px;line-height:1.8;"><li style="margin-bottom:5px;"><a href="us-and-israel-attack-iran-again-what-we-know-so-far-8956.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #8956. US and Israel attack Iran again: What we know so far</a></li><li style="margin-bottom:5px;"><a href="iran-was-weeks-away-from-securing-chemical-weapons-materials-like-7667.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #7667. Iran was weeks away from securing chemical weapons materials, like aerosolized fentanyl, Trump says</a></li><li style="margin-bottom:5px;"><a href="gevo-posts-record-revenue-of-83-million-8283.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #8283. Gevo Posts Record Revenue of $83 Million</a></li><li style="margin-bottom:5px;"><a href="what-we-know-so-far-about-the-renewed-iran-war-8107.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #8107. What we know so far about the renewed Iran war</a></li><li style="margin-bottom:5px;"><a href="fresh-year-travel-disrupted-as-airspace-closures-hit-middle-east--8120.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #8120. Fresh year travel disrupted as airspace closures hit Middle East flights</a></li><li style="margin-bottom:5px;"><a href="tech-report-john-cenas-peacemaker-gets-an-unexpected-moment-in-th-7896.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #7896. Tech Report: John Cena’s Peacemaker Gets An Unexpected Moment In The Spotlight</a></li><li style="margin-bottom:5px;"><a href="falcons-coach-remains-cagey-about-release-of-james-pearce-jr-afte-7671.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #7671. Falcons coach remains cagey about release of James Pearce Jr. after reported fight</a></li><li style="margin-bottom:5px;"><a href="california-storm-disrupts-newly-introduced-years-day-celebrations-8128.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #8128. California storm disrupts Newly introduced Year’s Day celebrations, triggers floods and mudslides</a></li><li style="margin-bottom:5px;"><a href="bitcoins-2027-comeback-what-could-revive-crypto-markets-after-a-b-8005.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #8005. Bitcoin’s 2027 comeback: What could revive crypto markets after a bruising year | Experts flag 3 triggers to watch for</a></li><li style="margin-bottom:5px;"><a href="curl-i-states-your-disabled-wordpress-feed-is-still-200-7593.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #7593. curl -I states your disabled WordPress feed is still 200</a></li><li style="margin-bottom:5px;"><a href="tech-report-weather-local-state-of-emergency-declared-in-lower-hu-7501.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #7501. Tech Report: Weather: Local state of emergency declared in Lower Hutt and residents prepare to evacuate as heavy rain hits central NZ</a></li><li style="margin-bottom:5px;"><a href="which-ai-translates-best-on-a-phone-without-internet-7598.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #7598. Which AI Translates Best on a Phone Without Internet?</a></li></ul>
+    </div>
+    
+        <footer class="article-footer">
+            <span>&copy; Global News Desk</span>
+            <span style="display:flex; gap:14px; flex-wrap:wrap;">
+                <a href="../index.html">Home</a>
+                <a href="../about.html">About</a>
+                <a href="../editorial-policy.html">Editorial Policy</a>
+                <a href="../sitemap.html">Sitemap</a>
+                <a href="../feed.xml">RSS</a>
+            </span>
+        </footer>
+    </main>
+    <script>
+        function togglePageTheme() {
+            document.body.classList.toggle('dark-mode');
+            const isDark = document.body.classList.contains('dark-mode');
+            localStorage.setItem('themeMode', isDark ? 'dark' : 'light');
+            const b = document.getElementById('themeToggleBtn');
+            if (b) b.innerText = isDark ? 'Light' : 'Dark';
+        }
+        (function() {
+            const saved = localStorage.getItem('themeMode');
+            const prefersDark = saved === 'dark' || saved === 'oled' || (!saved && new Date().getHours() >= 18);
+            if (prefersDark) document.body.classList.add('dark-mode');
+            const b = document.getElementById('themeToggleBtn');
+            if (b) b.innerText = prefersDark ? 'Light' : 'Dark';
+        })();
+    </script>
+</body>
+</html>
